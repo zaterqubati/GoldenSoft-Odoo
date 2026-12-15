@@ -1,0 +1,12 @@
+# generated secrets and local config: never committed
+.env
+.env.*
+config/
+*.pem
+*.key
+# local artifacts
+*.log
+*.dump
+backups/
+__pycache__/
+*.pyc
