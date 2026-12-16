@@ -1,13 +1,13 @@
 {
   "name": "Golden Soft - Odoo 20 Community",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
-  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "initializeCommand": "bash scripts/init-secrets.sh",
   "forwardPorts": [8069],
   "portsAttributes": {
     "8069": { "label": "Odoo", "onAutoForward": "openBrowser" }
   },
-  "postStartCommand": "bash scripts/start.sh"
+  "postAttachCommand": "bash scripts/show-info.sh",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" }
 }

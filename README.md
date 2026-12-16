@@ -4,8 +4,8 @@ A private repository for Golden Soft modules built on Odoo 20 Community, based o
 
 ## Starting the test environment from your phone (GitHub Codespaces)
 
-1. Open the repository on GitHub, then tap **Code**, then **Codespaces**, then **Create codespace on main**.
-2. Wait a few minutes until the setup finishes. The setup output shows the database master password, which is needed only once.
+1. Open this link in Chrome on your phone: https://codespaces.new/zaterqubati/GoldenSoft-Odoo then tap **Create codespace**.
+2. Wait for the setup to finish. The terminal at the bottom shows "Odoo is running" and the database master password, which is needed only once.
 3. Open the **Ports** tab, then open port **8069**.
 4. Create a new database:
    - **Language:** Arabic
@@ -13,6 +13,8 @@ A private repository for Golden Soft modules built on Odoo 20 Community, based o
    - **Demo data:** leave unchecked unless you want to experiment.
 
 The environment is for testing and development only, not for live operation, and the link is private to your account.
+
+> **On any other Docker host:** run `bash scripts/init-secrets.sh` and then `docker compose -f .devcontainer/docker-compose.yml up -d db odoo`.
 
 > **Saving free usage:** stop the Codespace when you finish. Do not delete it unless you no longer need its data.
 
