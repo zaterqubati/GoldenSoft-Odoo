@@ -26,12 +26,18 @@ def run(page):
     page.locator(".pay-order-button, .pay-button").first.click()
     page.wait_for_selector(".paymentmethods", timeout=30000)
     shot(page, "2_payment_methods")
+    DUMP = """() => { try { const pos = odoo.__WOWL_DEBUG__.root.env.services.pos;
+        const o = pos.getOrder(); return JSON.stringify({buf: pos.env.services.number_buffer?.get?.() ,
+        lines: o.payment_ids.map(l => [l.currency?.name, l.amount, l.amount_currency, l.isSelected?.()])}); }
+        catch (e) { return "dump error " + e; } }"""
     def key(t):
-        page.get_by_role("button", name=t, exact=True).first.click(); time.sleep(0.15)
+        page.get_by_role("button", name=t, exact=True).first.click(); time.sleep(0.3)
+        print("KEY", t, page.evaluate(DUMP))
     def set_amount(v, n):
         for _ in range(n): key("⌫")
         for ch in v: key(ch)
     page.locator("button.currency-wise-method", has_text="SAR").first.click(); time.sleep(1)
+    print("AFTER SAR CLICK", page.evaluate(DUMP))
     set_amount("10", 5)  # buffer "14.12"
     shot(page, "3_paid_10_sar")
     page.locator("button.currency-wise-method", has_text="YER").first.click(); time.sleep(1)
