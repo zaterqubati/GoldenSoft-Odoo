@@ -10,10 +10,15 @@ def run(page):
     page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
     page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
     page.goto(f"{base}/pos/ui?config_id={cfg}", timeout=120000)
-    page.wait_for_selector(f"article.product[data-product-id='{pid}'], .modal-dialog .btn-primary", timeout=120000)
-    time.sleep(2)
-    if page.locator(".modal-dialog .btn-primary").count():
-        page.locator(".modal-dialog .btn-primary").first.click()
+    sel = f"article.product[data-product-id='{pid}'], .modal-dialog .btn-primary, .open-register-btn"
+    for _ in range(3):
+        page.wait_for_selector(sel, timeout=120000); time.sleep(2)
+        if page.locator(".open-register-btn").count():
+            page.locator(".open-register-btn").first.click(); time.sleep(2); continue
+        if page.locator(".modal-dialog .btn-primary").count():
+            shot(page, "0_opening")
+            page.locator(".modal-dialog .btn-primary").first.click(); time.sleep(2); continue
+        break
     card = page.locator(f"article.product[data-product-id='{pid}']")
     card.wait_for(timeout=60000)
     card.click(); time.sleep(0.5); card.click()
