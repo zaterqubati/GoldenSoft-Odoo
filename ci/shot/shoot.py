@@ -28,15 +28,15 @@ def run(page):
     shot(page, "2_payment_methods")
     def key(t):
         page.get_by_role("button", name=t, exact=True).first.click(); time.sleep(0.15)
-    def set_amount(v):
-        for _ in range(9): key("⌫")
+    def set_amount(v, n):
+        for _ in range(n): key("⌫")
         for ch in v: key(ch)
     page.locator("button.currency-wise-method", has_text="SAR").first.click(); time.sleep(1)
-    set_amount("10")
+    set_amount("10", 5)  # buffer "14.12"
     shot(page, "3_paid_10_sar")
     page.locator("button.currency-wise-method", has_text="YER").first.click(); time.sleep(1)
     shot(page, "4_added_yer_line")
-    set_amount("2000")
+    set_amount("2000", 4)  # buffer "1750"
     shot(page, "5_change_in_yer")
     page.locator(".validation-button.next").first.click()
     time.sleep(4)
