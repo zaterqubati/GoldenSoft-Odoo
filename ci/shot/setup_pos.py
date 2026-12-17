@@ -1,0 +1,9 @@
+# odoo shell: after gs_restaurant is installed - Arabic admin; the screenshot run skips the PIN login
+cfg = env["pos.config"].search([("name", "=", "كاشير المطعم")], limit=1)
+cfg.module_pos_hr = False
+admin = env.ref("base.user_admin")
+admin.write({"password": "admin", "lang": "ar_001"})
+env.cr.commit()
+cash = cfg.payment_method_ids.filtered(lambda p: p.type == "cash")
+print(f"SETUP2 company_currency={env.company.currency_id.name} config={cfg.id} floors={cfg.floor_ids.mapped('name')} cash={cash.currency_ids.mapped('name')} products={env['product.template'].search_count([('available_in_pos','=',True)])}")
+open("/out/ids.txt", "w").write(f"{cfg.id} 0")
