@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Soft - طريقة تثبيت نظام المطعم</title>
+<style>
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.8; color: #222; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; border-bottom: 2px solid #714b67; padding-bottom: 4px; color: #714b67; }
+  .muted { color: #666; }
+  code, .k { background: #f3f0f2; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; direction: ltr; unicode-bidi: embed; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  td, th { border: 1px solid #ddd; padding: 6px 10px; text-align: right; }
+  th { background: #f6f6f6; }
+  .note { background: #fff8e1; border-right: 4px solid #f0b400; padding: 8px 12px; margin: 12px 0; }
+  ol li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<h1>Golden Soft — نظام المطعم على Odoo 20</h1>
+<p class="muted">طريقة التثبيت على حاسوب ويندوز، وخطة عرض النظام على الزبون.</p>
+
+<h2>ما تحتاجه</h2>
+<ul>
+  <li>حاسوب ويندوز 10 أو 11 (64 بت)، والأفضل 8 جيجا رام أو أكثر.</li>
+  <li>إنترنت لتنزيل Odoo فقط. بعد التثبيت يعمل النظام على الحاسوب دون إنترنت.</li>
+  <li>مجلد Golden Soft هذا (فك ضغطه أولاً).</li>
+</ul>
+
+<h2>١. تثبيت Odoo 20</h2>
+<ol>
+  <li>نزّل Odoo 20 Community لويندوز من الرابط:<br><span class="k">https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe</span><br>
+      أو من صفحة <span class="k">odoo.com/download</span> (اختر Odoo 20 Community ثم Windows).</li>
+  <li>شغّل الملف. إذا ظهرت رسالة "Windows protected your PC" اضغط <b>More info</b> ثم <b>Run anyway</b>.</li>
+  <li>اضغط Next في كل الخطوات واترك الخيارات الافتراضية كما هي (ومنها PostgreSQL).</li>
+  <li>في النهاية يفتح المتصفح على <span class="k">http://localhost:8069</span>. أغلقه مؤقتاً.</li>
+</ol>
+
+<h2>٢. تثبيت وحدات Golden Soft</h2>
+<ol>
+  <li>افتح مجلد Golden Soft.</li>
+  <li>اضغط بزر الفأرة الأيمن على <span class="k">install-goldensoft.bat</span> واختر <b>Run as administrator</b>.</li>
+  <li>ينسخ الملف الوحدات إلى Odoo، ويعيد تشغيله، ثم يفتح المتصفح على <span class="k">http://localhost:8069</span>.</li>
+</ol>
+<div class="note">إذا لم يفتح المتصفح، انتظر دقيقة ثم افتح <span class="k">http://localhost:8069</span> بنفسك.</div>
+
+<h2>٣. إنشاء قاعدة البيانات</h2>
+<p>تظهر صفحة "Create Database". املأها هكذا:</p>
+<table>
+  <tr><th>الحقل</th><th>القيمة</th></tr>
+  <tr><td>Master Password</td><td>كلمة سر قوية. <b>احفظها</b>، فهي لإدارة قواعد البيانات والنسخ الاحتياطي.</td></tr>
+  <tr><td>Database Name</td><td><span class="k">restaurant</span></td></tr>
+  <tr><td>Email</td><td><span class="k">admin</span> (هذا اسم الدخول)</td></tr>
+  <tr><td>Password</td><td>كلمة سر المدير</td></tr>
+  <tr><td>Language</td><td>العربية / Arabic</td></tr>
+  <tr><td>Country</td><td>Yemen</td></tr>
+  <tr><td>Demo data</td><td>اتركه <b>غير محدد</b></td></tr>
+</table>
+<p>اضغط Create وانتظر دقيقة أو دقيقتين.</p>
+
+<h2>٤. تثبيت نظام المطعم</h2>
+<ol>
+  <li>من الشاشة الرئيسية افتح <b>التطبيقات</b>.</li>
+  <li>ابحث عن <span class="k">Golden Soft</span>. إذا لم يظهر، احذف الفلتر "التطبيقات" من مربع البحث ثم ابحث مرة أخرى.</li>
+  <li>على <b>Golden Soft - Restaurant</b> اضغط <b>تفعيل</b>، وانتظر 2 إلى 4 دقائق.</li>
+</ol>
+<p>عند انتهاء التثبيت يكون النظام قد جُهّز تلقائياً بما يلي:</p>
+<ul>
+  <li>العملة الأساسية الريال اليمني، والدرج النقدي يقبل الريال السعودي والدولار أيضاً.</li>
+  <li>الطلب الواحد يمكن دفعه بأكثر من عملة، والباقي يُرد دائماً بالريال اليمني.</li>
+  <li>ثلاث صالات: الصالة الرئيسية، والجلسات الخارجية، وقسم العائلات (6 طاولات)، والمجموع 21 طاولة.</li>
+  <li>منيو عربي من 6 أقسام و28 صنفاً بأسعار بالريال اليمني (تعدّلها حسب المطعم).</li>
+  <li>طرق الدفع: نقدي، وبطاقة أو تحويل، وحساب العميل (آجل).</li>
+  <li>عند إغلاق الكاشير يُعدّ النقد لكل عملة على حدة، ويظهر الفرق.</li>
+</ul>
+
+<h2>٥. الموظفون وأرقامهم السرية</h2>
+<table>
+  <tr><th>الموظف</th><th>الرقم السري</th><th>الصلاحية</th></tr>
+  <tr><td>مدير المطعم</td><td><span class="k">1111</span></td><td>كل شيء، ومنها إغلاق الكاشير وطباعة التقارير وتعديل الأصناف</td></tr>
+  <tr><td>كاشير</td><td><span class="k">2222</span></td><td>فتح الكاشير، والبيع والدفع، والخصم، وإلغاء الطلب، وتقسيم الفاتورة، والإيداع والسحب النقدي. لا يستطيع إغلاق الكاشير</td></tr>
+  <tr><td>نادل</td><td><span class="k">3333</span></td><td>أخذ الطلبات على الطاولات فقط. الدفع والخصم والإلغاء وتعديل السعر معطلة عنده</td></tr>
+</table>
+<p class="muted">غيّر الأرقام السرية من: الموظفون ← الموظف ← تبويب الإعدادات.</p>
+
+<h2>٦. تعديلات قبل العرض</h2>
+<ul>
+  <li><b>أسعار الصرف:</b> الفوترة أو المحاسبة ← الإعدادات ← العملات ← SAR وUSD ← تبويب الأسعار. القيم الافتراضية: 425 ريالاً يمنياً للسعودي، و1617 للدولار. ضع سعر اليوم.</li>
+  <li><b>المنيو والأسعار:</b> نقطة البيع ← المنتجات.</li>
+  <li><b>اسم المطعم وشعاره:</b> الإعدادات ← الشركات (يظهران في رأس الفاتورة).</li>
+  <li><b>الطاولات:</b> من شاشة الطاولات في الكاشير اضغط زر التعديل ✎ لإضافة طاولة أو تحريكها.</li>
+</ul>
+
+<h2>٧. خطة عرض النظام على الزبون (حوالي 10 دقائق)</h2>
+<ol>
+  <li><b>الدخول:</b> نقطة البيع ← كاشير المطعم ← فتح. اختر "كاشير" وأدخل 2222، ثم افتح الكاشير.</li>
+  <li><b>الصالات:</b> انتقل بين الصالة الرئيسية وقسم العائلات، ثم افتح طاولة.</li>
+  <li><b>الطلب:</b> نص مندي لحم، ومشكل مشويات، وعصيران. أضف ملاحظة للمطبخ (مثلاً "بدون بصل").</li>
+  <li><b>تقسيم الفاتورة:</b> من زر ⋮ قسّم الحساب بين شخصين.</li>
+  <li><b>الدفع بعملتين:</b> الدفع ← نقدي SAR بمبلغ 50 ← نقدي YER بالباقي ← تصديق. لاحظ أن الباقي يُحسب بالريال اليمني.</li>
+  <li><b>صلاحيات النادل:</b> اضغط اسم الموظف أعلى الشاشة، وبدّل إلى النادل (3333). خذ طلباً لطاولة، ثم بيّن أن الدفع والخصم معطلة عنده.</li>
+  <li><b>الإغلاق:</b> بدّل إلى المدير (1111) ← القائمة ☰ ← إغلاق الكاشير ← عدّ النقد لكل عملة، ثم بيّن له الفرق.</li>
+  <li><b>التقارير:</b> نقطة البيع ← التقارير ← الطلبات والمبيعات، وتقرير المبيعات اليومية.</li>
+</ol>
+
+<h2>ملاحظات مهمة</h2>
+<ul>
+  <li>هذه نسخة للعرض والتجربة على حاسوب واحد. عند التعاقد نجهّز للمطعم تثبيتاً دائماً، مع نسخ احتياطي تلقائي وأجهزة كاشير متعددة على الشبكة.</li>
+  <li>أجهزة الكاشير الأخرى في نفس الشبكة تفتح النظام من المتصفح على العنوان <span class="k">http://عنوان-الحاسوب:8069</span>. قد تحتاج للسماح بالمنفذ 8069 في جدار حماية ويندوز.</li>
+  <li><b>النسخ الاحتياطي:</b> افتح <span class="k">http://localhost:8069/web/database/manager</span> ← Backup، وتحتاج كلمة الـ Master Password.</li>
+  <li>وحدات Golden Soft (gs_*) ملكية خاصة وتحتاج ترخيصاً لكل عميل، أما Odoo نفسه فمجاني.</li>
+</ul>
+</body>
+</html>
