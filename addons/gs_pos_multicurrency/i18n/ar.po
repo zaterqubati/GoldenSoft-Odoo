@@ -1,0 +1,123 @@
+# Arabic translation of gs_pos_multicurrency (Golden Soft)
+msgid ""
+msgstr ""
+"Project-Id-Version: Golden Soft 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: gs_pos_multicurrency
+#. odoo-javascript
+#: code:addons/gs_pos_multicurrency/static/src/app/closing_popup_patch.xml:0
+msgid "Cash count per currency"
+msgstr "عدّ النقد حسب العملة"
+
+#. module: gs_pos_multicurrency
+#. odoo-javascript
+#: code:addons/gs_pos_multicurrency/static/src/app/closing_popup_patch.xml:0
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Currency"
+msgstr "العملة"
+
+#. module: gs_pos_multicurrency
+#. odoo-javascript
+#: code:addons/gs_pos_multicurrency/static/src/app/closing_popup_patch.xml:0
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Expected"
+msgstr "المتوقع"
+
+#. module: gs_pos_multicurrency
+#. odoo-javascript
+#: code:addons/gs_pos_multicurrency/static/src/app/closing_popup_patch.xml:0
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Counted"
+msgstr "المعدود"
+
+#. module: gs_pos_multicurrency
+#. odoo-javascript
+#: code:addons/gs_pos_multicurrency/static/src/app/closing_popup_patch.xml:0
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: gs_pos_multicurrency
+#. odoo-javascript
+#: code:addons/gs_pos_multicurrency/static/src/app/closing_popup_patch.xml:0
+msgid "In base currency"
+msgstr "بالعملة الأساسية"
+
+#. module: gs_pos_multicurrency
+#. odoo-javascript
+#: code:addons/gs_pos_multicurrency/static/src/app/closing_popup_patch.xml:0
+msgid "The total in the base currency is used as the cash count below."
+msgstr "يُستخدم المجموع بالعملة الأساسية كعدّ النقد في الأسفل."
+
+#. module: gs_pos_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.res_config_settings_view_form_gs_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.view_pos_session_form_gs_cash_count
+msgid "Mixed Currencies per Order"
+msgstr "عملات مختلطة في الطلب الواحد"
+
+#. module: gs_pos_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.res_config_settings_view_form_gs_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.view_pos_session_form_gs_cash_count
+msgid "Pay one order with several currencies (e.g. SAR and YER) using the currencies of the cash payment method"
+msgstr "دفع الطلب الواحد بأكثر من عملة (مثلاً سعودي ويمني) من عملات طريقة الدفع النقدي"
+
+#. module: gs_pos_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.res_config_settings_view_form_gs_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.view_pos_session_form_gs_cash_count
+msgid "Change in Base Currency"
+msgstr "الباقي بالعملة الأساسية"
+
+#. module: gs_pos_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.res_config_settings_view_form_gs_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.view_pos_session_form_gs_cash_count
+msgid "Always give the change in the company currency"
+msgstr "رد الباقي دائماً بعملة الشركة"
+
+#. module: gs_pos_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.res_config_settings_view_form_gs_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.view_pos_session_form_gs_cash_count
+msgid "Cash Count per Currency"
+msgstr "عدّ النقد حسب العملة"
+
+#. module: gs_pos_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.res_config_settings_view_form_gs_multicurrency
+#: model_terms:ir.ui.view,arch_db:gs_pos_multicurrency.view_pos_session_form_gs_cash_count
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: gs_pos_multicurrency
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Company Currency"
+msgstr "عملة الشركة"
+
+#. module: gs_pos_multicurrency
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Rate"
+msgstr "سعر الصرف"
+
+#. module: gs_pos_multicurrency
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Counted in Company Currency"
+msgstr "المعدود بعملة الشركة"
+
+#. module: gs_pos_multicurrency
+#: model:ir.model.fields,field_description:gs_pos_multicurrency.field_gs_pos_session_cash_count__x
+msgid "Session"
+msgstr "الجلسة"
+
+#. module: gs_pos_multicurrency
+#. odoo-python
+#: code:addons/gs_pos_multicurrency/models/pos_session.py:0
+msgid "This session is already closed."
+msgstr "هذه الجلسة مغلقة بالفعل."
+
+#. module: gs_pos_multicurrency
+#. odoo-python
+#: code:addons/gs_pos_multicurrency/models/pos_session.py:0
+msgid "These currencies are not expected in this cash drawer: %s"
+msgstr "هذه العملات غير متوقعة في درج النقد: %s"

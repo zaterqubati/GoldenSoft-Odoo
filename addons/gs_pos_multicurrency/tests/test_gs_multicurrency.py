@@ -93,7 +93,6 @@ class TestGsMultiCurrency(GsPosCase):
         details = {d["currency_id"]: d for d in session.gs_get_currency_cash_details()}
         self.assertAlmostEqual(details[self.base.id]["expected"], 10.6)
         self.assertAlmostEqual(details[self.fx.id]["expected"], 21.2)
-        self.assertIn("gs_currency_details", session.get_closing_control_data())
 
         total = session.gs_save_currency_counts({self.base.id: 10.6, self.fx.id: 21.0})
         self.assertAlmostEqual(total, 10.6 + 21.0 / 2.0)

@@ -27,8 +27,10 @@ class PosSession(models.Model):
                 totals[base] = totals.get(base, 0.0) + p.amount
             else:
                 totals[cur] = totals.get(cur, 0.0) + (p.amount_currency or 0.0)
-        closing = (self.with_context(gs_skip_currency_details=True)
-                   .get_closing_control_data()["default_cash_details"]) if cash_pm else {}
+        closing = self.get_closing_control_data()["default_cash_details"] if cash_pm else {}
+        # every currency the cash method accepts gets a row, even with nothing expected
+        for cur in cash_pm.currency_ids if cash_pm else []:
+            totals.setdefault(cur, 0.0)
         foreign_in_base = sum(
             p.amount for p in payments if (p.foreign_currency_id or base) != base)
         base_expected = (closing.get("amount", 0.0) or 0.0) - foreign_in_base
@@ -69,11 +71,3 @@ class PosSession(models.Model):
             total_base += counted / d["rate"] if d["rate"] else counted
         self.env["gs.pos.session.cash.count"].create(vals)
         return self.currency_id.round(total_base)
-
-    def get_closing_control_data(self):
-        data = super().get_closing_control_data()
-        if self.env.context.get("gs_skip_currency_details"):
-            return data
-        if data.get("default_cash_details"):
-            data["gs_currency_details"] = self.gs_get_currency_cash_details()
-        return data
