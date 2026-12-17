@@ -74,15 +74,17 @@ def _ensure_accounting(env):
     Journal.create({"name": "البنك", "type": "bank", "code": "GSBK", "company_id": company.id})
 
 
-def _rename_floors(config):
-    names = ["الصالة الرئيسية", "الجلسات الخارجية"]
-    for floor, name in zip(config.floor_ids.sorted("sequence"), names):
-        floor.name = name
+def _rename_floors(env):
+    for xmlid, name, seq in (("pos_restaurant.floor_main", "الصالة الرئيسية", 1),
+                             ("pos_restaurant.floor_patio", "الجلسات الخارجية", 2)):
+        floor = env.ref(xmlid, raise_if_not_found=False)
+        if floor:
+            floor.write({"name": name, "sequence": seq})
 
 
 def _add_family_floor(env, config):
     floor = env["restaurant.floor"].create({
-        "name": "قسم العائلات", "sequence": 5,
+        "name": "قسم العائلات", "sequence": 3,
         "floor_plan_layout": {"bgColor": "texture-wood-v"},
         "pos_config_ids": [Command.link(config.id)],
     })
@@ -125,6 +127,9 @@ def _create_staff(env, config):
 
 
 def post_init_hook(env):
+    # the chart of accounts sets its own currency, so load it before switching to YER
+    if not env.company.chart_template:
+        env["account.chart.template"].try_loading("generic_coa", company=env.company, install_demo=False)
     base, foreign = _set_currencies(env)
     if env.company.name in ("My Company", "YourCompany", "شركتي"):
         env.company.name = "مطعم Golden Soft"
@@ -140,7 +145,7 @@ def post_init_hook(env):
         "gs_mixed_currency": True,
         "gs_change_in_base_currency": True,
     })
-    _rename_floors(config)
+    _rename_floors(env)
     _add_family_floor(env, config)
 
     cash = config.payment_method_ids.filtered(lambda p: p.type == "cash")[:1]
