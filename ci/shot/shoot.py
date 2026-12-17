@@ -1,0 +1,43 @@
+import sys, time
+from playwright.sync_api import sync_playwright
+cfg, pid = open("out/ids.txt").read().split()
+base = "http://localhost:8069"
+logs = []
+def shot(page, name):
+    time.sleep(1.5); page.screenshot(path=f"out/{name}.png"); print("shot", name)
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    page = b.new_page(viewport={"width": 1280, "height": 800}, locale="ar")
+    page.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
+    page.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}"))
+    page.goto(base + "/web/login")
+    page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
+    page.click("button[type=submit]"); page.wait_for_load_state("networkidle")
+    page.goto(f"{base}/pos/ui?config_id={cfg}", timeout=120000)
+    page.wait_for_selector(f"article.product[data-product-id='{pid}'], .modal-dialog .btn-primary", timeout=120000)
+    time.sleep(2)
+    if page.locator(".modal-dialog .btn-primary").count():
+        page.locator(".modal-dialog .btn-primary").first.click()
+    card = page.locator(f"article.product[data-product-id='{pid}']")
+    card.wait_for(timeout=60000)
+    card.click(); time.sleep(0.5); card.click()
+    shot(page, "1_order")
+    page.locator(".pay-order-button, .pay-button").first.click()
+    page.wait_for_selector(".paymentmethods", timeout=30000)
+    shot(page, "2_payment_methods")
+    def set_amount(v):
+        for _ in range(10): page.keyboard.press("Backspace")
+        page.keyboard.type(v)
+    page.locator("button.currency-wise-method", has_text="SAR").first.click(); time.sleep(1)
+    set_amount("10")
+    shot(page, "3_paid_10_sar")
+    page.locator("button.currency-wise-method", has_text="YER").first.click(); time.sleep(1)
+    shot(page, "4_added_yer_line")
+    set_amount("2000")
+    shot(page, "5_change_in_yer")
+    page.locator(".validation-button.next").first.click()
+    time.sleep(4)
+    shot(page, "6_after_validate")
+    b.close()
+open("out/console.txt", "w").write("\n".join(logs))
+print("\n".join(l for l in logs if "error" in l.lower())[:3000])

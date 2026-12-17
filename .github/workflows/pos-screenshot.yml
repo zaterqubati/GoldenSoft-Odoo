@@ -1,0 +1,49 @@
+# Opens the POS in a headless browser, pays one order in SAR + YER and saves screenshots.
+name: pos-screenshot
+on:
+  push:
+    branches: ["ci/pos-screenshot"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start database
+        run: |
+          PW=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n'); echo "PW=$PW" >> "$GITHUB_ENV"
+          docker network create gs
+          docker run -d --name db --network gs -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PW" -e POSTGRES_DB=postgres postgres:17
+          for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+          mkdir -p out && chmod 777 out
+      - name: Build demo database (YER base, SAR cash)
+        run: |
+          set -o pipefail
+          O="docker run --rm --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v $PWD/ci/shot:/shot:ro -v $PWD/out:/out odoo:20 odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
+          $O -i base --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -3
+          $O shell --no-http < ci/shot/setup_company.py 2>&1 | grep SETUP
+          $O -i gs_pos_multicurrency --without-demo=all --stop-after-init 2>&1 | grep -E "ERROR|CRITICAL" || true
+          $O shell --no-http < ci/shot/setup_pos.py 2>&1 | grep -E "SETUP|Error|Traceback" 
+          echo "O=$O" >> "$GITHUB_ENV"
+      - name: Start Odoo
+        run: |
+          docker run -d --name odoo --network gs -p 8069:8069 -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo:20 odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
+          for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
+      - name: Browser scenario
+        run: |
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          python ci/shot/shoot.py || (docker logs odoo 2>&1 | tail -40; exit 1)
+      - name: Check saved order
+        if: always()
+        run: $O shell --no-http < ci/shot/check_order.py 2>&1 | grep -E "ORDER|PAY|Error"
+      - name: Odoo errors
+        if: always()
+        run: docker logs odoo 2>&1 | grep -E "ERROR|Traceback" -A8 | tail -60 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pos-screenshots
+          path: out/
