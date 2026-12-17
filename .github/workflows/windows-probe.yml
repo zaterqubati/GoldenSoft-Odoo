@@ -1,0 +1,38 @@
+# Installs the official Odoo 20 Community Windows package silently and reports where things are.
+name: windows-probe
+on:
+  push:
+    branches: ["ci/windows-probe"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - name: Download installer
+        shell: pwsh
+        run: |
+          $u = "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe"
+          Invoke-WebRequest $u -OutFile odoo.exe
+          (Get-Item odoo.exe).Length
+      - name: Silent install
+        shell: pwsh
+        run: |
+          $p = Start-Process .\odoo.exe -ArgumentList "/S" -Wait -PassThru
+          "exit code: $($p.ExitCode)"
+          Get-ChildItem "C:\Program Files" | Where-Object Name -like "*Odoo*" | Format-Table Name
+          Get-Service | Where-Object { $_.Name -like "*odoo*" -or $_.Name -like "*postgres*" } | Format-Table Name, Status, DisplayName
+      - name: Locate config and addons
+        shell: pwsh
+        run: |
+          $root = Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo*" | Select-Object -First 1
+          "root: $($root.FullName)"
+          Get-ChildItem $root.FullName | Format-Table Name
+          Get-ChildItem $root.FullName -Recurse -Filter odoo.conf -ErrorAction SilentlyContinue | ForEach-Object { "CONF: $($_.FullName)"; Get-Content $_.FullName }
+          Get-ChildItem $root.FullName -Recurse -Directory -Filter point_of_sale -ErrorAction SilentlyContinue | ForEach-Object { "POS: $($_.FullName)" }
+      - name: Wait for HTTP
+        shell: pwsh
+        run: |
+          for ($i=0; $i -lt 60; $i++) { try { $r = Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing; "HTTP $($r.StatusCode)"; break } catch { Start-Sleep 5 } }
+          try { (Invoke-WebRequest http://localhost:8069/web/webclient/version_info -Method Post -ContentType "application/json" -Body '{"jsonrpc":"2.0","params":{}}' -UseBasicParsing).Content } catch { "version call failed: $_" }
