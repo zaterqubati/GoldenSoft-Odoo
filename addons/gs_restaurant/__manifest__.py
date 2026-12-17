@@ -1,0 +1,12 @@
+{
+    "name": "Golden Soft - Restaurant",
+    "summary": "Ready restaurant point of sale: halls and tables, Arabic menu, YER with SAR/USD cash, staff levels",
+    "version": "20.0.1.0.0",
+    "category": "Sales/Point of Sale",
+    "author": "Golden Soft",
+    "license": "OPL-1",
+    "application": True,
+    "depends": ["pos_restaurant", "pos_hr", "gs_pos_multicurrency"],
+    "post_init_hook": "post_init_hook",
+    "installable": True,
+}
