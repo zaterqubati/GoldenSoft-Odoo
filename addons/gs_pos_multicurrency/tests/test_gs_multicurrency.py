@@ -42,7 +42,7 @@ class TestGsMultiCurrency(GsPosCase):
         order = {
             "amount_total": total,
             "amount_tax": 0.6,
-            "amount_paid": sum(a for a, _ in payments),
+            "amount_paid": sum(a for a, _ in payments) + amount_return,
             "amount_return": amount_return,
             "state": "paid",
             "date_order": fields.Datetime.to_string(fields.Datetime.now()),
@@ -62,7 +62,7 @@ class TestGsMultiCurrency(GsPosCase):
     def test_change_in_base_currency(self):
         self.open_pos_session()
         # customer pays 20 SAR (= 10.00) + 5.00 in base currency for 10.60: change 4.40
-        order = self._paid_order([(10.0, 20.0), (5.0, None)], amount_return=4.4)
+        order = self._paid_order([(10.0, 20.0), (5.0, None)], amount_return=-4.4)
         change = order.payment_ids.filtered("is_change")
         self.assertEqual(len(change), 1)
         self.assertEqual(change.foreign_currency_id, self.base, "change must be in the base currency")
@@ -71,7 +71,7 @@ class TestGsMultiCurrency(GsPosCase):
     def test_change_follows_first_payment_when_disabled(self):
         self.pos_config.gs_change_in_base_currency = False
         self.open_pos_session()
-        order = self._paid_order([(10.0, 20.0), (5.0, None)], amount_return=4.4)
+        order = self._paid_order([(10.0, 20.0), (5.0, None)], amount_return=-4.4)
         change = order.payment_ids.filtered("is_change")
         self.assertEqual(change.foreign_currency_id, self.fx, "standard Odoo behaviour is kept when disabled")
 
