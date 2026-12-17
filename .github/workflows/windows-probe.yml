@@ -1,38 +1,66 @@
-# Installs the official Odoo 20 Community Windows package silently and reports where things are.
+# Full Windows check of what the customer will do: official Odoo 20 installer,
+# copy the Golden Soft modules, create an Arabic database, install the restaurant.
 name: windows-probe
 on:
   push:
     branches: ["ci/windows-probe"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  probe:
+  windows:
     runs-on: windows-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
-      - name: Download installer
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/gs-restaurant
+      - name: Download and install Odoo 20 (silent)
         shell: pwsh
         run: |
-          $u = "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe"
-          Invoke-WebRequest $u -OutFile odoo.exe
-          (Get-Item odoo.exe).Length
-      - name: Silent install
+          Invoke-WebRequest "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe" -OutFile odoo.exe
+          $p = Start-Process .\odoo.exe -ArgumentList "/S" -Wait -PassThru; "installer exit: $($p.ExitCode)"
+      - name: Copy Golden Soft modules into the Odoo addons folder
         shell: pwsh
         run: |
-          $p = Start-Process .\odoo.exe -ArgumentList "/S" -Wait -PassThru
-          "exit code: $($p.ExitCode)"
-          Get-ChildItem "C:\Program Files" | Where-Object Name -like "*Odoo*" | Format-Table Name
-          Get-Service | Where-Object { $_.Name -like "*odoo*" -or $_.Name -like "*postgres*" } | Format-Table Name, Status, DisplayName
-      - name: Locate config and addons
+          $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Select-Object -First 1).FullName
+          $addons = Join-Path $root "server\odoo\addons"
+          Get-ChildItem addons -Directory | Where-Object Name -like "gs_*" | ForEach-Object { Copy-Item $_.FullName $addons -Recurse -Force; "copied $($_.Name)" }
+      - name: Start services
         shell: pwsh
         run: |
-          $root = Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo*" | Select-Object -First 1
-          "root: $($root.FullName)"
-          Get-ChildItem $root.FullName | Format-Table Name
-          Get-ChildItem $root.FullName -Recurse -Filter odoo.conf -ErrorAction SilentlyContinue | ForEach-Object { "CONF: $($_.FullName)"; Get-Content $_.FullName }
-          Get-ChildItem $root.FullName -Recurse -Directory -Filter point_of_sale -ErrorAction SilentlyContinue | ForEach-Object { "POS: $($_.FullName)" }
-      - name: Wait for HTTP
+          Start-Service postgresql-x64-17; Start-Sleep 5
+          Restart-Service odoo-server-20.0 -Force
+          for ($i=0; $i -lt 90; $i++) { try { $r = Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing; "HTTP $($r.StatusCode) after $($i*5)s"; break } catch { Start-Sleep 5 } }
+          Get-Service odoo-server-20.0, postgresql-x64-17 | Format-Table Name, Status
+      - name: Create Arabic database and install the restaurant
         shell: pwsh
         run: |
-          for ($i=0; $i -lt 60; $i++) { try { $r = Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing; "HTTP $($r.StatusCode)"; break } catch { Start-Sleep 5 } }
-          try { (Invoke-WebRequest http://localhost:8069/web/webclient/version_info -Method Post -ContentType "application/json" -Body '{"jsonrpc":"2.0","params":{}}' -UseBasicParsing).Content } catch { "version call failed: $_" }
+          function Rpc($service, $method, $args) {
+            $body = @{ jsonrpc = "2.0"; method = "call"; params = @{ service = $service; method = $method; args = $args } } | ConvertTo-Json -Depth 10
+            $r = Invoke-RestMethod http://localhost:8069/jsonrpc -Method Post -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 1800
+            if ($r.error) { throw ($r.error | ConvertTo-Json -Depth 10) }
+            return $r.result
+          }
+          $t = Get-Date
+          Rpc "db" "create_database" @("admin", "restaurant", $false, "ar_001", "admin", "admin", "ye", "")
+          "database created in $([int]((Get-Date) - $t).TotalSeconds)s"
+          $uid = Rpc "common" "login" @("restaurant", "admin", "admin")
+          Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "ir.module.module", "update_list", @()) | Out-Null
+          $ids = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "ir.module.module", "search", @(,@(,@("name", "=", "gs_restaurant"))))
+          "module ids: $ids"
+          $t = Get-Date
+          Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "ir.module.module", "button_immediate_install", @(,$ids)) | Out-Null
+          "installed in $([int]((Get-Date) - $t).TotalSeconds)s"
+          $cfg = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "pos.config", "search_read", @(,@()), @{ fields = @("name", "currency_id", "floor_ids") })
+          $cfg | ConvertTo-Json -Depth 5
+          $n = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "product.template", "search_count", @(,@(,@("available_in_pos", "=", $true))))
+          "POS products: $n"
+          $c = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "res.company", "search_read", @(,@()), @{ fields = @("name", "currency_id") })
+          $c | ConvertTo-Json -Depth 5
+      - name: Odoo log (tail)
+        if: always()
+        shell: pwsh
+        run: |
+          $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Select-Object -First 1).FullName
+          Get-ChildItem $root -Recurse -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.FullName)"; Get-Content $_.FullName -Tail 40 | Select-String -Pattern "ERROR|Traceback|Error|gs_" }
