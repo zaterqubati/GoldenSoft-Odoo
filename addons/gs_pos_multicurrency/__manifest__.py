@@ -9,7 +9,7 @@
     "license": "OPL-1",
     "depends": ["point_of_sale"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/res_config_settings_views.xml",
         "views/pos_session_views.xml",
     ],

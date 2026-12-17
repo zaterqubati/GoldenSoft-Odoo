@@ -29,4 +29,6 @@ jobs:
             --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
             -d gs_test -i "$MODS" --without-demo=all --test-enable --test-tags "$TAGS" \
             --stop-after-init --log-level=test 2>&1 | tee test.log | grep -E "ERROR|FAIL|Ran |tests|Traceback|odoo.tests.result|gs_" | tail -80
-          ! grep -qE " (ERROR|CRITICAL) " test.log
+          if grep -qE " (ERROR|CRITICAL) " test.log; then
+            echo "----- errors with context -----"; grep -nE -A30 " (ERROR|CRITICAL) |^Traceback" test.log | grep -v " INFO " | head -200; exit 1
+          fi

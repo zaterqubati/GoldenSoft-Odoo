@@ -10,7 +10,7 @@ class GsPosSessionCashCount(models.Model):
     session_id = fields.Many2one("pos.session", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="session_id.company_id", store=True)
     currency_id = fields.Many2one("res.currency", required=True)
-    company_currency_id = fields.Many2one(related="session_id.currency_id")
+    company_currency_id = fields.Many2one(related="session_id.currency_id", string="Company Currency")
     expected_amount = fields.Monetary(currency_field="currency_id", readonly=True)
     counted_amount = fields.Monetary(currency_field="currency_id")
     difference = fields.Monetary(currency_field="currency_id", compute="_compute_difference", store=True)
@@ -18,9 +18,8 @@ class GsPosSessionCashCount(models.Model):
     counted_in_company_currency = fields.Monetary(
         currency_field="company_currency_id", compute="_compute_difference", store=True)
 
-    _sql_constraints = [
-        ("session_currency_unique", "unique(session_id, currency_id)", "One count per currency and session."),
-    ]
+    _session_currency_unique = models.Constraint(
+        "unique(session_id, currency_id)", "One count per currency and session.")
 
     @api.depends("expected_amount", "counted_amount", "rate")
     def _compute_difference(self):

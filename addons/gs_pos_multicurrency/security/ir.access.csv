@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_cash_count_user,gs.pos.session.cash.count.user,gs.pos.session.cash.count,point_of_sale.group_pos_user,crw,
+access_gs_cash_count_manager,gs.pos.session.cash.count.manager,gs.pos.session.cash.count,point_of_sale.group_pos_manager,crud,
+rule_gs_cash_count_company,GS cash count multi-company,gs.pos.session.cash.count,,crud,"[('company_id', 'in', company_ids)]"
