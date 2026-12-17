@@ -1,0 +1,29 @@
+# Copies the Odoo 20 Community source of the POS modules (code only, no images or bundled libraries)
+# to the branch ref/odoo20-src, so Golden Soft modules are written against the exact upstream code.
+# Odoo Community is LGPL-3; this branch is a private reference copy, never shipped.
+name: odoo-source-ref
+on:
+  workflow_dispatch:
+  push:
+    branches: ["ci/source-ref"]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Extract POS sources from the official image
+        run: |
+          docker create --name o odoo:20 >/dev/null
+          ADDONS=$(docker run --rm odoo:20 python3 -c "import odoo.addons.point_of_sale as m,os;print(os.path.dirname(os.path.dirname(m.__file__)))")
+          mkdir -p src
+          for m in point_of_sale pos_restaurant pos_hr pos_self_order account; do docker cp "o:$ADDONS/$m" src/; done
+          docker run --rm odoo:20 python3 -c "import odoo.release as r;print(r.version)" > src/ODOO_VERSION
+          find src -type d \( -name lib -o -name img -o -name images -o -name fonts -o -name i18n -o -name tests -o -name demo \) -prune -exec rm -rf {} +
+          find src -type f ! \( -name '*.py' -o -name '*.js' -o -name '*.xml' -o -name '*.csv' -o -name ODOO_VERSION \) -delete
+          du -sh src
+      - name: Commit to ref/odoo20-src
+        run: |
+          cd src && git init -q -b ref/odoo20-src && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -q -m "Odoo $(cat ODOO_VERSION) POS reference source (LGPL-3, reference only)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ref/odoo20-src
