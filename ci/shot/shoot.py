@@ -47,6 +47,20 @@ def run(page):
     page.locator(".validation-button.next").first.click()
     time.sleep(4)
     shot(page, "6_after_validate")
+    # ---- close the register with a count per currency ----
+    page.evaluate("() => odoo.__WOWL_DEBUG__.root.env.services.pos.closeSession()")
+    page.wait_for_selector(".gs-currency-count", timeout=60000)
+    shot(page, "7_closing_expected")
+    page.fill(".gs-count-input[data-currency='SAR']", "9")
+    page.locator(".gs-count-input[data-currency='SAR']").dispatch_event("input")
+    shot(page, "8_closing_counted")
+    page.locator(".modal-footer .btn-primary, footer .btn-primary").first.click()
+    time.sleep(3)
+    shot(page, "9_after_close_click")
+    if page.locator(".modal-dialog .btn-primary").count():
+        page.locator(".modal-dialog .btn-primary").last.click()   # accept the difference (manager)
+        time.sleep(5)
+    shot(page, "10_closed")
 
 ok = True
 with sync_playwright() as pw:
