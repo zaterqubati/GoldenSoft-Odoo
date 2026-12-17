@@ -22,7 +22,7 @@
                                 <input type="text" inputmode="decimal"
                                        class="form-control form-control-sm gs-count-input"
                                        t-att-data-currency="row.name"
-                                       t-model="row.counted"
+                                       t-model.proxy="row.counted"
                                        t-on-input="() => this.gsSyncTotal()"/>
                             </td>
                             <td class="text-end"
