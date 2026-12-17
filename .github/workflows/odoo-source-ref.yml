@@ -15,7 +15,8 @@ jobs:
       - name: Extract POS sources from the official image
         run: |
           docker create --name odoosrc odoo:20 >/dev/null
-          ADDONS=$(docker run --rm odoo:20 python3 -c "import odoo,os;print(os.path.join(os.path.dirname(odoo.__file__),'addons'))")
+          ADDONS=$(docker run --rm odoo:20 python3 -c "import odoo.addons as a;print([p for p in a.__path__ if '/odoo/addons' in p][0])")
+          echo "addons at $ADDONS"
           mkdir -p src
           for m in point_of_sale pos_restaurant pos_hr pos_self_order account; do docker cp "odoosrc:$ADDONS/$m" src/; done
           docker run --rm odoo:20 python3 -c "import odoo.release as r;print(r.version)" > src/ODOO_VERSION
