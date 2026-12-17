@@ -14,14 +14,15 @@ jobs:
     steps:
       - name: Extract POS sources from the official image
         run: |
-          docker create --name odoosrc odoo:20 >/dev/null
-          ADDONS=$(docker run --rm odoo:20 python3 -c "import odoo.addons as a;print([p for p in a.__path__ if '/odoo/addons' in p][0])")
-          echo "addons at $ADDONS"
           mkdir -p src
-          for m in point_of_sale pos_restaurant pos_hr pos_self_order account; do docker cp "odoosrc:$ADDONS/$m" src/; done
-          docker run --rm odoo:20 python3 -c "import odoo.release as r;print(r.version)" > src/ODOO_VERSION
-          find src -type d \( -name lib -o -name img -o -name images -o -name fonts -o -name i18n -o -name tests -o -name demo \) -prune -exec rm -rf {} +
-          find src -type f ! \( -name '*.py' -o -name '*.js' -o -name '*.xml' -o -name '*.csv' -o -name ODOO_VERSION \) -delete
+          docker run --rm --user root -v "$PWD/src:/out" odoo:20 bash -c '
+            cd /usr/lib/python3/dist-packages/odoo/addons &&
+            find point_of_sale pos_restaurant pos_hr pos_self_order account -type f \
+              \( -name "*.py" -o -name "*.js" -o -name "*.xml" -o -name "*.csv" \) \
+              -not -path "*/lib/*" -not -path "*/tests/*" -not -path "*/i18n/*" -not -path "*/demo/*" \
+              | tar -cf - -T - | tar -xf - -C /out &&
+            python3 -c "import odoo.release as r;print(r.version)" > /out/ODOO_VERSION &&
+            chown -R '"$(id -u):$(id -g)"' /out'
           du -sh src
       - name: Commit to ref/odoo20-src
         run: |
