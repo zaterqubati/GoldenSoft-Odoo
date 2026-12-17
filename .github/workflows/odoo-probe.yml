@@ -21,12 +21,16 @@ jobs:
           for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
       - name: Create database with Point of Sale and Arabic
         run: |
-          docker run --rm --network gs odoo:20 odoo --db_host=db --db_user=odoo --db_password="$PW" \
+          set -o pipefail
+          # the official image passes HOST/USER/PASSWORD env vars to odoo and they override CLI flags
+          docker run --rm --network gs -e HOST=db -e USER=odoo -e PASSWORD="$PW" odoo:20 odoo \
             -d probe -i point_of_sale,pos_restaurant --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -20
       - name: Probe the edition
         run: |
-          docker run --rm -i --network gs -v "$PWD/ci:/ci:ro" odoo:20 odoo shell --db_host=db --db_user=odoo \
-            --db_password="$PW" -d probe --no-http < ci/probe.py 2>&1 | grep -E "^PROBE|Error|Traceback" | tee probe.txt
+          set -o pipefail
+          docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD="$PW" odoo:20 odoo shell \
+            -d probe --no-http < ci/probe.py 2>&1 | grep -E "^PROBE|Error|Traceback" | tee probe.txt
+          grep -q "PROBE done = True" probe.txt || { echo "probe did not complete"; exit 1; }
       - name: Summary
         run: |
           echo '## Odoo 20 Community probe' >> "$GITHUB_STEP_SUMMARY"
