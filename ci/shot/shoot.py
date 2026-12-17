@@ -5,11 +5,7 @@ base = "http://localhost:8069"
 logs = []
 def shot(page, name):
     time.sleep(1.5); page.screenshot(path=f"out/{name}.png"); print("shot", name)
-with sync_playwright() as pw:
-    b = pw.chromium.launch()
-    page = b.new_page(viewport={"width": 1280, "height": 800}, locale="ar")
-    page.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
-    page.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}"))
+def run(page):
     page.goto(base + "/web/login")
     page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
     page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
@@ -38,6 +34,22 @@ with sync_playwright() as pw:
     page.locator(".validation-button.next").first.click()
     time.sleep(4)
     shot(page, "6_after_validate")
+
+ok = True
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    page = b.new_page(viewport={"width": 1280, "height": 800}, locale="ar")
+    page.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
+    page.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}"))
+    try:
+        run(page)
+    except Exception as e:
+        ok = False
+        print("FAILED:", repr(e)[:500]); print("URL:", page.url)
+        page.screenshot(path="out/error.png")
+        print("TEXT:", page.inner_text("body")[:1500])
     b.close()
 open("out/console.txt", "w").write("\n".join(logs))
 print("\n".join(l for l in logs if "error" in l.lower())[:3000])
+
+sys.exit(0 if ok else 1)
