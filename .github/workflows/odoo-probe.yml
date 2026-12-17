@@ -24,7 +24,7 @@ jobs:
           set -o pipefail
           # the official image passes HOST/USER/PASSWORD env vars to odoo and they override CLI flags
           docker run --rm --network gs -e HOST=db -e USER=odoo -e PASSWORD="$PW" odoo:20 odoo \
-            -d probe -i point_of_sale,pos_restaurant --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -20
+            -d probe -i point_of_sale,pos_restaurant,pos_hr --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -20
       - name: Probe the edition
         run: |
           set -o pipefail

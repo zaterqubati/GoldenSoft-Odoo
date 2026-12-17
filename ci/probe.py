@@ -34,5 +34,21 @@ xml = os.path.join(base, "static/src/app/screens/payment_screen/payment_screen.x
 js = os.path.join(base, "static/src/app/screens/payment_screen/payment_screen.js")
 out("ui.currency_buttons", "availableCurrencies" in open(xml).read() if os.path.exists(xml) else "file missing")
 out("ui.one_currency_per_order", "Only one currency by order is allowed" in open(js).read() if os.path.exists(js) else "file missing")
+# pos_hr employee levels: list every employee-related many2many/selection on pos.config with its label
+lv = []
+for fname, fld in env["pos.config"]._fields.items():
+    if "employee" in fname:
+        lv.append(f"{fname}({fld.type}, '{fld.string}')")
+out("pos_hr.employee_levels", " | ".join(lv) or "none")
+txt = ""
+pos_hr = os.path.join(os.path.dirname(base), "pos_hr")
+for root, _, files in os.walk(pos_hr):
+    for fn in files:
+        if fn.endswith((".py", ".js", ".xml")):
+            try:
+                txt += open(os.path.join(root, fn), encoding="utf-8").read().lower()
+            except Exception:
+                pass
+out("pos_hr.mentions_supervised", "supervis" in txt)
 out("lang.ar_installed", bool(env["res.lang"].search([("code", "=", "ar_001"), ("active", "=", True)])))
 out("done", True)
