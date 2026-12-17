@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_gs_multicurrency" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.gs.multicurrency</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='set_maximum_difference']" position="after">
+                <setting id="gs_mixed_currency" string="Mixed Currencies per Order"
+                         help="Pay one order with several currencies (e.g. SAR and YER) using the currencies of the cash payment method">
+                    <field name="pos_gs_mixed_currency"/>
+                </setting>
+                <setting id="gs_change_in_base_currency" string="Change in Base Currency"
+                         help="Always give the change in the company currency">
+                    <field name="pos_gs_change_in_base_currency"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

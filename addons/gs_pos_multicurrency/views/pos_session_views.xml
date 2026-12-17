@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_session_form_gs_cash_count" model="ir.ui.view">
+        <field name="name">pos.session.form.gs.cash.count</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="after">
+                <separator string="Cash Count per Currency" invisible="not gs_cash_count_ids"/>
+                <field name="gs_cash_count_ids" invisible="not gs_cash_count_ids" readonly="1" nolabel="1">
+                    <list>
+                        <field name="currency_id"/>
+                        <field name="expected_amount"/>
+                        <field name="counted_amount"/>
+                        <field name="difference" decoration-danger="difference != 0"/>
+                        <field name="counted_in_company_currency" sum="Total"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

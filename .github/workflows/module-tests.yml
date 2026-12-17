@@ -1,0 +1,32 @@
+# Runs the automated tests of every Golden Soft module on a throw-away Odoo 20 Community.
+name: module-tests
+on:
+  push:
+    branches: ["feature/**", "main"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start PostgreSQL 17
+        run: |
+          PW=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n'); echo "PW=$PW" >> "$GITHUB_ENV"
+          docker network create gs
+          docker run -d --name db --network gs -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PW" -e POSTGRES_DB=postgres postgres:17
+          for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+      - name: Install modules and run their tests
+        run: |
+          set -o pipefail
+          MODS=$(ls addons | grep '^gs_' | paste -sd, -)
+          TAGS=$(echo "$MODS" | sed 's/[^,]*/\/&/g')
+          echo "modules: $MODS  tags: $TAGS"
+          docker run --rm --network gs -e HOST=db -e USER=odoo -e PASSWORD="$PW" \
+            -v "$PWD/addons:/mnt/extra-addons:ro" odoo:20 odoo \
+            --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
+            -d gs_test -i "$MODS" --without-demo=all --test-enable --test-tags "$TAGS" \
+            --stop-after-init --log-level=test 2>&1 | tee test.log | grep -E "ERROR|FAIL|Ran |tests|Traceback|odoo.tests.result|gs_" | tail -80
+          ! grep -qE " (ERROR|CRITICAL) " test.log
