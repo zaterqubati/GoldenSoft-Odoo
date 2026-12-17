@@ -29,7 +29,12 @@ jobs:
       - name: Start services
         shell: pwsh
         run: |
+          # the GitHub image already has its own (disabled) PostgreSQL 17 under the same service name;
+          # a customer PC gets the one bundled with the Odoo installer instead
+          Set-Service postgresql-x64-17 -StartupType Manual
           Start-Service postgresql-x64-17; Start-Sleep 5
+          $env:PGPASSWORD = "root"
+          & "$env:PGBIN\psql.exe" -U postgres -h localhost -c "CREATE ROLE openpg LOGIN SUPERUSER PASSWORD 'openpgpwd';"
           Restart-Service odoo-server-20.0 -Force
           for ($i=0; $i -lt 90; $i++) { try { $r = Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing; "HTTP $($r.StatusCode) after $($i*5)s"; break } catch { Start-Sleep 5 } }
           Get-Service odoo-server-20.0, postgresql-x64-17 | Format-Table Name, Status
