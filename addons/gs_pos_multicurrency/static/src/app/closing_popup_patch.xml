@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gs_pos_multicurrency.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('cash-count-inputs')]" position="before">
+            <div t-if="this.gs.rows.length" class="gs-currency-count mb-3 p-2 border rounded-3 bg-100">
+                <div class="fw-bold mb-2">Cash count per currency</div>
+                <table class="table table-sm align-middle mb-1">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th class="text-end">Expected</th>
+                            <th>Counted</th>
+                            <th class="text-end">Difference</th>
+                            <th class="text-end">In base currency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="this.gs.rows" t-as="row" t-key="row.currency_id">
+                            <td class="fw-bold" t-out="row.name"/>
+                            <td class="text-end" t-out="this.gsFormat(row.expected, row)"/>
+                            <td>
+                                <input type="text" inputmode="decimal"
+                                       class="form-control form-control-sm gs-count-input"
+                                       t-att-data-currency="row.name"
+                                       t-model="row.counted"
+                                       t-on-input="() => this.gsSyncTotal()"/>
+                            </td>
+                            <td class="text-end"
+                                t-att-class="{'text-danger': this.gsDifference(row) &lt; 0, 'text-success': this.gsDifference(row) &gt; 0}"
+                                t-out="this.gsFormat(this.gsDifference(row), row)"/>
+                            <td class="text-end" t-out="this.pos.formatCurrency(this.gsInBase(row))"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="small text-muted">The total in the base currency is used as the cash count below.</div>
+            </div>
+        </xpath>
+    </t>
+</templates>
