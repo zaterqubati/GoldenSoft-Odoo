@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}"))
     page.goto(base + "/web/login")
     page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
-    page.click("button[type=submit]"); page.wait_for_load_state("networkidle")
+    page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
     page.goto(f"{base}/pos/ui?config_id={cfg}", timeout=120000)
     page.wait_for_selector(f"article.product[data-product-id='{pid}'], .modal-dialog .btn-primary", timeout=120000)
     time.sleep(2)

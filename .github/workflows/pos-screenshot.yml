@@ -22,7 +22,7 @@ jobs:
       - name: Build demo database (YER base, SAR cash)
         run: |
           set -o pipefail
-          D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v $PWD/out:/out odoo:20 odoo"
+          D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo:20 odoo"
           A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
           echo "D=$D" >> "$GITHUB_ENV"; echo "A=$A" >> "$GITHUB_ENV"
           $D $A -i base --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -2
@@ -31,7 +31,7 @@ jobs:
           $D shell $A --no-http < ci/shot/setup_pos.py 2>&1 | tail -25 | tee s2.log; grep -q SETUP2 s2.log
       - name: Start Odoo
         run: |
-          docker run -d --name odoo --network gs -p 8069:8069 -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo:20 odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
+          docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo:20 odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
           for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
       - name: Browser scenario
         run: |
