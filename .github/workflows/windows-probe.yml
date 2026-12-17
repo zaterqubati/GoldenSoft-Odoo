@@ -20,12 +20,14 @@ jobs:
         run: |
           Invoke-WebRequest "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe" -OutFile odoo.exe
           $p = Start-Process .\odoo.exe -ArgumentList "/S" -Wait -PassThru; "installer exit: $($p.ExitCode)"
-      - name: Copy Golden Soft modules into the Odoo addons folder
-        shell: pwsh
+      - name: Run install-goldensoft.bat (the customer's setup file)
+        shell: cmd
+        env:
+          GS_NO_PAUSE: "1"
+          GS_NO_SERVICE: "1"
         run: |
-          $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Select-Object -First 1).FullName
-          $addons = Join-Path $root "server\odoo\addons"
-          Get-ChildItem addons -Directory | Where-Object Name -like "gs_*" | ForEach-Object { Copy-Item $_.FullName $addons -Recurse -Force; "copied $($_.Name)" }
+          call install-goldensoft.bat
+          dir "C:\Program Files\Odoo 20*\server\odoo\addons\gs_*"
       - name: Start services
         timeout-minutes: 12
         shell: pwsh
@@ -43,8 +45,13 @@ jobs:
           $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Select-Object -First 1).FullName
           "ROOT=$root" | Out-File -Append $env:GITHUB_ENV -Encoding utf8
           Get-Content "$root\server\odoo.conf"
-          Start-Process "$root\python\python.exe" -ArgumentList "`"$root\server\odoo-bin`" -c `"$root\server\odoo.conf`" --logfile=C:\odoo.log" -WorkingDirectory "$root\server"
-          for ($i=0; $i -lt 90; $i++) { try { $r = Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing -TimeoutSec 20; "HTTP $($r.StatusCode) after $($i*5)s"; break } catch { Start-Sleep 5 } }
+          $py = Join-Path $root "python\python.exe"
+          $bin = Join-Path $root "server\odoo-bin"
+          $conf = Join-Path $root "server\odoo.conf"
+          Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo.log") -WorkingDirectory (Join-Path $root "server") -RedirectStandardError C:\odoo-stderr.txt -RedirectStandardOutput C:\odoo-stdout.txt
+          Start-Sleep 20
+          if (Test-Path C:\odoo-stderr.txt) { "stderr:"; Get-Content C:\odoo-stderr.txt -Tail 20 }
+          for ($i=0; $i -lt 60; $i++) { try { $r = Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing -TimeoutSec 20; "HTTP $($r.StatusCode) after $($i*5)s"; break } catch { Start-Sleep 5 } }
           Get-Service odoo-server-20.0, postgresql-x64-17 | Format-Table Name, Status
           if (Test-Path C:\odoo.log) { Get-Content C:\odoo.log -Tail 15 }
       - name: Create Arabic database and install the restaurant
