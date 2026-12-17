@@ -19,7 +19,7 @@ jobs:
             cd /usr/lib/python3/dist-packages/odoo/addons &&
             find point_of_sale pos_restaurant pos_hr pos_self_order account -type f \
               \( -name "*.py" -o -name "*.js" -o -name "*.xml" -o -name "*.csv" \) \
-              -not -path "*/lib/*" -not -path "*/tests/*" -not -path "*/i18n/*" -not -path "*/demo/*" \
+              -not -path "*/lib/*" \( -not -path "*/tests/*" -o -path "point_of_sale/tests/*" \) -not -path "*/i18n/*" -not -path "*/demo/*" \
               | tar -cf - -T - | tar -xf - -C /out &&
             python3 -c "import odoo.release as r;print(r.version)" > /out/ODOO_VERSION &&
             chown -R '"$(id -u):$(id -g)"' /out'
