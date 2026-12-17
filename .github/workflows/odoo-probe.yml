@@ -1,0 +1,33 @@
+# Starts a throw-away Odoo 20 Community with Point of Sale and prints what this edition provides.
+# Runs only on the ci/* branches. No secrets: the database password is random per run.
+name: odoo-probe
+on:
+  push:
+    branches: ["ci/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start PostgreSQL 17
+        run: |
+          PW=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n'); echo "PW=$PW" >> "$GITHUB_ENV"
+          docker network create gs
+          docker run -d --name db --network gs -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PW" -e POSTGRES_DB=postgres postgres:17
+          for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+      - name: Create database with Point of Sale and Arabic
+        run: |
+          docker run --rm --network gs odoo:20 odoo --db_host=db --db_user=odoo --db_password="$PW" \
+            -d probe -i point_of_sale,pos_restaurant --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -20
+      - name: Probe the edition
+        run: |
+          docker run --rm -i --network gs -v "$PWD/ci:/ci:ro" odoo:20 odoo shell --db_host=db --db_user=odoo \
+            --db_password="$PW" -d probe --no-http < ci/probe.py 2>&1 | grep -E "^PROBE|Error|Traceback" | tee probe.txt
+      - name: Summary
+        run: |
+          echo '## Odoo 20 Community probe' >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^PROBE /- /' probe.txt >> "$GITHUB_STEP_SUMMARY"
