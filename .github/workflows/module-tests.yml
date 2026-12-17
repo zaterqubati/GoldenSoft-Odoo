@@ -30,7 +30,7 @@ jobs:
             --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
             -d gs_test -i "$MODS" --without-demo=all --test-enable --test-tags "$TAGS" \
             --stop-after-init --log-level=test > test.log 2>&1 || rc=$?
-          grep -E "Starting Test|tests.stats|tests.result" test.log | sed 's/.*INFO gs_test //' | tail -40
+          grep -E "Starting Test|tests.stats|tests.result" test.log | sed 's/.*INFO gs_test //' | tail -40 || true
           if [ "$rc" != 0 ] || grep -qE " (ERROR|CRITICAL) " test.log; then
             echo "----- errors with context (exit $rc) -----"; grep -v " INFO " test.log | grep -vE "WARNING .*(markdown|Two fields)" | tail -80; exit 1
           fi
