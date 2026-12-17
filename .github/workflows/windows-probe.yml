@@ -27,7 +27,6 @@ jobs:
           GS_NO_SERVICE: "1"
         run: |
           call install-goldensoft.bat
-          dir "C:\Program Files\Odoo 20*\server\odoo\addons\gs_*"
       - name: Start services
         timeout-minutes: 12
         shell: pwsh
@@ -44,7 +43,7 @@ jobs:
           # run the installed Odoo directly (same files and odoo.conf the service uses) to see its log
           $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Select-Object -First 1).FullName
           "ROOT=$root" | Out-File -Append $env:GITHUB_ENV -Encoding utf8
-          Get-Content "$root\server\odoo.conf"
+          Get-ChildItem "$root\server\odoo\addons" -Directory -Filter "gs_*" | Format-Table Name
           $py = Join-Path $root "python\python.exe"
           $bin = Join-Path $root "server\odoo-bin"
           $conf = Join-Path $root "server\odoo.conf"
