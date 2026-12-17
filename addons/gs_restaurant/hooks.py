@@ -58,8 +58,6 @@ def _set_currencies(env):
 def _ensure_accounting(env):
     """The POS needs a chart of accounts and a bank journal in the company currency."""
     company = env.company
-    if not company.chart_template:
-        env["account.chart.template"].try_loading("generic_coa", company=company, install_demo=False)
     Journal = env["account.journal"]
     domain = [*Journal._check_company_domain(company), ("type", "=", "bank")]
     banks = Journal.search(domain)
@@ -127,8 +125,13 @@ def _create_staff(env, config):
 
 
 def post_init_hook(env):
-    # the chart of accounts sets its own currency, so load it before switching to YER
-    if not env.company.chart_template:
+    # The chart of accounts sets its own currency. Odoo normally loads it after every module is
+    # installed (account's _register_hook); load it now, the same way, so YER is set after it.
+    registry = env.registry
+    if hasattr(registry, "_auto_install_template"):
+        registry._auto_install_template(env)
+        del registry._auto_install_template
+    elif not env.company.chart_template:
         env["account.chart.template"].try_loading("generic_coa", company=env.company, install_demo=False)
     base, foreign = _set_currencies(env)
     if env.company.name in ("My Company", "YourCompany", "شركتي"):
@@ -156,5 +159,6 @@ def post_init_hook(env):
 
     _create_menu(env)
     _create_staff(env, config)
+    _logger.info("Golden Soft: company currency %s", env.company.currency_id.name)
     _logger.info("Golden Soft restaurant ready: config %s, base %s, cash in %s",
                  config.id, base.name, ", ".join((base | foreign).mapped("name")))
