@@ -26,9 +26,11 @@ def run(page):
     page.locator(".pay-order-button, .pay-button").first.click()
     page.wait_for_selector(".paymentmethods", timeout=30000)
     shot(page, "2_payment_methods")
+    def key(t):
+        page.get_by_role("button", name=t, exact=True).first.click(); time.sleep(0.15)
     def set_amount(v):
-        for _ in range(10): page.keyboard.press("Backspace")
-        page.keyboard.type(v)
+        for _ in range(9): key("⌫")
+        for ch in v: key(ch)
     page.locator("button.currency-wise-method", has_text="SAR").first.click(); time.sleep(1)
     set_amount("10")
     shot(page, "3_paid_10_sar")
