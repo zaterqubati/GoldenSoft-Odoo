@@ -125,6 +125,9 @@ def _create_staff(env, config):
 
 
 def post_init_hook(env):
+    # the chart of accounts sets its own currency, so load it before switching to YER
+    if not env.company.chart_template:
+        env["account.chart.template"].try_loading("generic_coa", company=env.company, install_demo=False)
     base, foreign = _set_currencies(env)
     if env.company.name in ("My Company", "YourCompany", "شركتي"):
         env.company.name = "مطعم Golden Soft"
