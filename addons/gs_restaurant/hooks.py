@@ -55,6 +55,25 @@ def _set_currencies(env):
     return company.currency_id, foreign
 
 
+def _ensure_accounting(env):
+    """The POS needs a chart of accounts and a bank journal in the company currency."""
+    company = env.company
+    if not company.chart_template:
+        env["account.chart.template"].try_loading("generic_coa", company=company, install_demo=False)
+    Journal = env["account.journal"]
+    domain = [*Journal._check_company_domain(company), ("type", "=", "bank")]
+    banks = Journal.search(domain)
+    _logger.info("Golden Soft: chart %s, bank journals %s", company.chart_template,
+                 [(j.name, j.currency_id.name) for j in banks])
+    if banks.filtered(lambda j: j.currency_id in (company.currency_id, env["res.currency"])):
+        return
+    for journal in banks:
+        if not env["account.move"].search_count([("journal_id", "=", journal.id)], limit=1):
+            journal.currency_id = False
+            return
+    Journal.create({"name": "البنك", "type": "bank", "code": "GSBK", "company_id": company.id})
+
+
 def _rename_floors(config):
     names = ["الصالة الرئيسية", "الجلسات الخارجية"]
     for floor, name in zip(config.floor_ids.sorted("sequence"), names):
@@ -110,6 +129,7 @@ def post_init_hook(env):
     if env.company.name in ("My Company", "YourCompany", "شركتي"):
         env.company.name = "مطعم Golden Soft"
 
+    _ensure_accounting(env)
     res = env["pos.config"].load_onboarding_restaurant_scenario(with_demo_data=False)
     config = env["pos.config"].browse(res["config_id"])
     config.write({
