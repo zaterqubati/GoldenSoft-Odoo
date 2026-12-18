@@ -1,4 +1,5 @@
 from . import models
+from .arabic_names import apply_arabic_names
 
 
 def post_init_hook(env):
@@ -14,3 +15,5 @@ def post_init_hook(env):
     field = "group_ids" if "group_ids" in env["res.users"]._fields else "groups_id"
     for user in users.filtered(lambda u: not u.share):
         user.sudo().write({field: [(4, group.id)]})
+    if env.company.chart_template:
+        apply_arabic_names(env)
