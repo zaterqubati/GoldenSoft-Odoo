@@ -15,6 +15,7 @@ class TestGsDeliveryApi(HttpCase):
         settings.action_new_token()
         self.token = settings.token
         self.config.open_ui()
+        self.config.current_session_id.set_opening_control(0, "")     # the cashier confirms the opening cash
         self.mandi = self.env["product.product"].search([("name", "=", "نص مندي لحم")])
 
     def _call(self, method, path, body=None, token=None):
@@ -55,7 +56,7 @@ class TestGsDeliveryApi(HttpCase):
         self.assertEqual(self._call("GET", "/orders/NOPE").status_code, 404)
 
     def test_closed_register(self):
-        self.config.current_session_id.action_pos_session_closing_control()
+        self.config.current_session_id.write({"state": "closing_control"})   # the cashier is closing
         res = self._call("POST", "/orders", {"external_ref": "APP-2", "lines": [{"product_id": self.mandi.id, "qty": 1}]})
         self.assertEqual(res.status_code, 409)
         self.assertEqual(res.json()["error"], "register_closed")
