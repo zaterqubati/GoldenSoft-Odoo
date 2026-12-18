@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/gs-restaurant
+          ref: feature/gs-accounting
       - name: Download and install Odoo 20 (silent)
         shell: pwsh
         run: |
@@ -72,6 +72,7 @@ jobs:
           cash = cfg.payment_method_ids.filtered(lambda p: p.type == "cash")
           print("CHECK config", cfg.name, "| currency", env.company.currency_id.name, "| cash", cash.currency_ids.mapped("name"))
           print("CHECK floors", cfg.floor_ids.mapped("name"), "| tables", len(cfg.floor_ids.table_ids))
+          print("CHECK accounting menu", bool(env.ref("gs_accounting.menu_gs_accounting_root", raise_if_not_found=False)), "| sales account", env["account.account"].search([("account_type", "=", "income")]).mapped("name"))
           print("CHECK products", env["product.template"].search_count([("available_in_pos", "=", True)]), "| staff", cfg.manager_employee_ids.mapped("name") + cfg.cashier_employee_ids.mapped("name") + cfg.supervised_employee_ids.mapped("name"))
           "@
           [IO.File]::WriteAllText("C:\check.py", ($check -replace "(?m)^          ", ""), [Text.UTF8Encoding]::new($false))
