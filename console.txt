@@ -1,0 +1,2 @@
+log: click .o_navbar_apps_menu button:enabled
+log: click .o_navbar_apps_menu button:enabled
