@@ -30,6 +30,8 @@ def run(page):
     for name in ["نص مندي لحم", "مشكل مشويات", "سلطة خضراء", "عصير مانجو", "عصير مانجو"]:
         page.locator("article.product", has_text=name).first.click(); time.sleep(0.4)
     shot(page, "r4_order")
+    page.locator(".submit-order").first.click(); time.sleep(6)
+    shot(page, "p1_sent_to_kitchen")
     page.locator(".pay-order-button, .pay-button").first.click()
     page.wait_for_selector(".paymentmethods", timeout=30000)
     shot(page, "r5_payment")
@@ -44,6 +46,7 @@ def run(page):
     page.locator(".validation-button.next").first.click(); time.sleep(4)
     shot(page, "r7_done")
     # ---- close the register: this posts the sales journal entries ----
+    return
     page.evaluate("() => odoo.__WOWL_DEBUG__.root.env.services.pos.closeSession()")
     page.wait_for_selector(".modal-dialog", timeout=60000); time.sleep(2)
     page.locator(".modal-footer .btn-primary").first.click(); time.sleep(3)

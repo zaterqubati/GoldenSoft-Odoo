@@ -3,6 +3,10 @@ cfg = env["pos.config"].search([("name", "=", "كاشير المطعم")], limit
 cfg.module_pos_hr = False
 admin = env.ref("base.user_admin")
 admin.write({"password": "admin", "lang": "ar_001"})
+printer = env["pos.printer"].create({"name": "طابعة المطبخ", "printer_type": "gs_escpos", "printer_ip": "printer",
+    "gs_port": 9100, "use_type": "preparation", "paper_size": "80",
+    "product_categories_ids": [(6, 0, env["pos.category"].search([]).ids)]})
+cfg.write({"preparation_printer_ids": [(6, 0, printer.ids)]})
 env.cr.commit()
 cash = cfg.payment_method_ids.filtered(lambda p: p.type == "cash")
 print(f"SETUP2 company_currency={env.company.currency_id.name} config={cfg.id} floors={cfg.floor_ids.mapped('name')} cash={cash.currency_ids.mapped('name')} products={env['product.template'].search_count([('available_in_pos','=',True)])}")
