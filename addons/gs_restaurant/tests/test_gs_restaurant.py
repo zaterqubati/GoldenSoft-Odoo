@@ -134,3 +134,16 @@ class TestGsRestaurant(TransactionCase):
         t = [t for t in self.env["pos.prep.order"].gs_kds_tickets() if t["id"] == order.prep_order_ids[:1].id][0]
         mandi = [l for l in t["lines"] if l["name"] == "نص مندي لحم"][0]
         self.assertEqual((mandi["qty"], mandi["cancelled"]), (1, 1))
+
+    def test_register_sync_keeps_kitchen_state(self):
+        order, _table = self._kitchen_order()
+        prep = order.prep_order_ids[:1]
+        prep.gs_kds_next()
+        self.assertEqual(prep.gs_state, "preparing")
+        # the register syncs the record again with what it knows
+        prep.write({"gs_state": False})
+        self.assertEqual(prep.gs_state, "preparing")
+        fields_ = self.env["pos.prep.order"]._load_pos_data_fields(self.config)
+        self.assertTrue(fields_)
+        self.assertFalse([f for f in fields_ if f.startswith("gs_")])
+        self.assertIn("prep_line_ids", fields_)
