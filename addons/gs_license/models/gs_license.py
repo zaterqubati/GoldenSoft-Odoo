@@ -18,6 +18,20 @@ TRIAL_DAYS = 14
 GRACE_DAYS = 7
 
 
+def get_param(env, key, default=None):
+    """ir.config_parameter read (Odoo 20: get_str; older: get_param)."""
+    params = env["ir.config_parameter"].sudo()
+    getter = getattr(params, "get_str", None) or params.get_param
+    value = getter(key)
+    return value if value not in (None, False, "") else default
+
+
+def set_param(env, key, value):
+    params = env["ir.config_parameter"].sudo()
+    setter = getattr(params, "set_str", None) or params.set_param
+    setter(key, value or "")
+
+
 def _b64d(text):
     return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
 
@@ -49,15 +63,14 @@ class GsLicense(models.AbstractModel):
 
     @api.model
     def _db_uuid(self):
-        return self.env["ir.config_parameter"].sudo().get_param("database.uuid")
+        return get_param(self.env, "database.uuid")
 
     # -------------------------------------------------------------- status
     @api.model
     def _status(self):
         """state: valid, grace, trial, expired, trial_over, invalid, other_db"""
-        params = self.env["ir.config_parameter"].sudo()
         today = fields.Date.context_today(self)
-        key = params.get_param("gs_license.key")
+        key = get_param(self.env, "gs_license.key")
         if key:
             try:
                 p = self._decode(key)
@@ -75,7 +88,7 @@ class GsLicense(models.AbstractModel):
                 return {"state": "grace", **info,
                         "message": f"انتهى الترخيص في {expires}. يتوقف النظام بعد {GRACE_DAYS} أيام من الانتهاء."}
             return {"state": "expired", **info, "message": f"انتهى الترخيص في {expires}."}
-        start = fields.Date.to_date(params.get_param("gs_license.trial_start") or today)
+        start = fields.Date.to_date(get_param(self.env, "gs_license.trial_start") or today)
         end = start + timedelta(days=TRIAL_DAYS)
         if today <= end:
             return {"state": "trial", "expires": end, "days_left": (end - today).days, "terminals": 1,
@@ -87,7 +100,7 @@ class GsLicense(models.AbstractModel):
         """Raises when the Golden Soft modules may not be used now."""
         status = self._status()
         if status["state"] not in ("valid", "grace", "trial"):
-            contact = self.env["ir.config_parameter"].sudo().get_param("gs_license.contact", "Golden Soft")
+            contact = get_param(self.env, "gs_license.contact", "Golden Soft")
             raise UserError(f"{status.get('message', '')}\nلا يمكن {feature or 'المتابعة'} بدون ترخيص ساري.\n"
                             f"رقم قاعدة البيانات: {self._db_uuid()}\nللتجديد تواصل مع: {contact}")
         allowed = status.get("terminals") or 0
@@ -102,7 +115,7 @@ class GsLicense(models.AbstractModel):
         if payload.get("db_uuid") != self._db_uuid():
             raise UserError("هذا المفتاح صادر لقاعدة بيانات أخرى.\n"
                             f"رقم قاعدة البيانات هذه: {self._db_uuid()}")
-        self.env["ir.config_parameter"].sudo().set_param("gs_license.key", key.strip())
+        set_param(self.env, "gs_license.key", key.strip())
         return payload
 
 

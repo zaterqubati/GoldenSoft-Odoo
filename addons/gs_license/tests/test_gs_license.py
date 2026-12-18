@@ -10,7 +10,7 @@ from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
-from odoo.addons.gs_license.models.gs_license import GsLicense
+from odoo.addons.gs_license.models.gs_license import GsLicense, set_param
 
 
 def b64e(data):
@@ -28,8 +28,7 @@ class TestGsLicense(TransactionCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.lic = self.env["gs.license"]
-        self.params = self.env["ir.config_parameter"].sudo()
-        self.params.set_param("gs_license.key", False)
+        set_param(self.env, "gs_license.key", False)
         self.today = fields.Date.today()
 
     def _key(self, **over):
@@ -39,9 +38,9 @@ class TestGsLicense(TransactionCase):
         return body + "." + b64e(self.private.sign(body.encode()))
 
     def test_trial(self):
-        self.params.set_param("gs_license.trial_start", str(self.today))
+        set_param(self.env, "gs_license.trial_start", str(self.today))
         self.assertEqual(self.lic._check()["state"], "trial")
-        self.params.set_param("gs_license.trial_start", str(self.today - timedelta(days=30)))
+        set_param(self.env, "gs_license.trial_start", str(self.today - timedelta(days=30)))
         with self.assertRaises(UserError):
             self.lic._check("فتح الكاشير")
 
@@ -65,9 +64,9 @@ class TestGsLicense(TransactionCase):
             self.lic._set_key(forged)
 
     def test_expiry_grace_then_blocked(self):
-        self.params.set_param("gs_license.key", self._key(expires=str(self.today - timedelta(days=3))))
+        set_param(self.env, "gs_license.key", self._key(expires=str(self.today - timedelta(days=3))))
         self.assertEqual(self.lic._check()["state"], "grace")
-        self.params.set_param("gs_license.key", self._key(expires=str(self.today - timedelta(days=10))))
+        set_param(self.env, "gs_license.key", self._key(expires=str(self.today - timedelta(days=10))))
         with self.assertRaises(UserError):
             self.lic._check()
 
