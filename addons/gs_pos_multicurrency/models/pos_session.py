@@ -1,9 +1,17 @@
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
 class PosSession(models.Model):
     _inherit = "pos.session"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # Golden Soft license: valid key (or trial) and number of registers open at the same time
+        open_configs = self.search([("state", "!=", "closed")]).config_id.ids
+        new_configs = {v.get("config_id") for v in vals_list}
+        self.env["gs.license"]._check("فتح الكاشير", len(set(open_configs) | new_configs))
+        return super().create(vals_list)
 
     gs_cash_count_ids = fields.One2many("gs.pos.session.cash.count", "session_id", string="Cash Count per Currency")
 

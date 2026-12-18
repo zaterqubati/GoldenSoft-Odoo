@@ -138,6 +138,7 @@ class GsAccountReport(models.TransientModel):
     # -------------------------------------------------------------- actions
     def action_compute(self):
         self.ensure_one()
+        self.env["gs.license"]._check("عرض التقارير")
         if self.date_from > self.date_to:
             raise UserError("تاريخ البداية بعد تاريخ النهاية.")
         self.line_ids.unlink()

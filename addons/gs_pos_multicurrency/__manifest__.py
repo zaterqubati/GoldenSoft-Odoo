@@ -7,7 +7,7 @@
     "category": "Sales/Point of Sale",
     "author": "Golden Soft",
     "license": "OPL-1",
-    "depends": ["point_of_sale"],
+    "depends": ["point_of_sale", "gs_license"],
     "data": [
         "security/ir.access.csv",
         "views/res_config_settings_views.xml",
