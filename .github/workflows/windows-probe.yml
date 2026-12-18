@@ -56,30 +56,27 @@ jobs:
           Get-Service odoo-server-20.0, postgresql-x64-17 | Format-Table Name, Status
           if (Test-Path C:\odoo.log) { Get-Content C:\odoo.log -Tail 15 }
       - name: Create Arabic database and install the restaurant
+        timeout-minutes: 25
         shell: pwsh
         run: |
-          function Rpc($service, $method, $args) {
-            $body = @{ jsonrpc = "2.0"; method = "call"; params = @{ service = $service; method = $method; args = $args } } | ConvertTo-Json -Depth 10
-            $r = Invoke-RestMethod http://localhost:8069/jsonrpc -Method Post -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 1800
-            if ($r.error) { throw ($r.error | ConvertTo-Json -Depth 10) }
-            return $r.result
-          }
+          $env:PGUSER = "openpg"; $env:PGPASSWORD = "openpgpwd"
+          $py = Join-Path $env:ROOT "python\python.exe"
+          $bin = Join-Path $env:ROOT "server\odoo-bin"
+          $conf = Join-Path $env:ROOT "server\odoo.conf"
           $t = Get-Date
-          Rpc "db" "create_database" @("admin", "restaurant", $false, "ar_001", "admin", "admin", "ye", "")
-          "database created in $([int]((Get-Date) - $t).TotalSeconds)s"
-          $uid = Rpc "common" "login" @("restaurant", "admin", "admin")
-          Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "ir.module.module", "update_list", @()) | Out-Null
-          $ids = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "ir.module.module", "search", @(,@(,@("name", "=", "gs_restaurant"))))
-          "module ids: $ids"
-          $t = Get-Date
-          Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "ir.module.module", "button_immediate_install", @(,$ids)) | Out-Null
-          "installed in $([int]((Get-Date) - $t).TotalSeconds)s"
-          $cfg = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "pos.config", "search_read", @(,@()), @{ fields = @("name", "currency_id", "floor_ids") })
-          $cfg | ConvertTo-Json -Depth 5
-          $n = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "product.template", "search_count", @(,@(,@("available_in_pos", "=", $true))))
-          "POS products: $n"
-          $c = Rpc "object" "execute_kw" @("restaurant", $uid, "admin", "res.company", "search_read", @(,@()), @{ fields = @("name", "currency_id") })
-          $c | ConvertTo-Json -Depth 5
+          & $py $bin -c $conf -d restaurant -i gs_restaurant --without-demo=all --load-language=ar_001 --stop-after-init --http-port=8070 --logfile=C:\install.log
+          "install exit: $LASTEXITCODE in $([int]((Get-Date) - $t).TotalSeconds)s"
+          Get-Content C:\install.log | Select-String -Pattern "ERROR|CRITICAL|Golden Soft|Traceback" | Select-Object -Last 30
+          $check = @"
+          cfg = env["pos.config"].search([("name", "=", "كاشير المطعم")])
+          cash = cfg.payment_method_ids.filtered(lambda p: p.type == "cash")
+          print("CHECK config", cfg.name, "| currency", env.company.currency_id.name, "| cash", cash.currency_ids.mapped("name"))
+          print("CHECK floors", cfg.floor_ids.mapped("name"), "| tables", len(cfg.floor_ids.table_ids))
+          print("CHECK products", env["product.template"].search_count([("available_in_pos", "=", True)]), "| staff", cfg.manager_employee_ids.mapped("name") + cfg.cashier_employee_ids.mapped("name") + cfg.supervised_employee_ids.mapped("name"))
+          "@
+          [IO.File]::WriteAllText("C:\check.py", ($check -replace "(?m)^          ", ""), [Text.UTF8Encoding]::new($false))
+          $env:PYTHONIOENCODING = "utf-8"
+          Get-Content C:\check.py -Raw -Encoding utf8 | & $py $bin shell -c $conf -d restaurant --no-http --log-level=warn 2>&1 | Select-String "CHECK"
       - name: Odoo log (tail)
         if: always()
         shell: pwsh
