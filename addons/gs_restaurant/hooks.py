@@ -192,6 +192,16 @@ def _create_recipes(env):
                 "inventory_quantity": qty}).action_apply_inventory()
 
 
+def _create_stations(env, config):
+    categ = {c.name: c for c in env["pos.category"].search([])}
+    kitchen = [categ[n].id for n in ("مندي ومظبي", "مشويات", "أطباق يمنية", "مقبلات وسلطات") if n in categ]
+    drinks = [categ[n].id for n in ("مشروبات", "حلويات") if n in categ]
+    env["gs.kitchen.station"].create([
+        {"name": "المطبخ الرئيسي", "sequence": 1, "pos_category_ids": [Command.set(kitchen)]},
+        {"name": "المشروبات والحلويات", "sequence": 2, "pos_category_ids": [Command.set(drinks)]},
+    ])
+
+
 def _create_staff(env, config):
     levels = {"manager": "manager_employee_ids", "cashier": "cashier_employee_ids",
               "supervised": "supervised_employee_ids"}
@@ -241,6 +251,7 @@ def post_init_hook(env):
 
     _create_menu(env)
     _create_recipes(env)
+    _create_stations(env, config)
     _create_staff(env, config)
     from odoo.addons.gs_accounting import apply_arabic_names
     apply_arabic_names(env)

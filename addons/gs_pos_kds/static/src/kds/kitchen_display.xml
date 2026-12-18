@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gs_pos_kds.KitchenDisplay">
+        <div class="gs-kds o_action" dir="rtl">
+            <div class="gs-kds-bar">
+                <div class="gs-kds-title">شاشة المطبخ</div>
+                <select class="form-select gs-kds-station" t-on-change="this.onStation">
+                    <option value="0" t-att-selected="!this.state.stationId">كل المحطات</option>
+                    <option t-foreach="this.state.stations" t-as="st" t-key="st.id"
+                            t-att-value="st.id" t-att-selected="st.id === this.state.stationId" t-out="st.name"/>
+                </select>
+                <span class="gs-kds-pill gs-kds-pill-new">جديد <b t-out="this.count('new')"/></span>
+                <span class="gs-kds-pill gs-kds-pill-prep">قيد التحضير <b t-out="this.count('preparing')"/></span>
+                <span class="gs-kds-pill gs-kds-pill-ready">جاهز <b t-out="this.count('ready')"/></span>
+                <div class="flex-grow-1"/>
+                <button class="btn btn-sm btn-outline-light" t-on-click="this.toggleServed">
+                    <t t-if="this.state.showServed">إخفاء المقدَّمة</t><t t-else="">المقدَّمة مؤخراً</t>
+                </button>
+                <button class="btn btn-sm btn-outline-light" t-on-click="this.fullscreen" title="ملء الشاشة">⛶</button>
+                <span class="gs-kds-clock" t-out="this.state.clock"/>
+            </div>
+            <div t-if="this.state.error" class="alert alert-danger m-2" t-out="this.state.error"/>
+            <div class="gs-kds-grid">
+                <div t-if="!this.activeTickets.length" class="gs-kds-empty">لا توجد طلبات حالياً</div>
+                <t t-foreach="this.activeTickets" t-as="ticket" t-key="ticket.id">
+                    <t t-call="gs_pos_kds.Ticket"/>
+                </t>
+            </div>
+            <t t-if="this.state.showServed and this.servedTickets.length">
+                <div class="gs-kds-served-title">المقدَّمة مؤخراً</div>
+                <div class="gs-kds-grid gs-kds-grid-served">
+                    <t t-foreach="this.servedTickets" t-as="ticket" t-key="ticket.id">
+                        <t t-call="gs_pos_kds.Ticket"/>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="gs_pos_kds.Ticket">
+        <div class="gs-kds-ticket" t-att-class="this.ageClass(ticket) + (ticket.all_cancelled ? ' gs-kds-cancelled' : '')">
+            <div class="gs-kds-ticket-head">
+                <div>
+                    <div class="gs-kds-table">
+                        <t t-if="ticket.table">طاولة <t t-out="ticket.table"/></t>
+                        <t t-else="" t-out="ticket.preset or 'سفري'"/>
+                    </div>
+                    <div class="gs-kds-sub"><t t-out="ticket.floor"/> · #<t t-out="ticket.order"/></div>
+                </div>
+                <div class="text-end">
+                    <div class="gs-kds-time"><t t-out="ticket.minutes"/> د</div>
+                    <div class="gs-kds-sub" t-out="this.stateLabel(ticket)"/>
+                </div>
+            </div>
+            <div class="gs-kds-sub gs-kds-waiter">
+                <t t-out="ticket.waiter"/><t t-if="ticket.guests"> · <t t-out="ticket.guests"/> أشخاص</t>
+            </div>
+            <ul class="gs-kds-lines">
+                <li t-foreach="ticket.lines" t-as="line" t-key="line.id"
+                    t-att-class="{'gs-kds-done': line.done, 'gs-kds-line-cancel': line.qty &lt;= 0}"
+                    t-on-click="() => this.onToggleLine(line)">
+                    <span class="gs-kds-qty" t-out="this.qty(line.qty)"/>
+                    <span class="gs-kds-name" t-out="line.name"/>
+                    <span t-if="line.cancelled" class="gs-kds-cancel-tag">أُلغي <t t-out="this.qty(line.cancelled)"/></span>
+                    <div t-if="line.attributes" class="gs-kds-note" t-out="line.attributes"/>
+                    <div t-foreach="line.combo" t-as="c" t-key="c_index" class="gs-kds-note">+ <t t-out="c"/></div>
+                    <div t-if="line.note" class="gs-kds-note">✎ <t t-out="line.note"/></div>
+                </li>
+            </ul>
+            <div t-if="ticket.note" class="gs-kds-order-note">✎ <t t-out="ticket.note"/></div>
+            <div class="gs-kds-actions">
+                <button t-if="ticket.state !== 'served'" class="btn btn-lg w-100 gs-kds-next"
+                        t-on-click="() => this.onNext(ticket)" t-out="this.buttonLabel(ticket)"/>
+                <button t-if="ticket.state === 'ready' or ticket.state === 'served'" class="btn btn-sm btn-link text-light"
+                        t-on-click="() => this.onRecall(ticket)">إرجاع للتحضير</button>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -80,3 +80,57 @@ class TestGsRestaurant(TransactionCase):
         self.assertAlmostEqual(lamb.qty_available, before[0] - 1.2, places=3)
         self.assertAlmostEqual(rice.qty_available, before[1] - 1.0, places=3)
         self.assertAlmostEqual(water.qty_available, before[2] - 1, places=3)
+
+    def _kitchen_order(self):
+        from odoo import fields as f
+        self.config.open_ui()
+        session = self.config.current_session_id
+        mandi = self.env["product.product"].search([("name", "=", "نص مندي لحم")])
+        juice = self.env["product.product"].search([("name", "=", "عصير مانجو")])
+        table = self.config.floor_ids.table_ids[:1]
+        res = self.env["pos.order"].sync_from_ui([{
+            "amount_total": 0, "amount_tax": 0, "amount_paid": 0, "amount_return": 0,
+            "state": "draft", "date_order": f.Datetime.to_string(f.Datetime.now()),
+            "company_id": self.env.company.id, "session_id": session.id, "table_id": table.id,
+            "lines": [Command.create({"qty": 2, "product_id": mandi.id, "price_unit": mandi.lst_price, "note": "بدون بصل",
+                                      "price_subtotal": 0, "price_subtotal_incl": 0}),
+                      Command.create({"qty": 1, "product_id": juice.id, "price_unit": juice.lst_price,
+                                      "price_subtotal": 0, "price_subtotal_incl": 0})],
+            "payment_ids": [],
+        }])
+        order = self.env["pos.order"].browse(res["pos.order"][0]["id"])
+        self.env["pos.prep.order"].update_last_order_change(order)   # what the register does on "Order"
+        return order, table
+
+    def test_kitchen_display(self):
+        order, table = self._kitchen_order()
+        prep = order.prep_order_ids
+        tickets = [t for t in self.env["pos.prep.order"].gs_kds_tickets() if t["id"] == prep.id]
+        self.assertEqual(len(tickets), 1)
+        t = tickets[0]
+        self.assertEqual(t["state"], "new")
+        self.assertEqual(t["table"], table.table_number)
+        self.assertEqual({(l["name"], l["qty"]) for l in t["lines"]}, {("نص مندي لحم", 2), ("عصير مانجو", 1)})
+        self.assertIn("بدون بصل", [l["note"] for l in t["lines"]])
+        # the drinks station sees only the juice
+        drinks = self.env["gs.kitchen.station"].search([("name", "=", "المشروبات والحلويات")])
+        t2 = [t for t in self.env["pos.prep.order"].gs_kds_tickets(station_id=drinks.id) if t["id"] == prep.id][0]
+        self.assertEqual([l["name"] for l in t2["lines"]], ["عصير مانجو"])
+        # new -> preparing -> ready -> served
+        for expected in ("preparing", "ready", "served"):
+            prep.gs_kds_next()
+            self.assertEqual(prep.gs_state, expected)
+        prep.gs_kds_recall()
+        self.assertEqual(prep.gs_state, "preparing")
+        line = prep.prep_line_ids[:1]
+        line.gs_kds_toggle()
+        self.assertTrue(line.gs_done)
+
+    def test_kitchen_cancellation(self):
+        order, _table = self._kitchen_order()
+        mandi_line = order.lines.filtered(lambda l: l.product_id.name == "نص مندي لحم")
+        mandi_line.qty = 1                                           # one portion cancelled at the register
+        self.env["pos.prep.order"].update_last_order_change(order)
+        t = [t for t in self.env["pos.prep.order"].gs_kds_tickets() if t["id"] == order.prep_order_ids[:1].id][0]
+        mandi = [l for l in t["lines"] if l["name"] == "نص مندي لحم"][0]
+        self.assertEqual((mandi["qty"], mandi["cancelled"]), (1, 1))

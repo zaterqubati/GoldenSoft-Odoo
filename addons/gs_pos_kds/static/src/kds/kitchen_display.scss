@@ -1,0 +1,36 @@
+.gs-kds {
+    background: #1b1d21; color: #f2f2f2; min-height: 100%; overflow: auto; font-size: 1.05rem;
+    .gs-kds-bar { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem; background: #111316; position: sticky; top: 0; z-index: 2; flex-wrap: wrap; }
+    .gs-kds-title { font-size: 1.4rem; font-weight: 700; }
+    .gs-kds-station { width: auto; min-width: 11rem; }
+    .gs-kds-pill { padding: .2rem .7rem; border-radius: 1rem; background: #2c3036; }
+    .gs-kds-pill-new b { color: #6ec1ff; } .gs-kds-pill-prep b { color: #ffd166; } .gs-kds-pill-ready b { color: #7ddc8b; }
+    .gs-kds-clock { font-size: 1.3rem; font-weight: 700; margin-inline-start: .5rem; }
+    .gs-kds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; padding: .8rem; align-items: start; }
+    .gs-kds-empty { grid-column: 1 / -1; text-align: center; padding: 4rem; color: #8a9099; font-size: 1.6rem; }
+    .gs-kds-ticket { background: #2a2e34; border-radius: .6rem; border-top: .45rem solid #6ec1ff; overflow: hidden; display: flex; flex-direction: column; }
+    .gs-kds-ok { border-top-color: #6ec1ff; } .gs-kds-warn { border-top-color: #ffb020; } .gs-kds-late { border-top-color: #ff4d4f; }
+    .gs-kds-late .gs-kds-time { color: #ff6b6b; } .gs-kds-warn .gs-kds-time { color: #ffc861; }
+    .gs-kds-ready { border-top-color: #34c759; background: #233528; }
+    .gs-kds-cancelled { opacity: .6; text-decoration: line-through; }
+    .gs-kds-ticket-head { display: flex; justify-content: space-between; padding: .6rem .8rem .2rem; }
+    .gs-kds-table { font-size: 1.35rem; font-weight: 700; }
+    .gs-kds-time { font-size: 1.35rem; font-weight: 700; }
+    .gs-kds-sub { color: #aab0b8; font-size: .85rem; }
+    .gs-kds-waiter { padding: 0 .8rem .4rem; border-bottom: 1px solid #3a3f46; }
+    .gs-kds-lines { list-style: none; margin: 0; padding: .3rem .4rem; }
+    .gs-kds-lines li { padding: .35rem .4rem; border-radius: .3rem; cursor: pointer; }
+    .gs-kds-lines li:hover { background: #343941; }
+    .gs-kds-qty { display: inline-block; min-width: 2rem; font-weight: 800; font-size: 1.25rem; color: #ffd166; }
+    .gs-kds-name { font-size: 1.15rem; font-weight: 600; }
+    .gs-kds-done { opacity: .45; text-decoration: line-through; }
+    .gs-kds-line-cancel { color: #ff8a8a; text-decoration: line-through; }
+    .gs-kds-cancel-tag { margin-inline-start: .4rem; font-size: .8rem; background: #5c2626; padding: .05rem .4rem; border-radius: .3rem; }
+    .gs-kds-note { margin-inline-start: 2rem; color: #ffcf8a; font-size: .95rem; }
+    .gs-kds-order-note { margin: 0 .8rem .4rem; padding: .3rem .5rem; background: #3d3420; border-radius: .3rem; color: #ffe2a8; }
+    .gs-kds-actions { margin-top: auto; padding: .5rem .6rem .6rem; text-align: center; }
+    .gs-kds-next { background: #3b82f6; color: white; font-weight: 700; }
+    .gs-kds-ready .gs-kds-next { background: #34c759; }
+    .gs-kds-served-title { padding: .4rem 1rem; color: #8a9099; border-top: 1px solid #333; }
+    .gs-kds-grid-served .gs-kds-ticket { opacity: .55; }
+}
