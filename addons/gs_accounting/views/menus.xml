@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_gs_accounting_root" name="الحسابات" sequence="45"
+              web_icon="account,static/description/icon.png"
+              groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_gs_acc_daily" name="العمليات اليومية" parent="menu_gs_accounting_root" sequence="10"/>
+    <menuitem id="menu_gs_acc_entries" name="القيود اليومية" parent="menu_gs_acc_daily"
+              action="account.action_move_journal_line" sequence="10"/>
+    <menuitem id="menu_gs_acc_customer_invoices" name="فواتير العملاء" parent="menu_gs_acc_daily"
+              action="account.action_move_out_invoice" sequence="20"/>
+    <menuitem id="menu_gs_acc_vendor_bills" name="فواتير الموردين والمصروفات" parent="menu_gs_acc_daily"
+              action="account.action_move_in_invoice" sequence="30"/>
+    <menuitem id="menu_gs_acc_payments" name="سندات القبض والصرف" parent="menu_gs_acc_daily"
+              action="account.action_account_payments" sequence="40"/>
+
+    <menuitem id="menu_gs_acc_reports" name="التقارير" parent="menu_gs_accounting_root" sequence="20"/>
+    <menuitem id="menu_gs_acc_ledger" name="دفتر الأستاذ العام" parent="menu_gs_acc_reports"
+              action="action_gs_general_ledger" sequence="10"/>
+    <menuitem id="menu_gs_acc_trial" name="ميزان المراجعة" parent="menu_gs_acc_reports"
+              action="action_gs_trial_balance" sequence="20"/>
+    <menuitem id="menu_gs_acc_pl" name="الأرباح والخسائر" parent="menu_gs_acc_reports"
+              action="action_gs_profit_loss" sequence="30"/>
+    <menuitem id="menu_gs_acc_bs" name="الميزانية العمومية" parent="menu_gs_acc_reports"
+              action="action_gs_balance_sheet" sequence="40"/>
+
+    <menuitem id="menu_gs_acc_config" name="الإعدادات" parent="menu_gs_accounting_root" sequence="30"/>
+    <menuitem id="menu_gs_acc_chart" name="شجرة الحسابات" parent="menu_gs_acc_config"
+              action="account.action_account_form" sequence="10"/>
+    <menuitem id="menu_gs_acc_journals" name="اليوميات" parent="menu_gs_acc_config"
+              action="account.action_account_journal_form" sequence="20"/>
+    <menuitem id="menu_gs_acc_currencies" name="العملات وأسعار الصرف" parent="menu_gs_acc_config"
+              action="base.action_currency_form" sequence="30"/>
+</odoo>
