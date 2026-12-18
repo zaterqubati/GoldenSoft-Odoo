@@ -161,6 +161,9 @@ def post_init_hook(env):
     _create_staff(env, config)
     from odoo.addons.gs_accounting import apply_arabic_names
     apply_arabic_names(env)
+    if cash and cash.journal_id.default_account_id:
+        for lang in ["en_US"] + [code for code, _n in env["res.lang"].get_installed() if code != "en_US"]:
+            cash.journal_id.default_account_id.with_context(lang=lang).name = "صندوق المطعم"
     _logger.info("Golden Soft: company currency %s", env.company.currency_id.name)
     _logger.info("Golden Soft restaurant ready: config %s, base %s, cash in %s",
                  config.id, base.name, ", ".join((base | foreign).mapped("name")))
