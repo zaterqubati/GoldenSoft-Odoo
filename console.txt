@@ -1,0 +1,4 @@
+log: click .o_navbar_apps_menu button:enabled
+log: click .o_navbar_apps_menu button:enabled
+log: click .o_app[data-menu-xmlid="point_of_sale.menu_point_root"]
+log: click .o_navbar_apps_menu button:enabled
