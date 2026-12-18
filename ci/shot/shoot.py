@@ -49,7 +49,7 @@ def run(page):
     page.locator(".modal-footer .btn-primary").first.click(); time.sleep(3)
     if page.locator(".modal-dialog .btn-primary").count():
         page.locator(".modal-dialog .btn-primary").last.click()
-    page.wait_for_url("**/odoo**", timeout=90000); time.sleep(3)
+    time.sleep(8)
     # ---- accounting screens ----
     page.goto(base + "/odoo"); page.wait_for_selector(".o_app", timeout=60000); time.sleep(2)
     shot(page, "a0_home")
