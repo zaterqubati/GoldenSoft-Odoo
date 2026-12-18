@@ -5,7 +5,6 @@
         <field name="model">gs.account.report</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">gs_accounting.report_gs_account</field>
-        <field name="report_file">gs_accounting.report_gs_account</field>
         <field name="print_report_name">object.title</field>
     </record>
 
