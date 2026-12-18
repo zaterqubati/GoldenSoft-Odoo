@@ -37,6 +37,7 @@ class PosOrder(models.Model):
     @api.model
     def gs_api_menu(self):
         config = self.gs_api_config()
+        self = self.with_company(config.company_id).with_context(allowed_company_ids=config.company_id.ids)
         domain = [("available_in_pos", "=", True), ("sale_ok", "=", True)]
         if config.limit_categories and config.iface_available_categ_ids:
             domain.append(("pos_categ_ids", "in", config.iface_available_categ_ids.ids))
@@ -61,6 +62,8 @@ class PosOrder(models.Model):
         if existing:
             return existing._gs_api_status()
         config = self.gs_api_config()
+        # API calls come without a user: work in the restaurant's company
+        self = self.with_company(config.company_id).with_context(allowed_company_ids=config.company_id.ids)
         session = config.current_session_id
         if not session or session.state != "opened":
             raise UserError("register_closed")
@@ -132,6 +135,8 @@ class PosOrder(models.Model):
 
     @api.model
     def gs_api_cancel(self, ref):
+        config = self.gs_api_config()
+        self = self.with_company(config.company_id).with_context(allowed_company_ids=config.company_id.ids)
         order = self.search([("gs_external_ref", "=", ref)], limit=1)
         if not order:
             return None
