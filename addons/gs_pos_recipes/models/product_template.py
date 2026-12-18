@@ -28,7 +28,7 @@ class ProductTemplate(models.Model):
         total = 0.0
         for line in bom.bom_line_ids:
             comp = line.product_id
-            unit_cost = comp.uom_id._compute_price(comp.standard_price, line.product_uom_id) \
-                if line.product_uom_id and line.product_uom_id != comp.uom_id else comp.standard_price
+            unit_cost = comp.uom_id._compute_price(comp.standard_price, line.uom_id) \
+                if line.uom_id and line.uom_id != comp.uom_id else comp.standard_price
             total += unit_cost * line.product_qty
         return total / (bom.product_qty or 1.0)

@@ -178,7 +178,7 @@ def _create_recipes(env):
         env["mrp.bom"].create({
             "product_tmpl_id": dish.id, "type": "phantom", "product_qty": 1,
             "bom_line_ids": [Command.create({"product_id": ingredients[i].id, "product_qty": q,
-                                             "product_uom_id": ingredients[i].uom_id.id}) for i, q in lines],
+                                             "uom_id": ingredients[i].uom_id.id}) for i, q in lines],
         })
     for dish_name, (cost, qty) in RESALE.items():
         dish = by_name.get(dish_name)
