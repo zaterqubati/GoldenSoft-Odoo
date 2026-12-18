@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_table_reservation_user,gs.table.reservation.user,gs.table.reservation,point_of_sale.group_pos_user,crud,

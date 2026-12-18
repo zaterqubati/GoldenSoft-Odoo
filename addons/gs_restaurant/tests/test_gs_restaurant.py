@@ -147,3 +147,26 @@ class TestGsRestaurant(TransactionCase):
         self.assertTrue(fields_)
         self.assertFalse([f for f in fields_ if f.startswith("gs_")])
         self.assertIn("prep_line_ids", fields_)
+
+    def test_reservations(self):
+        from datetime import timedelta
+        from odoo import fields as f
+        from odoo.exceptions import ValidationError
+        Res = self.env["gs.table.reservation"]
+        table = self.config.floor_ids.table_ids.filtered(lambda t: t.seats >= 4)[:1]
+        start = f.Datetime.now() + timedelta(hours=1)
+        r1 = Res.create({"name": "أبو محمد", "phone": "771234567", "guests": 4, "table_id": table.id,
+                         "date_start": start, "duration": 2})
+        self.assertEqual(r1.date_end, start + timedelta(hours=2))
+        with self.assertRaises(ValidationError):
+            Res.create({"name": "آخر", "guests": 2, "table_id": table.id,
+                        "date_start": start + timedelta(minutes=30), "duration": 1})
+        r2 = Res.create({"name": "بعده", "guests": 2, "table_id": table.id,
+                         "date_start": start + timedelta(hours=2), "duration": 1})   # right after: allowed
+        upcoming = Res.gs_pos_upcoming(self.config.id)
+        self.assertEqual(upcoming[str(table.id)]["name"], "أبو محمد")
+        self.assertFalse(upcoming[str(table.id)]["now"])
+        r1.action_cancel()
+        self.assertEqual(Res.gs_pos_upcoming(self.config.id)[str(table.id)]["name"], "بعده")
+        r2.action_no_show()
+        self.assertNotIn(str(table.id), Res.gs_pos_upcoming(self.config.id))
