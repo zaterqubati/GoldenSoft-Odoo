@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">قسيمة الراتب</field>
+        <field name="model">gs.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gs_payroll.report_payslip</field>
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_gs_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="mon" t-value="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                    <div class="page" dir="rtl" style="text-align: right;">
+                        <h3 t-out="o.name"/>
+                        <table class="table table-sm mb-3">
+                            <tr><td>الموظف</td><td><b t-out="o.employee_id.name"/></td>
+                                <td>الوظيفة</td><td t-out="o.employee_id.job_title or ''"/></tr>
+                            <tr><td>الفترة</td><td><t t-out="o.date_from"/> - <t t-out="o.date_to"/></td>
+                                <td>أيام الحضور / الغياب</td><td><t t-out="o.worked_days"/> / <t t-out="o.absence_days"/></td></tr>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+                                <table class="table table-sm">
+                                    <thead><tr><th colspan="2">الاستحقاقات</th></tr></thead>
+                                    <tr><td>الراتب الأساسي</td><td class="text-end" t-out="o.basic" t-options="mon"/></tr>
+                                    <tr><td>البدلات</td><td class="text-end" t-out="o.allowances" t-options="mon"/></tr>
+                                    <tr t-if="o.overtime_amount"><td>إضافي (<t t-out="o.overtime_hours"/> ساعة)</td><td class="text-end" t-out="o.overtime_amount" t-options="mon"/></tr>
+                                    <tr t-if="o.bonus"><td>مكافأة</td><td class="text-end" t-out="o.bonus" t-options="mon"/></tr>
+                                    <tr t-if="o.absence_deduction"><td>خصم الغياب</td><td class="text-end">-<t t-out="o.absence_deduction" t-options="mon"/></td></tr>
+                                    <tr class="fw-bold"><td>إجمالي الاستحقاق</td><td class="text-end" t-out="o.gross" t-options="mon"/></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm">
+                                    <thead><tr><th colspan="2">الاستقطاعات</th></tr></thead>
+                                    <tr><td>التأمينات الاجتماعية</td><td class="text-end" t-out="o.si_employee" t-options="mon"/></tr>
+                                    <tr><td>ضريبة المرتبات</td><td class="text-end" t-out="o.tax" t-options="mon"/></tr>
+                                    <tr t-if="o.advance_deduction"><td>قسط السلفة</td><td class="text-end" t-out="o.advance_deduction" t-options="mon"/></tr>
+                                    <tr t-if="o.penalty"><td>جزاءات</td><td class="text-end" t-out="o.penalty" t-options="mon"/></tr>
+                                    <tr class="fw-bold"><td>إجمالي الاستقطاعات</td><td class="text-end" t-out="o.total_deductions" t-options="mon"/></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4 class="mt-2">صافي الراتب: <t t-out="o.net" t-options="mon"/></h4>
+                        <div class="row mt-5"><div class="col-6">توقيع الموظف: ............</div>
+                            <div class="col-6">المحاسب: ............</div></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

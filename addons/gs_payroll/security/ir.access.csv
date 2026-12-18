@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_payslip_run_user,gs.payslip.run.user,gs.payslip.run,hr.group_hr_user,cru,
+access_gs_payslip_run_manager,gs.payslip.run.manager,gs.payslip.run,hr.group_hr_manager,crud,
+access_gs_payslip_user,gs.payslip.user,gs.payslip,hr.group_hr_user,cru,
+access_gs_payslip_manager,gs.payslip.manager,gs.payslip,hr.group_hr_manager,crud,
+access_gs_payslip_advance_user,gs.payslip.advance.user,gs.payslip.advance,hr.group_hr_user,crud,
+access_gs_salary_advance_user,gs.salary.advance.user,gs.salary.advance,hr.group_hr_user,cru,
+access_gs_salary_advance_manager,gs.salary.advance.manager,gs.salary.advance,hr.group_hr_manager,crud,
+rule_gs_payslip_company,GS payslip multi-company,gs.payslip,,crud,"[('company_id', 'in', company_ids)]"
+rule_gs_payslip_run_company,GS payroll run multi-company,gs.payslip.run,,crud,"[('company_id', 'in', company_ids)]"

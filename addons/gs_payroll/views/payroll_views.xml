@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- payslip -->
+    <record id="view_gs_payslip_list" model="ir.ui.view">
+        <field name="name">gs.payslip.list</field>
+        <field name="model">gs.payslip</field>
+        <field name="arch" type="xml">
+            <list string="قسائم الرواتب" decoration-muted="state == 'draft'">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="employee_id"/>
+                <field name="date_from"/>
+                <field name="basic" sum="1"/>
+                <field name="allowances" sum="1"/>
+                <field name="absence_days" optional="show"/>
+                <field name="overtime_hours" optional="show"/>
+                <field name="bonus" optional="hide" sum="1"/>
+                <field name="penalty" optional="hide" sum="1"/>
+                <field name="gross" sum="1"/>
+                <field name="si_employee" sum="1"/>
+                <field name="tax" sum="1"/>
+                <field name="advance_deduction" sum="1"/>
+                <field name="net" sum="1"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_payslip_form" model="ir.ui.view">
+        <field name="name">gs.payslip.form</field>
+        <field name="model">gs.payslip</field>
+        <field name="arch" type="xml">
+            <form string="قسيمة راتب">
+                <header>
+                    <button name="action_fetch_attendance" type="object" string="جلب الحضور" invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="اعتماد" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_post" type="object" string="ترحيل القيد" class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_draft" type="object" string="إرجاع لمسودة" invisible="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h2><field name="name" readonly="1"/></h2></div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="run_id" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group string="الحضور">
+                            <field name="worked_days" readonly="state != 'draft'"/>
+                            <field name="absence_days" readonly="state != 'draft'"/>
+                            <field name="overtime_hours" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="الاستحقاقات">
+                            <field name="basic" readonly="state != 'draft'"/>
+                            <field name="allowances" readonly="state != 'draft'"/>
+                            <field name="overtime_amount"/>
+                            <field name="bonus" readonly="state != 'draft'"/>
+                            <field name="absence_deduction"/>
+                            <field name="gross" class="fw-bold"/>
+                        </group>
+                        <group string="الاستقطاعات">
+                            <field name="si_base"/>
+                            <field name="si_employee"/>
+                            <field name="taxable"/>
+                            <field name="tax"/>
+                            <field name="advance_deduction"/>
+                            <field name="penalty" readonly="state != 'draft'"/>
+                            <field name="total_deductions"/>
+                            <field name="net" class="fw-bold fs-4"/>
+                        </group>
+                    </group>
+                    <group string="أقساط السلف" invisible="not advance_line_ids">
+                        <field name="advance_line_ids" nolabel="1" colspan="2" readonly="state != 'draft'">
+                            <list editable="bottom"><field name="advance_id"/><field name="currency_id" column_invisible="1"/><field name="amount"/></list>
+                        </field>
+                    </group>
+                    <group>
+                        <field name="si_employer"/>
+                        <field name="move_id" readonly="1" invisible="not move_id"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_payslip" model="ir.actions.act_window">
+        <field name="name">قسائم الرواتب</field>
+        <field name="res_model">gs.payslip</field>
+        <field name="view_mode">list,form,pivot</field>
+    </record>
+
+    <!-- payroll run -->
+    <record id="view_gs_payslip_run_list" model="ir.ui.view">
+        <field name="name">gs.payslip.run.list</field>
+        <field name="model">gs.payslip.run</field>
+        <field name="arch" type="xml">
+            <list string="مسيرات الرواتب">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_gross"/>
+                <field name="total_net"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_payslip_run_form" model="ir.ui.view">
+        <field name="name">gs.payslip.run.form</field>
+        <field name="model">gs.payslip.run</field>
+        <field name="arch" type="xml">
+            <form string="مسير الرواتب">
+                <header>
+                    <button name="action_generate" type="object" string="إنشاء القسائم" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="اعتماد المسير" class="btn-primary" invisible="state != 'draft' or not slip_ids"/>
+                    <button name="action_post" type="object" string="ترحيل القيود" class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_pay" type="object" string="صرف الرواتب" class="btn-primary" invisible="state != 'posted'"/>
+                    <button name="action_print" type="object" string="طباعة القسائم" invisible="not slip_ids"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="رواتب ديسمبر 2026"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="payment_journal_id" invisible="state not in ('posted', 'paid')" required="state == 'posted'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="total_gross"/>
+                            <field name="total_si"/>
+                            <field name="total_tax"/>
+                            <field name="total_net" class="fw-bold"/>
+                            <field name="payment_move_id" readonly="1" invisible="not payment_move_id"/>
+                        </group>
+                    </group>
+                    <field name="slip_ids" readonly="state != 'draft'">
+                        <list editable="bottom">
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="employee_id"/>
+                            <field name="date_from" column_invisible="1"/>
+                            <field name="date_to" column_invisible="1"/>
+                            <field name="basic"/>
+                            <field name="allowances"/>
+                            <field name="worked_days" optional="show"/>
+                            <field name="absence_days"/>
+                            <field name="overtime_hours"/>
+                            <field name="bonus" optional="show"/>
+                            <field name="penalty" optional="show"/>
+                            <field name="gross" sum="1"/>
+                            <field name="si_employee" sum="1"/>
+                            <field name="tax" sum="1"/>
+                            <field name="advance_deduction" sum="1"/>
+                            <field name="net" sum="1"/>
+                            <field name="state" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_payslip_run" model="ir.actions.act_window">
+        <field name="name">مسيرات الرواتب</field>
+        <field name="res_model">gs.payslip.run</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- advances -->
+    <record id="view_gs_salary_advance_list" model="ir.ui.view">
+        <field name="name">gs.salary.advance.list</field>
+        <field name="model">gs.salary.advance</field>
+        <field name="arch" type="xml">
+            <list string="سلف الموظفين">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="amount" sum="1"/>
+                <field name="installment"/>
+                <field name="deducted" sum="1"/>
+                <field name="remaining" sum="1"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_salary_advance_form" model="ir.ui.view">
+        <field name="name">gs.salary.advance.form</field>
+        <field name="model">gs.salary.advance</field>
+        <field name="arch" type="xml">
+            <form string="سلفة">
+                <header>
+                    <button name="action_pay" type="object" string="صرف السلفة" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="name"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="payment_journal_id" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="installments" readonly="state != 'draft'"/>
+                            <field name="installment"/>
+                            <field name="deducted"/>
+                            <field name="remaining" class="fw-bold"/>
+                            <field name="move_id" readonly="1" invisible="not move_id"/>
+                        </group>
+                    </group>
+                    <field name="deduction_ids" readonly="1">
+                        <list><field name="payslip_id"/><field name="currency_id" column_invisible="1"/><field name="amount"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_salary_advance" model="ir.actions.act_window">
+        <field name="name">سلف الموظفين</field>
+        <field name="res_model">gs.salary.advance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- employee: salary tab -->
+    <record id="view_employee_form_gs_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.gs.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="البدلات والرواتب" name="gs_payroll" groups="hr.group_hr_user">
+                    <group>
+                        <group string="البدلات الشهرية">
+                            <field name="gs_currency_id" invisible="1"/>
+                            <field name="gs_allowance_housing"/>
+                            <field name="gs_allowance_transport"/>
+                            <field name="gs_allowance_food"/>
+                            <field name="gs_allowance_other"/>
+                        </group>
+                        <group string="الاستقطاعات">
+                            <field name="gs_si_enrolled"/>
+                            <field name="gs_tax_exempt"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">الراتب الأساسي هو "الأجر" في تبويب العقد.</div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- payroll settings on the company -->
+    <record id="view_company_gs_payroll_settings" model="ir.ui.view">
+        <field name="name">res.company.gs.payroll</field>
+        <field name="model">res.company</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="إعدادات الرواتب" create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group string="ضريبة المرتبات (القانون 17 لسنة 2010)">
+                            <field name="gs_tax_exempt"/>
+                            <field name="gs_tax_band1"/>
+                            <field name="gs_tax_rate1"/>
+                            <field name="gs_tax_rate2"/>
+                        </group>
+                        <group string="التأمينات والأيام">
+                            <field name="gs_si_employee_rate"/>
+                            <field name="gs_si_employer_rate"/>
+                            <field name="gs_month_days"/>
+                            <field name="gs_day_hours"/>
+                            <field name="gs_overtime_factor"/>
+                        </group>
+                    </group>
+                    <group string="الحسابات">
+                        <group>
+                            <field name="gs_payroll_journal_id"/>
+                            <field name="gs_salary_expense_account_id"/>
+                            <field name="gs_si_expense_account_id"/>
+                            <field name="gs_salary_payable_account_id"/>
+                        </group>
+                        <group>
+                            <field name="gs_tax_payable_account_id"/>
+                            <field name="gs_si_payable_account_id"/>
+                            <field name="gs_advance_account_id"/>
+                            <field name="gs_penalty_account_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_payroll_settings" model="ir.actions.server">
+        <field name="name">إعدادات الرواتب</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">action = {"type": "ir.actions.act_window", "name": "إعدادات الرواتب", "res_model": "res.company",
+    "res_id": env.company.id, "view_mode": "form",
+    "views": [(env.ref("gs_payroll.view_company_gs_payroll_settings").id, "form")], "target": "current"}</field>
+    </record>
+</odoo>
