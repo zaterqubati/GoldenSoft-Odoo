@@ -22,7 +22,7 @@ if not defined ODOO (
 echo  Odoo folder: %ODOO%
 
 set "ADDONS=%ODOO%\server\odoo\addons"
-for %%M in (gs_license gs_pos_multicurrency gs_accounting gs_restaurant) do (
+for %%M in (gs_license gs_pos_multicurrency gs_accounting gs_pos_printer gs_restaurant) do (
   echo  Copying %%M ...
   xcopy /E /I /Y /Q "%~dp0addons\%%M" "%ADDONS%\%%M" >nul
   if errorlevel 1 (

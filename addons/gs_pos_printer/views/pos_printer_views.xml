@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_printer_form_gs" model="ir.ui.view">
+        <field name="name">pos.printer.form.gs</field>
+        <field name="model">pos.printer</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_printer_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='printer_type']" position="attributes">
+                <attribute name="invisible">False</attribute>
+            </xpath>
+            <xpath expr="//field[@name='printer_ip']" position="attributes">
+                <attribute name="invisible">printer_type not in ('epson_epos', 'gs_escpos')</attribute>
+                <attribute name="required">printer_type in ('epson_epos', 'gs_escpos')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='printer_ip']" position="after">
+                <field name="gs_port" invisible="printer_type != 'gs_escpos'"/>
+            </xpath>
+            <xpath expr="//field[@name='use_lna']" position="attributes">
+                <attribute name="invisible">printer_type == 'gs_escpos'</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <header invisible="printer_type != 'gs_escpos'">
+                    <button name="action_gs_test_print" type="object" string="اختبار الطباعة" class="btn-primary"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -6,7 +6,7 @@
     "author": "Golden Soft",
     "license": "OPL-1",
     "application": True,
-    "depends": ["pos_restaurant", "pos_hr", "gs_pos_multicurrency", "gs_accounting"],
+    "depends": ["pos_restaurant", "pos_hr", "gs_pos_multicurrency", "gs_accounting", "gs_pos_printer"],
     "post_init_hook": "post_init_hook",
     "installable": True,
 }
