@@ -43,6 +43,33 @@ def run(page):
     shot(page, "r6_paid_sar_yer")
     page.locator(".validation-button.next").first.click(); time.sleep(4)
     shot(page, "r7_done")
+    # ---- close the register: this posts the sales journal entries ----
+    page.evaluate("() => odoo.__WOWL_DEBUG__.root.env.services.pos.closeSession()")
+    page.wait_for_selector(".modal-dialog", timeout=60000); time.sleep(2)
+    page.locator(".modal-footer .btn-primary").first.click(); time.sleep(3)
+    if page.locator(".modal-dialog .btn-primary").count():
+        page.locator(".modal-dialog .btn-primary").last.click()
+    page.wait_for_url("**/odoo**", timeout=90000); time.sleep(3)
+    # ---- accounting screens ----
+    page.goto(base + "/odoo"); page.wait_for_selector(".o_app", timeout=60000); time.sleep(2)
+    shot(page, "a0_home")
+    def report(action, name):
+        page.evaluate(f"() => odoo.__WOWL_DEBUG__.root.env.services.action.doAction('{action}')")
+        page.wait_for_selector("button[name=action_compute]", timeout=60000); time.sleep(1)
+        shot(page, f"{name}_options")
+        page.locator("button[name=action_compute]").click()
+        page.wait_for_selector(".o_list_view", timeout=60000)
+        shot(page, name)
+    report("gs_accounting.action_gs_profit_loss", "a1_profit_loss")
+    report("gs_accounting.action_gs_trial_balance", "a2_trial_balance")
+    report("gs_accounting.action_gs_balance_sheet", "a3_balance_sheet")
+    page.evaluate("() => odoo.__WOWL_DEBUG__.root.env.services.action.doAction('gs_accounting.action_gs_general_ledger')")
+    page.wait_for_selector(".o_list_view", timeout=60000); time.sleep(1)
+    page.locator(".o_group_header").first.click(); time.sleep(1)
+    shot(page, "a4_general_ledger")
+    page.evaluate("() => odoo.__WOWL_DEBUG__.root.env.services.action.doAction('account.action_move_journal_line')")
+    page.wait_for_selector(".o_list_view", timeout=60000)
+    shot(page, "a5_entries")
 
 ok = True
 with sync_playwright() as pw:
