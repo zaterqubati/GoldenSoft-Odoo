@@ -16,8 +16,8 @@ $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "
 $conf = Join-Path $root "server\odoo.conf"
 $opts = @{}
 foreach ($l in Get-Content $conf) { if ($l -match "^\s*([a-z_]+)\s*=\s*(.*)$") { $opts[$Matches[1]] = $Matches[2].Trim() } }
-$psql = Join-Path $root "thirdparty\psql.exe"
-if (-not (Test-Path $psql)) { $psql = (Get-ChildItem "C:\Program Files\PostgreSQL" -Recurse -Filter psql.exe -ErrorAction SilentlyContinue | Select-Object -Last 1).FullName }
+$psql = @((Join-Path $root "thirdparty\psql.exe")) + @(Get-ChildItem $root, "C:\Program Files\PostgreSQL" -Recurse -Filter psql.exe -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | ForEach-Object FullName) |
+    Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if (-not $psql) { throw "psql.exe not found." }
 $env:PGPASSWORD = $opts["db_password"]; $env:PGUSER = $opts["db_user"]
 $pghost = if ($opts["db_host"] -and $opts["db_host"] -ne "False") { $opts["db_host"] } else { "localhost" }
