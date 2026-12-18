@@ -32,6 +32,25 @@ def run(page):
     shot(page, "r4_order")
     page.locator(".submit-order").first.click(); time.sleep(6)
     shot(page, "p1_sent_to_kitchen")
+    # a second table, drinks and grills
+    page.locator(".o_fp_table").nth(3).click()
+    page.wait_for_selector("article.product", timeout=60000)
+    for name in ["مشكل مشويات", "كباب لحم", "شاي حليب", "شاي حليب", "كنافة"]:
+        page.locator("article.product", has_text=name).first.click(); time.sleep(0.4)
+    page.locator(".submit-order").first.click(); time.sleep(5)
+    # kitchen screen in another tab
+    kds = page.context.new_page()
+    kds.set_viewport_size({"width": 1280, "height": 800})
+    kds.on("pageerror", lambda e: logs.append(f"KDS PAGEERROR: {e}"))
+    kds.goto(base + "/odoo/action-gs_pos_kds.action_gs_kds", timeout=120000)
+    kds.wait_for_selector(".gs-kds-ticket", timeout=60000); time.sleep(2)
+    kds.screenshot(path="out/k1_kitchen_screen.png"); print("shot k1_kitchen_screen")
+    kds.locator(".gs-kds-next").first.click(); time.sleep(2)
+    kds.locator(".gs-kds-lines li").first.click(); time.sleep(1.5)
+    kds.screenshot(path="out/k2_preparing.png"); print("shot k2_preparing")
+    kds.select_option(".gs-kds-station", label="المشروبات والحلويات"); time.sleep(3)
+    kds.screenshot(path="out/k3_drinks_station.png"); print("shot k3_drinks_station")
+    return
     page.locator(".pay-order-button, .pay-button").first.click()
     page.wait_for_selector(".paymentmethods", timeout=30000)
     shot(page, "r5_payment")
