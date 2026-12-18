@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- report options -->
+    <record id="view_gs_account_report_form" model="ir.ui.view">
+        <field name="name">gs.account.report.form</field>
+        <field name="model">gs.account.report</field>
+        <field name="arch" type="xml">
+            <form string="تقرير محاسبي">
+                <group>
+                    <group>
+                        <field name="report_type" widget="radio"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group>
+                        <field name="date_from" invisible="report_type == 'bs'"/>
+                        <field name="date_to"/>
+                        <field name="posted_only"/>
+                        <field name="hide_zero"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_compute" type="object" string="عرض التقرير" class="btn-primary"/>
+                    <button name="action_print" type="object" string="طباعة PDF" class="btn-secondary"/>
+                    <button special="cancel" string="إلغاء" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- report lines -->
+    <record id="view_gs_report_line_list_trial" model="ir.ui.view">
+        <field name="name">gs.account.report.line.trial</field>
+        <field name="model">gs.account.report.line</field>
+        <field name="arch" type="xml">
+            <list string="ميزان المراجعة" create="0" delete="0" edit="0"
+                  decoration-bf="line_type in ('total', 'subtotal')">
+                <field name="line_type" column_invisible="1"/>
+                <field name="account_id" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="opening"/>
+                <field name="debit"/>
+                <field name="credit"/>
+                <field name="closing"/>
+                <button name="action_open_ledger" type="object" icon="fa-book" title="دفتر الأستاذ" invisible="not account_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_report_line_list_pl" model="ir.ui.view">
+        <field name="name">gs.account.report.line.pl</field>
+        <field name="model">gs.account.report.line</field>
+        <field name="arch" type="xml">
+            <list string="الأرباح والخسائر" create="0" delete="0" edit="0"
+                  decoration-bf="line_type in ('total', 'subtotal', 'section')"
+                  decoration-info="line_type == 'section'"
+                  decoration-success="line_type == 'total' and amount &gt; 0"
+                  decoration-danger="line_type == 'total' and amount &lt; 0">
+                <field name="line_type" column_invisible="1"/>
+                <field name="account_id" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="amount" invisible="line_type == 'section'"/>
+                <button name="action_open_ledger" type="object" icon="fa-book" title="دفتر الأستاذ" invisible="not account_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_report_line_list_bs" model="ir.ui.view">
+        <field name="name">gs.account.report.line.bs</field>
+        <field name="model">gs.account.report.line</field>
+        <field name="inherit_id" ref="view_gs_report_line_list_pl"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="string">الميزانية العمومية</attribute>
+                <attribute name="decoration-success">False</attribute>
+                <attribute name="decoration-danger">False</attribute>
+            </list>
+        </field>
+    </record>
+
+    <!-- one entry per report -->
+    <record id="action_gs_trial_balance" model="ir.actions.act_window">
+        <field name="name">ميزان المراجعة</field>
+        <field name="res_model">gs.account.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'trial'}</field>
+    </record>
+    <record id="action_gs_profit_loss" model="ir.actions.act_window">
+        <field name="name">الأرباح والخسائر</field>
+        <field name="res_model">gs.account.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'pl'}</field>
+    </record>
+    <record id="action_gs_balance_sheet" model="ir.actions.act_window">
+        <field name="name">الميزانية العمومية</field>
+        <field name="res_model">gs.account.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'bs'}</field>
+    </record>
+
+    <!-- general ledger: posted journal items grouped by account -->
+    <record id="action_gs_general_ledger" model="ir.actions.act_window">
+        <field name="name">دفتر الأستاذ العام</field>
+        <field name="res_model">account.move.line</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="domain">[('parent_state', '=', 'posted'), ('display_type', 'not in', ('line_section', 'line_note'))]</field>
+        <field name="context">{'group_by': ['account_id'], 'create': False}</field>
+    </record>
+</odoo>

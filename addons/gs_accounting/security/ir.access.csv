@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_account_report,gs.account.report,gs.account.report,account.group_account_readonly,crud,
+access_gs_account_report_line,gs.account.report.line,gs.account.report.line,account.group_account_readonly,crud,

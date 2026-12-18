@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_gs_account" model="ir.actions.report">
+        <field name="name">تقرير محاسبي</field>
+        <field name="model">gs.account.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gs_accounting.report_gs_account</field>
+        <field name="report_file">gs_accounting.report_gs_account</field>
+        <field name="print_report_name">object.title</field>
+    </record>
+
+    <template id="report_gs_account">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" dir="rtl" style="text-align: right;">
+                        <h3 t-out="o.title"/>
+                        <p class="text-muted">
+                            العملة: <t t-out="o.currency_id.name"/>
+                            <t t-if="not o.posted_only"> — تشمل القيود غير المرحّلة</t>
+                        </p>
+                        <t t-set="trial" t-value="o.report_type == 'trial'"/>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>الرمز</th>
+                                    <th>البيان</th>
+                                    <t t-if="trial">
+                                        <th class="text-end">الرصيد الافتتاحي</th>
+                                        <th class="text-end">مدين</th>
+                                        <th class="text-end">دائن</th>
+                                        <th class="text-end">الرصيد الختامي</th>
+                                    </t>
+                                    <th t-else="" class="text-end">المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="l"
+                                    t-att-style="'font-weight: bold;' if l.line_type != 'account' else ''"
+                                    t-att-class="'table-active' if l.line_type == 'total' else ''">
+                                    <td t-out="l.code or ''"/>
+                                    <td t-out="l.name"/>
+                                    <t t-if="trial">
+                                        <td class="text-end" t-out="l.opening" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        <td class="text-end" t-out="l.debit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        <td class="text-end" t-out="l.credit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        <td class="text-end" t-out="l.closing" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </t>
+                                    <td t-else="" class="text-end">
+                                        <t t-if="l.line_type != 'section'" t-out="l.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
