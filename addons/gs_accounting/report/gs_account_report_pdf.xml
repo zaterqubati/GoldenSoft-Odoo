@@ -19,7 +19,32 @@
                             <t t-if="not o.posted_only"> — تشمل القيود غير المرحّلة</t>
                         </p>
                         <t t-set="trial" t-value="o.report_type == 'trial'"/>
-                        <table class="table table-sm">
+                        <t t-set="mon" t-value="{'widget': 'monetary', 'display_currency': o.display_currency_id}"/>
+                        <table t-if="o.report_type == 'partner'" class="table table-sm">
+                            <thead><tr><th>التاريخ</th><th>رقم القيد</th><th>البيان</th>
+                                <th class="text-end">مدين</th><th class="text-end">دائن</th><th class="text-end">الرصيد</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="l" t-att-style="'font-weight: bold;' if l.line_type != 'account' else ''">
+                                    <td t-out="l.date or ''"/><td t-out="l.code or ''"/><td t-out="l.name"/>
+                                    <td class="text-end" t-out="l.debit" t-options="mon"/>
+                                    <td class="text-end" t-out="l.credit" t-options="mon"/>
+                                    <td class="text-end" t-out="l.closing" t-options="mon"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table t-elif="o.report_type == 'cash'" class="table table-sm">
+                            <thead><tr><th>الصندوق / العملة</th><th class="text-end">المبلغ بالعملة</th>
+                                <th class="text-end">المعادل بالعملة الأساسية</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="l" t-att-style="'font-weight: bold;' if l.line_type != 'account' else ''">
+                                    <td><t t-out="l.code or ''"/> <t t-out="l.name"/></td>
+                                    <td class="text-end"><t t-if="l.line_currency_id" t-out="l.amount_currency"
+                                        t-options="{'widget': 'monetary', 'display_currency': l.line_currency_id}"/></td>
+                                    <td class="text-end"><t t-if="l.line_type in ('account', 'total')" t-out="l.amount" t-options="mon"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table t-else="" class="table table-sm">
                             <thead>
                                 <tr>
                                     <th>الرمز</th>
@@ -40,13 +65,13 @@
                                     <td t-out="l.code or ''"/>
                                     <td t-out="l.name"/>
                                     <t t-if="trial">
-                                        <td class="text-end" t-out="l.opening" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                        <td class="text-end" t-out="l.debit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                        <td class="text-end" t-out="l.credit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
-                                        <td class="text-end" t-out="l.closing" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        <td class="text-end" t-out="l.opening" t-options="{'widget': 'monetary', 'display_currency': o.display_currency_id}"/>
+                                        <td class="text-end" t-out="l.debit" t-options="{'widget': 'monetary', 'display_currency': o.display_currency_id}"/>
+                                        <td class="text-end" t-out="l.credit" t-options="{'widget': 'monetary', 'display_currency': o.display_currency_id}"/>
+                                        <td class="text-end" t-out="l.closing" t-options="{'widget': 'monetary', 'display_currency': o.display_currency_id}"/>
                                     </t>
                                     <td t-else="" class="text-end">
-                                        <t t-if="l.line_type != 'section'" t-out="l.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        <t t-if="l.line_type != 'section'" t-out="l.amount" t-options="{'widget': 'monetary', 'display_currency': o.display_currency_id}"/>
                                     </td>
                                 </tr>
                             </tbody>

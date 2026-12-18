@@ -8,11 +8,16 @@
             <form string="تقرير محاسبي">
                 <group>
                     <group>
-                        <field name="report_type" widget="radio"/>
+                        <field name="report_type" widget="radio" invisible="report_type in ('partner', 'cash')"/>
+                        <field name="partner_id" invisible="report_type != 'partner'" required="report_type == 'partner'"/>
+                        <field name="account_kind" invisible="report_type != 'partner'" widget="radio"/>
+                        <field name="statement_currency_id" invisible="report_type != 'partner'" options="{'no_create': True}"/>
+                        <field name="convert_all" invisible="report_type != 'partner' or statement_currency_id != currency_id"/>
                         <field name="company_id" groups="base.group_multi_company"/>
                     </group>
                     <group>
-                        <field name="date_from" invisible="report_type == 'bs'"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="date_from" invisible="report_type in ('bs', 'cash')"/>
                         <field name="date_to"/>
                         <field name="posted_only"/>
                         <field name="hide_zero"/>
@@ -80,7 +85,61 @@
         </field>
     </record>
 
+    <record id="view_gs_report_line_list_partner" model="ir.ui.view">
+        <field name="name">gs.account.report.line.partner</field>
+        <field name="model">gs.account.report.line</field>
+        <field name="arch" type="xml">
+            <list string="كشف حساب" create="0" delete="0" edit="0"
+                  decoration-bf="line_type in ('total', 'subtotal')">
+                <field name="line_type" column_invisible="1"/>
+                <field name="account_id" column_invisible="1"/>
+                <field name="move_line_id" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="date"/>
+                <field name="code" string="رقم القيد"/>
+                <field name="name"/>
+                <field name="debit"/>
+                <field name="credit"/>
+                <field name="closing" string="الرصيد"/>
+                <button name="action_open_ledger" type="object" icon="fa-file-text-o" title="فتح القيد" invisible="not move_line_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_report_line_list_cash" model="ir.ui.view">
+        <field name="name">gs.account.report.line.cash</field>
+        <field name="model">gs.account.report.line</field>
+        <field name="arch" type="xml">
+            <list string="أرصدة الصناديق والبنوك" create="0" delete="0" edit="0"
+                  decoration-bf="line_type in ('total', 'subtotal', 'section')"
+                  decoration-info="line_type == 'section'">
+                <field name="line_type" column_invisible="1"/>
+                <field name="account_id" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="line_currency_id" column_invisible="1"/>
+                <field name="code"/>
+                <field name="name" string="الصندوق / العملة"/>
+                <field name="amount_currency" invisible="not line_currency_id"/>
+                <field name="amount" string="المعادل بالعملة الأساسية" invisible="line_type in ('section', 'subtotal')"/>
+                <button name="action_open_ledger" type="object" icon="fa-book" title="الحركات" invisible="not account_id or line_type != 'account'"/>
+            </list>
+        </field>
+    </record>
+
     <!-- one entry per report -->
+    <record id="action_gs_partner_statement" model="ir.actions.act_window">
+        <field name="name">كشف حساب</field>
+        <field name="res_model">gs.account.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'partner'}</field>
+    </record>
+    <record id="action_gs_cash_balances" model="ir.actions.act_window">
+        <field name="name">أرصدة الصناديق والبنوك</field>
+        <field name="res_model">gs.account.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'cash'}</field>
+    </record>
     <record id="action_gs_trial_balance" model="ir.actions.act_window">
         <field name="name">ميزان المراجعة</field>
         <field name="res_model">gs.account.report</field>

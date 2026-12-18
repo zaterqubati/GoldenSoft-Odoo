@@ -15,7 +15,11 @@ REPORT_TITLES = {
     "trial": "ميزان المراجعة",
     "pl": "قائمة الأرباح والخسائر",
     "bs": "الميزانية العمومية",
+    "partner": "كشف حساب",
+    "cash": "أرصدة الصناديق والبنوك",
 }
+RECEIVABLE = ("asset_receivable",)
+PAYABLE = ("liability_payable",)
 
 
 class GsAccountReport(models.TransientModel):
@@ -23,7 +27,8 @@ class GsAccountReport(models.TransientModel):
     _description = "Golden Soft accounting report"
 
     report_type = fields.Selection(
-        [("trial", "ميزان المراجعة"), ("pl", "الأرباح والخسائر"), ("bs", "الميزانية العمومية")],
+        [("trial", "ميزان المراجعة"), ("pl", "الأرباح والخسائر"), ("bs", "الميزانية العمومية"),
+         ("partner", "كشف حساب"), ("cash", "أرصدة الصناديق والبنوك")],
         string="التقرير", required=True, default="trial")
     company_id = fields.Many2one("res.company", string="الشركة", required=True,
                                  default=lambda self: self.env.company)
@@ -34,13 +39,31 @@ class GsAccountReport(models.TransientModel):
     posted_only = fields.Boolean(string="القيود المرحّلة فقط", default=True)
     hide_zero = fields.Boolean(string="إخفاء الحسابات الصفرية", default=True)
     line_ids = fields.One2many("gs.account.report.line", "report_id", string="الأسطر")
+    partner_id = fields.Many2one("res.partner", string="العميل / المورد")
+    account_kind = fields.Selection([("receivable", "عملاء (مدينون)"), ("payable", "موردون (دائنون)"),
+                                     ("both", "الاثنان")], string="الحسابات", default="both")
+    statement_currency_id = fields.Many2one("res.currency", string="عملة الكشف",
+                                            default=lambda self: self.env.company.currency_id)
+    convert_all = fields.Boolean(string="تحويل كل العملات إلى العملة الأساسية", default=True,
+                                 help="في كشف العملة الأساسية: اجمع الحركات بكل العملات بعد تحويلها. "
+                                      "عند إلغائه تظهر حركات العملة الأساسية فقط.")
+    display_currency_id = fields.Many2one("res.currency", compute="_compute_display_currency")
+
+    @api.depends("report_type", "statement_currency_id", "company_id")
+    def _compute_display_currency(self):
+        for rep in self:
+            rep.display_currency_id = (rep.statement_currency_id if rep.report_type == "partner"
+                                       and rep.statement_currency_id else rep.company_id.currency_id)
     title = fields.Char(compute="_compute_title", string="العنوان")
 
     @api.depends("report_type", "date_from", "date_to")
     def _compute_title(self):
         for rep in self:
-            if rep.report_type == "bs":
-                rep.title = f"{REPORT_TITLES['bs']} في {rep.date_to}"
+            if rep.report_type in ("bs", "cash"):
+                rep.title = f"{REPORT_TITLES[rep.report_type]} في {rep.date_to}"
+            elif rep.report_type == "partner":
+                rep.title = (f"{REPORT_TITLES['partner']} {rep.partner_id.name or ''} "
+                             f"({rep.statement_currency_id.name or ''}) من {rep.date_from} إلى {rep.date_to}")
             else:
                 rep.title = f"{REPORT_TITLES.get(rep.report_type, '')} من {rep.date_from} إلى {rep.date_to}"
 
@@ -135,6 +158,75 @@ class GsAccountReport(models.TransientModel):
                                amount=liabilities + equity + earnings))
         return rows
 
+    def _build_partner(self):
+        if not self.partner_id:
+            raise UserError("اختر العميل أو المورد.")
+        company_cur = self.company_id.currency_id
+        cur = self.statement_currency_id or company_cur
+        types = {"receivable": RECEIVABLE, "payable": PAYABLE}.get(self.account_kind, RECEIVABLE + PAYABLE)
+        partner = self.partner_id.commercial_partner_id
+        domain = self._base_domain() + [("partner_id", "child_of", partner.id),
+                                        ("account_id.account_type", "in", types)]
+        foreign = cur != company_cur
+        if foreign or not self.convert_all:
+            domain.append(("currency_id", "=", cur.id))
+
+        def amount(line):
+            return line.amount_currency if foreign else line.balance
+
+        MoveLine = self.env["account.move.line"]
+        before = MoveLine.search(domain + [("date", "<", self.date_from)])
+        opening = sum(amount(l) for l in before)
+        rows = [self._line(1, line_type="subtotal", name="الرصيد الافتتاحي", closing=opening,
+                           debit=opening if opening > 0 else 0.0, credit=-opening if opening < 0 else 0.0)]
+        running, tot_d, tot_c, seq = opening, 0.0, 0.0, 1
+        for ml in MoveLine.search(domain + [("date", ">=", self.date_from), ("date", "<=", self.date_to)],
+                                  order="date asc, move_name asc, id asc"):
+            value = amount(ml)
+            debit, credit = (value, 0.0) if value > 0 else (0.0, -value)
+            running += value
+            tot_d += debit
+            tot_c += credit
+            seq += 1
+            label = ml.name or ml.ref or ml.move_id.ref or ""
+            rows.append(self._line(seq, account_id=ml.account_id.id, date=ml.date, code=ml.move_name,
+                                   name=label, debit=debit, credit=credit, closing=running,
+                                   move_line_id=ml.id))
+        rows.append(self._line(seq + 1, line_type="total", name="الإجمالي والرصيد الختامي",
+                               debit=tot_d, credit=tot_c, closing=running))
+        return rows
+
+    def _build_cash(self):
+        company_cur = self.company_id.currency_id
+        groups = self.env["account.move.line"]._read_group(
+            self._base_domain() + [("date", "<=", self.date_to), ("account_id.account_type", "=", "asset_cash")],
+            ["account_id", "currency_id"], ["amount_currency:sum", "balance:sum"])
+        rows, seq, total = [], 0, 0.0
+        by_account = {}
+        for acc, cur, amount_cur, balance in groups:
+            by_account.setdefault(acc, []).append((cur or company_cur, amount_cur, balance))
+        per_currency = {}
+        for acc in sorted(by_account, key=lambda a: a.code or ""):
+            entries = [e for e in by_account[acc] if not (self.hide_zero and e[0].is_zero(e[1]) and company_cur.is_zero(e[2]))]
+            if not entries:
+                continue
+            seq += 1
+            rows.append(self._line(seq, line_type="section", **self._account_vals(acc)))
+            for cur, amount_cur, balance in sorted(entries, key=lambda e: e[0] != company_cur):
+                seq += 1
+                rows.append(self._line(seq, account_id=acc.id, name=cur.name, line_currency_id=cur.id,
+                                       amount_currency=amount_cur, amount=balance))
+                total += balance
+                per_currency[cur] = per_currency.get(cur, 0.0) + amount_cur
+        seq += 1
+        rows.append(self._line(seq, line_type="section", name="المجموع حسب العملة"))
+        for cur, amount_cur in sorted(per_currency.items(), key=lambda kv: kv[0] != company_cur):
+            seq += 1
+            rows.append(self._line(seq, line_type="subtotal", name=cur.name, line_currency_id=cur.id,
+                                   amount_currency=amount_cur))
+        rows.append(self._line(seq + 1, line_type="total", name="الإجمالي بالعملة الأساسية", amount=total))
+        return rows
+
     # -------------------------------------------------------------- actions
     def action_compute(self):
         self.ensure_one()
@@ -142,7 +234,8 @@ class GsAccountReport(models.TransientModel):
         if self.date_from > self.date_to:
             raise UserError("تاريخ البداية بعد تاريخ النهاية.")
         self.line_ids.unlink()
-        builder = {"trial": self._build_trial, "pl": self._build_pl, "bs": self._build_bs}[self.report_type]
+        builder = {"trial": self._build_trial, "pl": self._build_pl, "bs": self._build_bs,
+                   "partner": self._build_partner, "cash": self._build_cash}[self.report_type]
         self.env["gs.account.report.line"].create(builder())
         view = self.env.ref(f"gs_accounting.view_gs_report_line_list_{self.report_type}")
         return {
@@ -175,7 +268,11 @@ class GsAccountReportLine(models.TransientModel):
     account_id = fields.Many2one("account.account", string="الحساب")
     code = fields.Char(string="الرمز")
     name = fields.Char(string="البيان")
-    currency_id = fields.Many2one(related="report_id.currency_id")
+    currency_id = fields.Many2one(related="report_id.display_currency_id")
+    date = fields.Date(string="التاريخ")
+    move_line_id = fields.Many2one("account.move.line", string="الحركة")
+    line_currency_id = fields.Many2one("res.currency", string="العملة")
+    amount_currency = fields.Monetary(string="المبلغ بالعملة", currency_field="line_currency_id")
     opening = fields.Monetary(string="الرصيد الافتتاحي")
     debit = fields.Monetary(string="مدين")
     credit = fields.Monetary(string="دائن")
@@ -185,12 +282,17 @@ class GsAccountReportLine(models.TransientModel):
     def action_open_ledger(self):
         """Journal items of the account behind this line, for the report's dates."""
         self.ensure_one()
+        if self.move_line_id:
+            return {"type": "ir.actions.act_window", "res_model": "account.move",
+                    "res_id": self.move_line_id.move_id.id, "view_mode": "form", "views": [(False, "form")]}
         if not self.account_id:
             return False
         rep = self.report_id
         domain = rep._base_domain() + [("account_id", "=", self.account_id.id), ("date", "<=", rep.date_to)]
-        if rep.report_type != "bs":
+        if rep.report_type not in ("bs", "cash"):
             domain.append(("date", ">=", rep.date_from))
+        if rep.report_type == "cash" and self.line_currency_id:
+            domain.append(("currency_id", "=", self.line_currency_id.id))
         return {
             "type": "ir.actions.act_window",
             "name": f"دفتر الأستاذ - {self.account_id.display_name}",
