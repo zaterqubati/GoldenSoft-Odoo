@@ -11,6 +11,8 @@ from odoo import api, fields, models
 
 STATES = [("new", "جديد"), ("preparing", "قيد التحضير"), ("ready", "جاهز"), ("served", "تم التقديم")]
 NEXT = {"new": "preparing", "preparing": "ready", "ready": "served"}
+# fields the register must never reset (gs_done may be cleared by the kitchen itself)
+GS_DEFAULTS = {"pos.prep.order": {"gs_state": "new"}, "pos.prep.line": {"gs_done": False}}
 
 
 class GsKitchenStation(models.Model):
@@ -31,6 +33,29 @@ class PosPrepOrder(models.Model):
 
     gs_state = fields.Selection(STATES, string="حالة المطبخ", default="new", index=True)
     gs_state_date = fields.Datetime(string="آخر تغيير")
+
+    # The register loads and syncs these records. Keep the kitchen fields out of what it loads,
+    # so it never sends them back empty, and never let an empty value overwrite them.
+    @api.model
+    def _load_pos_data_fields(self, config):
+        fields_ = super()._load_pos_data_fields(config)
+        if not fields_:
+            fields_ = [n for n, f in self._fields.items() if not n.startswith("gs_") and (f.store or n == "id")]
+        return [f for f in fields_ if not f.startswith("gs_")]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            for key in GS_DEFAULTS.get(self._name, {}):
+                if not vals.get(key):
+                    vals.pop(key, None)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        for key in GS_DEFAULTS.get(self._name, {}):
+            if key in vals and not vals[key] and not self.env.context.get("gs_kds"):
+                vals = {k: v for k, v in vals.items() if k != key}
+        return super().write(vals)
 
     # ------------------------------------------------------------- screen API
     @api.model
@@ -70,7 +95,7 @@ class PosPrepOrder(models.Model):
             table = order.table_id
             result.append({
                 "id": prep.id,
-                "state": prep.gs_state,
+                "state": prep.gs_state or "new",
                 "order": order.tracking_number or order.name,
                 "table": table.table_number if table else False,
                 "floor": table.floor_id.name if table else "",
@@ -88,7 +113,7 @@ class PosPrepOrder(models.Model):
 
     def gs_kds_next(self):
         for prep in self:
-            nxt = NEXT.get(prep.gs_state)
+            nxt = NEXT.get(prep.gs_state or "new")
             if nxt:
                 prep.write({"gs_state": nxt, "gs_state_date": fields.Datetime.now()})
         return True
@@ -103,7 +128,30 @@ class PosPrepLine(models.Model):
 
     gs_done = fields.Boolean(string="منتهي")
 
+    # The register loads and syncs these records. Keep the kitchen fields out of what it loads,
+    # so it never sends them back empty, and never let an empty value overwrite them.
+    @api.model
+    def _load_pos_data_fields(self, config):
+        fields_ = super()._load_pos_data_fields(config)
+        if not fields_:
+            fields_ = [n for n, f in self._fields.items() if not n.startswith("gs_") and (f.store or n == "id")]
+        return [f for f in fields_ if not f.startswith("gs_")]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            for key in GS_DEFAULTS.get(self._name, {}):
+                if not vals.get(key):
+                    vals.pop(key, None)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        for key in GS_DEFAULTS.get(self._name, {}):
+            if key in vals and not vals[key] and not self.env.context.get("gs_kds"):
+                vals = {k: v for k, v in vals.items() if k != key}
+        return super().write(vals)
+
     def gs_kds_toggle(self):
-        for line in self:
+        for line in self.with_context(gs_kds=True):
             line.gs_done = not line.gs_done
         return True
