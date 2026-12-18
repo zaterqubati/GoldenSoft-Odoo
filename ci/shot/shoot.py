@@ -51,8 +51,13 @@ def run(page):
         page.locator(".modal-dialog .btn-primary").last.click()
     time.sleep(8)
     # ---- accounting screens ----
-    page.goto(base + "/odoo"); page.wait_for_selector(".o_app", timeout=60000); time.sleep(2)
-    shot(page, "a0_home")
+    page.goto(base + "/odoo"); page.wait_for_selector(".o_main_navbar", timeout=60000); time.sleep(3)
+    try:
+        page.locator(".o_navbar_apps_menu .dropdown-toggle, .o_navbar_apps_menu button").first.click(); time.sleep(1.5)
+        shot(page, "a0_apps")
+        page.keyboard.press("Escape")
+    except Exception as e:
+        print("apps menu:", repr(e)[:200])
     def report(action, name):
         page.evaluate(f"() => odoo.__WOWL_DEBUG__.root.env.services.action.doAction('{action}')")
         page.wait_for_selector("button[name=action_compute]", timeout=60000); time.sleep(1)
