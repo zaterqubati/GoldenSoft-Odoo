@@ -42,5 +42,5 @@ class TestGsRestaurant(TransactionCase):
         self.assertIn("إيرادات المبيعات", sales.with_context(lang="en_US").mapped("name"))
         cash = self.config.payment_method_ids.filtered(lambda p: p.type == "cash").journal_id
         self.assertEqual(cash.with_context(lang="en_US").name, "صندوق المطعم")
-        for lang in ("en_US", "ar_001"):
+        for lang in [code for code, _n in self.env["res.lang"].get_installed()]:
             self.assertEqual(cash.default_account_id.with_context(lang=lang).name, "صندوق المطعم")

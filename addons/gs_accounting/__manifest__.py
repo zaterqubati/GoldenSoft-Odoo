@@ -6,7 +6,7 @@
     "author": "Golden Soft",
     "license": "OPL-1",
     "application": True,
-    "depends": ["account"],
+    "depends": ["account", "gs_license"],
     "data": [
         "security/ir.access.csv",
         "views/gs_account_report_views.xml",
