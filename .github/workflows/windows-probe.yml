@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/gs-accounting
+          ref: feature/gs-license
       - name: Download and install Odoo 20 (silent)
         shell: pwsh
         run: |
@@ -78,6 +78,37 @@ jobs:
           [IO.File]::WriteAllText("C:\check.py", ($check -replace "(?m)^          ", ""), [Text.UTF8Encoding]::new($false))
           $env:PYTHONIOENCODING = "utf-8"
           Get-Content C:\check.py -Raw -Encoding utf8 | & $py $bin shell -c $conf -d restaurant --no-http --log-level=warn 2>&1 | Select-String "CHECK"
+      - name: Permanent server setup, network access, backup and restore
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          $env:PGUSER = "openpg"; $env:PGPASSWORD = "openpgpwd"
+          & .\server\setup-server.ps1 -Database restaurant -BackupDir C:\gs-backups -NoServiceRestart
+          Get-Content "$env:ROOT\server\odoo.conf"
+          # restart our Odoo process with the new configuration
+          Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3
+          $py = Join-Path $env:ROOT "python\python.exe"; $bin = Join-Path $env:ROOT "server\odoo-bin"; $conf = Join-Path $env:ROOT "server\odoo.conf"
+          Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo2.log") -WorkingDirectory (Join-Path $env:ROOT "server")
+          $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } | Select-Object -First 1).IPAddress
+          $ok = $false
+          for ($i=0; $i -lt 40; $i++) { try { $r = Invoke-WebRequest "http://$($ip):8069/web/login" -UseBasicParsing -TimeoutSec 15; "NETWORK http://$($ip):8069 -> HTTP $($r.StatusCode)"; $ok = $true; break } catch { Start-Sleep 5 } }
+          if (-not $ok) { Get-Content C:\odoo2.log -Tail 30; throw "Odoo not reachable on $ip" }
+          Get-ScheduledTask -TaskName "Golden Soft daily backup" | Select-Object TaskName, State | Format-Table
+          Get-NetFirewallRule -DisplayName "Golden Soft Odoo 8069" | Select-Object DisplayName, Enabled, Profile | Format-Table
+          # backup now, the way the scheduled task does
+          & .\server\backup-goldensoft.ps1 -Database restaurant -BackupDir C:\gs-backups
+          $zip = Get-ChildItem C:\gs-backups -Filter "restaurant_*.zip" | Select-Object -First 1
+          "BACKUP $($zip.Name) $($zip.Length) bytes"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $z = [IO.Compression.ZipFile]::OpenRead($zip.FullName); "ZIP entries: $($z.Entries.Count), has dump.sql: $([bool]($z.Entries | Where-Object FullName -eq 'dump.sql')), filestore files: $(($z.Entries | Where-Object FullName -like 'filestore*').Count)"; $z.Dispose()
+          Get-Content C:\gs-backups\backup-log.txt
+          # restore it into a new database with Odoo's own command
+          & $py $bin db -c $conf load restaurant_restored $zip.FullName 2>&1 | Select-Object -Last 5
+          "restore exit: $LASTEXITCODE"
+          $check = 'print("RESTORED products", env["product.template"].search_count([("available_in_pos", "=", True)]), "| config", env["pos.config"].search([]).mapped("name"))'
+          [IO.File]::WriteAllText("C:\check2.py", $check, [Text.UTF8Encoding]::new($false))
+          $env:PYTHONIOENCODING = "utf-8"
+          Get-Content C:\check2.py -Raw -Encoding utf8 | & $py $bin shell -c $conf -d restaurant_restored --no-http --log-level=warn --db-filter=".*" 2>&1 | Select-String "RESTORED"
       - name: Odoo log (tail)
         if: always()
         shell: pwsh
