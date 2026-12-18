@@ -17,7 +17,7 @@ jobs:
           mkdir -p src
           docker run --rm --user root -v "$PWD/src:/out" odoo:20 bash -c '
             cd /usr/lib/python3/dist-packages/odoo/addons &&
-            find point_of_sale pos_restaurant pos_hr pos_self_order account base stock stock_account mrp mrp_account pos_mrp uom product hr hr_attendance hr_holidays hr_contract -type f 2>/dev/null \
+            find point_of_sale pos_restaurant pos_hr pos_self_order account base stock stock_account mrp mrp_account pos_mrp pos_stock uom product hr hr_attendance hr_holidays hr_contract -type f 2>/dev/null \
               \( -name "*.py" -o -name "*.js" -o -name "*.xml" -o -name "*.csv" \) \
               -not -path "*/lib/*" \( -not -path "*/tests/*" -o -path "point_of_sale/tests/*" \) -not -path "*/i18n/*" -not -path "*/demo/*" \
               | tar -cf - -T - | tar -xf - -C /out; ls /usr/lib/python3/dist-packages/odoo/addons > /out/ADDONS_LIST;
