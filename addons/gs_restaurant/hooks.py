@@ -24,6 +24,50 @@ MENU = [
     ("حلويات", 6, [("كنافة", 2500), ("بسبوسة", 1500), ("مهلبية", 1200)]),
 ]
 
+# ingredients: (name, unit, cost in YER per unit, opening stock)
+INGREDIENTS = [
+    ("لحم غنم", "kg", 9000, 60), ("دجاج كامل", "unit", 3500, 80), ("صدور دجاج", "kg", 3000, 30),
+    ("كبدة", "kg", 5000, 10), ("رز بسمتي", "kg", 1600, 100), ("زيت طبخ", "l", 1800, 40),
+    ("بهارات مندي", "kg", 6000, 5), ("بصل", "kg", 600, 30), ("طماطم", "kg", 700, 30),
+    ("ثوم", "kg", 2000, 5), ("خبز", "unit", 100, 300), ("حمص حب", "kg", 1500, 15),
+    ("طحينة", "kg", 3000, 8), ("خضار سلطة", "kg", 800, 25), ("ليمون", "kg", 1000, 20),
+    ("حليب", "l", 900, 40), ("شاي", "kg", 5000, 3), ("سكر", "kg", 900, 50), ("بن قشر", "kg", 4000, 5),
+    ("مانجو", "kg", 1200, 30), ("نعناع (حزمة)", "unit", 100, 50), ("دقيق", "kg", 700, 50),
+    ("سمن", "kg", 4500, 10), ("عسل", "kg", 8000, 5), ("جبن كنافة", "kg", 4000, 8), ("فحم", "kg", 500, 100),
+]
+
+# recipe of one portion: dish -> [(ingredient, quantity in the ingredient's unit)]
+RECIPES = {
+    "نص حبة مندي دجاج": [("دجاج كامل", 0.5), ("رز بسمتي", 0.25), ("بهارات مندي", 0.01), ("زيت طبخ", 0.03), ("بصل", 0.05)],
+    "حبة مندي دجاج": [("دجاج كامل", 1), ("رز بسمتي", 0.5), ("بهارات مندي", 0.02), ("زيت طبخ", 0.05), ("بصل", 0.1)],
+    "ربع مندي لحم": [("لحم غنم", 0.3), ("رز بسمتي", 0.25), ("بهارات مندي", 0.01), ("زيت طبخ", 0.02)],
+    "نص مندي لحم": [("لحم غنم", 0.6), ("رز بسمتي", 0.5), ("بهارات مندي", 0.02), ("زيت طبخ", 0.04)],
+    "مظبي لحم": [("لحم غنم", 0.35), ("رز بسمتي", 0.25), ("فحم", 0.2)],
+    "مشكل مشويات": [("لحم غنم", 0.3), ("صدور دجاج", 0.2), ("كبدة", 0.1), ("فحم", 0.3), ("خبز", 2)],
+    "كباب لحم": [("لحم غنم", 0.25), ("بصل", 0.05), ("فحم", 0.2), ("خبز", 1)],
+    "شيش طاووق": [("صدور دجاج", 0.25), ("ثوم", 0.01), ("زيت طبخ", 0.02), ("فحم", 0.2), ("خبز", 1)],
+    "كبدة مشوية": [("كبدة", 0.25), ("فحم", 0.15), ("خبز", 1)],
+    "سلتة": [("لحم غنم", 0.1), ("طماطم", 0.1), ("بصل", 0.05), ("خبز", 1)],
+    "فحسة لحم": [("لحم غنم", 0.25), ("طماطم", 0.05), ("خبز", 1)],
+    "عصيد": [("دقيق", 0.2), ("سمن", 0.03), ("عسل", 0.03)],
+    "شفوت": [("خبز", 2), ("حليب", 0.2)],
+    "بنت الصحن": [("دقيق", 0.15), ("سمن", 0.05), ("عسل", 0.05)],
+    "حمص": [("حمص حب", 0.1), ("طحينة", 0.03), ("ليمون", 0.02), ("زيت طبخ", 0.01)],
+    "سلطة خضراء": [("خضار سلطة", 0.2), ("ليمون", 0.02)],
+    "شوربة": [("لحم غنم", 0.05), ("رز بسمتي", 0.03)],
+    "خبز ملوح": [("دقيق", 0.1), ("سمن", 0.01)],
+    "رز إضافي": [("رز بسمتي", 0.15), ("زيت طبخ", 0.01)],
+    "شاي حليب": [("شاي", 0.005), ("حليب", 0.1), ("سكر", 0.02)],
+    "قهوة قشر": [("بن قشر", 0.015), ("سكر", 0.02)],
+    "عصير مانجو": [("مانجو", 0.3), ("سكر", 0.03)],
+    "عصير ليمون بالنعناع": [("ليمون", 0.15), ("نعناع (حزمة)", 0.2), ("سكر", 0.04)],
+    "كنافة": [("دقيق", 0.1), ("جبن كنافة", 0.1), ("سمن", 0.03), ("سكر", 0.05)],
+    "بسبوسة": [("دقيق", 0.08), ("سكر", 0.05), ("سمن", 0.02)],
+    "مهلبية": [("حليب", 0.2), ("سكر", 0.03)],
+}
+# items bought and resold as they are: stocked themselves (cost, opening stock)
+RESALE = {"ماء صغير": (80, 200), "مشروب غازي": (250, 150)}
+
 STAFF = [
     # (name, pin, level)
     ("مدير المطعم", "1111", "manager"),
@@ -110,6 +154,44 @@ def _create_menu(env):
     return templates
 
 
+def _create_recipes(env):
+    """Ingredients with cost and opening stock, one kit recipe per dish."""
+    units = {"kg": env.ref("uom.product_uom_kgm"), "l": env.ref("uom.product_uom_litre"),
+             "unit": env.ref("uom.product_uom_unit")}
+    categ = env["product.category"].create({"name": "مكونات المطبخ"})
+    warehouse = env["stock.warehouse"].search([("company_id", "=", env.company.id)], limit=1)
+    stock = {}
+    ingredients = {}
+    for name, unit, cost, qty in INGREDIENTS:
+        prod = env["product.product"].create({
+            "name": name, "type": "consu", "is_storable": True, "available_in_pos": False,
+            "sale_ok": False, "purchase_ok": True, "categ_id": categ.id,
+            "uom_id": units[unit].id, "standard_price": cost})
+        ingredients[name] = prod
+        stock[prod] = qty
+    dishes = env["product.template"].search([("available_in_pos", "=", True)])
+    by_name = {d.name: d for d in dishes}
+    for dish_name, lines in RECIPES.items():
+        dish = by_name.get(dish_name)
+        if not dish:
+            continue
+        env["mrp.bom"].create({
+            "product_tmpl_id": dish.id, "type": "phantom", "product_qty": 1,
+            "bom_line_ids": [Command.create({"product_id": ingredients[i].id, "product_qty": q,
+                                             "product_uom_id": ingredients[i].uom_id.id}) for i, q in lines],
+        })
+    for dish_name, (cost, qty) in RESALE.items():
+        dish = by_name.get(dish_name)
+        if dish:
+            dish.write({"is_storable": True, "standard_price": cost})
+            stock[dish.product_variant_id] = qty
+    if warehouse:
+        for prod, qty in stock.items():
+            env["stock.quant"].with_context(inventory_mode=True).create({
+                "product_id": prod.id, "location_id": warehouse.lot_stock_id.id,
+                "inventory_quantity": qty}).action_apply_inventory()
+
+
 def _create_staff(env, config):
     levels = {"manager": "manager_employee_ids", "cashier": "cashier_employee_ids",
               "supervised": "supervised_employee_ids"}
@@ -158,6 +240,7 @@ def post_init_hook(env):
         pm.name = "بطاقة / تحويل"
 
     _create_menu(env)
+    _create_recipes(env)
     _create_staff(env, config)
     from odoo.addons.gs_accounting import apply_arabic_names
     apply_arabic_names(env)
