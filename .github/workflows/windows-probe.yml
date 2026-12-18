@@ -107,7 +107,9 @@ jobs:
           # restoring over the live name keeps the old database
           & .\server\restore-goldensoft.ps1 -Zip $zip.FullName -Database restaurant_restored -NoServiceRestart
           $env:PGPASSWORD = "openpgpwd"
-          & "$env:ROOT\thirdparty\psql.exe" -h localhost -U openpg -d postgres -tAc "SELECT datname FROM pg_database WHERE datname LIKE 'restaurant%' ORDER BY 1"
+          $psql = (Get-ChildItem $env:ROOT, "C:\Program Files\PostgreSQL" -Recurse -Filter psql.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          "psql: $psql"
+          & $psql -h localhost -U openpg -d postgres -tAc "SELECT datname FROM pg_database WHERE datname LIKE 'restaurant%' ORDER BY 1"
           $check = 'print("RESTORED products", env["product.template"].search_count([("available_in_pos", "=", True)]), "| config", env["pos.config"].search([]).mapped("name"))'
           [IO.File]::WriteAllText("C:\check2.py", $check, [Text.UTF8Encoding]::new($false))
           $env:PYTHONIOENCODING = "utf-8"
