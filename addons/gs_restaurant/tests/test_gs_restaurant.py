@@ -35,3 +35,10 @@ class TestGsRestaurant(TransactionCase):
     def test_staff(self):
         self.assertEqual(self.config.cashier_employee_ids.mapped("name"), ["كاشير"])
         self.assertIn("مدير المطعم", self.config.manager_employee_ids.mapped("name"))
+
+    def test_arabic_account_names(self):
+        sales = self.env["account.account"].search(
+            [*self.env["account.account"]._check_company_domain(self.env.company), ("account_type", "=", "income")])
+        self.assertIn("إيرادات المبيعات", sales.with_context(lang="en_US").mapped("name"))
+        cash = self.config.payment_method_ids.filtered(lambda p: p.type == "cash").journal_id
+        self.assertEqual(cash.with_context(lang="en_US").name, "صندوق المطعم")

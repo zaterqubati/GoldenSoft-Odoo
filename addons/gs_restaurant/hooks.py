@@ -159,6 +159,8 @@ def post_init_hook(env):
 
     _create_menu(env)
     _create_staff(env, config)
+    from odoo.addons.gs_accounting import apply_arabic_names
+    apply_arabic_names(env)
     _logger.info("Golden Soft: company currency %s", env.company.currency_id.name)
     _logger.info("Golden Soft restaurant ready: config %s, base %s, cash in %s",
                  config.id, base.name, ", ".join((base | foreign).mapped("name")))
