@@ -163,10 +163,10 @@ class TestGsRestaurant(TransactionCase):
                         "date_start": start + timedelta(minutes=30), "duration": 1})
         r2 = Res.create({"name": "بعده", "guests": 2, "table_id": table.id,
                          "date_start": start + timedelta(hours=2), "duration": 1})   # right after: allowed
-        upcoming = Res.gs_pos_upcoming(self.config.id)
+        upcoming = Res.gs_pos_upcoming(self.config.id, hours_ahead=6)
         self.assertEqual(upcoming[str(table.id)]["name"], "أبو محمد")
         self.assertFalse(upcoming[str(table.id)]["now"])
         r1.action_cancel()
-        self.assertEqual(Res.gs_pos_upcoming(self.config.id)[str(table.id)]["name"], "بعده")
+        self.assertEqual(Res.gs_pos_upcoming(self.config.id, hours_ahead=6)[str(table.id)]["name"], "بعده")
         r2.action_no_show()
-        self.assertNotIn(str(table.id), Res.gs_pos_upcoming(self.config.id))
+        self.assertNotIn(str(table.id), Res.gs_pos_upcoming(self.config.id, hours_ahead=6))
