@@ -39,9 +39,7 @@ def run(page):
         page.locator("article.product", has_text=name).first.click(); time.sleep(0.4)
     page.locator(".submit-order").first.click(); time.sleep(5)
     # kitchen screen in another tab
-    kds = page.context.new_page()
-    kds.set_viewport_size({"width": 1280, "height": 800})
-    kds.on("pageerror", lambda e: logs.append(f"KDS PAGEERROR: {e}"))
+    kds = page
     kds.goto(base + "/odoo/action-gs_pos_kds.action_gs_kds", timeout=120000)
     kds.wait_for_selector(".gs-kds-ticket", timeout=60000); time.sleep(2)
     kds.screenshot(path="out/k1_kitchen_screen.png"); print("shot k1_kitchen_screen")
