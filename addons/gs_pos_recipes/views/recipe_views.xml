@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- dish cost and margin -->
+    <record id="view_gs_dish_cost_list" model="ir.ui.view">
+        <field name="name">product.template.gs.dish.cost</field>
+        <field name="model">product.template</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="تكلفة الأطباق" create="0"
+                  decoration-danger="gs_recipe_id and gs_margin_pct &lt; 30"
+                  decoration-muted="not gs_recipe_id">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name" string="الطبق"/>
+                <field name="pos_categ_ids" widget="many2many_tags" string="القسم"/>
+                <field name="gs_recipe_id" string="الوصفة"/>
+                <field name="list_price" string="سعر البيع"/>
+                <field name="gs_recipe_cost"/>
+                <field name="gs_margin"/>
+                <field name="gs_margin_pct"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_dish_cost" model="ir.actions.act_window">
+        <field name="name">تكلفة الأطباق وهامش الربح</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_gs_dish_cost_list"/>
+        <field name="domain">[('available_in_pos', '=', True)]</field>
+        <field name="help" type="html"><p>الأسطر الحمراء: نسبة الربح أقل من 30%.</p></field>
+    </record>
+
+    <!-- recipes = kit bills of materials -->
+    <record id="action_gs_recipes" model="ir.actions.act_window">
+        <field name="name">الوصفات</field>
+        <field name="res_model">mrp.bom</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', '=', 'phantom')]</field>
+        <field name="context">{'default_type': 'phantom'}</field>
+    </record>
+
+    <!-- ingredients -->
+    <record id="action_gs_ingredients" model="ir.actions.act_window">
+        <field name="name">المكونات</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_storable', '=', True), ('available_in_pos', '=', False)]</field>
+        <field name="context">{'default_is_storable': True, 'default_type': 'consu', 'default_available_in_pos': False}</field>
+    </record>
+
+    <!-- ingredient consumption from POS sales -->
+    <record id="action_gs_consumption" model="ir.actions.act_window">
+        <field name="name">استهلاك المكونات</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="domain">['|', ('picking_id.pos_order_id', '!=', False), ('picking_id.pos_session_id', '!=', False), ('state', '=', 'done')]</field>
+        <field name="context">{'group_by': ['product_id'], 'create': False}</field>
+    </record>
+
+    <menuitem id="menu_gs_stock_root" name="المخزون والوصفات" parent="point_of_sale.menu_point_root" sequence="25"
+              groups="point_of_sale.group_pos_manager"/>
+    <menuitem id="menu_gs_dish_cost" name="تكلفة الأطباق" parent="menu_gs_stock_root" action="action_gs_dish_cost" sequence="10"/>
+    <menuitem id="menu_gs_recipes" name="الوصفات" parent="menu_gs_stock_root" action="action_gs_recipes" sequence="20"/>
+    <menuitem id="menu_gs_ingredients" name="المكونات" parent="menu_gs_stock_root" action="action_gs_ingredients" sequence="30"/>
+    <menuitem id="menu_gs_stock_levels" name="المخزون الحالي" parent="menu_gs_stock_root" action="stock.action_view_quants" sequence="40"/>
+    <menuitem id="menu_gs_inventory" name="جرد المخزون" parent="menu_gs_stock_root" action="stock.action_view_inventory_tree" sequence="50"/>
+    <menuitem id="menu_gs_consumption" name="استهلاك المكونات" parent="menu_gs_stock_root" action="action_gs_consumption" sequence="60"/>
+</odoo>
