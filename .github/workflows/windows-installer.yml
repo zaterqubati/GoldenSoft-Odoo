@@ -24,10 +24,18 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
           "ISCC: $(Test-Path $iscc)"
-          try {
-            Invoke-WebRequest "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/Arabic.isl" -OutFile installer\Arabic.isl
-            "Arabic.isl: $((Get-Item installer\Arabic.isl).Length) bytes"
-          } catch { "Arabic.isl not available, English wizard: $($_.Exception.Message)" }
+          # Arabic wizard texts: Inno Setup's own folder first, then its source repository
+          $ar = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup 6\Languages" -Recurse -Filter "Arabic.isl" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($ar) { Copy-Item $ar.FullName installer\Arabic.isl; "Arabic.isl from Inno Setup: $($ar.FullName)" }
+          else {
+            try {
+              $tree = Invoke-RestMethod "https://api.github.com/repos/jrsoftware/issrc/git/trees/main?recursive=1" -Headers @{ Authorization = "Bearer ${{ github.token }}" }
+              $path = ($tree.tree | Where-Object { $_.path -like "*Arabic*.isl" } | Select-Object -First 1).path
+              "Arabic file in issrc: $path"
+              Invoke-WebRequest "https://raw.githubusercontent.com/jrsoftware/issrc/main/$path" -OutFile installer\Arabic.isl
+              "Arabic.isl: $((Get-Item installer\Arabic.isl).Length) bytes"
+            } catch { "Arabic.isl not available, English wizard: $($_.Exception.Message)" }
+          }
       - name: Build GoldenSoft-Setup.exe
         shell: pwsh
         run: |
