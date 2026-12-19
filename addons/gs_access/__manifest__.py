@@ -13,6 +13,7 @@
         "data/gs_permissions.xml",
         "data/gs_roles.xml",
         "data/gs_access_cron.xml",
+        "data/gs_scope_restrictions.xml",
         "views/gs_access_views.xml",
     ],
     "installable": True,

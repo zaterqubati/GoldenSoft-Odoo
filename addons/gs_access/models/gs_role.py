@@ -66,7 +66,7 @@ class GsRole(models.Model):
         res = super().write(vals)
         if {"name", "implied_group_ids", "permission_line_ids", "active"} & set(vals):
             self._gs_sync_access()
-        if "active" in vals:
+        if {"active", "default_scope", "permission_line_ids"} & set(vals):
             self.with_context(active_test=False).user_role_ids.user_id._gs_sync_roles()
         return res
 
@@ -149,6 +149,7 @@ class GsRolePermission(models.Model):
         self.role_id._check_template_locked()
         res = super().write(vals)
         self.role_id._gs_sync_access()
+        self.role_id.with_context(active_test=False).user_role_ids.user_id._gs_sync_roles()
         return res
 
     def unlink(self):

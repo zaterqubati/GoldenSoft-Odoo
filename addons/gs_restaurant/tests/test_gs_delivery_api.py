@@ -3,6 +3,8 @@ import json
 
 from odoo.tests import HttpCase, tagged
 
+from odoo.addons.gs_license.models.gs_license import set_param
+
 
 @tagged("post_install", "-at_install", "gs")
 class TestGsDeliveryApi(HttpCase):
@@ -60,3 +62,31 @@ class TestGsDeliveryApi(HttpCase):
         res = self._call("POST", "/orders", {"external_ref": "APP-2", "lines": [{"product_id": self.mandi.id, "qty": 1}]})
         self.assertEqual(res.status_code, 409)
         self.assertEqual(res.json()["error"], "register_closed")
+
+    def test_product_of_another_company_refused(self):
+        other = self.env["res.company"].create({"name": "شركة أخرى"})
+        foreign = self.env["product.product"].create({"name": "صنف شركة أخرى", "list_price": 10,
+                                                      "available_in_pos": True, "company_id": other.id})
+        res = self._call("POST", "/orders", {"external_ref": "APP-X1", "lines": [{"product_id": foreign.id, "qty": 1}]})
+        self.assertEqual(res.status_code, 400)
+        self.assertNotIn(foreign.id, [p["id"] for p in self._call("GET", "/menu").json()["products"]])
+
+    def test_order_of_another_register_not_visible(self):
+        """The API reads and cancels only its own delivery orders."""
+        res = self._call("POST", "/orders", {"external_ref": "APP-R1", "lines": [{"product_id": self.mandi.id, "qty": 1}]})
+        self.assertEqual(res.status_code, 201, res.text)
+        order = self.env["pos.order"].search([("gs_external_ref", "=", "APP-R1")])
+        other_config = self.config.copy({"name": "كاشير آخر"})
+        set_param(self.env, "gs_delivery.config_id", str(other_config.id))
+        self.assertEqual(self._call("GET", "/orders/APP-R1").status_code, 404)
+        self.assertEqual(self._call("POST", "/orders/APP-R1/cancel").status_code, 404)
+        self.assertNotEqual(order.state, "cancel")
+
+    def test_api_methods_not_callable_by_users(self):
+        """Logged-in users cannot reach the API's server methods directly (they are private)."""
+        self.authenticate("admin", "admin")
+        body = {"jsonrpc": "2.0", "method": "call", "params": {
+            "model": "pos.order", "method": "_gs_api_cancel", "args": ["APP-1"], "kwargs": {}}}
+        res = self.url_open("/web/dataset/call_kw/pos.order/_gs_api_cancel", data=json.dumps(body),
+                            headers={"Content-Type": "application/json"}).json()
+        self.assertIn("error", res)

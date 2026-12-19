@@ -14,7 +14,7 @@ class GsUserRole(models.Model):
                               domain=[("share", "=", False)])
     role_id = fields.Many2one("gs.role", "الدور", required=True, ondelete="restrict", index=True)
     company_ids = fields.Many2many("res.company", "gs_user_role_company_rel", "user_role_id", "company_id",
-                                   string="الفروع", help="فارغ = كل فروع المستخدم.")
+                                   string="الفروع", help="فارغ = الفرع الرئيسي للمستخدم. نطاق «جميع فروع الشركة» يضيف كل فروع الشركة الأم.")
     valid_from = fields.Date("من تاريخ")
     valid_until = fields.Date("حتى تاريخ")
     granted_by_id = fields.Many2one("res.users", "أسنده", readonly=True, default=lambda self: self.env.user)
