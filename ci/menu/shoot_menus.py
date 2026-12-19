@@ -34,15 +34,15 @@ def tree_html(title, root):
 
 def open_app(page, name):
     page.goto(BASE + "/odoo")
-    page.wait_for_load_state("networkidle")
+    page.wait_for_selector(".o_navbar, .o_home_menu", timeout=60000); page.wait_for_timeout(2000)
     tile = page.locator(".o_app, .o_home_menu .o_app, a.dropdown-item.o_app").filter(has_text=name)
     if tile.count() == 0:
         page.locator(".o_navbar_apps_menu button, .o_navbar_apps_menu .dropdown-toggle").first.click()
         page.wait_for_timeout(600)
         tile = page.locator(".o_app, a.dropdown-item").filter(has_text=name)
     tile.first.click()
-    page.wait_for_load_state("networkidle")
-    page.wait_for_timeout(1500)
+    page.wait_for_selector(".o_menu_sections", timeout=60000)
+    page.wait_for_timeout(3000)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     page = ctx.new_page()
     page.goto(BASE + "/web/login")
     page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
-    page.click("button[type=submit]"); page.wait_for_load_state("networkidle"); page.wait_for_timeout(1500)
+    page.click("button[type=submit]"); page.wait_for_selector(".o_navbar, .o_home_menu", timeout=60000); page.wait_for_timeout(3000)
     page.screenshot(path="out/00-home.png")
     for key, app in [("pos", "نقطة البيع"), ("acc", "الحسابات")]:
         open_app(page, app)
