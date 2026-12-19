@@ -15,12 +15,12 @@ CRUD = ["view", "create", "update", "delete"]
 # (odoo module, model, Arabic screen name, Golden Soft unit, operations)
 SCREENS = [
     ("point_of_sale", "pos.order", "طلبات الكاشير", "المطاعم", CRUD + ["cancel", "print", "export"]),
-    ("point_of_sale", "pos.session", "ورديات الكاشير", "المطاعم", ["view", "create", "update", "close", "reopen"]),
+    ("point_of_sale", "pos.session", "ورديات الكاشير", "المطاعم", ["view", "create", "update", "close"]),
     ("point_of_sale", "pos.config", "إعدادات الكاشير", "المطاعم", ["view", "create", "update"]),
     ("point_of_sale", "pos.payment", "مدفوعات الكاشير", "المطاعم", ["view", "export"]),
     ("product", "product.template", "الأصناف", "المطاعم", CRUD + ["export"]),
     ("account", "account.move", "القيود والفواتير", "الحسابات", CRUD + ["approve", "cancel", "print", "export", "reopen"]),
-    ("account", "account.payment", "سندات القبض والصرف", "الحسابات", CRUD + ["approve", "cancel", "print", "export"]),
+    ("account", "account.payment", "سندات القبض والصرف", "الحسابات", CRUD + ["approve", "cancel", "print", "export", "reopen"]),
     ("account", "account.account", "شجرة الحسابات", "الحسابات", ["view", "create", "update", "export"]),
     ("account", "account.journal", "اليوميات", "الحسابات", ["view", "create", "update"]),
     ("hr", "hr.employee", "الموظفون", "الموارد البشرية", ["view", "create", "update", "export"]),
@@ -131,6 +131,11 @@ def gen():
     r += ['    <record id="user_role_admin_system" model="gs.user.role">',
           '        <field name="user_id" ref="base.user_admin"/>',
           '        <field name="role_id" ref="role_system_admin"/>',
+          "    </record>",
+          # until other people get accounts, admin keeps running the business as today
+          '    <record id="user_role_admin_company" model="gs.user.role">',
+          '        <field name="user_id" ref="base.user_admin"/>',
+          '        <field name="role_id" ref="role_company_manager"/>',
           "    </record>", "</odoo>"]
     (out / "gs_roles.xml").write_text("\n".join(r) + "\n", encoding="utf-8")
     print("permissions:", seq // 10, "roles:", len(ROLES))

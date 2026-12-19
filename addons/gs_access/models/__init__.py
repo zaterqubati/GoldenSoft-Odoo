@@ -4,3 +4,4 @@ from . import gs_role
 from . import gs_user_role
 from . import res_users
 from . import res_company
+from . import gs_guard

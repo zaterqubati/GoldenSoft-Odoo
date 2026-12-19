@@ -100,15 +100,6 @@
         <field name="is_sensitive" eval="True"/>
         <field name="sequence">110</field>
     </record>
-    <record id="perm_pos_session_reopen" model="gs.permission">
-        <field name="code">pos.session.reopen</field>
-        <field name="name">ورديات الكاشير: إعادة فتح</field>
-        <field name="unit">المطاعم</field>
-        <field name="model_id" ref="point_of_sale.model_pos_session"/>
-        <field name="operation">reopen</field>
-        <field name="is_sensitive" eval="True"/>
-        <field name="sequence">120</field>
-    </record>
     <record id="perm_pos_config_view" model="gs.permission">
         <field name="code">pos.config.view</field>
         <field name="name">إعدادات الكاشير: عرض</field>
@@ -116,7 +107,7 @@
         <field name="model_id" ref="point_of_sale.model_pos_config"/>
         <field name="operation">view</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">130</field>
+        <field name="sequence">120</field>
     </record>
     <record id="perm_pos_config_create" model="gs.permission">
         <field name="code">pos.config.create</field>
@@ -125,7 +116,7 @@
         <field name="model_id" ref="point_of_sale.model_pos_config"/>
         <field name="operation">create</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">140</field>
+        <field name="sequence">130</field>
     </record>
     <record id="perm_pos_config_update" model="gs.permission">
         <field name="code">pos.config.update</field>
@@ -134,7 +125,7 @@
         <field name="model_id" ref="point_of_sale.model_pos_config"/>
         <field name="operation">update</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">150</field>
+        <field name="sequence">140</field>
     </record>
     <record id="perm_pos_payment_view" model="gs.permission">
         <field name="code">pos.payment.view</field>
@@ -143,7 +134,7 @@
         <field name="model_id" ref="point_of_sale.model_pos_payment"/>
         <field name="operation">view</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">160</field>
+        <field name="sequence">150</field>
     </record>
     <record id="perm_pos_payment_export" model="gs.permission">
         <field name="code">pos.payment.export</field>
@@ -152,7 +143,7 @@
         <field name="model_id" ref="point_of_sale.model_pos_payment"/>
         <field name="operation">export</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">170</field>
+        <field name="sequence">160</field>
     </record>
     <record id="perm_product_template_view" model="gs.permission">
         <field name="code">product.template.view</field>
@@ -161,7 +152,7 @@
         <field name="model_id" ref="product.model_product_template"/>
         <field name="operation">view</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">180</field>
+        <field name="sequence">170</field>
     </record>
     <record id="perm_product_template_create" model="gs.permission">
         <field name="code">product.template.create</field>
@@ -170,7 +161,7 @@
         <field name="model_id" ref="product.model_product_template"/>
         <field name="operation">create</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">190</field>
+        <field name="sequence">180</field>
     </record>
     <record id="perm_product_template_update" model="gs.permission">
         <field name="code">product.template.update</field>
@@ -179,7 +170,7 @@
         <field name="model_id" ref="product.model_product_template"/>
         <field name="operation">update</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">200</field>
+        <field name="sequence">190</field>
     </record>
     <record id="perm_product_template_delete" model="gs.permission">
         <field name="code">product.template.delete</field>
@@ -188,7 +179,7 @@
         <field name="model_id" ref="product.model_product_template"/>
         <field name="operation">delete</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">210</field>
+        <field name="sequence">200</field>
     </record>
     <record id="perm_product_template_export" model="gs.permission">
         <field name="code">product.template.export</field>
@@ -197,7 +188,7 @@
         <field name="model_id" ref="product.model_product_template"/>
         <field name="operation">export</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">220</field>
+        <field name="sequence">210</field>
     </record>
     <record id="perm_account_move_view" model="gs.permission">
         <field name="code">account.move.view</field>
@@ -206,7 +197,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">view</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">230</field>
+        <field name="sequence">220</field>
     </record>
     <record id="perm_account_move_create" model="gs.permission">
         <field name="code">account.move.create</field>
@@ -215,7 +206,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">create</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">240</field>
+        <field name="sequence">230</field>
     </record>
     <record id="perm_account_move_update" model="gs.permission">
         <field name="code">account.move.update</field>
@@ -224,7 +215,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">update</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">250</field>
+        <field name="sequence">240</field>
     </record>
     <record id="perm_account_move_delete" model="gs.permission">
         <field name="code">account.move.delete</field>
@@ -233,7 +224,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">delete</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">260</field>
+        <field name="sequence">250</field>
     </record>
     <record id="perm_account_move_approve" model="gs.permission">
         <field name="code">account.move.approve</field>
@@ -242,7 +233,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">approve</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">270</field>
+        <field name="sequence">260</field>
     </record>
     <record id="perm_account_move_cancel" model="gs.permission">
         <field name="code">account.move.cancel</field>
@@ -251,7 +242,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">cancel</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">280</field>
+        <field name="sequence">270</field>
     </record>
     <record id="perm_account_move_print" model="gs.permission">
         <field name="code">account.move.print</field>
@@ -260,7 +251,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">print</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">290</field>
+        <field name="sequence">280</field>
     </record>
     <record id="perm_account_move_export" model="gs.permission">
         <field name="code">account.move.export</field>
@@ -269,7 +260,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">export</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">300</field>
+        <field name="sequence">290</field>
     </record>
     <record id="perm_account_move_reopen" model="gs.permission">
         <field name="code">account.move.reopen</field>
@@ -278,7 +269,7 @@
         <field name="model_id" ref="account.model_account_move"/>
         <field name="operation">reopen</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">310</field>
+        <field name="sequence">300</field>
     </record>
     <record id="perm_account_payment_view" model="gs.permission">
         <field name="code">account.payment.view</field>
@@ -287,7 +278,7 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">view</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">320</field>
+        <field name="sequence">310</field>
     </record>
     <record id="perm_account_payment_create" model="gs.permission">
         <field name="code">account.payment.create</field>
@@ -296,7 +287,7 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">create</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">330</field>
+        <field name="sequence">320</field>
     </record>
     <record id="perm_account_payment_update" model="gs.permission">
         <field name="code">account.payment.update</field>
@@ -305,7 +296,7 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">update</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">340</field>
+        <field name="sequence">330</field>
     </record>
     <record id="perm_account_payment_delete" model="gs.permission">
         <field name="code">account.payment.delete</field>
@@ -314,7 +305,7 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">delete</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">350</field>
+        <field name="sequence">340</field>
     </record>
     <record id="perm_account_payment_approve" model="gs.permission">
         <field name="code">account.payment.approve</field>
@@ -323,7 +314,7 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">approve</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">360</field>
+        <field name="sequence">350</field>
     </record>
     <record id="perm_account_payment_cancel" model="gs.permission">
         <field name="code">account.payment.cancel</field>
@@ -332,7 +323,7 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">cancel</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">370</field>
+        <field name="sequence">360</field>
     </record>
     <record id="perm_account_payment_print" model="gs.permission">
         <field name="code">account.payment.print</field>
@@ -341,7 +332,7 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">print</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">380</field>
+        <field name="sequence">370</field>
     </record>
     <record id="perm_account_payment_export" model="gs.permission">
         <field name="code">account.payment.export</field>
@@ -350,6 +341,15 @@
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="operation">export</field>
         <field name="is_sensitive" eval="False"/>
+        <field name="sequence">380</field>
+    </record>
+    <record id="perm_account_payment_reopen" model="gs.permission">
+        <field name="code">account.payment.reopen</field>
+        <field name="name">سندات القبض والصرف: إعادة فتح</field>
+        <field name="unit">الحسابات</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="operation">reopen</field>
+        <field name="is_sensitive" eval="True"/>
         <field name="sequence">390</field>
     </record>
     <record id="perm_account_account_view" model="gs.permission">
