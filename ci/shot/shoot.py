@@ -22,6 +22,8 @@ def run(page):
             page.locator(".modal-dialog .btn-primary").first.click(); time.sleep(2); continue
         break
     shot(page, "r1_floor_main")
+    page.wait_for_selector(".gs-res-badge", timeout=90000)
+    shot(page, "v1_reserved_tables")
     page.get_by_text("قسم العائلات").first.click(); time.sleep(1)
     shot(page, "r2_floor_family")
     page.locator(".o_fp_table").first.click()
@@ -48,6 +50,12 @@ def run(page):
     kds.screenshot(path="out/k2_preparing.png"); print("shot k2_preparing")
     kds.select_option(".gs-kds-station", label="المشروبات والحلويات"); time.sleep(3)
     kds.screenshot(path="out/k3_drinks_station.png"); print("shot k3_drinks_station")
+    for action, name in (("gs_pos_reservation.action_gs_reservation", "v2_reservations_calendar"),
+                         ("gs_payroll.action_gs_payslip_run", "w1_payroll_runs"),
+                         ("gs_pos_recipes.action_gs_dish_cost", "x1_dish_cost")):
+        kds.goto(base + "/odoo/action-" + action, timeout=120000)
+        kds.wait_for_selector(".o_action_manager .o_view_controller, .o_calendar_view, .o_list_view", timeout=60000); time.sleep(3)
+        kds.screenshot(path=f"out/{name}.png"); print("shot", name)
     return
     page.locator(".pay-order-button, .pay-button").first.click()
     page.wait_for_selector(".paymentmethods", timeout=30000)

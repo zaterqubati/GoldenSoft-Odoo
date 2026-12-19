@@ -2,7 +2,7 @@
 name: pos-screenshot
 on:
   push:
-    branches: ["ci/kds-shot"]
+    branches: ["ci/kds-shot", "ci/final-shot"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -50,9 +50,9 @@ jobs:
       - name: Odoo errors
         if: always()
         run: docker logs odoo 2>&1 | grep -E "ERROR|Traceback" -A8 | tail -60 || true
-      - name: Publish screenshots to branch shots/kds
+      - name: Publish screenshots to branch shots/${GITHUB_REF_NAME#ci/}
         if: always()
         run: |
-          cd out && git init -q && git checkout -q -b shots/kds
+          cd out && git init -q && git checkout -q -b shots/${GITHUB_REF_NAME#ci/}
           git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "POS screenshots run $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots/kds
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots/${GITHUB_REF_NAME#ci/}
