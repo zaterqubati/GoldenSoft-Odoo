@@ -1,0 +1,159 @@
+from collections import defaultdict
+
+from odoo import Command, api, fields, models
+from odoo.exceptions import UserError
+
+from .gs_permission import CRUD_LETTER, SCOPES
+
+CRUD_ORDER = "crud"
+
+
+class GsRole(models.Model):
+    """A role = one generated Odoo group carrying the role's access records.
+
+    Templates (the 12 ready roles) are locked: copy one to customise it.
+    """
+    _name = "gs.role"
+    _description = "Golden Soft role"
+    _inherit = ["gs.uuid.mixin"]
+    _order = "sequence, id"
+
+    name = fields.Char("الدور", required=True)
+    code = fields.Char("الكود", required=True, copy=False)
+    sequence = fields.Integer(default=100)
+    active = fields.Boolean(default=True)
+    description = fields.Text("الوصف")
+    is_template = fields.Boolean("قالب جاهز", readonly=True, copy=False,
+                                 help="الأدوار الجاهزة لا تُعدَّل مباشرة. انسخ الدور ثم عدّل النسخة.")
+    copied_from_id = fields.Many2one("gs.role", "منسوخ من", readonly=True, copy=False, ondelete="set null")
+    default_scope = fields.Selection(SCOPES, "نطاق البيانات الافتراضي", required=True, default="branch")
+    implied_group_ids = fields.Many2many("res.groups", "gs_role_implied_group_rel", "role_id", "group_id",
+                                         string="مجموعات Odoo المضمّنة",
+                                         help="المجموعات القياسية التي تحتاجها الوحدات لهذا الدور.")
+    permission_line_ids = fields.One2many("gs.role.permission", "role_id", "الصلاحيات", copy=True)
+    group_id = fields.Many2one("res.groups", "مجموعة الدور", readonly=True, copy=False, ondelete="restrict")
+    access_ids = fields.Many2many("ir.access", "gs_role_access_rel", "role_id", "access_id",
+                                  string="سجلات الوصول المولّدة", readonly=True, copy=False)
+    user_role_ids = fields.One2many("gs.user.role", "role_id", "الإسنادات")
+    user_count = fields.Integer("المستخدمون", compute="_compute_user_count")
+
+    _code_unique = models.Constraint("unique(code)", "كود الدور مكرر.")
+    _gs_uuid_unique = models.Constraint("unique(gs_uuid)", "المعرّف الثابت مكرر.")
+
+    @api.depends("user_role_ids.user_id", "user_role_ids.active")
+    def _compute_user_count(self):
+        for role in self:
+            role.user_count = len(role.user_role_ids.filtered("active").user_id)
+
+    # ------------------------------------------------------------------ protection
+    def _check_template_locked(self):
+        if self.env.su or self.env.context.get("install_mode"):
+            return
+        if any(role.is_template for role in self):
+            raise UserError("الأدوار الجاهزة محمية ولا تُعدَّل. انسخ الدور ثم عدّل النسخة.")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su and not self.env.context.get("install_mode"):
+            for vals in vals_list:
+                vals.pop("is_template", None)
+        roles = super(GsRole, self.with_context(gs_skip_sync=True)).create(vals_list).with_env(self.env)
+        roles._gs_sync_access()
+        return roles
+
+    def write(self, vals):
+        self._check_template_locked()
+        res = super().write(vals)
+        if {"name", "implied_group_ids", "permission_line_ids", "active"} & set(vals):
+            self._gs_sync_access()
+        if "active" in vals:
+            self.with_context(active_test=False).user_role_ids.user_id._gs_sync_roles()
+        return res
+
+    def unlink(self):
+        self._check_template_locked()
+        if self.with_context(active_test=False).user_role_ids:
+            raise UserError("لا يمكن حذف دور أُسند إلى مستخدمين، أرشفه بدلاً من ذلك ليبقى سجله.")
+        groups = self.sudo().group_id
+        self.sudo().access_ids.unlink()
+        res = super().unlink()
+        groups.unlink()
+        return res
+
+    def copy_data(self, default=None):
+        vals_list = super().copy_data(default)
+        for role, vals in zip(self, vals_list):
+            vals.setdefault("name", f"{role.name} (نسخة)")
+            vals.setdefault("code", f"{role.code}_copy_{role.search_count([]) + 1}")
+            vals["copied_from_id"] = role.id
+        return vals_list
+
+    def action_copy_role(self):
+        self.ensure_one()
+        new = self.copy()
+        return {"type": "ir.actions.act_window", "res_model": "gs.role", "res_id": new.id, "view_mode": "form"}
+
+    # ------------------------------------------------------------------ access generation
+    def _gs_sync_access(self):
+        """Keep the role's group and its generated ir.access records in step with the matrix."""
+        for role in self.sudo():
+            group_vals = {
+                "name": f"Golden Soft: {role.name}",
+                "implied_ids": [Command.set(role.implied_group_ids.ids)],
+                "comment": role.description or False,
+            }
+            if role.group_id:
+                role.group_id.write(group_vals)
+            else:
+                role.with_context(install_mode=True).group_id = self.env["res.groups"].sudo().create(group_vals)
+            role.access_ids.unlink()
+            letters = defaultdict(set)
+            for line in role.permission_line_ids:
+                op = line.permission_id.operation
+                if op in CRUD_LETTER:
+                    letters[line.permission_id.model_id].add(CRUD_LETTER[op])
+            accesses = self.env["ir.access"].sudo().create([{
+                "name": f"gs_role_{role.code}_{model.model}",
+                "model_id": model.id,
+                "group_id": role.group_id.id,
+                "operation": "".join(c for c in CRUD_ORDER if c in ops),
+            } for model, ops in letters.items()])
+            role.with_context(install_mode=True).access_ids = [Command.set(accesses.ids)]
+
+    def _gs_has_permission(self, code):
+        return bool(self.permission_line_ids.filtered(lambda l: l.permission_id.code == code))
+
+
+class GsRolePermission(models.Model):
+    _name = "gs.role.permission"
+    _description = "Golden Soft role permission"
+    _order = "role_id, permission_id"
+
+    role_id = fields.Many2one("gs.role", "الدور", required=True, ondelete="cascade", index=True)
+    permission_id = fields.Many2one("gs.permission", "الصلاحية", required=True, ondelete="cascade")
+    unit = fields.Char(related="permission_id.unit", string="الوحدة")
+    operation = fields.Selection(related="permission_id.operation", string="العملية")
+    scope = fields.Selection(SCOPES, "النطاق", help="فارغ = النطاق الافتراضي للدور.")
+
+    _role_permission_unique = models.Constraint("unique(role_id, permission_id)", "الصلاحية مكررة في هذا الدور.")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        if not self.env.context.get("gs_skip_sync"):
+            lines.role_id._check_template_locked()
+            lines.role_id._gs_sync_access()
+        return lines
+
+    def write(self, vals):
+        self.role_id._check_template_locked()
+        res = super().write(vals)
+        self.role_id._gs_sync_access()
+        return res
+
+    def unlink(self):
+        roles = self.role_id
+        roles._check_template_locked()
+        res = super().unlink()
+        roles.exists()._gs_sync_access()
+        return res
