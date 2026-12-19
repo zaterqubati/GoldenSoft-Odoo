@@ -6,7 +6,7 @@
             <div t-if="gsRes" class="gs-res-badge position-absolute start-0 top-0 m-1 px-1 rounded lh-sm z-2"
                  t-att-class="gsRes.now ? 'text-bg-warning' : 'text-bg-info'" style="font-size: 0.72rem;"
                  t-att-title="gsRes.name + ' - ' + gsRes.guests">
-                🕒 <t t-out="gsRes.time"/> <t t-out="gsRes.name"/>
+                🕒 <t t-out="this.gsTime(gsRes)"/> <t t-out="gsRes.name"/>
             </div>
         </xpath>
     </t>
