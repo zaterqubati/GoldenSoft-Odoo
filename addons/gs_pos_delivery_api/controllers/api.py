@@ -38,12 +38,12 @@ def _guard(func):
             return _json({"error": "unauthorized"}, 401)
         try:
             return func(*args, **kwargs)
+        except (ValidationError, ValueError, KeyError) as e:     # ValidationError is a UserError: first
+            return _json({"error": "bad_request", "detail": str(e)}, 400)
         except UserError as e:
             msg = str(e)
             code = 409 if msg in ("register_closed", "not_cancellable") else 403
             return _json({"error": msg}, code)
-        except (ValidationError, ValueError, KeyError) as e:
-            return _json({"error": "bad_request", "detail": str(e)}, 400)
     wrapper.__name__ = func.__name__
     return wrapper
 
