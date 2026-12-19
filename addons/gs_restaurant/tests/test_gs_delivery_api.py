@@ -68,7 +68,8 @@ class TestGsDeliveryApi(HttpCase):
         foreign = self.env["product.product"].create({"name": "صنف شركة أخرى", "list_price": 10,
                                                       "available_in_pos": True, "company_id": other.id})
         res = self._call("POST", "/orders", {"external_ref": "APP-X1", "lines": [{"product_id": foreign.id, "qty": 1}]})
-        self.assertEqual(res.status_code, 400)
+        self.assertEqual(res.status_code, 400, res.text)
+        self.assertFalse(self.env["pos.order"].search([("gs_external_ref", "=", "APP-X1")]))
         self.assertNotIn(foreign.id, [p["id"] for p in self._call("GET", "/menu").json()["products"]])
 
     def test_order_of_another_register_not_visible(self):
