@@ -25,4 +25,12 @@ patch(FloorPlan.prototype, {
     gsReservation(tableId) {
         return (this.state.gsReservations || {})[String(tableId)];
     },
+    /** Reservation time in the register's own clock (the server sends UTC). */
+    gsTime(res) {
+        if (!res.start) {
+            return res.time;
+        }
+        const d = new Date(res.start.replace(" ", "T") + "Z");
+        return isNaN(d) ? res.time : d.toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" });
+    },
 });

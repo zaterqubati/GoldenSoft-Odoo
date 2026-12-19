@@ -84,5 +84,6 @@ class GsTableReservation(models.Model):
         for r in res:
             local = fields.Datetime.context_timestamp(self, r.date_start)
             out.setdefault(str(r.table_id.id), {"time": local.strftime("%H:%M"), "name": r.name,
+                                                "start": fields.Datetime.to_string(r.date_start),   # UTC
                                                 "guests": r.guests, "now": r.date_start <= now})
         return out
