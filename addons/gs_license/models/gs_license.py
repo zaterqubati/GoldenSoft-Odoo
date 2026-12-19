@@ -2,7 +2,10 @@
 """Golden Soft license keys.
 
 A key is  GS1.<payload>.<signature>  (base64url). The payload is JSON:
-  {"customer": str, "db_uuid": str, "expires": "YYYY-MM-DD", "terminals": int, "issued": "YYYY-MM-DD"}
+  {"customer": str, "db_uuid": str, "company": str (optional), "expires": "YYYY-MM-DD",
+   "terminals": int, "issued": "YYYY-MM-DD"}
+When "company" is present the key only works for a database whose main company has that name
+(the name printed on the receipts), so a key copied to another database is useless.
 signed with Golden Soft's Ed25519 private key. Only the public key is in this module.
 """
 import base64
@@ -14,6 +17,7 @@ from odoo.exceptions import UserError
 
 PUBLIC_KEY_B64 = "9fb8raz0IPW/2usNKAZMRjylPlYsUYzOxQyRvuQpzmw="
 PREFIX = "GS1"
+REQUEST_PREFIX = "GSREQ1"
 TRIAL_DAYS = 14
 GRACE_DAYS = 7
 
@@ -30,6 +34,14 @@ def set_param(env, key, value):
     params = env["ir.config_parameter"].sudo()
     setter = getattr(params, "set_str", None) or params.set_param
     setter(key, value or "")
+
+
+def _b64e(data):
+    return base64.urlsafe_b64encode(data).decode().rstrip("=")
+
+
+def _norm(name):
+    return " ".join((name or "").split()).casefold()
 
 
 def _b64d(text):
@@ -65,6 +77,29 @@ class GsLicense(models.AbstractModel):
     def _db_uuid(self):
         return get_param(self.env, "database.uuid")
 
+    @api.model
+    def _company_name(self):
+        """Name of the main company, the one on the receipts."""
+        return self.env["res.company"].sudo().search([], order="id", limit=1).name or ""
+
+    @api.model
+    def _db_created(self):
+        """When this database was created, from records the user cannot edit (create_date is
+        written by the ORM itself): the base module, the first company, the first users."""
+        self.env.cr.execute("""
+            SELECT LEAST((SELECT create_date FROM ir_module_module WHERE name = 'base'),
+                         (SELECT min(create_date) FROM res_company),
+                         (SELECT min(create_date) FROM res_users))""")
+        row = self.env.cr.fetchone()
+        return row[0].date() if row and row[0] else fields.Date.context_today(self)
+
+    @api.model
+    def _request_code(self):
+        """One string the reseller copies into the key generator: database number + company name."""
+        payload = json.dumps({"u": self._db_uuid(), "c": self._company_name()}, ensure_ascii=False,
+                             separators=(",", ":")).encode()
+        return f"{REQUEST_PREFIX}.{_b64e(payload)}"
+
     # -------------------------------------------------------------- status
     @api.model
     def _status(self):
@@ -79,6 +114,9 @@ class GsLicense(models.AbstractModel):
             if p.get("db_uuid") != self._db_uuid():
                 return {"state": "other_db", "customer": p.get("customer"),
                         "message": "هذا المفتاح لقاعدة بيانات أخرى."}
+            if p.get("company") and _norm(p["company"]) != _norm(self._company_name()):
+                return {"state": "other_company", "customer": p.get("customer"),
+                        "message": f"هذا المفتاح صادر لشركة «{p['company']}» وليس لهذه الشركة."}
             expires = fields.Date.to_date(p["expires"])
             info = {"customer": p.get("customer"), "expires": expires,
                     "terminals": int(p.get("terminals") or 0), "days_left": (expires - today).days}
@@ -88,7 +126,11 @@ class GsLicense(models.AbstractModel):
                 return {"state": "grace", **info,
                         "message": f"انتهى الترخيص في {expires}. يتوقف النظام بعد {GRACE_DAYS} أيام من الانتهاء."}
             return {"state": "expired", **info, "message": f"انتهى الترخيص في {expires}."}
-        start = fields.Date.to_date(get_param(self.env, "gs_license.trial_start") or today)
+        # the trial starts when the database was created; editing the parameter cannot move it later
+        start = self._db_created()
+        stored = get_param(self.env, "gs_license.trial_start")
+        if stored:
+            start = min(start, fields.Date.to_date(stored))
         end = start + timedelta(days=TRIAL_DAYS)
         if today <= end:
             return {"state": "trial", "expires": end, "days_left": (end - today).days, "terminals": 1,
@@ -102,7 +144,7 @@ class GsLicense(models.AbstractModel):
         if status["state"] not in ("valid", "grace", "trial"):
             contact = get_param(self.env, "gs_license.contact", "Golden Soft")
             raise UserError(f"{status.get('message', '')}\nلا يمكن {feature or 'المتابعة'} بدون ترخيص ساري.\n"
-                            f"رقم قاعدة البيانات: {self._db_uuid()}\nللتجديد تواصل مع: {contact}")
+                            f"رمز الطلب: {self._request_code()}\nللتجديد تواصل مع: {contact}")
         allowed = status.get("terminals") or 0
         if terminals_in_use and allowed and terminals_in_use > allowed:
             raise UserError(f"الترخيص يسمح بـ {allowed} كاشير، وعدد الكاشيرات المستخدمة {terminals_in_use}.\n"
@@ -115,6 +157,9 @@ class GsLicense(models.AbstractModel):
         if payload.get("db_uuid") != self._db_uuid():
             raise UserError("هذا المفتاح صادر لقاعدة بيانات أخرى.\n"
                             f"رقم قاعدة البيانات هذه: {self._db_uuid()}")
+        if payload.get("company") and _norm(payload["company"]) != _norm(self._company_name()):
+            raise UserError(f"هذا المفتاح صادر لشركة «{payload['company']}»، واسم الشركة هنا «{self._company_name()}».\n"
+                            "اطلب مفتاحاً جديداً برمز الطلب الظاهر في هذه الشاشة.")
         set_param(self.env, "gs_license.key", key.strip())
         return payload
 
@@ -125,6 +170,10 @@ class GsLicenseWizard(models.TransientModel):
 
     db_uuid = fields.Char(string="رقم قاعدة البيانات", readonly=True,
                           default=lambda self: self.env["gs.license"]._db_uuid())
+    company_name = fields.Char(string="اسم الشركة", readonly=True,
+                               default=lambda self: self.env["gs.license"]._company_name())
+    request_code = fields.Char(string="رمز الطلب", readonly=True,
+                               default=lambda self: self.env["gs.license"]._request_code())
     key = fields.Text(string="مفتاح الترخيص الجديد")
     state = fields.Char(string="الحالة", readonly=True, compute="_compute_info")
     customer = fields.Char(string="العميل", readonly=True, compute="_compute_info")
@@ -133,7 +182,8 @@ class GsLicenseWizard(models.TransientModel):
     message = fields.Char(string="ملاحظة", readonly=True, compute="_compute_info")
 
     STATES = {"valid": "ساري", "grace": "منتهي (فترة سماح)", "trial": "تجريبي", "expired": "منتهي",
-              "trial_over": "انتهت التجربة", "invalid": "غير صالح", "other_db": "لقاعدة أخرى"}
+              "trial_over": "انتهت التجربة", "invalid": "غير صالح", "other_db": "لقاعدة أخرى",
+              "other_company": "لشركة أخرى"}
 
     def _compute_info(self):
         st = self.env["gs.license"]._status()

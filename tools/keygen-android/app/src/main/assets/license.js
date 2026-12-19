@@ -18,9 +18,18 @@
     return der.slice(16);
   }
 
-  async function issue({ customer, db_uuid, expires, terminals }, seed, sha512) {
+  /** "GSREQ1.<base64url {u: database uuid, c: company name}>" from the license screen in Odoo. */
+  function parseRequest(text) {
+    const m = String(text || '').match(/GSREQ1\.([\w-]+)/);
+    if (!m) return null;
+    try { const d = JSON.parse(dec.decode(unb64u(m[1]))); return d && d.u ? { db_uuid: d.u, company: d.c || '' } : null; }
+    catch { return null; }
+  }
+
+  async function issue({ customer, db_uuid, company, expires, terminals }, seed, sha512) {
     const payload = { customer: String(customer).trim(), db_uuid: String(db_uuid).trim(), expires,
                       terminals: Number(terminals) || 1, issued: new Date().toISOString().slice(0, 10) };
+    if (company) payload.company = String(company).trim();
     const body = 'GS1.' + b64u(enc.encode(JSON.stringify(payload)));
     const sig = await ed.sign(enc.encode(body), seed, sha512);
     return { key: body + '.' + b64u(sig), payload };
@@ -39,6 +48,6 @@
     return toB64(await ed.publicKey(seed, sha512)) === GS_PUBLIC_KEY_B64;
   }
 
-  const api = { issue, check, seedFromPem, matchesGoldenSoft, GS_PUBLIC_KEY_B64, b64u, unb64u };
+  const api = { issue, check, parseRequest, seedFromPem, matchesGoldenSoft, GS_PUBLIC_KEY_B64, b64u, unb64u };
   if (typeof module !== 'undefined') module.exports = api; else root.GsLicense = api;
 })(this);

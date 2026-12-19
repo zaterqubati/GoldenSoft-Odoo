@@ -99,9 +99,10 @@
     <div id="t-issue">
       <div class="card">
         <label>اسم العميل</label>
-        <input id="isCustomer" placeholder="مثلاً: مطاعم المراسيم السياحية">
-        <label>رقم قاعدة البيانات</label>
-        <div class="row"><input id="isDb" class="ltr" placeholder="من شاشة ترخيص Golden Soft عند العميل"><button class="chip" id="isPaste" style="flex:0 0 auto">لصق</button></div>
+        <input id="isCustomer" placeholder="يُملأ من رمز الطلب، ويمكنك تغييره">
+        <label>رمز الطلب</label>
+        <div class="row"><input id="isDb" class="ltr" placeholder="GSREQ1... من شاشة ترخيص Golden Soft عند العميل"><button class="chip" id="isPaste" style="flex:0 0 auto">لصق</button></div>
+        <div class="muted" id="isReq"></div>
         <label>المدة</label>
         <div class="chips" id="isDur">
           <button class="chip" data-m="1">شهر</button>

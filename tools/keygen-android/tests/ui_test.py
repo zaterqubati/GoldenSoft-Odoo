@@ -30,8 +30,11 @@ try:
         page.fill("#suPem", pem); page.click("#suGo")
         page.wait_for_selector("#app:not(.hidden)", timeout=20000)
         # issue
-        page.fill("#isCustomer", "مطاعم المراسيم السياحية")
-        page.fill("#isDb", "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0")
+        req = "GSREQ1." + base64.urlsafe_b64encode(json.dumps({"u": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0", "c": "مطاعم المراسيم السياحية"}, ensure_ascii=False, separators=(",", ":")).encode()).decode().rstrip("=")
+        page.fill("#isDb", req); page.dispatch_event("#isDb", "input"); time.sleep(0.3)
+        assert page.input_value("#isDb") == "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0"
+        assert page.input_value("#isCustomer") == "مطاعم المراسيم السياحية"
+        assert "رمز طلب صحيح" in page.inner_text("#isReq")
         page.click("#isPlus"); page.click("#isPlus")
         page.click("#isGo")
         page.wait_for_selector("#isResult:not(.hidden)", timeout=20000); time.sleep(0.5)
@@ -69,4 +72,6 @@ assert not errors, errors
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 h, p, s = key.split(".")
 Ed25519PublicKey.from_public_bytes(pub_raw).verify(base64.urlsafe_b64decode(s + "=" * (-len(s) % 4)), f"{h}.{p}".encode())
-print("UI test passed; issued key verified like the Odoo module:", json.loads(base64.urlsafe_b64decode(p + "=" * (-len(p) % 4))))
+issued = json.loads(base64.urlsafe_b64decode(p + "=" * (-len(p) % 4)))
+assert issued["company"] == "مطاعم المراسيم السياحية" and issued["db_uuid"] == "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0", issued
+print("UI test passed; issued key verified like the Odoo module:", issued)

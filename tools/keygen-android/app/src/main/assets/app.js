@@ -96,21 +96,33 @@ document.querySelectorAll('#isDur .chip').forEach(c => c.onclick = () => setDura
 $('#isExpires').onchange = () => document.querySelectorAll('#isDur .chip').forEach(c => c.classList.toggle('on', c.dataset.m === '0'));
 $('#isMinus').onclick = () => $('#isTerm').value = Math.max(1, Number($('#isTerm').value) - 1);
 $('#isPlus').onclick = () => $('#isTerm').value = Number($('#isTerm').value) + 1;
-$('#isPaste').onclick = () => pasteInto($('#isDb'));
+let reqCompany = '';
+function readRequest() {
+  const v = $('#isDb').value.trim(), r = GsLicense.parseRequest(v);
+  if (r) {
+    reqCompany = r.company; $('#isDb').value = r.db_uuid;
+    if (!$('#isCustomer').value.trim()) $('#isCustomer').value = r.company;
+    $('#isReq').innerHTML = `<span class="ok">✓ رمز طلب صحيح</span> · الشركة: <b>${esc(r.company)}</b>`;
+  } else if (!/^[0-9a-fA-F-]{8,}$/.test(v)) { reqCompany = ''; $('#isReq').textContent = ''; }
+}
+$('#isDb').addEventListener('input', readRequest);
+$('#isDb').addEventListener('change', readRequest);
+$('#isPaste').onclick = async () => { await pasteInto($('#isDb')); readRequest(); };
 let last = null;
 $('#isGo').onclick = async () => {
   const err = $('#isErr'); err.textContent = '';
   const customer = $('#isCustomer').value.trim(), db_uuid = $('#isDb').value.trim(), expires = $('#isExpires').value;
   const terminals = Math.max(1, parseInt($('#isTerm').value) || 1);
   if (!customer) return err.textContent = 'اكتب اسم العميل';
-  if (!/^[0-9a-fA-F-]{8,}$/.test(db_uuid)) return err.textContent = 'رقم قاعدة البيانات غير صحيح (انسخه من شاشة الترخيص عند العميل)';
+  if (!/^[0-9a-fA-F-]{8,}$/.test(db_uuid)) return err.textContent = 'الصق رمز الطلب من شاشة الترخيص عند العميل';
+  if (!reqCompany && !confirm('هذا رقم قاعدة بيانات فقط بدون اسم الشركة، فلن يُربط المفتاح باسم الشركة. الأفضل لصق رمز الطلب. متابعة؟')) return;
   if (!expires || daysLeft(expires) < 1) return err.textContent = 'اختر تاريخ انتهاء بعد اليوم';
   if (!seed) return lock();
-  const { key, payload } = await GsLicense.issue({ customer, db_uuid, expires, terminals }, seed, sha512);
+  const { key, payload } = await GsLicense.issue({ customer, db_uuid, company: reqCompany, expires, terminals }, seed, sha512);
   if (!(await GsLicense.check(key, sha512)).ok) return err.textContent = 'تعذّر التحقق من المفتاح، أعد المحاولة';
   last = { ...payload, key, at: new Date().toISOString() };
   const hist = history(); hist.unshift(last); ls.set('gs_history', JSON.stringify(hist));
-  $('#isSum').innerHTML = `العميل: <b>${esc(customer)}</b><br>صالح حتى: <b>${expires}</b> (${daysLeft(expires)} يوماً)<br>عدد الكاشيرات: <b>${terminals}</b>`;
+  $('#isSum').innerHTML = `العميل: <b>${esc(customer)}</b>${reqCompany ? `<br>الشركة: <b>${esc(reqCompany)}</b>` : ''}<br>صالح حتى: <b>${expires}</b> (${daysLeft(expires)} يوماً)<br>عدد الكاشيرات: <b>${terminals}</b>`;
   $('#isKey').textContent = key;
   $('#isResult').classList.remove('hidden');
   $('#isResult').scrollIntoView({ behavior: 'smooth' });
@@ -142,6 +154,7 @@ function renderHistory() {
     if (b.dataset.a === 'share') share(shareText(h));
     if (b.dataset.a === 'renew') {
       $('#isCustomer').value = h.customer; $('#isDb').value = h.db_uuid; $('#isTerm').value = h.terminals; setDuration(12);
+      reqCompany = h.company || ''; $('#isReq').innerHTML = reqCompany ? `الشركة: <b>${esc(reqCompany)}</b>` : '';
       document.querySelector('.tabs button[data-t="issue"]').click(); toast('عدّل المدة ثم اضغط إصدار');
     }
     if (b.dataset.a === 'del' && confirm('حذف هذا السطر من السجل؟ (المفتاح نفسه يبقى صالحاً عند العميل)')) {
@@ -158,7 +171,7 @@ $('#ckGo').onclick = async () => {
   if (r.error === 'format') return out.innerHTML = '<span class="err">ليس مفتاح Golden Soft</span>';
   if (!r.ok) return out.innerHTML = '<span class="err">❌ التوقيع غير صحيح: المفتاح معدّل أو مزوّر</span>';
   const p = r.payload;
-  out.innerHTML = `<span class="ok">✓ مفتاح أصلي</span> ${badge(p.expires)}<br>العميل: <b>${esc(p.customer)}</b><br>صالح حتى: <b>${esc(p.expires)}</b><br>عدد الكاشيرات: <b>${esc(p.terminals)}</b><br>صدر: ${esc(p.issued)}<br><span class="muted ltr">${esc(p.db_uuid)}</span>`;
+  out.innerHTML = `<span class="ok">✓ مفتاح أصلي</span> ${badge(p.expires)}<br>العميل: <b>${esc(p.customer)}</b><br>${p.company ? `الشركة: <b>${esc(p.company)}</b><br>` : ''}صالح حتى: <b>${esc(p.expires)}</b><br>عدد الكاشيرات: <b>${esc(p.terminals)}</b><br>صدر: ${esc(p.issued)}<br><span class="muted ltr">${esc(p.db_uuid)}</span>`;
 };
 
 /* ------------------------------------------------------------------ settings */
