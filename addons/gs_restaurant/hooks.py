@@ -69,10 +69,10 @@ RECIPES = {
 RESALE = {"ماء صغير": (80, 200), "مشروب غازي": (250, 150)}
 
 STAFF = [
-    # (name, pin, level)
-    ("مدير المطعم", "1111", "manager"),
-    ("كاشير", "2222", "cashier"),
-    ("نادل", "3333", "supervised"),
+    # (name, pin, level, basic wage, housing, transport, food)
+    ("مدير المطعم", "1111", "manager", 250000, 50000, 20000, 15000),
+    ("كاشير", "2222", "cashier", 150000, 30000, 15000, 15000),
+    ("نادل", "3333", "supervised", 120000, 20000, 15000, 15000),
 ]
 
 
@@ -206,8 +206,12 @@ def _create_staff(env, config):
     levels = {"manager": "manager_employee_ids", "cashier": "cashier_employee_ids",
               "supervised": "supervised_employee_ids"}
     vals = {}
-    for name, pin, level in STAFF:
-        emp = env["hr.employee"].create({"name": name, "pin": pin, "company_id": env.company.id})
+    for name, pin, level, wage, housing, transport, food in STAFF:
+        emp = env["hr.employee"].create({"name": name, "pin": pin, "company_id": env.company.id,
+                                         "gs_allowance_housing": housing, "gs_allowance_transport": transport,
+                                         "gs_allowance_food": food})
+        if "version_id" in emp._fields and emp.version_id:
+            emp.version_id.wage = wage
         vals.setdefault(levels[level], []).append(Command.link(emp.id))
     # the administrator's own employee stays a manager
     admin_emp = env.ref("base.user_admin").employee_ids[:1]
@@ -253,6 +257,7 @@ def post_init_hook(env):
     _create_recipes(env)
     _create_stations(env, config)
     _create_staff(env, config)
+    env.company.gs_payroll_setup_accounts()
     from odoo.addons.gs_accounting import apply_arabic_names
     apply_arabic_names(env)
     if cash and cash.journal_id.default_account_id:

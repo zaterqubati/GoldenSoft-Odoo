@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gs_pos_reservation.floor_screen_element" t-inherit="pos_restaurant.floor_screen_element" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_fp_table_number')]" position="after">
+            <t t-set="gsRes" t-value="this.gsReservation(table.id)"/>
+            <div t-if="gsRes" class="gs-res-badge position-absolute start-0 top-0 m-1 px-1 rounded lh-sm z-2"
+                 t-att-class="gsRes.now ? 'text-bg-warning' : 'text-bg-info'" style="font-size: 0.72rem;"
+                 t-att-title="gsRes.name + ' - ' + gsRes.guests">
+                🕒 <t t-out="gsRes.time"/> <t t-out="gsRes.name"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -23,6 +23,10 @@
               action="action_gs_profit_loss" sequence="30"/>
     <menuitem id="menu_gs_acc_bs" name="الميزانية العمومية" parent="menu_gs_acc_reports"
               action="action_gs_balance_sheet" sequence="40"/>
+    <menuitem id="menu_gs_acc_partner" name="كشف حساب عميل / مورد" parent="menu_gs_acc_reports"
+              action="action_gs_partner_statement" sequence="50"/>
+    <menuitem id="menu_gs_acc_cash" name="أرصدة الصناديق والبنوك" parent="menu_gs_acc_reports"
+              action="action_gs_cash_balances" sequence="60"/>
 
     <menuitem id="menu_gs_acc_config" name="الإعدادات" parent="menu_gs_accounting_root" sequence="30"/>
     <menuitem id="menu_gs_acc_chart" name="شجرة الحسابات" parent="menu_gs_acc_config"

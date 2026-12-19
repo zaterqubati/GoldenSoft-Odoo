@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gs_delivery_settings_form" model="ir.ui.view">
+        <field name="name">gs.delivery.settings.form</field>
+        <field name="model">gs.delivery.settings</field>
+        <field name="arch" type="xml">
+            <form string="ربط تطبيق التوصيل">
+                <group>
+                    <field name="config_id"/>
+                    <field name="base_url" readonly="1"/>
+                    <field name="has_token" readonly="1"/>
+                </group>
+                <div invisible="not token" class="alert alert-warning">
+                    <p><b>انسخ المفتاح الآن وضعه في إعدادات تطبيق التوصيل.</b> لن يظهر مرة أخرى.</p>
+                    <field name="token" readonly="1" class="font-monospace"/>
+                </div>
+                <footer>
+                    <button name="action_save" type="object" string="حفظ" class="btn-primary"/>
+                    <button name="action_new_token" type="object" string="إنشاء مفتاح جديد" class="btn-secondary"
+                            confirm="المفتاح القديم سيتوقف عن العمل. متابعة؟"/>
+                    <button special="cancel" string="إغلاق" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_delivery_settings" model="ir.actions.act_window">
+        <field name="name">ربط تطبيق التوصيل</field>
+        <field name="res_model">gs.delivery.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_gs_delivery_settings" name="ربط تطبيق التوصيل" parent="point_of_sale.menu_point_config_product"
+              action="action_gs_delivery_settings" sequence="95" groups="point_of_sale.group_pos_manager"/>
+
+    <record id="view_pos_order_form_gs_delivery" model="ir.ui.view">
+        <field name="name">pos.order.form.gs.delivery</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='order_customer_details']" position="inside">
+                <field name="gs_external_ref" invisible="not gs_external_ref" readonly="1"/>
+                <field name="gs_delivery_address" invisible="not gs_external_ref" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

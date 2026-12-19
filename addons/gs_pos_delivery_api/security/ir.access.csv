@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_delivery_settings,gs.delivery.settings,gs.delivery.settings,point_of_sale.group_pos_manager,crud,

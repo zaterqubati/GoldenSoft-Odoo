@@ -2,6 +2,7 @@
 from datetime import date
 
 from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 DAY = date(2099, 3, 15)   # far from any other data in the database
@@ -87,3 +88,93 @@ class TestGsAccounting(TransactionCase):
     def test_menu_visible_to_admin(self):
         admin = self.env.ref("base.user_admin")
         self.assertTrue(admin.has_group("account.group_account_user"))
+
+
+@tagged("post_install", "-at_install", "gs")
+class TestGsStatements(TransactionCase):
+    """Customer statement per currency and cash balances per currency."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.company
+        cls.base = cls.company.currency_id
+        cls.sar = cls.env.ref("base.SAR")
+        cls.sar.active = True
+        if cls.sar == cls.base:
+            cls.sar = cls.env.ref("base.USD")
+            cls.sar.active = True
+        Account = cls.env["account.account"]
+
+        def acc(t):
+            return Account.search([*Account._check_company_domain(cls.company), ("account_type", "=", t)], limit=1)
+
+        cls.receivable = acc("asset_receivable")
+        cls.income = acc("income")
+        cls.cash = acc("asset_cash")
+        cls.partner = cls.env["res.partner"].create({"name": "عميل آجل"})
+        cls.journal = cls.env["account.journal"].search(
+            [*cls.env["account.journal"]._check_company_domain(cls.company), ("type", "=", "general")], limit=1)
+
+        def entry(day, debit_acc, credit_acc, base_amount, sar_amount=None):
+            fx = {"currency_id": cls.sar.id} if sar_amount else {}
+            cls.env["account.move"].create({
+                "move_type": "entry", "journal_id": cls.journal.id, "date": day,
+                "line_ids": [
+                    Command.create({"account_id": debit_acc.id, "partner_id": cls.partner.id, "debit": base_amount,
+                                    "credit": 0, **fx, **({"amount_currency": sar_amount} if sar_amount else {})}),
+                    Command.create({"account_id": credit_acc.id, "partner_id": cls.partner.id, "debit": 0,
+                                    "credit": base_amount, **fx, **({"amount_currency": -sar_amount} if sar_amount else {})}),
+                ]}).action_post()
+
+        entry(date(2098, 4, 1), cls.receivable, cls.income, 4250, 10)    # sale on credit, 10 SAR
+        entry(date(2098, 4, 2), cls.receivable, cls.income, 1000)        # sale on credit, 1000 YER
+        entry(date(2098, 4, 3), cls.cash, cls.receivable, 2125, 5)       # customer pays 5 SAR cash
+        entry(date(2098, 3, 1), cls.receivable, cls.income, 500)         # before the period
+
+    def _report(self, **kw):
+        rep = self.env["gs.account.report"].create({
+            "date_from": date(2098, 4, 1), "date_to": date(2098, 4, 30), **kw})
+        rep.action_compute()
+        return rep
+
+    def _total(self, rep):
+        return rep.line_ids.filtered(lambda l: l.line_type == "total")
+
+    def test_statement_in_foreign_currency(self):
+        rep = self._report(report_type="partner", partner_id=self.partner.id, statement_currency_id=self.sar.id)
+        total = self._total(rep)
+        self.assertEqual(rep.display_currency_id, self.sar)
+        self.assertAlmostEqual(total.debit, 10)
+        self.assertAlmostEqual(total.credit, 5)
+        self.assertAlmostEqual(total.closing, 5)
+        opening = rep.line_ids.filtered(lambda l: l.name == "الرصيد الافتتاحي")
+        self.assertAlmostEqual(opening.closing, 0)
+
+    def test_statement_in_base_currency_converted(self):
+        rep = self._report(report_type="partner", partner_id=self.partner.id, statement_currency_id=self.base.id)
+        opening = rep.line_ids.filtered(lambda l: l.name == "الرصيد الافتتاحي")
+        self.assertAlmostEqual(opening.closing, 500)
+        self.assertAlmostEqual(self._total(rep).closing, 500 + 4250 + 1000 - 2125)
+        # base-currency movements only
+        rep2 = self._report(report_type="partner", partner_id=self.partner.id,
+                            statement_currency_id=self.base.id, convert_all=False)
+        self.assertAlmostEqual(self._total(rep2).closing, 500 + 1000)
+        # running balance on each line, and a line opens its entry
+        lines = rep.line_ids.filtered(lambda l: l.line_type == "account")
+        self.assertAlmostEqual(lines[-1].closing, self._total(rep).closing)
+        self.assertEqual(lines[0].action_open_ledger()["res_model"], "account.move")
+
+    def test_cash_balances_per_currency(self):
+        rep = self._report(report_type="cash")
+        sar_line = rep.line_ids.filtered(
+            lambda l: l.line_type == "account" and l.account_id == self.cash and l.line_currency_id == self.sar)
+        self.assertGreaterEqual(sar_line.amount_currency, 5)
+        per_currency = rep.line_ids.filtered(lambda l: l.line_type == "subtotal" and l.line_currency_id == self.sar)
+        self.assertGreaterEqual(per_currency.amount_currency, 5)
+        html, _ = self.env["ir.actions.report"]._render_qweb_html("gs_accounting.report_gs_account", rep.ids)
+        self.assertIn("أرصدة الصناديق", html.decode())
+
+    def test_statement_needs_partner(self):
+        with self.assertRaises(UserError):
+            self._report(report_type="partner")

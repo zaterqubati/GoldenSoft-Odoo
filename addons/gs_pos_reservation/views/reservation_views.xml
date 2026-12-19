@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gs_reservation_list" model="ir.ui.view">
+        <field name="name">gs.table.reservation.list</field>
+        <field name="model">gs.table.reservation</field>
+        <field name="arch" type="xml">
+            <list string="الحجوزات" decoration-muted="state in ('done', 'cancelled', 'no_show')" decoration-success="state == 'arrived'">
+                <field name="date_start"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="guests"/>
+                <field name="floor_id"/>
+                <field name="table_id"/>
+                <field name="state" widget="badge"/>
+                <button name="action_arrived" type="object" string="حضر" invisible="state != 'confirmed'"/>
+                <button name="action_no_show" type="object" string="لم يحضر" invisible="state != 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_reservation_form" model="ir.ui.view">
+        <field name="name">gs.table.reservation.form</field>
+        <field name="model">gs.table.reservation</field>
+        <field name="arch" type="xml">
+            <form string="حجز طاولة">
+                <header>
+                    <button name="action_arrived" type="object" string="حضر العميل" class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_done" type="object" string="انتهى" invisible="state != 'arrived'"/>
+                    <button name="action_no_show" type="object" string="لم يحضر" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="إلغاء الحجز" invisible="state not in ('confirmed', 'arrived')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="confirmed,arrived,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="name"/>
+                            <field name="phone"/>
+                            <field name="guests"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="duration" widget="float_time"/>
+                            <field name="date_end"/>
+                            <field name="floor_id"/>
+                            <field name="table_id"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="مناسبة، طلبات خاصة..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_gs_reservation_calendar" model="ir.ui.view">
+        <field name="name">gs.table.reservation.calendar</field>
+        <field name="model">gs.table.reservation</field>
+        <field name="arch" type="xml">
+            <calendar string="الحجوزات" date_start="date_start" date_stop="date_end" color="table_id" mode="day" quick_create="0">
+                <field name="name"/>
+                <field name="guests"/>
+                <field name="table_id"/>
+                <field name="phone"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_gs_reservation_search" model="ir.ui.view">
+        <field name="name">gs.table.reservation.search</field>
+        <field name="model">gs.table.reservation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="table_id"/>
+                <filter name="today" string="اليوم"
+                        domain="[('date_start', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('date_start', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+                <filter name="active_res" string="القائمة" domain="[('state', 'in', ('confirmed', 'arrived'))]"/>
+                <group><filter name="by_floor" string="الصالة" context="{'group_by': 'floor_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_gs_reservation" model="ir.actions.act_window">
+        <field name="name">حجوزات الطاولات</field>
+        <field name="res_model">gs.table.reservation</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="context">{'search_default_active_res': 1}</field>
+    </record>
+    <menuitem id="menu_gs_reservation" name="الحجوزات" parent="point_of_sale.menu_point_root"
+              action="action_gs_reservation" sequence="4" groups="point_of_sale.group_pos_user"/>
+</odoo>
