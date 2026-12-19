@@ -1,0 +1,40 @@
+# Screenshots of the restaurant and accounting menus (Arabic) and a drawn tree of each.
+name: menu-shot
+on:
+  push:
+    branches: ["ci/menu-shot"]
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Database with the restaurant
+        run: |
+          set -o pipefail
+          PW=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n'); echo "PW=$PW" >> "$GITHUB_ENV"
+          docker network create gs
+          docker run -d --name db --network gs -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PW" -e POSTGRES_DB=postgres postgres:17
+          for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+          mkdir -p out && chmod 777 out
+          D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo:20 odoo"
+          A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
+          $D $A -i gs_restaurant,gs_accounting,gs_payroll,gs_pos_kds,gs_pos_reservation,gs_pos_recipes,gs_pos_delivery_api,gs_pos_printer --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | grep -E "ERROR|CRITICAL" -A10 | head -30 || true
+          $D shell $A --no-http < ci/menu/dump_menus.py 2>&1 | tail -5 | tee m.log; grep -q MENUS m.log
+      - name: Start Odoo
+        run: |
+          docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo:20 odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
+          for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
+      - name: Screenshots
+        run: |
+          sudo apt-get install -y -qq fonts-dejavu-core >/dev/null || true
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          python ci/menu/shoot_menus.py
+      - name: Publish to branch shots/menu
+        if: always()
+        run: |
+          cd out && git init -q && git checkout -q -b shots/menu
+          git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "menu screenshots $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots/menu
