@@ -5,6 +5,7 @@ from datetime import timedelta
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
+from odoo.tools import mute_logger
 
 from odoo.addons.gs_access.models.gs_uuid import uuid7
 
@@ -148,7 +149,7 @@ class TestGsAccess(TransactionCase):
         future.sudo().write({"valid_from": today})
         self.env["gs.user.role"]._cron_sync_dates()
         self.assertTrue(self.plain.has_group("stock.group_stock_user"))
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception), mute_logger("odoo.sql_db"):
             with self.cr.savepoint():
                 future.sudo().write({"valid_until": today - timedelta(days=5)})
 
