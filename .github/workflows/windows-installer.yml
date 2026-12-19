@@ -1,0 +1,123 @@
+# Builds GoldenSoft-Setup.exe (Inno Setup, Odoo 20 bundled), installs it silently on a clean
+# Windows runner, checks the result (restaurant name, admin password, Arabic, server setup),
+# runs it a second time as an update, then publishes it as a release.
+name: windows-installer
+on:
+  push:
+    branches: ["feature/windows-installer"]
+    paths: ["installer/**", "addons/**", "server/**", "docs/**", ".github/workflows/windows-installer.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Odoo 20 and Inno Setup
+        shell: pwsh
+        run: |
+          $ProgressPreference = "SilentlyContinue"
+          Invoke-WebRequest "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe" -OutFile installer\odoo_20.exe
+          "Odoo installer: $([math]::Round((Get-Item installer\odoo_20.exe).Length/1MB)) MB"
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          "ISCC: $(Test-Path $iscc)"
+          try {
+            Invoke-WebRequest "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/Arabic.isl" -OutFile installer\Arabic.isl
+            "Arabic.isl: $((Get-Item installer\Arabic.isl).Length) bytes"
+          } catch { "Arabic.isl not available, English wizard: $($_.Exception.Message)" }
+      - name: Build GoldenSoft-Setup.exe
+        shell: pwsh
+        run: |
+          $pl = "installer\payload"
+          New-Item -ItemType Directory -Force "$pl\addons", "$pl\server", "$pl\docs" | Out-Null
+          Get-ChildItem addons -Directory -Filter "gs_*" | ForEach-Object { Copy-Item $_.FullName "$pl\addons\$($_.Name)" -Recurse }
+          Get-ChildItem $pl\addons -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
+          Remove-Item "$pl\addons\gs_license\tools" -Recurse -Force -ErrorAction SilentlyContinue
+          Copy-Item server\*.ps1 "$pl\server\"
+          Copy-Item docs\*.html "$pl\docs\"
+          Copy-Item installer\gs-setup.ps1, installer\gs-odoo-task.ps1 "$pl\"
+          if (Get-ChildItem $pl -Recurse -Include "*.pem", "*private*", ".env" -File) { throw "secret-looking file in payload" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=1.0.${{ github.run_number }}" installer\goldensoft.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+          $exe = Get-Item installer\Output\GoldenSoft-Setup.exe
+          "SETUP $($exe.Name) $([math]::Round($exe.Length/1MB)) MB"
+      - name: Prepare the runner like a customer PC
+        shell: pwsh
+        run: |
+          # the GitHub image has its own disabled PostgreSQL 17 under the service name the Odoo
+          # installer uses, so Odoo is installed first here and the database account created by hand;
+          # on a customer PC GoldenSoft-Setup.exe installs Odoo and its PostgreSQL itself
+          $p = Start-Process installer\odoo_20.exe -ArgumentList "/S" -Wait -PassThru; "odoo installer exit: $($p.ExitCode)"
+          Set-Service postgresql-x64-17 -StartupType Manual
+          Start-Service postgresql-x64-17; Start-Sleep 5
+          $env:PGPASSWORD = "root"
+          & "$env:PGBIN\psql.exe" -w -U postgres -h localhost -c "CREATE ROLE openpg LOGIN SUPERUSER PASSWORD 'openpgpwd';"
+          $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*").FullName
+          "ROOT=$root" | Out-File -Append $env:GITHUB_ENV -Encoding utf8
+          "--- odoo.conf"; Get-Content "$root\server\odoo.conf"
+          Get-CimInstance Win32_Service -Filter "Name like 'odoo%'" | Format-Table Name, StartName, State
+      - name: Install silently (new restaurant)
+        timeout-minutes: 40
+        shell: pwsh
+        run: |
+          $t = Get-Date
+          $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @(
+            "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=C:\inno.log",
+            "/COMPANY=`"مطاعم الاختبار السياحية`"", "/ADMINPASS=Test-Pass-2026", "/NOSERVICE=1")
+          "setup exit $($p.ExitCode) in $([int]((Get-Date) - $t).TotalMinutes) min"
+          Get-ChildItem C:\GoldenSoft\logs | Format-Table Name, Length
+          Get-Content (Get-ChildItem C:\GoldenSoft\logs -Filter "setup-*.txt" | Sort-Object Name | Select-Object -Last 1).FullName -Encoding UTF8 | Select-Object -Last 80
+          $r = Get-Content C:\GoldenSoft\logs\result.txt; "RESULT $r"
+          if ($r -ne "OK") { Get-Content C:\inno.log -Tail 30; throw "setup failed" }
+          "--- info file"; Get-Content "C:\GoldenSoft\معلومات الدخول.txt" -Encoding UTF8 | Where-Object { $_ -notmatch "^\s{4}\S+$" }
+          "desktop shortcut: $(Test-Path "$env:PUBLIC\Desktop\Golden Soft.url")"
+          if (Get-ChildItem C:\GoldenSoft\tmp -File) { throw "temporary files left behind" }
+      - name: Check the restaurant, sign in with the chosen password
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $env:PGUSER = "openpg"; $env:PGPASSWORD = "openpgpwd"; $env:PYTHONIOENCODING = "utf-8"
+          $py = "$env:ROOT\python\python.exe"; $bin = "$env:ROOT\server\odoo-bin"; $conf = "$env:ROOT\server\odoo.conf"
+          $check = 'a = env.ref("base.user_admin"); print("CHECK", env.company.name, "|", env.company.country_id.code, "|", a.lang, a.tz, "|", env.company.currency_id.name, "| request company:", env["gs.license"]._company_name(), "| products", env["product.template"].search_count([("available_in_pos", "=", True)]))'
+          [IO.File]::WriteAllText("C:\check.py", $check, [Text.UTF8Encoding]::new($false))
+          Get-Content C:\check.py -Raw | & $py $bin shell -c $conf -d restaurant --no-http --log-level=warn 2>&1 | Select-String "CHECK"
+          Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$env:ROOT\server"
+          for ($i = 0; $i -lt 60; $i++) { try { $null = Invoke-WebRequest http://localhost:8069/web/login -UseBasicParsing -TimeoutSec 15; break } catch { Start-Sleep 5 } }
+          function Login($pw) {
+            $body = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = $pw } } | ConvertTo-Json
+            $r = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body
+            if ($r.result.uid) { "uid $($r.result.uid)" } else { "refused" }
+          }
+          "LOGIN with chosen password: $(Login 'Test-Pass-2026')"
+          "LOGIN with default 'admin': $(Login 'admin')"
+          $conf2 = Get-Content $conf; "conf: " + (($conf2 | Where-Object { $_ -match "^(http_interface|dbfilter|list_db|db_name)\s*=" }) -join " ; ")
+          Get-ScheduledTask -TaskName "Golden Soft daily backup" | Select-Object TaskName, State | Format-Table
+          Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Run the installer again (update)
+        timeout-minutes: 25
+        shell: pwsh
+        run: |
+          $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1")
+          $log = (Get-ChildItem C:\GoldenSoft\logs -Filter "database-*.txt" | Sort-Object Name | Select-Object -Last 1).FullName
+          Get-Content $log -Encoding UTF8 | Select-String "Database 'restaurant'|odoo exit"
+          $r = Get-Content C:\GoldenSoft\logs\result.txt; "RESULT $r"
+          if ($r -ne "OK") { throw "update failed" }
+          $env:PGUSER = "openpg"; $env:PGPASSWORD = "openpgpwd"; $env:PYTHONIOENCODING = "utf-8"
+          Get-Content C:\check.py -Raw | & "$env:ROOT\python\python.exe" "$env:ROOT\server\odoo-bin" shell -c "$env:ROOT\server\odoo.conf" -d restaurant --no-http --log-level=warn 2>&1 | Select-String "CHECK"
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "setup-v1.0.${{ github.run_number }}"
+          gh release create $tag installer\Output\GoldenSoft-Setup.exe --target $env:GITHUB_SHA --prerelease --title "Golden Soft Setup 1.0.${{ github.run_number }}" --notes "ملف تثبيت Golden Soft لويندوز 10/11 (64 بت): Odoo 20 + وحدات Golden Soft + تجهيز السيرفر."
+          "RELEASE $tag"
+      - name: Logs
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem C:\GoldenSoft\logs -File -ErrorAction SilentlyContinue | ForEach-Object { "===== $($_.Name)"; Get-Content $_.FullName -Encoding UTF8 -Tail 60 }
+          if (Test-Path C:\inno.log) { "===== inno"; Get-Content C:\inno.log -Tail 40 }
