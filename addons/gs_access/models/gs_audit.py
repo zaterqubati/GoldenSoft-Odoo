@@ -185,7 +185,7 @@ class GsAuditLog(models.Model):
                 if env["gs.audit.log"]._gs_chain_create(vals_list, wait=False) is not False:
                     return True
                 raise psycopg2.IntegrityError("chain busy in this transaction")
-        except psycopg2.Error:
+        except Exception:      # noqa: BLE001 - logging never blocks the operation itself
             if getattr(self.env.cr, "readonly", False):
                 _logger.warning("Golden Soft audit: could not log %s", [v.get("action") for v in vals_list])
                 return False
