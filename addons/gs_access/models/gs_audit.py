@@ -15,7 +15,7 @@ import psycopg2
 from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessDenied, UserError
 from odoo.http import request
-from odoo.tools import mute_logger, ormcache
+from odoo.tools import mute_logger
 
 from .gs_uuid import uuid7
 
@@ -229,7 +229,7 @@ class GsAuditRule(models.Model):
     _model_unique = models.Constraint("unique(model_id)", "لهذا الجدول قاعدة تتبع من قبل.")
 
     @api.model
-    @ormcache()
+    @api.ormcache(cache="stable")
     def _gs_rules(self):
         rules = {}
         for rule in self.sudo().search([]):
@@ -241,17 +241,17 @@ class GsAuditRule(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         res = super().create(vals_list)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache('stable')
         return res
 
     def write(self, vals):
         res = super().write(vals)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache('stable')
         return res
 
     def unlink(self):
         res = super().unlink()
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache('stable')
         return res
 
 
