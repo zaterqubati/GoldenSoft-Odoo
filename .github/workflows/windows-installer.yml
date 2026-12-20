@@ -129,7 +129,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "setup-v1.0.${{ github.run_number }}"
-          gh release create $tag installer\Output\GoldenSoft-Setup.exe --target $env:GITHUB_SHA --prerelease --title "Golden Soft Setup 1.0.${{ github.run_number }}" --notes "ملف تثبيت Golden Soft لويندوز 10/11 (64 بت): Odoo 20 + وحدات Golden Soft + تجهيز السيرفر."
+          gh release create $tag installer\Output\GoldenSoft-Setup.exe --target $env:GITHUB_SHA --title "Golden Soft Setup 1.0.${{ github.run_number }}" --notes "ملف تثبيت Golden Soft لويندوز 10/11 (64 بت): Odoo 20 + وحدات Golden Soft + تجهيز السيرفر."
           "RELEASE $tag"
       - name: Logs
         if: failure()

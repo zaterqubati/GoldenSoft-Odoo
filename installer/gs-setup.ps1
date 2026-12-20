@@ -105,10 +105,7 @@ try {
         if ((Test-Path $wheels) -and $site) {
             foreach ($w in Get-ChildItem $wheels -Filter "*.whl") {
                 if ($hasCffi -and $w.Name -match "^(cffi|pycparser)-") { continue }   # keep Odoo's own
-                $zip = Join-Path $env:TEMP ($w.BaseName + ".zip")
-                Copy-Item $w.FullName $zip -Force
-                Expand-Archive $zip -DestinationPath $site -Force
-                Remove-Item $zip -Force
+                & $py -m zipfile -e $w.FullName $site   # a wheel is a zip; Python unpacks it in place
             }
         }
         $argon = (& $py -c "from passlib.hash import argon2; print(argon2.has_backend())" 2>&1 | Select-Object -Last 1)
