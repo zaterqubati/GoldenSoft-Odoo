@@ -17,6 +17,7 @@
         "data/gs_audit_rules.xml",
         "views/gs_access_views.xml",
         "views/gs_audit_views.xml",
+        "views/gs_security_views.xml",
     ],
     "post_init_hook": "post_init_hook",
     "installable": True,

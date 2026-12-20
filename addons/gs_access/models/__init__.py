@@ -7,3 +7,4 @@ from . import res_company
 from . import gs_audit
 from . import gs_sod
 from . import gs_guard
+from . import gs_security
