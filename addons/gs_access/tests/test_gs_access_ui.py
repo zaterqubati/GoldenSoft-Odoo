@@ -17,8 +17,9 @@ class TestGsAccessScreens(TransactionCase):
         self.assertTrue(rows["pos.order"]["cells"]["view"]["on"])
         self.assertFalse(rows["pos.order"]["cells"]["cancel"]["on"])
         self.assertNotIn("approve", rows["pos.order"]["cells"], "approve does not apply to register orders")
+        admin = self.env.ref("base.user_admin")      # a person (the superuser bypasses the lock)
         with self.assertRaises(UserError):
-            self.env["gs.role"].gs_matrix_save(cashier.id, [], {})
+            self.env["gs.role"].with_user(admin).gs_matrix_save(cashier.id, [], {})
 
     def test_matrix_save_on_a_copy(self):
         copy = self.env["gs.role"].browse(self.env.ref("gs_access.role_cashier").action_copy_role()["res_id"])
