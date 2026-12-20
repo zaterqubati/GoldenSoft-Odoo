@@ -25,7 +25,7 @@ SCREENS = [
     ("account", "account.journal", "اليوميات", "الحسابات", ["view", "create", "update"]),
     ("hr", "hr.employee", "الموظفون", "الموارد البشرية", ["view", "create", "update", "export"]),
     ("hr", "hr.department", "الأقسام", "الموارد البشرية", ["view", "create", "update"]),
-    ("stock", "stock.quant", "المخزون الحالي", "المخزون", ["view", "update", "export"]),
+    ("stock", "stock.quant", "المخزون الحالي والجرد", "المخزون", ["view", "update", "approve", "export"]),
     ("stock", "stock.picking", "الاستلام والتحويلات", "المخزون", CRUD + ["approve", "cancel", "print"]),
     ("base", "res.partner", "العملاء والموردون", "عام", CRUD + ["export"]),
 ]

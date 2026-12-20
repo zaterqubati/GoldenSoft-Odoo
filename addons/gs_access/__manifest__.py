@@ -16,5 +16,6 @@
         "data/gs_scope_restrictions.xml",
         "views/gs_access_views.xml",
     ],
+    "post_init_hook": "post_init_hook",
     "installable": True,
 }

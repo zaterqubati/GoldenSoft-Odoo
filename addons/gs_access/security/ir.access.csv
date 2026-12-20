@@ -6,3 +6,7 @@ access_gs_role_permission_auditor,gs.role.permission.auditor,gs.role.permission,
 access_gs_role_permission_admin,gs.role.permission.admin,gs.role.permission,group_access_admin,crud,
 access_gs_user_role_auditor,gs.user.role.auditor,gs.user.role,group_access_auditor,r,
 access_gs_user_role_admin,gs.user.role.admin,gs.user.role,group_access_admin,crud,
+access_gs_sod_policy_auditor,gs.sod.policy.auditor,gs.sod.policy,group_access_auditor,r,
+access_gs_sod_policy_admin,gs.sod.policy.admin,gs.sod.policy,group_access_admin,cru,
+access_gs_approval_auditor,gs.approval.auditor,gs.approval,group_access_auditor,r,
+access_gs_approval_user,gs.approval.user,gs.approval,base.group_user,r,"[('approved_by_id', '=', user.id)]"

@@ -480,7 +480,7 @@
     </record>
     <record id="perm_stock_quant_view" model="gs.permission">
         <field name="code">stock.quant.view</field>
-        <field name="name">المخزون الحالي: عرض</field>
+        <field name="name">المخزون الحالي والجرد: عرض</field>
         <field name="unit">المخزون</field>
         <field name="model_id" ref="stock.model_stock_quant"/>
         <field name="operation">view</field>
@@ -489,21 +489,30 @@
     </record>
     <record id="perm_stock_quant_update" model="gs.permission">
         <field name="code">stock.quant.update</field>
-        <field name="name">المخزون الحالي: تعديل</field>
+        <field name="name">المخزون الحالي والجرد: تعديل</field>
         <field name="unit">المخزون</field>
         <field name="model_id" ref="stock.model_stock_quant"/>
         <field name="operation">update</field>
         <field name="is_sensitive" eval="False"/>
         <field name="sequence">550</field>
     </record>
+    <record id="perm_stock_quant_approve" model="gs.permission">
+        <field name="code">stock.quant.approve</field>
+        <field name="name">المخزون الحالي والجرد: اعتماد</field>
+        <field name="unit">المخزون</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="operation">approve</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">560</field>
+    </record>
     <record id="perm_stock_quant_export" model="gs.permission">
         <field name="code">stock.quant.export</field>
-        <field name="name">المخزون الحالي: تصدير</field>
+        <field name="name">المخزون الحالي والجرد: تصدير</field>
         <field name="unit">المخزون</field>
         <field name="model_id" ref="stock.model_stock_quant"/>
         <field name="operation">export</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">560</field>
+        <field name="sequence">570</field>
     </record>
     <record id="perm_stock_picking_view" model="gs.permission">
         <field name="code">stock.picking.view</field>
@@ -512,7 +521,7 @@
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="operation">view</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">570</field>
+        <field name="sequence">580</field>
     </record>
     <record id="perm_stock_picking_create" model="gs.permission">
         <field name="code">stock.picking.create</field>
@@ -521,7 +530,7 @@
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="operation">create</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">580</field>
+        <field name="sequence">590</field>
     </record>
     <record id="perm_stock_picking_update" model="gs.permission">
         <field name="code">stock.picking.update</field>
@@ -530,7 +539,7 @@
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="operation">update</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">590</field>
+        <field name="sequence">600</field>
     </record>
     <record id="perm_stock_picking_delete" model="gs.permission">
         <field name="code">stock.picking.delete</field>
@@ -539,7 +548,7 @@
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="operation">delete</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">600</field>
+        <field name="sequence">610</field>
     </record>
     <record id="perm_stock_picking_approve" model="gs.permission">
         <field name="code">stock.picking.approve</field>
@@ -548,7 +557,7 @@
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="operation">approve</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">610</field>
+        <field name="sequence">620</field>
     </record>
     <record id="perm_stock_picking_cancel" model="gs.permission">
         <field name="code">stock.picking.cancel</field>
@@ -557,7 +566,7 @@
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="operation">cancel</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">620</field>
+        <field name="sequence">630</field>
     </record>
     <record id="perm_stock_picking_print" model="gs.permission">
         <field name="code">stock.picking.print</field>
@@ -566,7 +575,7 @@
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="operation">print</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">630</field>
+        <field name="sequence">640</field>
     </record>
     <record id="perm_res_partner_view" model="gs.permission">
         <field name="code">res.partner.view</field>
@@ -575,7 +584,7 @@
         <field name="model_id" ref="base.model_res_partner"/>
         <field name="operation">view</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">640</field>
+        <field name="sequence">650</field>
     </record>
     <record id="perm_res_partner_create" model="gs.permission">
         <field name="code">res.partner.create</field>
@@ -584,7 +593,7 @@
         <field name="model_id" ref="base.model_res_partner"/>
         <field name="operation">create</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">650</field>
+        <field name="sequence">660</field>
     </record>
     <record id="perm_res_partner_update" model="gs.permission">
         <field name="code">res.partner.update</field>
@@ -593,7 +602,7 @@
         <field name="model_id" ref="base.model_res_partner"/>
         <field name="operation">update</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">660</field>
+        <field name="sequence">670</field>
     </record>
     <record id="perm_res_partner_delete" model="gs.permission">
         <field name="code">res.partner.delete</field>
@@ -602,7 +611,7 @@
         <field name="model_id" ref="base.model_res_partner"/>
         <field name="operation">delete</field>
         <field name="is_sensitive" eval="True"/>
-        <field name="sequence">670</field>
+        <field name="sequence">680</field>
     </record>
     <record id="perm_res_partner_export" model="gs.permission">
         <field name="code">res.partner.export</field>
@@ -611,6 +620,6 @@
         <field name="model_id" ref="base.model_res_partner"/>
         <field name="operation">export</field>
         <field name="is_sensitive" eval="False"/>
-        <field name="sequence">680</field>
+        <field name="sequence">690</field>
     </record>
 </odoo>

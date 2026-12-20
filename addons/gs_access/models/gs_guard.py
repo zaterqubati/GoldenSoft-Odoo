@@ -8,9 +8,11 @@ operation was checked once, at the door.
 """
 import logging
 
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.exceptions import AccessError
 from odoo.http import request
+
+from .gs_sod import gs_sod_check
 
 _logger = logging.getLogger(__name__)
 
@@ -74,11 +76,21 @@ class ResUsersGuard(models.Model):
                           f"اطلبها من مدير النظام. (الكود: {perm.code})")
 
 
+def _person_asked(records, method):
+    target = _rpc_target()
+    return target == "*" or target == (records._name, method)
+
+
 class AccountMove(models.Model):
-    _inherit = "account.move"
+    _inherit = ["account.move", "gs.approval.mixin"]
+    _name = "account.move"
 
     def action_post(self):
         gs_check_operation(self, "approve", "action_post")
+        if _person_asked(self, "action_post"):
+            manual = self.filtered(lambda m: m.move_type == "entry" and not m.origin_payment_id
+                                   and not m.statement_line_id and m.journal_id.type == "general")
+            gs_sod_check(manual, "manual_entry", lambda m: m.create_uid, lambda m: m.amount_total_signed, "القيد اليدوي")
         return super().action_post()
 
     def button_cancel(self):
@@ -91,10 +103,14 @@ class AccountMove(models.Model):
 
 
 class AccountPayment(models.Model):
-    _inherit = "account.payment"
+    _inherit = ["account.payment", "gs.approval.mixin"]
+    _name = "account.payment"
 
     def action_post(self):
         gs_check_operation(self, "approve", "action_post")
+        if _person_asked(self, "action_post"):
+            gs_sod_check(self.filtered(lambda p: p.payment_type == "outbound"), "payment_out",
+                         lambda p: p.create_uid, lambda p: p.amount_company_currency_signed or p.amount, "سند الصرف")
         return super().action_post()
 
     def action_cancel(self):
@@ -132,6 +148,31 @@ class StockPicking(models.Model):
     def action_cancel(self):
         gs_check_operation(self, "cancel", "action_cancel")
         return super().action_cancel()
+
+
+class StockQuant(models.Model):
+    _inherit = "stock.quant"
+
+    gs_counted_by_id = fields.Many2one("res.users", "عدّه", readonly=True, copy=False)
+
+    def write(self, vals):
+        if "inventory_quantity" in vals and not self.env.su:
+            vals = dict(vals, gs_counted_by_id=self.env.uid)
+        return super().write(vals)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su:
+            vals_list = [dict(v, gs_counted_by_id=self.env.uid) if "inventory_quantity" in v else v for v in vals_list]
+        return super().create(vals_list)
+
+    def action_apply_inventory(self, *args, **kwargs):
+        gs_check_operation(self, "approve", "action_apply_inventory")
+        if _person_asked(self, "action_apply_inventory"):
+            gs_sod_check(self.filtered("inventory_quantity_set"), "inventory",
+                         lambda q: q.gs_counted_by_id or q.write_uid,
+                         lambda q: q.inventory_diff_quantity * q.product_id.standard_price or 1, "فرق الجرد")
+        return super().action_apply_inventory(*args, **kwargs)
 
 
 class Base(models.AbstractModel):

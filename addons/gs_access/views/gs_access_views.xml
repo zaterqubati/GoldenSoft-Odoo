@@ -136,8 +136,54 @@
         <field name="context">{'search_default_by_unit': 1}</field>
     </record>
 
+
+    <!-- segregation of duties -->
+    <record id="view_gs_sod_policy_list" model="ir.ui.view">
+        <field name="name">gs.sod.policy.list</field>
+        <field name="model">gs.sod.policy</field>
+        <field name="arch" type="xml">
+            <list string="سياسات الاعتماد" editable="bottom" create="0" delete="0">
+                <field name="company_id" readonly="1"/>
+                <field name="document" readonly="1"/>
+                <field name="rule"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_threshold"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_sod_policy" model="ir.actions.act_window">
+        <field name="name">سياسات الاعتماد</field>
+        <field name="res_model">gs.sod.policy</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+    <record id="view_gs_approval_list" model="ir.ui.view">
+        <field name="name">gs.approval.list</field>
+        <field name="model">gs.approval</field>
+        <field name="arch" type="xml">
+            <list string="سجل الاعتمادات" create="0" edit="0" delete="0">
+                <field name="approved_at"/>
+                <field name="document"/>
+                <field name="record_name"/>
+                <field name="step"/>
+                <field name="requested_by_id"/>
+                <field name="approved_by_id"/>
+                <field name="amount"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_approval" model="ir.actions.act_window">
+        <field name="name">سجل الاعتمادات</field>
+        <field name="res_model">gs.approval</field>
+        <field name="view_mode">list</field>
+    </record>
+
     <menuitem id="menu_gs_access_root" name="الصلاحيات" sequence="95" groups="group_access_auditor"/>
     <menuitem id="menu_gs_access_roles" name="الأدوار" parent="menu_gs_access_root" action="action_gs_role" sequence="10"/>
     <menuitem id="menu_gs_access_assign" name="إسناد الأدوار" parent="menu_gs_access_root" action="action_gs_user_role" sequence="20"/>
     <menuitem id="menu_gs_access_catalog" name="كتالوج الصلاحيات" parent="menu_gs_access_root" action="action_gs_permission" sequence="30"/>
+    <menuitem id="menu_gs_access_sod" name="سياسات الاعتماد" parent="menu_gs_access_root" action="action_gs_sod_policy" sequence="40"/>
+    <menuitem id="menu_gs_access_approvals" name="سجل الاعتمادات" parent="menu_gs_access_root" action="action_gs_approval" sequence="50"/>
 </odoo>
