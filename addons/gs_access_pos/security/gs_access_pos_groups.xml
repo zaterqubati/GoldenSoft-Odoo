@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_see_cost" model="res.groups">
+        <field name="name">رؤية التكلفة والأرباح</field>
+        <field name="comment">تكلفة الأطباق وهامش الربح. لا يراها الكاشير ولا النادل ولا الطباخ.</field>
+    </record>
+    <!-- who sees cost today keeps seeing it: managers, stock and accounting -->
+    <record id="point_of_sale.group_pos_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_see_cost'))]"/>
+    </record>
+    <record id="stock.group_stock_user" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_see_cost'))]"/>
+    </record>
+    <record id="account.group_account_readonly" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_see_cost'))]"/>
+    </record>
+    <record id="gs_pos_recipes.menu_gs_dish_cost" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.link(ref('group_see_cost'))]"/>
+    </record>
+</odoo>

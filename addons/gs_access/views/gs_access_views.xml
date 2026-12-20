@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- roles -->
+    <record id="view_gs_role_list" model="ir.ui.view">
+        <field name="name">gs.role.list</field>
+        <field name="model">gs.role</field>
+        <field name="arch" type="xml">
+            <list string="الأدوار">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="default_scope"/>
+                <field name="is_template"/>
+                <field name="user_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_role_form" model="ir.ui.view">
+        <field name="name">gs.role.form</field>
+        <field name="model">gs.role</field>
+        <field name="arch" type="xml">
+            <form string="الدور">
+                <header>
+                    <button name="action_copy_role" type="object" string="نسخ الدور" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" invisible="not is_template" role="alert">
+                        دور جاهز محمي. لتخصيصه اضغط «نسخ الدور» وعدّل النسخة.
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="is_template"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="code" readonly="is_template"/>
+                            <field name="default_scope" readonly="is_template"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="is_template"/>
+                            <field name="copied_from_id" invisible="not copied_from_id"/>
+                            <field name="gs_uuid"/>
+                        </group>
+                    </group>
+                    <field name="description" readonly="is_template" placeholder="ماذا يفعل هذا الدور"/>
+                    <notebook>
+                        <page string="الصلاحيات" name="permissions">
+                            <field name="permission_line_ids" readonly="is_template">
+                                <list editable="bottom">
+                                    <field name="unit"/>
+                                    <field name="permission_id"/>
+                                    <field name="operation"/>
+                                    <field name="scope"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="الكاشير" name="pos">
+                            <group>
+                                <field name="pos_max_discount" readonly="is_template"/>
+                                <field name="pos_can_change_price" readonly="is_template"/>
+                                <field name="pos_can_cancel_sent" readonly="is_template"/>
+                                <field name="pos_can_remove_sent" readonly="is_template"/>
+                            </group>
+                        </page>
+                        <page string="مجموعات Odoo المضمّنة" name="groups">
+                            <field name="implied_group_ids" widget="many2many_tags" readonly="is_template"/>
+                            <field name="group_id"/>
+                        </page>
+                        <page string="المستخدمون" name="users">
+                            <field name="user_role_ids" readonly="1">
+                                <list>
+                                    <field name="user_id"/>
+                                    <field name="company_ids" widget="many2many_tags"/>
+                                    <field name="valid_until"/>
+                                    <field name="is_effective"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_role" model="ir.actions.act_window">
+        <field name="name">الأدوار</field>
+        <field name="res_model">gs.role</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- assignments -->
+    <record id="view_gs_user_role_list" model="ir.ui.view">
+        <field name="name">gs.user.role.list</field>
+        <field name="model">gs.user.role</field>
+        <field name="arch" type="xml">
+            <list string="إسناد الأدوار" editable="bottom" decoration-muted="not is_effective">
+                <field name="user_id"/>
+                <field name="role_id"/>
+                <field name="company_ids" widget="many2many_tags"/>
+                <field name="valid_from"/>
+                <field name="valid_until"/>
+                <field name="is_effective"/>
+                <field name="granted_by_id"/>
+                <field name="granted_at"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_user_role" model="ir.actions.act_window">
+        <field name="name">إسناد الأدوار</field>
+        <field name="res_model">gs.user.role</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- catalog -->
+    <record id="view_gs_permission_list" model="ir.ui.view">
+        <field name="name">gs.permission.list</field>
+        <field name="model">gs.permission</field>
+        <field name="arch" type="xml">
+            <list string="كتالوج الصلاحيات" create="0" edit="0" delete="0">
+                <field name="unit"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="operation"/>
+                <field name="is_sensitive"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_permission_search" model="ir.ui.view">
+        <field name="name">gs.permission.search</field>
+        <field name="model">gs.permission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="sensitive" string="الحساسة" domain="[('is_sensitive', '=', True)]"/>
+                <group><filter name="by_unit" string="الوحدة" context="{'group_by': 'unit'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_gs_permission" model="ir.actions.act_window">
+        <field name="name">كتالوج الصلاحيات</field>
+        <field name="res_model">gs.permission</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_by_unit': 1}</field>
+    </record>
+
+
+    <!-- segregation of duties -->
+    <record id="view_gs_sod_policy_list" model="ir.ui.view">
+        <field name="name">gs.sod.policy.list</field>
+        <field name="model">gs.sod.policy</field>
+        <field name="arch" type="xml">
+            <list string="سياسات الاعتماد" editable="bottom" create="0" delete="0">
+                <field name="company_id" readonly="1"/>
+                <field name="document" readonly="1"/>
+                <field name="rule"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_threshold"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_sod_policy" model="ir.actions.act_window">
+        <field name="name">سياسات الاعتماد</field>
+        <field name="res_model">gs.sod.policy</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+    <record id="view_gs_approval_list" model="ir.ui.view">
+        <field name="name">gs.approval.list</field>
+        <field name="model">gs.approval</field>
+        <field name="arch" type="xml">
+            <list string="سجل الاعتمادات" create="0" edit="0" delete="0">
+                <field name="approved_at"/>
+                <field name="document"/>
+                <field name="record_name"/>
+                <field name="step"/>
+                <field name="requested_by_id"/>
+                <field name="approved_by_id"/>
+                <field name="amount"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_approval" model="ir.actions.act_window">
+        <field name="name">سجل الاعتمادات</field>
+        <field name="res_model">gs.approval</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_gs_access_root" name="الصلاحيات" sequence="95" groups="group_access_auditor"/>
+    <menuitem id="menu_gs_access_roles" name="الأدوار" parent="menu_gs_access_root" action="action_gs_role" sequence="10"/>
+    <menuitem id="menu_gs_access_assign" name="إسناد الأدوار" parent="menu_gs_access_root" action="action_gs_user_role" sequence="20"/>
+    <menuitem id="menu_gs_access_catalog" name="كتالوج الصلاحيات" parent="menu_gs_access_root" action="action_gs_permission" sequence="30"/>
+    <menuitem id="menu_gs_access_sod" name="سياسات الاعتماد" parent="menu_gs_access_root" action="action_gs_sod_policy" sequence="40"/>
+    <menuitem id="menu_gs_access_approvals" name="سجل الاعتمادات" parent="menu_gs_access_root" action="action_gs_approval" sequence="50"/>
+</odoo>

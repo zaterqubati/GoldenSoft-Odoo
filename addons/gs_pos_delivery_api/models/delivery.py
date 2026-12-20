@@ -21,27 +21,38 @@ class PosOrder(models.Model):
 
     # ------------------------------------------------------------------ API
     @api.model
-    def gs_api_check_token(self, token):
+    def _gs_api_check_token(self, token):
         stored = get_param(self.env, "gs_delivery.token_hash")
         if not stored or not token:
             return False
         return hmac.compare_digest(stored, hashlib.sha256(token.encode()).hexdigest())
 
     @api.model
-    def gs_api_config(self):
+    def _gs_api_config(self):
         config = self.env["pos.config"].browse(int(get_param(self.env, "gs_delivery.config_id", 0) or 0)).exists()
         if not config:
             config = self.env["pos.config"].search([("module_pos_restaurant", "=", True)], limit=1)
         return config
 
     @api.model
-    def gs_api_menu(self):
-        config = self.gs_api_config()
-        self = self.with_context(allowed_company_ids=config.company_id.ids)
-        domain = [("available_in_pos", "=", True), ("sale_ok", "=", True)]
+    def _gs_api_menu_domain(self, config):
+        domain = [("available_in_pos", "=", True), ("sale_ok", "=", True),
+                  ("company_id", "in", (False, config.company_id.id))]
         if config.limit_categories and config.iface_available_categ_ids:
             domain.append(("pos_categ_ids", "in", config.iface_available_categ_ids.ids))
-        products = self.env["product.product"].search(domain)
+        return domain
+
+    @api.model
+    def _gs_api_orders_domain(self, config, ref):
+        """The API only ever sees its own delivery orders, of its own register and company."""
+        return [("gs_external_ref", "=", ref), ("company_id", "=", config.company_id.id),
+                ("config_id", "=", config.id)]
+
+    @api.model
+    def _gs_api_menu(self):
+        config = self._gs_api_config()
+        self = self.with_context(allowed_company_ids=config.company_id.ids)
+        products = self.env["product.product"].search(self._gs_api_menu_domain(config))
         categories = products.pos_categ_ids
         return {
             "currency": config.currency_id.name,
@@ -51,30 +62,33 @@ class PosOrder(models.Model):
         }
 
     @api.model
-    def gs_api_create(self, data):
+    def _gs_api_create(self, data):
         """Creates a delivery order on the open register and sends it to the kitchen."""
         self.env["gs.license"]._check("استقبال طلبات التوصيل")
         ref = str(data.get("external_ref") or "").strip()
         lines = data.get("lines") or []
         if not ref or not lines:
             raise ValidationError("external_ref and lines are required")
-        existing = self.search([("gs_external_ref", "=", ref)], limit=1)
+        config = self._gs_api_config()
+        existing = self.search(self._gs_api_orders_domain(config, ref), limit=1)
         if existing:
             return existing._gs_api_status()
-        config = self.gs_api_config()
+        if self.search_count([("gs_external_ref", "=", ref)]):
+            raise ValidationError("external_ref already used")
         # API calls come without a user: work in the restaurant's company
         self = self.with_context(allowed_company_ids=config.company_id.ids)
         session = config.current_session_id
         if not session or session.state != "opened":
             raise UserError("register_closed")
         customer = data.get("customer") or {}
-        partner = self._gs_api_partner(customer)
+        partner = self._gs_api_partner(customer, config)
         order_lines, total = [], 0.0
         Product = self.env["product.product"]
+        menu = self._gs_api_menu_domain(config)
         for item in lines:
-            product = Product.browse(int(item.get("product_id") or 0)).exists()
+            product = Product.search([("id", "=", int(item.get("product_id") or 0))] + menu, limit=1)
             qty = float(item.get("qty") or 0)
-            if not product or not product.available_in_pos or qty <= 0:
+            if not product or qty <= 0:
                 raise ValidationError(f"invalid line: {item}")
             price = product.lst_price                     # prices always come from Odoo, never from the app
             taxes = product.taxes_id.filtered(lambda t: t.company_id == config.company_id)
@@ -102,10 +116,11 @@ class PosOrder(models.Model):
         return order._gs_api_status()
 
     @api.model
-    def _gs_api_partner(self, customer):
+    def _gs_api_partner(self, customer, config):
         phone = (customer.get("phone") or "").strip()
         Partner = self.env["res.partner"]
-        partner = Partner.search([("phone", "=", phone)], limit=1) if phone else Partner
+        partner = Partner.search([("phone", "=", phone), ("company_id", "in", (False, config.company_id.id)),
+                                  ("is_company", "=", False), ("user_ids", "=", False)], limit=1) if phone else Partner
         vals = {k: v for k, v in {"name": customer.get("name") or phone or "عميل التوصيل", "phone": phone or False,
                                    "street": customer.get("address") or False}.items() if v}
         if partner:
@@ -115,8 +130,8 @@ class PosOrder(models.Model):
         return Partner.create(vals)
 
     @api.model
-    def gs_api_get(self, ref):
-        order = self.search([("gs_external_ref", "=", ref)], limit=1)
+    def _gs_api_get(self, ref):
+        order = self.search(self._gs_api_orders_domain(self._gs_api_config(), ref), limit=1)
         return order._gs_api_status() if order else None
 
     def _gs_api_status(self):
@@ -134,10 +149,10 @@ class PosOrder(models.Model):
                 "total": self.amount_total, "currency": self.currency_id.name}
 
     @api.model
-    def gs_api_cancel(self, ref):
-        config = self.gs_api_config()
+    def _gs_api_cancel(self, ref):
+        config = self._gs_api_config()
         self = self.with_context(allowed_company_ids=config.company_id.ids)
-        order = self.search([("gs_external_ref", "=", ref)], limit=1)
+        order = self.search(self._gs_api_orders_domain(config, ref), limit=1)
         if not order:
             return None
         if order.state != "draft":
@@ -154,7 +169,7 @@ class GsDeliverySettings(models.TransientModel):
     _description = "Delivery app connection"
 
     config_id = fields.Many2one("pos.config", string="الكاشير الذي يستقبل الطلبات",
-                                default=lambda s: s.env["pos.order"].gs_api_config())
+                                default=lambda s: s.env["pos.order"]._gs_api_config())
     token = fields.Char("مفتاح الربط الجديد", readonly=True)
     has_token = fields.Boolean(compute="_compute_has_token", string="يوجد مفتاح")
     base_url = fields.Char("عنوان الربط", compute="_compute_has_token")
