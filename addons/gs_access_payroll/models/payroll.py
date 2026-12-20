@@ -36,6 +36,9 @@ class GsSalaryAdvance(models.Model):
         gs_check_operation(self, "approve", "action_pay")
         if _person_asked(self, "action_pay"):
             gs_sod_check(self, "salary_advance", lambda a: a.create_uid, lambda a: a.amount, "السلفة")
+            if self.env.user._gs_effective_assignments():
+                # the approver holds "advances: approve"; the cash entry is written for them
+                return super(GsSalaryAdvance, self.sudo()).action_pay()
         return super().action_pay()
 
     def unlink(self):

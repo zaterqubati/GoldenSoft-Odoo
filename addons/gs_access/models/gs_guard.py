@@ -155,6 +155,14 @@ class StockQuant(models.Model):
 
     gs_counted_by_id = fields.Many2one("res.users", "عدّه", readonly=True, copy=False)
 
+    @api.model
+    def _get_inventory_fields_create(self):
+        return super()._get_inventory_fields_create() + ["gs_counted_by_id"]
+
+    @api.model
+    def _get_inventory_fields_write(self):
+        return super()._get_inventory_fields_write() + ["gs_counted_by_id"]
+
     def write(self, vals):
         if "inventory_quantity" in vals and not self.env.su:
             vals = dict(vals, gs_counted_by_id=self.env.uid)

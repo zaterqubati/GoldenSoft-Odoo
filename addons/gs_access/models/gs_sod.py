@@ -124,7 +124,7 @@ class GsApprovalMixin(models.AbstractModel):
     _name = "gs.approval.mixin"
     _description = "Shows who approved a document"
 
-    gs_approval_ids = fields.One2many("gs.approval", compute="_compute_gs_approvals", string="الاعتمادات")
+    gs_approval_ids = fields.Many2many("gs.approval", compute="_compute_gs_approvals", string="الاعتمادات")
     gs_approved_by_id = fields.Many2one("res.users", compute="_compute_gs_approvals", string="اعتمده")
     gs_approved_at = fields.Datetime(compute="_compute_gs_approvals", string="وقت الاعتماد")
 
