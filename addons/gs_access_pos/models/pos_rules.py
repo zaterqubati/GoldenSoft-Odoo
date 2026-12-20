@@ -56,6 +56,21 @@ class GsPosEvent(models.Model):
     value_after = fields.Float("بعد", readonly=True)
     detail = fields.Char("التفاصيل", readonly=True)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        events = super().create(vals_list)
+        labels = dict(EVENTS)
+        self.env["gs.audit.log"].gs_log([{
+            "model": "pos.order", "action": "register", "user_id": e.user_id.id, "login": e.user_id.login, "is_sensitive": e.action in ("refused", "pin_failed", "approved"),
+            "record_name": e.order_ref or e.order_uuid, "company_id": e.company_id.id,
+            "detail": "، ".join(x for x in (labels.get(e.action), e.product_id.display_name, e.detail,
+                                            e.employee_id.name and f"الموظف {e.employee_id.name}",
+                                            e.supervisor_id.name and f"المشرف {e.supervisor_id.name}") if x),
+            "old_values": {"value": e.value_before} if e.value_before else None,
+            "new_values": {"value": e.value_after} if e.value_after else None,
+        } for e in events])
+        return events
+
     def write(self, vals):
         raise UserError("سجل عمليات الكاشير لا يُعدَّل.")
 
@@ -68,7 +83,7 @@ def _log_kept(env, vals_list):
     back the request, and the log (and the PIN lockout that counts it) must survive it."""
     try:
         with mute_logger("odoo.sql_db"), env.registry.cursor() as cr:
-            api.Environment(cr, SUPERUSER_ID, {})["gs.pos.event"].create(vals_list)
+            api.Environment(cr, SUPERUSER_ID, {"gs_audit_nowait": True})["gs.pos.event"].create(vals_list)
     except psycopg2.IntegrityError:
         # the session itself is not committed yet (opened in this same transaction): log here
         env["gs.pos.event"].sudo().create(vals_list)

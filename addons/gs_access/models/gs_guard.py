@@ -48,6 +48,12 @@ def gs_check_operation(records, operation, method=None):
     if target != "*" and method is not None and target != (records._name, method):
         return
     records.env["res.users"]._gs_require(records._name, operation)
+    if operation in ("approve", "cancel", "reopen", "close") and records:
+        records.env["gs.audit.log"].gs_log([{
+            "model": r._name, "res_id": r.id, "record_name": r.display_name, "action": operation,
+            "screen": records.env["ir.model"]._get(r._name).name, "is_sensitive": True,
+            "company_id": r.company_id.id if "company_id" in r._fields and r.company_id else None,
+        } for r in records])
 
 
 class ResUsersGuard(models.Model):
@@ -70,6 +76,8 @@ class ResUsersGuard(models.Model):
             return
         granting = env["gs.role"].sudo().search([("permission_line_ids.permission_id", "=", perm.id)], limit=4)
         _logger.info("Golden Soft: %s (id=%s) refused %s", user.login, user.id, perm.code)
+        env["gs.audit.log"].gs_log_kept({"action": "denied", "model": model, "is_sensitive": True,
+                                         "detail": f"{perm.name} ({perm.code})"})
         names = "، ".join(granting.mapped("name")) or "لا يوجد دور يمنحها حالياً"
         raise AccessError(f"ليست لديك صلاحية «{perm.name}».\n"
                           f"تمنحها الأدوار: {names}.\n"
@@ -190,26 +198,33 @@ class Base(models.AbstractModel):
         target = _rpc_target()
         if target in ("export", "*") or target == (self._name, "export_data"):
             self.env["res.users"]._gs_require(self._name, "export")
+            self.env["gs.audit.log"].gs_log({"model": self._name, "action": "export",
+                                             "detail": f"{len(self)} سجل: {', '.join(fields_to_export)[:180]}"})
         return super().export_data(fields_to_export)
 
 
 class IrActionsReport(models.Model):
     _inherit = "ir.actions.report"
 
-    def _gs_check_print(self, report_ref):
-        if _rpc_target() in ("report", "*"):
+    def _gs_check_print(self, report_ref, ids=None):
+        if _rpc_target() in ("report", "*") and not self.env.context.get("gs_print_checked"):
             report = self._get_report(report_ref)
             if report.model:
                 self.env["res.users"]._gs_require(report.model, "print")
+                self.env["gs.audit.log"].gs_log({"model": report.model, "action": "print",
+                                                 "res_id": (ids or [0])[0] if len(ids or []) == 1 else 0,
+                                                 "detail": f"{report.name}: {list(ids or [])[:20]}"})
+                return self.with_context(gs_print_checked=True)
+        return self
 
     def _render_qweb_pdf(self, report_ref, res_ids=None, data=None):
-        self._gs_check_print(report_ref)
-        return super()._render_qweb_pdf(report_ref, res_ids=res_ids, data=data)
+        self = self._gs_check_print(report_ref, res_ids)
+        return super(IrActionsReport, self)._render_qweb_pdf(report_ref, res_ids=res_ids, data=data)
 
     def _render_qweb_html(self, report_ref, docids, data=None):
-        self._gs_check_print(report_ref)
-        return super()._render_qweb_html(report_ref, docids, data=data)
+        self = self._gs_check_print(report_ref, docids)
+        return super(IrActionsReport, self)._render_qweb_html(report_ref, docids, data=data)
 
     def _render_qweb_text(self, report_ref, docids, data=None):
-        self._gs_check_print(report_ref)
-        return super()._render_qweb_text(report_ref, docids, data=data)
+        self = self._gs_check_print(report_ref, docids)
+        return super(IrActionsReport, self)._render_qweb_text(report_ref, docids, data=data)

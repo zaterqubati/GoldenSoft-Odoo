@@ -55,6 +55,8 @@ class TestGsRegisterRules(TransactionCase):
         order, ref = self._sync(self.cashier, [self._line(discount=10)])
         self.assertEqual(order.lines.discount, 10)
         self.assertTrue(self._events(ref, "discount"))
+        self.assertTrue(self.env["gs.audit.log"].search([("action", "=", "register"), ("detail", "like", "خصم")], limit=1),
+                        "the central audit log gets the register event too")
 
     def test_discount_over_limit_refused(self):
         ref = str(uuid.uuid4())

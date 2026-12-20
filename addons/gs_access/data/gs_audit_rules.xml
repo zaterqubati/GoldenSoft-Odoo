@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tables traced field by field; the system administrator can add or change these -->
+<odoo>
+    <record id="audit_rule_product_template" model="gs.audit.rule">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="field_names">name,list_price,standard_price,available_in_pos,taxes_id,active,pos_categ_ids</field>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="False"/>
+    </record>
+    <record id="audit_rule_res_currency_rate" model="gs.audit.rule">
+        <field name="model_id" ref="base.model_res_currency_rate"/>
+        <field name="field_names">name,rate,company_rate,inverse_company_rate,currency_id</field>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_account_account" model="gs.audit.rule">
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="field_names">name,code,account_type,reconcile</field>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_account_journal" model="gs.audit.rule">
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="field_names">name,code,type,default_account_id,active</field>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_pos_config" model="gs.audit.rule">
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="field_names">name,pricelist_id,payment_method_ids,restrict_price_control,manual_discount</field>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="False"/>
+    </record>
+    <record id="audit_rule_hr_employee" model="gs.audit.rule">
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="field_names">name,company_id,department_id,user_id,pin,active</field>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="False"/>
+    </record>
+    <record id="audit_rule_res_users" model="gs.audit.rule">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="field_names">login,active,company_ids,company_id</field>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_account_move" model="gs.audit.rule">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="field_names">name,move_type,state,amount_total,partner_id</field>
+        <field name="log_create" eval="False"/>
+        <field name="log_write" eval="False"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_gs_role" model="gs.audit.rule">
+        <field name="model_id" ref="model_gs_role"/>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_gs_role_permission" model="gs.audit.rule">
+        <field name="model_id" ref="model_gs_role_permission"/>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_gs_user_role" model="gs.audit.rule">
+        <field name="model_id" ref="model_gs_user_role"/>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_gs_sod_policy" model="gs.audit.rule">
+        <field name="model_id" ref="model_gs_sod_policy"/>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+    <record id="audit_rule_gs_audit_rule" model="gs.audit.rule">
+        <field name="model_id" ref="model_gs_audit_rule"/>
+        <field name="log_create" eval="True"/>
+        <field name="log_write" eval="True"/>
+        <field name="log_unlink" eval="True"/>
+        <field name="is_sensitive" eval="True"/>
+    </record>
+</odoo>

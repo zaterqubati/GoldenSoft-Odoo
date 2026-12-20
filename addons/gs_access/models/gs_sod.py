@@ -108,6 +108,10 @@ def gs_sod_check(records, document, creator, amount, label):
                          "record_name": rec.display_name, "company_id": rec.company_id.id,
                          "step": len(previous) + 1, "requested_by_id": preparer.id,
                          "approved_by_id": user.id, "approved_at": fields.Datetime.now(), "amount": value})
+        env["gs.audit.log"].gs_log({
+            "model": rec._name, "res_id": rec.id, "record_name": rec.display_name, "action": "approval",
+            "company_id": rec.company_id.id, "is_sensitive": True,
+            "detail": f"{label}: اعتماد رقم {len(previous) + 1}، أعدّه {preparer.name}، المبلغ {value:,.2f}"})
         needed = 2 if policy.rule == "two_approvers" else 1
         if len(previous) + 1 >= needed:
             go |= rec
