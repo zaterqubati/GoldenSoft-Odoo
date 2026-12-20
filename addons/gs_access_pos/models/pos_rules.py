@@ -7,8 +7,11 @@ PIN itself; the order that needs it consumes it.
 """
 from datetime import timedelta
 
+import psycopg2
+
 from odoo import SUPERUSER_ID, Command, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import mute_logger
 
 ACTIONS = [("discount", "خصم أعلى من الحد"), ("price", "تعديل السعر"),
            ("cancel", "إلغاء طلب أُرسل للمطبخ"), ("remove", "حذف صنف أُرسل للمطبخ")]
@@ -63,8 +66,12 @@ class GsPosEvent(models.Model):
 def _log_kept(env, vals_list):
     """Refusals and wrong PINs are written in their own transaction: the error that follows rolls
     back the request, and the log (and the PIN lockout that counts it) must survive it."""
-    with env.registry.cursor() as cr:
-        api.Environment(cr, SUPERUSER_ID, {})["gs.pos.event"].create(vals_list)
+    try:
+        with mute_logger("odoo.sql_db"), env.registry.cursor() as cr:
+            api.Environment(cr, SUPERUSER_ID, {})["gs.pos.event"].create(vals_list)
+    except psycopg2.IntegrityError:
+        # the session itself is not committed yet (opened in this same transaction): log here
+        env["gs.pos.event"].sudo().create(vals_list)
 
 
 class PosSession(models.Model):
