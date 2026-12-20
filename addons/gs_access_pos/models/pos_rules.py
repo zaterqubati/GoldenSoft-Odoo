@@ -7,7 +7,7 @@ PIN itself; the order that needs it consumes it.
 """
 from datetime import timedelta
 
-from odoo import Command, api, fields, models
+from odoo import SUPERUSER_ID, Command, api, fields, models
 from odoo.exceptions import UserError
 
 ACTIONS = [("discount", "خصم أعلى من الحد"), ("price", "تعديل السعر"),
@@ -60,6 +60,13 @@ class GsPosEvent(models.Model):
         raise UserError("سجل عمليات الكاشير لا يُحذف.")
 
 
+def _log_kept(env, vals_list):
+    """Refusals and wrong PINs are written in their own transaction: the error that follows rolls
+    back the request, and the log (and the PIN lockout that counts it) must survive it."""
+    with env.registry.cursor() as cr:
+        api.Environment(cr, SUPERUSER_ID, {})["gs.pos.event"].create(vals_list)
+
+
 class PosSession(models.Model):
     _inherit = "pos.session"
 
@@ -81,8 +88,8 @@ class PosSession(models.Model):
         log = {"session_id": self.id, "order_uuid": order_uuid, "value_after": value,
                "detail": LABEL[action]}
         if not supervisor:
-            Event.create(dict(log, action="pin_failed" if not candidates else "refused",
-                              supervisor_id=candidates[:1].id))
+            _log_kept(self.env, [dict(log, action="pin_failed" if not candidates else "refused",
+                                      supervisor_id=candidates[:1].id, user_id=self.env.uid)])
             raise UserError("رقم سري خاطئ، أو المشرف لا يملك هذه الصلاحية.")
         self.env["gs.pos.authorization"].sudo().create({
             "session_id": self.id, "order_uuid": order_uuid, "action": action, "value": value,
@@ -123,15 +130,16 @@ class PosOrder(models.Model):
         config = session.config_id
         Event = self.env["gs.pos.event"].sudo()
         base = {"session_id": session.id, "order_uuid": order.get("uuid"), "employee_id": employee.id,
+                "user_id": self.env.uid,
                 "order_ref": order.get("pos_reference") or order.get("name")}
 
         allowed = self.env["hr.employee"].sudo().search(config._employee_domain(config.current_user_id.id))
         if employee not in allowed:
-            Event.create(dict(base, action="refused", detail="موظف غير مسموح له بهذا الكاشير"))
+            _log_kept(self.env, [dict(base, action="refused", detail="موظف غير مسموح له بهذا الكاشير")])
             raise UserError(f"الموظف «{employee.name}» غير مسموح له بالعمل على هذا الكاشير.")
         table = self.env["restaurant.table"].browse(order.get("table_id") or 0).exists()
         if table and employee.gs_pos_floor_ids and table.floor_id not in employee.gs_pos_floor_ids:
-            Event.create(dict(base, action="refused", detail=f"طاولة خارج صالاته: {table.table_number}"))
+            _log_kept(self.env, [dict(base, action="refused", detail=f"طاولة خارج صالاته: {table.table_number}")])
             raise UserError(f"الطاولة في «{table.floor_id.name}»، وهي خارج الصالات المسموحة للموظف «{employee.name}».")
 
         needs, logs = {}, []
@@ -198,7 +206,7 @@ class PosOrder(models.Model):
             else:
                 missing.append(action)
         if missing:
-            Event.create([dict(base, action="refused", detail=LABEL[a]) for a in missing])
+            _log_kept(self.env, [dict(base, action="refused", detail=LABEL[a]) for a in missing])
             names = "، ".join(LABEL[a] for a in missing)
             limit = f" (حدّك {rights['discount']:g}%)" if "discount" in missing else ""
             raise UserError(f"يحتاج اعتماد مشرف: {names}{limit}.\n"

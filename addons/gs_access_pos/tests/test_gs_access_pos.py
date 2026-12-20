@@ -81,11 +81,25 @@ class TestGsRegisterRules(TransactionCase):
     def test_wrong_pin_locks_after_five_tries(self):
         ref = str(uuid.uuid4())
         for _i in range(5):
-            with self.assertRaises(UserError):
+            try:        # plain try: the failed tries must stay counted, as after a real refused request
                 self.session.gs_pos_authorize(ref, "discount", "9999", 15)
+                self.fail("wrong PIN accepted")
+            except UserError:
+                pass
+        self.assertEqual(self.env["gs.pos.event"].search_count(
+            [("session_id", "=", self.session.id), ("action", "=", "pin_failed")]), 5)
         with self.assertRaises(UserError) as err:
             self.session.gs_pos_authorize(ref, "discount", "1111", 15)
         self.assertIn("أُوقف", str(err.exception))
+
+    def test_refusal_is_logged_even_though_the_save_fails(self):
+        ref = str(uuid.uuid4())
+        try:
+            self._sync(self.cashier, [self._line(discount=30)], ref=ref)
+            self.fail("refused discount saved")
+        except UserError:
+            pass
+        self.assertTrue(self._events(ref, "refused"))
 
     def test_cashier_cannot_approve(self):
         with self.assertRaises(UserError):
