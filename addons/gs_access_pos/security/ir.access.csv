@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_pos_authorization_manager,gs.pos.authorization.manager,gs.pos.authorization,point_of_sale.group_pos_manager,r,
+access_gs_pos_event_manager,gs.pos.event.manager,gs.pos.event,point_of_sale.group_pos_manager,r,
+access_gs_pos_event_auditor,gs.pos.event.auditor,gs.pos.event,gs_access.group_access_auditor,r,

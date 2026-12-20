@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_gs_security" model="ir.ui.view">
+        <field name="name">res.users.form.gs.security</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_gs_logout_everywhere" type="object" string="إنهاء كل جلساته"
+                        groups="gs_access.group_access_admin"
+                        confirm="سيخرج المستخدم من كل الأجهزة فوراً. متابعة؟"/>
+                <button name="action_gs_unlock" type="object" string="فتح قفل الحساب" groups="gs_access.group_access_admin"
+                        invisible="not gs_locked_until"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="gs_locked_until" invisible="1"/>
+                <div class="alert alert-warning text-center" role="alert" invisible="not gs_locked_until"
+                     groups="base.group_system">
+                    الحساب مقفل مؤقتاً بعد محاولات دخول فاشلة حتى <field name="gs_locked_until" readonly="1" class="d-inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <data noupdate="1">
+        <record id="param_idle_timeout" model="ir.config_parameter">
+            <field name="key">gs_access.idle_timeout_minutes</field>
+            <field name="value">30</field>
+        </record>
+    </data>
+</odoo>

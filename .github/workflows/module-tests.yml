@@ -18,6 +18,11 @@ jobs:
           docker network create gs
           docker run -d --name db --network gs -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PW" -e POSTGRES_DB=postgres postgres:17
           for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+      - name: Odoo 20 image with Argon2 (as the Golden Soft installer ships it)
+        run: |
+          printf 'FROM odoo:20\nUSER root\nRUN pip3 install --no-cache-dir --break-system-packages argon2-cffi\nUSER odoo\n' \
+            | docker build -q -t odoo20-gs -
+          docker run --rm odoo20-gs python3 -c "from passlib.hash import argon2; print('argon2 backend:', argon2.has_backend())"
       - name: Install modules and run their tests
         run: |
           set -o pipefail
@@ -26,7 +31,7 @@ jobs:
           echo "modules: $MODS  tags: $TAGS"
           rc=0
           docker run --rm --network gs -e HOST=db -e USER=odoo -e PASSWORD="$PW" \
-            -v "$PWD/addons:/mnt/extra-addons:ro" odoo:20 odoo \
+            -v "$PWD/addons:/mnt/extra-addons:ro" odoo20-gs odoo \
             --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
             -d gs_test -i "$MODS" --without-demo=all --test-enable --test-tags "$TAGS" \
             --stop-after-init --log-level=test > test.log 2>&1 || rc=$?

@@ -205,11 +205,15 @@ def _create_stations(env, config):
 def _create_staff(env, config):
     levels = {"manager": "manager_employee_ids", "cashier": "cashier_employee_ids",
               "supervised": "supervised_employee_ids"}
+    # register rights from the ready roles (gs_access): ceilings, approvals, what the kitchen received
+    roles = {"manager": "gs_access.role_branch_manager", "cashier": "gs_access.role_cashier",
+             "supervised": "gs_access.role_waiter"}
     vals = {}
     for name, pin, level, wage, housing, transport, food in STAFF:
         emp = env["hr.employee"].create({"name": name, "pin": pin, "company_id": env.company.id,
                                          "gs_allowance_housing": housing, "gs_allowance_transport": transport,
-                                         "gs_allowance_food": food})
+                                         "gs_allowance_food": food,
+                                         "gs_pos_role_id": env.ref(roles[level]).id})
         if "version_id" in emp._fields and emp.version_id:
             emp.version_id.wage = wage
         vals.setdefault(levels[level], []).append(Command.link(emp.id))

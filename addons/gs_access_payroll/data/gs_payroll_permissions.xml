@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="perm_gs_payslip_run_view" model="gs.permission">
+        <field name="code">gs.payslip.run.view</field>
+        <field name="name">مسيرات الرواتب: عرض</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
+        <field name="operation">view</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">910</field>
+    </record>
+    <record id="perm_gs_payslip_run_create" model="gs.permission">
+        <field name="code">gs.payslip.run.create</field>
+        <field name="name">مسيرات الرواتب: إنشاء</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
+        <field name="operation">create</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">920</field>
+    </record>
+    <record id="perm_gs_payslip_run_update" model="gs.permission">
+        <field name="code">gs.payslip.run.update</field>
+        <field name="name">مسيرات الرواتب: تعديل</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
+        <field name="operation">update</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">930</field>
+    </record>
+    <record id="perm_gs_payslip_run_delete" model="gs.permission">
+        <field name="code">gs.payslip.run.delete</field>
+        <field name="name">مسيرات الرواتب: حذف</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
+        <field name="operation">delete</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">940</field>
+    </record>
+    <record id="perm_gs_payslip_run_approve" model="gs.permission">
+        <field name="code">gs.payslip.run.approve</field>
+        <field name="name">مسيرات الرواتب: اعتماد</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
+        <field name="operation">approve</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">950</field>
+    </record>
+    <record id="perm_gs_payslip_run_print" model="gs.permission">
+        <field name="code">gs.payslip.run.print</field>
+        <field name="name">مسيرات الرواتب: طباعة</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
+        <field name="operation">print</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">960</field>
+    </record>
+    <record id="perm_gs_payslip_run_export" model="gs.permission">
+        <field name="code">gs.payslip.run.export</field>
+        <field name="name">مسيرات الرواتب: تصدير</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
+        <field name="operation">export</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">970</field>
+    </record>
+    <record id="perm_gs_salary_advance_view" model="gs.permission">
+        <field name="code">gs.salary.advance.view</field>
+        <field name="name">السلف: عرض</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_salary_advance"/>
+        <field name="operation">view</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">980</field>
+    </record>
+    <record id="perm_gs_salary_advance_create" model="gs.permission">
+        <field name="code">gs.salary.advance.create</field>
+        <field name="name">السلف: إنشاء</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_salary_advance"/>
+        <field name="operation">create</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">990</field>
+    </record>
+    <record id="perm_gs_salary_advance_update" model="gs.permission">
+        <field name="code">gs.salary.advance.update</field>
+        <field name="name">السلف: تعديل</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_salary_advance"/>
+        <field name="operation">update</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">1000</field>
+    </record>
+    <record id="perm_gs_salary_advance_delete" model="gs.permission">
+        <field name="code">gs.salary.advance.delete</field>
+        <field name="name">السلف: حذف</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_salary_advance"/>
+        <field name="operation">delete</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">1010</field>
+    </record>
+    <record id="perm_gs_salary_advance_approve" model="gs.permission">
+        <field name="code">gs.salary.advance.approve</field>
+        <field name="name">السلف: اعتماد</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_salary_advance"/>
+        <field name="operation">approve</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">1020</field>
+    </record>
+    <record id="perm_gs_salary_advance_export" model="gs.permission">
+        <field name="code">gs.salary.advance.export</field>
+        <field name="name">السلف: تصدير</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="gs_payroll.model_gs_salary_advance"/>
+        <field name="operation">export</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">1030</field>
+    </record>
+    <record id="line_hr_officer_perm_gs_payslip_run_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_officer"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_view"/>
+    </record>
+    <record id="line_hr_officer_perm_gs_payslip_run_create" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_officer"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_create"/>
+    </record>
+    <record id="line_hr_officer_perm_gs_payslip_run_update" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_officer"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_update"/>
+    </record>
+    <record id="line_hr_officer_perm_gs_payslip_run_print" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_officer"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_print"/>
+    </record>
+    <record id="line_hr_officer_perm_gs_salary_advance_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_officer"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_view"/>
+    </record>
+    <record id="line_hr_officer_perm_gs_salary_advance_create" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_officer"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_create"/>
+    </record>
+    <record id="line_hr_officer_perm_gs_salary_advance_update" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_officer"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_update"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_payslip_run_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_view"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_payslip_run_create" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_create"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_payslip_run_update" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_update"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_payslip_run_delete" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_delete"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_payslip_run_approve" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_approve"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_payslip_run_print" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_print"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_payslip_run_export" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_export"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_salary_advance_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_view"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_salary_advance_create" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_create"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_salary_advance_update" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_update"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_salary_advance_delete" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_delete"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_salary_advance_approve" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_approve"/>
+    </record>
+    <record id="line_hr_manager_perm_gs_salary_advance_export" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_hr_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_export"/>
+    </record>
+    <record id="line_company_manager_perm_gs_payslip_run_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_view"/>
+    </record>
+    <record id="line_company_manager_perm_gs_payslip_run_create" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_create"/>
+    </record>
+    <record id="line_company_manager_perm_gs_payslip_run_update" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_update"/>
+    </record>
+    <record id="line_company_manager_perm_gs_payslip_run_delete" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_delete"/>
+    </record>
+    <record id="line_company_manager_perm_gs_payslip_run_approve" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_approve"/>
+    </record>
+    <record id="line_company_manager_perm_gs_payslip_run_print" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_print"/>
+    </record>
+    <record id="line_company_manager_perm_gs_payslip_run_export" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_export"/>
+    </record>
+    <record id="line_company_manager_perm_gs_salary_advance_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_view"/>
+    </record>
+    <record id="line_company_manager_perm_gs_salary_advance_create" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_create"/>
+    </record>
+    <record id="line_company_manager_perm_gs_salary_advance_update" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_update"/>
+    </record>
+    <record id="line_company_manager_perm_gs_salary_advance_delete" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_delete"/>
+    </record>
+    <record id="line_company_manager_perm_gs_salary_advance_approve" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_approve"/>
+    </record>
+    <record id="line_company_manager_perm_gs_salary_advance_export" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_company_manager"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_export"/>
+    </record>
+    <record id="line_auditor_perm_gs_payslip_run_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_auditor"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_view"/>
+    </record>
+    <record id="line_auditor_perm_gs_payslip_run_print" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_auditor"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_print"/>
+    </record>
+    <record id="line_auditor_perm_gs_payslip_run_export" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_auditor"/>
+        <field name="permission_id" ref="perm_gs_payslip_run_export"/>
+    </record>
+    <record id="line_auditor_perm_gs_salary_advance_view" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_auditor"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_view"/>
+    </record>
+    <record id="line_auditor_perm_gs_salary_advance_export" model="gs.role.permission">
+        <field name="role_id" ref="gs_access.role_auditor"/>
+        <field name="permission_id" ref="perm_gs_salary_advance_export"/>
+    </record>
+</odoo>
