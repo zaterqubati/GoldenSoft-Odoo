@@ -35,6 +35,11 @@ class GsRole(models.Model):
     access_ids = fields.Many2many("ir.access", "gs_role_access_rel", "role_id", "access_id",
                                   string="سجلات الوصول المولّدة", readonly=True, copy=False)
     user_role_ids = fields.One2many("gs.user.role", "role_id", "الإسنادات")
+    # restaurant register (enforced by gs_access_pos)
+    pos_max_discount = fields.Float("أقصى خصم في الكاشير %", default=0.0)
+    pos_can_change_price = fields.Boolean("تعديل السعر في الكاشير")
+    pos_can_cancel_sent = fields.Boolean("إلغاء طلب أُرسل للمطبخ")
+    pos_can_remove_sent = fields.Boolean("حذف صنف أُرسل للمطبخ")
     user_count = fields.Integer("المستخدمون", compute="_compute_user_count")
 
     _code_unique = models.Constraint("unique(code)", "كود الدور مكرر.")

@@ -52,6 +52,14 @@
                                 </list>
                             </field>
                         </page>
+                        <page string="الكاشير" name="pos">
+                            <group>
+                                <field name="pos_max_discount" readonly="is_template"/>
+                                <field name="pos_can_change_price" readonly="is_template"/>
+                                <field name="pos_can_cancel_sent" readonly="is_template"/>
+                                <field name="pos_can_remove_sent" readonly="is_template"/>
+                            </group>
+                        </page>
                         <page string="مجموعات Odoo المضمّنة" name="groups">
                             <field name="implied_group_ids" widget="many2many_tags" readonly="is_template"/>
                             <field name="group_id"/>
