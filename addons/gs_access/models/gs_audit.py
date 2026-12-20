@@ -255,14 +255,18 @@ class GsAuditRule(models.Model):
         return res
 
 
+def _is_secret(name):
+    return name in SECRET_FIELDS or any(s in name for s in ("password", "pin_", "_pin", "token"))
+
+
 def _display(record, fnames):
     out = {}
     for name in fnames:
         field = record._fields.get(name)
         if not field:
             continue
-        if name in SECRET_FIELDS or any(s in name for s in ("password", "pin_", "_pin", "token")):
-            out[name] = "••••"
+        if _is_secret(name):
+            out[name] = "••••" if record[name] else False
             continue
         value = record[name]
         if field.type == "many2one":
@@ -321,12 +325,15 @@ class Base(models.AbstractModel):
         names = self._gs_audit_fields(rule, vals)
         if not names:
             return super().write(vals)
+        secrets = [n for n in names if _is_secret(n)]
         before = {r.id: _display(r, names) for r in self}
+        raw_before = {r.id: {n: r.sudo()[n] for n in secrets} for r in self}
         res = super().write(vals)
         entries = []
         for r in self:
             after = _display(r, names)
-            changed = [n for n in names if before[r.id].get(n) != after.get(n)]
+            changed = [n for n in names if (r.sudo()[n] != raw_before[r.id][n] if n in secrets
+                                            else before[r.id].get(n) != after.get(n))]
             if changed:
                 entries.append(self._gs_audit_entry(r, "write", {n: before[r.id].get(n) for n in changed},
                                                     {n: after.get(n) for n in changed}, rule))

@@ -42,6 +42,7 @@ class TestGsAudit(TransactionCase):
     def test_secrets_masked(self):
         employee = self.env["hr.employee"].create({"name": "موظف الرقم السري"})
         employee.pin = "4321"
+        employee.pin = "8765"
         entry = self._last(model="hr.employee", res_id=employee.id, action="write")
         self.assertEqual(json.loads(entry.new_values)["pin"], "••••")
         self.assertNotIn("4321", entry.new_values + (entry.old_values or ""))
@@ -56,9 +57,12 @@ class TestGsAudit(TransactionCase):
     def test_failed_login_kept(self):
         user = self.env["res.users"].with_context(no_reset_password=True).create(
             {"name": "دخول", "login": "gs_audit_login", "password": "Good-Pass-2026"})
-        with self.assertRaises(AccessDenied):
+        try:        # plain try: the failed login stays recorded, as after a real refused request
             self.env["res.users"].authenticate({"type": "password", "login": "gs_audit_login", "password": "bad"},
                                                {"interactive": False})
+            self.fail("bad password accepted")
+        except AccessDenied:
+            pass
         entry = self.env["gs.audit.log"].search([("action", "=", "login_failed"),
                                                  ("detail", "like", "gs_audit_login")], limit=1)
         self.assertTrue(entry)
