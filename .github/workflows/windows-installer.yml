@@ -47,6 +47,13 @@ jobs:
           Copy-Item server\*.ps1 "$pl\server\"
           Copy-Item docs\*.html "$pl\docs\"
           Copy-Item installer\gs-setup.ps1, installer\gs-odoo-task.ps1 "$pl\"
+          # Argon2id for passwords: wheels for every Python Odoo 20 may bundle; setup picks the right one
+          foreach ($v in "3.10", "3.11", "3.12", "3.13") {
+            $tag = "cp" + $v.Replace(".", "")
+            python -m pip download argon2-cffi --only-binary=:all: --platform win_amd64 --python-version $v `
+              --implementation cp -d "$pl\wheels\$tag" -q
+            "wheels $tag: " + ((Get-ChildItem "$pl\wheels\$tag" -Filter *.whl).Name -join ", ")
+          }
           if (Get-ChildItem $pl -Recurse -Include "*.pem", "*private*", ".env" -File) { throw "secret-looking file in payload" }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=1.0.${{ github.run_number }}" installer\goldensoft.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
@@ -89,7 +96,8 @@ jobs:
         run: |
           $env:PGUSER = "openpg"; $env:PGPASSWORD = "openpgpwd"; $env:PYTHONIOENCODING = "utf-8"
           $py = "$env:ROOT\python\python.exe"; $bin = "$env:ROOT\server\odoo-bin"; $conf = "$env:ROOT\server\odoo.conf"
-          $check = 'a = env.ref("base.user_admin"); print("CHECK", env.company.name, "|", env.company.country_id.code, "|", a.lang, a.tz, "|", env.company.currency_id.name, "| request company:", env["gs.license"]._company_name(), "| products", env["product.template"].search_count([("available_in_pos", "=", True)]))'
+          & "$env:ROOT\python\python.exe" -c "from passlib.hash import argon2; print('ARGON2 backend', argon2.has_backend())"
+          $check = 'env.cr.execute("SELECT substring(password for 10) FROM res_users WHERE login = %s", ["admin"]); print("CHECK hash", env.cr.fetchone()[0], "| access modules", env["ir.module.module"].search_count([("name", "like", "gs_access"), ("state", "=", "installed")]), "| roles", env["gs.role"].search_count([])); a = env.ref("base.user_admin"); print("CHECK", env.company.name, "|", env.company.country_id.code, "|", a.lang, a.tz, "|", env.company.currency_id.name, "| request company:", env["gs.license"]._company_name(), "| products", env["product.template"].search_count([("available_in_pos", "=", True)]))'
           [IO.File]::WriteAllText("C:\check.py", $check, [Text.UTF8Encoding]::new($false))
           Get-Content C:\check.py -Raw | & $py $bin shell -c $conf -d restaurant --no-http --log-level=warn 2>&1 | Select-String "CHECK"
           Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$env:ROOT\server"

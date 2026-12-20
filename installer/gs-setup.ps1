@@ -94,6 +94,27 @@ try {
         Write-Host "  $($m.Name)"
     }
 
+    # Argon2id for passwords (argon2-cffi): the wheels that match the Python of this Odoo
+    $py = Join-Path $root "python\python.exe"
+    try {
+        $ver = (& $py -c "import sys; print(f'{sys.version_info[0]}{sys.version_info[1]}')").Trim()
+        $site = (& $py -c "import sys; print([p for p in sys.path if p.endswith('site-packages')][0])").Trim()
+        $wheels = Join-Path $PSScriptRoot "wheels\cp$ver"
+        & $py -c "import cffi" 2>$null
+        $hasCffi = ($LASTEXITCODE -eq 0)
+        if ((Test-Path $wheels) -and $site) {
+            foreach ($w in Get-ChildItem $wheels -Filter "*.whl") {
+                if ($hasCffi -and $w.Name -match "^(cffi|pycparser)-") { continue }   # keep Odoo's own
+                $zip = Join-Path $env:TEMP ($w.BaseName + ".zip")
+                Copy-Item $w.FullName $zip -Force
+                Expand-Archive $zip -DestinationPath $site -Force
+                Remove-Item $zip -Force
+            }
+        }
+        $argon = (& $py -c "from passlib.hash import argon2; print(argon2.has_backend())" 2>&1 | Select-Object -Last 1)
+        Write-Host "Argon2 for passwords (Python $ver): $argon"
+    } catch { Write-Host "[!] Argon2 not installed, passwords stay on PBKDF2: $($_.Exception.Message)" }
+
     # ------------------------------------------------------------ 3. database
     Step "3/5 Database '$Database'"
     $params = "$GS\tmp\params.json"
