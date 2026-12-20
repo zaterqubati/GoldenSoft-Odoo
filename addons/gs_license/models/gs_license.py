@@ -134,8 +134,8 @@ class GsLicense(models.AbstractModel):
         end = start + timedelta(days=TRIAL_DAYS)
         if today <= end:
             return {"state": "trial", "expires": end, "days_left": (end - today).days, "terminals": 1,
-                    "message": f"نسخة تجريبية حتى {end}."}
-        return {"state": "trial_over", "expires": end, "message": f"انتهت الفترة التجريبية في {end}."}
+                    "message": f"يعمل النظام حتى {end} بانتظار التفعيل."}
+        return {"state": "trial_over", "expires": end, "message": f"انتهت مهلة التفعيل في {end}. أدخل مفتاح الترخيص."}
 
     @api.model
     def _check(self, feature="", terminals_in_use=0):
@@ -181,8 +181,8 @@ class GsLicenseWizard(models.TransientModel):
     terminals = fields.Integer(string="عدد الكاشيرات", readonly=True, compute="_compute_info")
     message = fields.Char(string="ملاحظة", readonly=True, compute="_compute_info")
 
-    STATES = {"valid": "ساري", "grace": "منتهي (فترة سماح)", "trial": "تجريبي", "expired": "منتهي",
-              "trial_over": "انتهت التجربة", "invalid": "غير صالح", "other_db": "لقاعدة أخرى",
+    STATES = {"valid": "ساري", "grace": "منتهي (فترة سماح)", "trial": "بانتظار التفعيل", "expired": "منتهي",
+              "trial_over": "انتهت مهلة التفعيل", "invalid": "غير صالح", "other_db": "لقاعدة أخرى",
               "other_company": "لشركة أخرى"}
 
     def _compute_info(self):

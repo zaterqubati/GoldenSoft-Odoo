@@ -52,7 +52,7 @@ jobs:
             $tag = "cp" + $v.Replace(".", "")
             python -m pip download argon2-cffi --only-binary=:all: --platform win_amd64 --python-version $v `
               --implementation cp -d "$pl\wheels\$tag" -q
-            "wheels $tag: " + ((Get-ChildItem "$pl\wheels\$tag" -Filter *.whl).Name -join ", ")
+            "wheels ${tag}: " + ((Get-ChildItem "$pl\wheels\$tag" -Filter *.whl).Name -join ", ")
           }
           if (Get-ChildItem $pl -Recurse -Include "*.pem", "*private*", ".env" -File) { throw "secret-looking file in payload" }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=1.0.${{ github.run_number }}" installer\goldensoft.iss

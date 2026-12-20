@@ -163,7 +163,7 @@ try {
     [void]$t.AppendLine("")
     [void]$t.AppendLine("الأرقام السرية للموظفين في الكاشير: المدير 1111، الكاشير 2222، النادل 3333 (غيّرها من الموظفين).")
     [void]$t.AppendLine("النسخ الاحتياطي: كل يوم الساعة 23:30 في $backupDir")
-    [void]$t.AppendLine("الترخيص: الإعدادات ← ترخيص Golden Soft (14 يوماً تجريبياً).")
+    [void]$t.AppendLine("الترخيص: الإعدادات ← ترخيص Golden Soft (مهلة التفعيل 14 يوماً).")
     [void]$t.AppendLine("ثبّت عنوان IP لهذا الحاسوب في الراوتر حتى تجده الكاشيرات دائماً.")
     [IO.File]::WriteAllText("$GS\معلومات الدخول.txt", $t.ToString(), [Text.UTF8Encoding]::new($true))
     $ok = $true
