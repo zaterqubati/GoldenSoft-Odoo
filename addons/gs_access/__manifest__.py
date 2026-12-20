@@ -18,7 +18,9 @@
         "views/gs_access_views.xml",
         "views/gs_audit_views.xml",
         "views/gs_security_views.xml",
+        "views/gs_access_ui_views.xml",
     ],
+    "assets": {"web.assets_backend": ["gs_access/static/src/matrix/**/*"]},
     "post_init_hook": "post_init_hook",
     "installable": True,
 }

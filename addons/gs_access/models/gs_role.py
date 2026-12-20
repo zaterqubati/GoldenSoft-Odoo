@@ -125,6 +125,60 @@ class GsRole(models.Model):
             } for model, ops in letters.items()])
             role.with_context(install_mode=True).access_ids = [Command.set(accesses.ids)]
 
+    # ------------------------------------------------------------------ matrix screen
+    @api.model
+    def gs_matrix_data(self, role_id=False):
+        from .gs_permission import OPERATIONS, SCOPES
+        roles = self.with_context(active_test=False).search([])
+        role = self.browse(role_id).exists() if role_id else roles[:1]
+        role.check_access("read")
+        granted = {l.permission_id.id: l for l in role.permission_line_ids}
+        units, index = [], {}
+        for perm in self.env["gs.permission"].search([]):
+            unit = index.get(perm.unit)
+            if unit is None:
+                unit = index[perm.unit] = {"unit": perm.unit, "rows": [], "_rows": {}}
+                units.append(unit)
+            row = unit["_rows"].get(perm.model)
+            if row is None:
+                row = unit["_rows"][perm.model] = {"model": perm.model, "screen": perm.name.split(":")[0].strip(),
+                                                   "cells": {}, "scope": ""}
+                unit["rows"].append(row)
+            line = granted.get(perm.id)
+            row["cells"][perm.operation] = {"id": perm.id, "on": bool(line), "sensitive": perm.is_sensitive}
+            if line and line.scope:
+                row["scope"] = line.scope
+        for unit in units:
+            unit.pop("_rows")
+        return {
+            "role": {"id": role.id, "name": role.name, "is_template": role.is_template, "active": role.active,
+                     "default_scope": role.default_scope, "users": role.user_count, "description": role.description or ""},
+            "roles": [{"id": r.id, "name": r.name, "is_template": r.is_template, "active": r.active} for r in roles],
+            "ops": OPERATIONS, "scopes": SCOPES, "units": units,
+            "editable": not role.is_template and self.env.user.has_group("gs_access.group_access_admin"),
+        }
+
+    @api.model
+    def gs_matrix_save(self, role_id, permission_ids, scopes):
+        """permission_ids: every permission the role should hold; scopes: {model: scope or ''}."""
+        role = self.browse(role_id).exists()
+        role.check_access("write")
+        role._check_template_locked()
+        wanted = set(permission_ids)
+        perms = self.env["gs.permission"].browse(list(wanted)).exists()
+        lines = {l.permission_id.id: l for l in role.permission_line_ids}
+        commands = [Command.delete(line.id) for pid, line in lines.items() if pid not in wanted]
+        for perm in perms:
+            scope = scopes.get(perm.model) or False
+            if perm.id in lines:
+                if lines[perm.id].scope != scope:
+                    commands.append(Command.update(lines[perm.id].id, {"scope": scope}))
+            else:
+                commands.append(Command.create({"permission_id": perm.id, "scope": scope}))
+        if commands:
+            role.write({"permission_line_ids": commands})
+        return self.gs_matrix_data(role.id)
+
     def _gs_has_permission(self, code):
         return bool(self.permission_line_ids.filtered(lambda l: l.permission_id.code == code))
 

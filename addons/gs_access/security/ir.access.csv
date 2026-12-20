@@ -13,3 +13,4 @@ access_gs_approval_user,gs.approval.user,gs.approval,base.group_user,r,"[('appro
 access_gs_audit_log_auditor,gs.audit.log.auditor,gs.audit.log,group_access_auditor,r,
 access_gs_audit_rule_auditor,gs.audit.rule.auditor,gs.audit.rule,group_access_auditor,r,
 access_gs_audit_rule_admin,gs.audit.rule.admin,gs.audit.rule,group_access_admin,crud,
+access_gs_effective_permission_auditor,gs.effective.permission.auditor,gs.effective.permission,group_access_auditor,r,

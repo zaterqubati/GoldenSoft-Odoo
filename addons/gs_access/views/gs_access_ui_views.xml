@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_gs_permission_matrix" model="ir.actions.client">
+        <field name="name">مصفوفة الصلاحيات</field>
+        <field name="tag">gs_access_matrix</field>
+    </record>
+
+    <record id="view_gs_effective_permission_list" model="ir.ui.view">
+        <field name="name">gs.effective.permission.list</field>
+        <field name="model">gs.effective.permission</field>
+        <field name="arch" type="xml">
+            <list string="صلاحيات المستخدمين" create="0" edit="0" delete="0">
+                <field name="user_id"/>
+                <field name="unit"/>
+                <field name="permission_id"/>
+                <field name="operation"/>
+                <field name="scope"/>
+                <field name="role_id"/>
+                <field name="valid_until"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_effective_permission_search" model="ir.ui.view">
+        <field name="name">gs.effective.permission.search</field>
+        <field name="model">gs.effective.permission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="permission_id"/>
+                <field name="role_id"/>
+                <filter name="sensitive" string="العمليات الحساسة"
+                        domain="[('operation', 'in', ('approve', 'cancel', 'delete', 'close', 'reopen'))]"/>
+                <group>
+                    <filter name="by_user" string="المستخدم" context="{'group_by': 'user_id'}"/>
+                    <filter name="by_unit" string="الوحدة" context="{'group_by': 'unit'}"/>
+                    <filter name="by_role" string="الدور" context="{'group_by': 'role_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_gs_effective_permission" model="ir.actions.act_window">
+        <field name="name">صلاحيات كل مستخدم</field>
+        <field name="res_model">gs.effective.permission</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_by_user': 1, 'search_default_by_unit': 1}</field>
+    </record>
+
+    <record id="action_gs_denials" model="ir.actions.act_window">
+        <field name="name">لماذا رُفضت العمليات</field>
+        <field name="res_model">gs.audit.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('action', 'in', ('denied', 'login_failed'))]</field>
+        <field name="help" type="html">
+            <p>كل عملية رُفضت لنقص صلاحية تظهر هنا: من حاول، ومتى، والصلاحية الناقصة. رسالة الرفض نفسها تذكر الأدوار التي تمنح الصلاحية.</p>
+        </field>
+    </record>
+
+    <record id="view_users_form_gs_permissions" model="ir.ui.view">
+        <field name="name">res.users.form.gs.permissions</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_gs_my_permissions" type="object" string="صلاحياته الفعلية"
+                        groups="gs_access.group_access_auditor"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_gs_access_matrix" name="مصفوفة الصلاحيات" parent="menu_gs_access_root"
+              action="action_gs_permission_matrix" sequence="12"/>
+    <menuitem id="menu_gs_access_effective" name="صلاحيات كل مستخدم" parent="menu_gs_access_root"
+              action="action_gs_effective_permission" sequence="25"/>
+    <menuitem id="menu_gs_access_denials" name="لماذا رُفضت العمليات" parent="menu_gs_access_root"
+              action="action_gs_denials" sequence="62"/>
+</odoo>

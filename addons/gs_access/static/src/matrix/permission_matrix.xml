@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gs_access.PermissionMatrix">
+        <div class="gs-matrix o_action" dir="rtl">
+            <t t-if="this.state.data">
+                <div class="gs-matrix-bar">
+                    <div class="gs-matrix-title">مصفوفة الصلاحيات</div>
+                    <select class="form-select gs-matrix-role" t-on-change="this.onRole">
+                        <option t-foreach="this.rolesOptions" t-as="r" t-key="r.id" t-att-value="r.id"
+                                t-att-selected="r.id === this.state.data.role.id">
+                            <t t-out="r.name"/><t t-if="r.is_template"> (جاهز)</t><t t-if="!r.active"> (مؤرشف)</t>
+                        </option>
+                    </select>
+                    <input class="form-control gs-matrix-filter" placeholder="بحث عن شاشة" t-on-input="this.onFilter"/>
+                    <div class="flex-grow-1"/>
+                    <button class="btn btn-secondary" t-on-click="this.copyRole">نسخ الدور</button>
+                    <button t-if="this.state.data.editable" class="btn btn-primary"
+                            t-att-disabled="!this.state.dirty or this.state.saving" t-on-click="this.save">حفظ</button>
+                </div>
+                <div class="gs-matrix-info">
+                    <span>النطاق الافتراضي: <b t-out="this.scopeLabel(this.state.data.role.default_scope)"/></span>
+                    <span>المستخدمون: <b t-out="this.state.data.role.users"/></span>
+                    <span t-if="this.state.data.role.is_template" class="gs-matrix-locked">دور جاهز محمي: انسخه لتعديله</span>
+                    <span t-elif="!this.state.data.editable" class="gs-matrix-locked">عرض فقط</span>
+                    <span class="text-muted" t-out="this.state.data.role.description"/>
+                </div>
+                <div class="gs-matrix-scroll">
+                    <table class="table table-sm gs-matrix-table">
+                        <thead>
+                            <tr>
+                                <th class="gs-matrix-screen">الشاشة</th>
+                                <th t-foreach="this.state.data.ops" t-as="op" t-key="op[0]" class="text-center" t-out="op[1]"/>
+                                <th>النطاق</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="this.visibleUnits" t-as="unit" t-key="unit.unit">
+                                <tr class="gs-matrix-unit">
+                                    <td t-att-colspan="this.state.data.ops.length + 2" t-out="unit.unit"/>
+                                </tr>
+                                <tr t-foreach="unit.rows" t-as="row" t-key="row.model">
+                                    <td class="gs-matrix-screen" t-on-click="() => this.toggleRow(row)"
+                                        t-att-title="row.model"><t t-out="row.screen"/>
+                                        <span class="gs-matrix-count" t-if="this.count(row)" t-out="this.count(row)"/></td>
+                                    <td t-foreach="this.state.data.ops" t-as="op" t-key="op[0]" class="text-center">
+                                        <t t-set="cell" t-value="row.cells[op[0]]"/>
+                                        <span t-if="cell" class="gs-matrix-cell"
+                                              t-att-class="(cell.on ? 'on' : 'off') + (cell.sensitive ? ' sensitive' : '') + (this.state.data.editable ? ' editable' : '')"
+                                              t-on-click="() => this.toggle(cell)">
+                                            <t t-if="cell.on">✓</t>
+                                        </span>
+                                        <span t-else="" class="gs-matrix-na">·</span>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm" t-att-disabled="!this.state.data.editable"
+                                                t-on-change="(ev) => this.onScope(row, ev)">
+                                            <option value="" t-att-selected="!row.scope">الافتراضي</option>
+                                            <option t-foreach="this.state.data.scopes" t-as="sc" t-key="sc[0]"
+                                                    t-att-value="sc[0]" t-att-selected="row.scope === sc[0]" t-out="sc[1]"/>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="gs-matrix-legend">
+                    <span class="gs-matrix-cell on">✓</span> ممنوحة
+                    <span class="gs-matrix-cell off"/> غير ممنوحة
+                    <span class="gs-matrix-cell on sensitive">✓</span> عملية حساسة
+                    <span class="gs-matrix-na">·</span> لا تنطبق على هذه الشاشة
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
