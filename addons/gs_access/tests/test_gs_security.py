@@ -116,29 +116,32 @@ class TestGsSessions(HttpCase):
         return self.url_open("/web/dataset/call_kw/res.users/read", data=json.dumps(body),
                              headers={"Content-Type": "application/json"}).json()
 
-    def _age_session(self, session, seconds):
-        from odoo.http import root
-        session["gs_last_seen"] = time.time() - seconds
-        root.session_store.save(session)
+    def _later(self, seconds):
+        """Move the idle-timeout clock forward."""
+        return patch.object(gs_security, "_now", return_value=time.time() + seconds)
 
     def test_idle_session_ends(self):
-        session = self.authenticate("gs_sess_user", PASSWORD)
+        self.authenticate("gs_sess_user", PASSWORD)
         self.assertNotIn("error", self._ping())
-        self._age_session(session, 31 * 60)
-        res = self._ping()
+        with self._later(31 * 60):
+            res = self._ping()
         self.assertIn("error", res)
         self.assertIn("SessionExpired", res["error"]["data"]["name"])
 
     def test_active_session_kept(self):
-        session = self.authenticate("gs_sess_user", PASSWORD)
-        self._age_session(session, 10 * 60)
+        self.authenticate("gs_sess_user", PASSWORD)
         self.assertNotIn("error", self._ping())
+        with self._later(10 * 60):
+            self.assertNotIn("error", self._ping())
+        with self._later(35 * 60):     # 25 minutes after the last activity
+            self.assertNotIn("error", self._ping())
 
     def test_register_session_not_timed_out(self):
-        session = self.authenticate("gs_sess_user", PASSWORD)
-        session["gs_pos"] = True
-        self._age_session(session, 3 * 60 * 60)
-        self.assertNotIn("error", self._ping())
+        self.authenticate("gs_sess_user", PASSWORD)
+        self._ping()
+        self.url_open("/pos/ui")        # this browser opened the register
+        with self._later(3 * 60 * 60):
+            self.assertNotIn("error", self._ping())
 
     def test_logout_everywhere(self):
         self.authenticate("gs_sess_user", PASSWORD)

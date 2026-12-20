@@ -19,6 +19,10 @@ IDLE_PARAM = "gs_access.idle_timeout_minutes"
 IDLE_DEFAULT = 30
 
 
+def _now():
+    return time.time()
+
+
 def argon2_available():
     try:
         from passlib.hash import argon2
@@ -152,7 +156,7 @@ class IrHttp(models.AbstractModel):
                 session["gs_pos"] = True
             return res
         minutes = request.env["ir.config_parameter"].sudo().get_int(IDLE_PARAM, IDLE_DEFAULT)
-        now = time.time()
+        now = _now()
         last = session.get("gs_last_seen")
         if minutes > 0 and last and not session.get("gs_pos") and now - last > minutes * 60:
             return {"logout": True, "log_reason": f"Golden Soft: no activity for {minutes} minutes"}
