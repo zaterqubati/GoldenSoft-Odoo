@@ -163,6 +163,9 @@ class GsAuditLog(models.Model):
         """Log inside the current transaction (kept only if the operation itself is kept)."""
         if isinstance(values_list, dict):
             values_list = [values_list]
+        if getattr(self.env.cr, "readonly", False):
+            # read-only requests (prints, exports, reads) cannot write: their own transaction
+            return self.gs_log_kept(values_list)
         vals_list = [self._gs_prepare(dict(v)) for v in values_list]
         nowait = bool(self.env.context.get("gs_audit_nowait"))
         res = self.sudo().with_context(gs_audit_internal=True)._gs_chain_create(vals_list, wait=not nowait)
@@ -183,6 +186,9 @@ class GsAuditLog(models.Model):
                     return True
                 raise psycopg2.IntegrityError("chain busy in this transaction")
         except psycopg2.Error:
+            if getattr(self.env.cr, "readonly", False):
+                _logger.warning("Golden Soft audit: could not log %s", [v.get("action") for v in vals_list])
+                return False
             # rows referenced are not committed yet, or this transaction holds the chain: log here
             return self.sudo().with_context(gs_audit_internal=True)._gs_chain_create(vals_list)
 
