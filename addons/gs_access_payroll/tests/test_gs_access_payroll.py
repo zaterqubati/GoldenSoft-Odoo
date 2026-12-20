@@ -35,7 +35,8 @@ class TestGsPayrollSod(SodBase):
         res = self._call("gs_pay_boss", "gs.payslip.run", "action_confirm", run.ids)
         self.assertNotIn("error", res, res)
         self.assertEqual(run.state, "confirmed")
-        self.assertEqual(len(run.gs_approval_ids), 2)
+        self.assertEqual(len(run.sudo().gs_approval_ids), 2, "the officer may not read approvals given by others")
+        self.assertEqual(len(run.gs_approval_ids), 0)
         with self.assertRaises(UserError):
             run.unlink()
 
