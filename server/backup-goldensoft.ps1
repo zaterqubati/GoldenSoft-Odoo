@@ -15,7 +15,7 @@ $conf = Join-Path $root "server\odoo.conf"
 $opts = @{}
 foreach ($l in Get-Content $conf) { if ($l -match "^\s*([a-z_]+)\s*=\s*(.*)$") { $opts[$Matches[1]] = $Matches[2].Trim() } }
 
-$pgdump = @((Join-Path $root "thirdparty\pg_dump.exe")) + @(Get-ChildItem $root, "C:\Program Files\PostgreSQL" -Recurse -Filter pg_dump.exe -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | ForEach-Object FullName) |
+$pgdump = @("C:\Program Files\GoldenSoft\pgsql\bin\pg_dump.exe", (Join-Path $root "thirdparty\pg_dump.exe")) + @(Get-ChildItem $root, "C:\Program Files\PostgreSQL" -Recurse -Filter pg_dump.exe -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | ForEach-Object FullName) |
     Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if (-not $pgdump) { throw "pg_dump.exe not found." }
 

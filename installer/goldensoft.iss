@@ -62,9 +62,23 @@ var
 function OdooInstalled: Boolean;
 var
   F: TFindRec;
+  D: String;
 begin
-  Result := FindFirst(ExpandConstant('{commonpf64}\Odoo 20*'), F);
-  if Result then FindClose(F);
+  // a finished Odoo 20 install only: a folder left by an interrupted install does not count,
+  // so Odoo's installer is shipped and run again
+  Result := False;
+  if FindFirst(ExpandConstant('{commonpf64}\Odoo 20*'), F) then
+  begin
+    try
+      repeat
+        D := ExpandConstant('{commonpf64}\') + F.Name;
+        if FileExists(D + '\python\python.exe') and FileExists(D + '\server\odoo-bin') and
+           FileExists(D + '\server\odoo.conf') then Result := True;
+      until Result or not FindNext(F);
+    finally
+      FindClose(F);
+    end;
+  end;
 end;
 
 function SetupSucceeded: Boolean;

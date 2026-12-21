@@ -37,9 +37,17 @@ function Ps1-TaskArgs([string]$Path, [string]$ArgText) {
 }
 
 function Step($t) { Write-Host ""; Write-Host "==== $t" }
+function Odoo-Folders {
+    @(Get-ChildItem "C:\Program Files" -Directory -ErrorAction SilentlyContinue |
+        Where-Object Name -like "Odoo 20*" | Sort-Object Name -Descending | ForEach-Object { $_.FullName })
+}
+function Odoo-Missing([string]$Dir) {
+    # what a finished Odoo 20 install has; a folder left by an interrupted install lacks some of it
+    @("python\python.exe", "server\odoo-bin", "server\odoo.conf") | Where-Object { -not (Test-Path (Join-Path $Dir $_)) }
+}
 function Find-Odoo {
-    (Get-ChildItem "C:\Program Files" -Directory -ErrorAction SilentlyContinue |
-        Where-Object Name -like "Odoo 20*" | Sort-Object Name | Select-Object -Last 1).FullName
+    foreach ($d in Odoo-Folders) { if (-not (Odoo-Missing $d)) { return $d } }
+    return $null
 }
 function Odoo-Service { Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "odoo-server-20*" } | Select-Object -First 1 }
 
@@ -81,17 +89,96 @@ try {
     Step "1/5 Odoo 20"
     $root = Find-Odoo
     if (-not $root) {
-        if (-not $OdooInstaller -or -not (Test-Path $OdooInstaller)) { throw "Odoo 20 installer not found." }
+        foreach ($d in Odoo-Folders) {
+            Write-Host "Incomplete Odoo folder (an earlier install did not finish): $d - missing: $((Odoo-Missing $d) -join ', '). Installing Odoo again."
+        }
+        if (-not $OdooInstaller -or -not (Test-Path $OdooInstaller)) { throw "ملف تثبيت Odoo 20 غير موجود داخل ملف التثبيت." }
+        $freeGB = [math]::Round((Get-PSDrive C).Free / 1GB, 1)
+        Write-Host "Free space on C: $freeGB GB"
+        if ($freeGB -lt 4) { throw "المساحة الفارغة في القرص C هي $freeGB جيجا فقط، والنظام يحتاج 4 جيجا على الأقل. وفّر مساحة ثم أعد التثبيت." }
         Write-Host "Installing Odoo 20 (this takes several minutes) ..."
         $p = Start-Process $OdooInstaller -ArgumentList "/S" -Wait -PassThru
         Write-Host "Odoo installer exit: $($p.ExitCode)"
         $root = Find-Odoo
-        if (-not $root) { throw "Odoo 20 was not installed (installer exit $($p.ExitCode))." }
+        if (-not $root) {
+            $d = Odoo-Folders | Select-Object -First 1
+            $miss = if ($d) { (Odoo-Missing $d) -join ", " } else { "the whole Odoo folder" }
+            throw "لم يكتمل تثبيت Odoo (رمز $($p.ExitCode))، الناقص: $miss. غالباً برنامج الحماية حذف ملفات أو منع التثبيت: أوقفه أو أضف C:\Program Files إلى الاستثناءات، ثم أعد التثبيت."
+        }
     } else { Write-Host "Already installed." }
     Write-Host "Odoo: $root"
     $conf = Join-Path $root "server\odoo.conf"
-    Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "postgresql*" -and $_.Status -ne "Running" } |
-        ForEach-Object { try { Start-Service $_.Name; Write-Host "Started $($_.Name)" } catch { Write-Host "[!] $($_.Exception.Message)" } }
+    Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "postgresql*" -and $_.Status -ne "Running" -and $_.StartType -ne "Disabled" } |
+        ForEach-Object { try { Start-Service $_.Name; Write-Host "Started $($_.Name)" } catch { Write-Host "(not started: $($_.Name): $($_.Exception.Message))" } }
+
+    # ------------------------------------------------------------ database server
+    # Odoo's own installer leaves out PostgreSQL when it finds one on the PC, even an old or
+    # broken one (seen: an old "PostgreSQL_For_Odoo" 9.5 service that cannot start). When the
+    # server odoo.conf points to does not answer, Golden Soft runs its own on port 5433.
+    Step "1b/5 Database server"
+    $py = Join-Path $root "python\python.exe"
+    function Conf-Get([string]$k) {
+        $l = Get-Content $conf | Where-Object { $_ -match "^\s*$k\s*=" } | Select-Object -First 1
+        if ($l) { $v = ($l -split "=", 2)[1].Trim(); if ($v -and $v -ne "False") { return $v } }
+        return $null
+    }
+    function Conf-Set([string]$k, [string]$v) {
+        $lines = @(Get-Content $conf)
+        if ($lines | Where-Object { $_ -match "^\s*$k\s*=" }) { $lines = $lines | ForEach-Object { if ($_ -match "^\s*$k\s*=") { "$k = $v" } else { $_ } } }
+        else { $lines = $lines + "$k = $v" }
+        Set-Content $conf $lines -Encoding ASCII
+    }
+    function Run-Native([scriptblock]$b) {
+        $ErrorActionPreference = "Continue"
+        & $b 2>&1 | ForEach-Object { Write-Host "  $_" }
+        return $LASTEXITCODE
+    }
+    function Pg-Answers([string]$port, [int]$tries = 1) {
+        $u = if (Conf-Get "db_user") { Conf-Get "db_user" } else { "openpg" }
+        $w = if (Conf-Get "db_password") { Conf-Get "db_password" } else { "openpgpwd" }
+        $code = "import sys, psycopg2; psycopg2.connect(dbname='postgres', host='localhost', port=sys.argv[1], user=sys.argv[2], password=sys.argv[3], connect_timeout=5); print('PGOK')"
+        for ($i = 0; $i -lt $tries; $i++) {
+            $ErrorActionPreference = "Continue"
+            $out = & $py -c $code $port $u $w 2>&1 | ForEach-Object { "$_" }
+            $ErrorActionPreference = "Stop"
+            if ($out -match "PGOK") { return $true }
+            if ($i -eq $tries - 1) { Write-Host "  port $($port): $(($out | Select-Object -Last 1))" }
+            Start-Sleep 3
+        }
+        return $false
+    }
+    $pgPort = if (Conf-Get "db_port") { Conf-Get "db_port" } else { "5432" }
+    $own = Join-Path $Here "pgsql\bin"
+    $ownSvc = "GoldenSoft-PostgreSQL"
+    if ($pgPort -eq "5433" -and (Get-Service $ownSvc -ErrorAction SilentlyContinue)) {
+        try { Start-Service $ownSvc } catch { }
+    }
+    if (Pg-Answers $pgPort 4) {
+        Write-Host "Database server on port $pgPort answers."
+    } else {
+        if (-not (Test-Path "$own\pg_ctl.exe")) { throw "لا يوجد خادم قاعدة بيانات يعمل لـ Odoo على هذا الجهاز." }
+        Write-Host "No working database server on port $pgPort. Setting up Golden Soft's own on port 5433."
+        $data = "$GS\pgdata"
+        if (-not (Test-Path "$data\PG_VERSION")) {
+            New-Item -ItemType Directory -Force -Path $data | Out-Null
+            $pwf = "$GS\tmp\pgpw.txt"
+            [IO.File]::WriteAllText($pwf, "openpgpwd")
+            $rc = Run-Native { & "$own\initdb.exe" -D $data -U openpg "--pwfile=$pwf" -E UTF8 --locale=C -A scram-sha-256 }
+            Remove-Item $pwf -Force -ErrorAction SilentlyContinue
+            if (-not (Test-Path "$data\PG_VERSION")) { throw "تعذّر تجهيز قاعدة البيانات (initdb $rc)." }
+            Add-Content "$data\postgresql.conf" "`nport = 5433`nlisten_addresses = 'localhost'`n"
+        }
+        # the service runs as NetworkService, which must own its data folder
+        & icacls $data /grant "*S-1-5-20:(OI)(CI)F" /T /Q 2>&1 | Out-Null
+        if (-not (Get-Service $ownSvc -ErrorAction SilentlyContinue)) {
+            $rc = Run-Native { & "$own\pg_ctl.exe" register -N $ownSvc -U "NT AUTHORITY\NetworkService" -D $data -S auto -w }
+            Write-Host "  pg_ctl register: $rc"
+        }
+        Start-Service $ownSvc
+        Conf-Set "db_host" "localhost"; Conf-Set "db_port" "5433"; Conf-Set "db_user" "openpg"; Conf-Set "db_password" "openpgpwd"
+        if (-not (Pg-Answers "5433" 10)) { throw "خادم قاعدة البيانات الخاص بـ Golden Soft لا يستجيب. السجل في $data\log" }
+        Write-Host "Golden Soft database server answers on port 5433."
+    }
 
     # ------------------------------------------------------------ 2. modules
     Step "2/5 Golden Soft modules"
@@ -134,7 +221,10 @@ try {
     $code = Run-AsSystem $task "-Root '$root' -Database $Database -ParamsFile '$params' -Log '$tlog'" 150
     Remove-Item $params -Force -ErrorAction SilentlyContinue
     if (Test-Path $tlog) { Get-Content $tlog -Encoding UTF8 | Select-Object -Last 40 | ForEach-Object { Write-Host "  | $_" } }
-    if ($code -ne 0) { throw "Database step failed (code $code). See $tlog" }
+    if ($code -ne 0) {
+        $why = if (Test-Path $tlog) { Get-Content $tlog -Encoding UTF8 | Where-Object { $_ -match "\[!\]" } | Select-Object -Last 1 } else { "" }
+        throw "Database step failed (code $code): $($why -replace '^\s*\[!\]\s*', ''). See $tlog"
+    }
 
     # ------------------------------------------------------------ 4. server
     Step "4/5 Server: network, firewall, service, daily backup"
