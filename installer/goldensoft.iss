@@ -135,8 +135,8 @@ end;
 function Q(S: String): String;
 begin
   // a PowerShell single-quoted string
-  StringChangeEx(S, , '', True);
-  Result :=  + S + ;
+  StringChangeEx(S, '''', '''''', True);
+  Result := '''' + S + '''';
 end;
 
 function SetupError: String;
