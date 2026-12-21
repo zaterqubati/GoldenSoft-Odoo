@@ -90,7 +90,7 @@ jobs:
           Set-ItemProperty $k -Name ExecutionPolicy -Value "AllSigned"
           "policy: " + (powershell.exe -NoProfile -Command "Get-ExecutionPolicy -List | Out-String")
       - name: Install silently (new restaurant)
-        timeout-minutes: 40
+        timeout-minutes: 20
         shell: pwsh
         run: |
           $t = Get-Date
@@ -156,8 +156,11 @@ jobs:
           gh release create $tag installer\Output\GoldenSoft-Setup.exe --target $env:GITHUB_SHA --title "Golden Soft Setup 1.0.${{ github.run_number }}" --notes "ملف تثبيت Golden Soft لويندوز 10/11 (64 بت): Odoo 20 + وحدات Golden Soft + تجهيز السيرفر."
           "RELEASE $tag"
       - name: Logs
-        if: failure()
+        if: always()
         shell: pwsh
         run: |
           Get-ChildItem C:\GoldenSoft\logs -File -ErrorAction SilentlyContinue | ForEach-Object { "===== $($_.Name)"; Get-Content $_.FullName -Encoding UTF8 -Tail 60 }
           if (Test-Path C:\inno.log) { "===== inno"; Get-Content C:\inno.log -Tail 40 }
+          Get-ChildItem C:\GoldenSoft\pgdata\log -File -ErrorAction SilentlyContinue | ForEach-Object { "===== pg $($_.Name)"; Get-Content $_.FullName -Tail 30 }
+          Get-CimInstance Win32_Service | Where-Object { $_.Name -match "postgres|odoo" } | Format-Table Name, State, StartName, PathName -AutoSize | Out-String -Width 300
+          Get-Process | Where-Object { $_.Name -match "postgres|pg_ctl|initdb|python|powershell" } | Format-Table Name, Id, StartTime | Out-String
