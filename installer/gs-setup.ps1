@@ -161,7 +161,10 @@ try {
         $data = "$GS\pgdata"
         if (-not (Test-Path "$data\PG_VERSION")) {
             New-Item -ItemType Directory -Force -Path $data | Out-Null
-            $pwf = "$GS\tmp\pgpw.txt"
+            # initdb drops administrator rights, so this user and the service account get the folder
+            $me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+            & icacls $data /grant "*$($me):(OI)(CI)F" "*S-1-5-20:(OI)(CI)F" /T /Q 2>&1 | Out-Null
+            $pwf = Join-Path $env:TEMP "gs-pgpw-$stamp.txt"
             [IO.File]::WriteAllText($pwf, "openpgpwd")
             $rc = Run-Native { & "$own\initdb.exe" -D $data -U openpg "--pwfile=$pwf" -E UTF8 --locale=C -A scram-sha-256 }
             Remove-Item $pwf -Force -ErrorAction SilentlyContinue

@@ -206,8 +206,8 @@ begin
     Reason := SetupError;
     Log('setup failed, code ' + IntToStr(Code) + ': ' + Reason);
     if Reason <> '' then Reason := #13#10 + 'السبب: ' + Reason;
-    MsgBox('لم يكتمل التثبيت (الرمز ' + IntToStr(Code) + ').' + Reason + #13#10 +
+    SuppressibleMsgBox('لم يكتمل التثبيت (الرمز ' + IntToStr(Code) + ').' + Reason + #13#10 +
       'صوّر هذه الرسالة وأرسلها للدعم الفني. السجل في المجلد C:\GoldenSoft\logs' + #13#10 +
-      'يمكنك تشغيل ملف التثبيت مرة أخرى بعد حل المشكلة، ولن تُفقد أي بيانات.', mbError, MB_OK);
+      'يمكنك تشغيل ملف التثبيت مرة أخرى بعد حل المشكلة، ولن تُفقد أي بيانات.', mbError, MB_OK, IDOK);
   end;
 end;
