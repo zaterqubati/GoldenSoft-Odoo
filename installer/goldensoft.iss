@@ -30,6 +30,7 @@ Compression=lzma2/max
 SolidCompression=yes
 CloseApplications=no
 RestartIfNeededByRun=no
+SetupLogging=yes
 
 [Languages]
 #ifexist "Arabic.isl"
@@ -73,7 +74,10 @@ end;
 
 procedure InitializeWizard;
 begin
-  Updating := FileExists(ExpandConstant('{commonpf64}\GoldenSoft\gs-setup.ps1'));
+  // an update only after a setup that finished (it writes the sign-in details last);
+  // after a failed attempt the wizard asks for the restaurant name and password again
+  Updating := FileExists(ExpandConstant('{commonpf64}\GoldenSoft\gs-setup.ps1')) and
+    FileExists('C:\GoldenSoft\معلومات الدخول.txt');
   InfoPage := CreateInputQueryPage(wpWelcome,
     'بيانات المطعم',
     'اسم المطعم وكلمة سر المدير',
@@ -128,10 +132,28 @@ begin
       'المدة: من 10 إلى 25 دقيقة. لا تطفئ الحاسوب أثناء التثبيت.';
 end;
 
+function Q(S: String): String;
+begin
+  // a PowerShell single-quoted string
+  StringChangeEx(S, , '', True);
+  Result :=  + S + ;
+end;
+
+function SetupError: String;
+var
+  Err: TArrayOfString;
+  I: Integer;
+begin
+  Result := '';
+  if LoadStringsFromFile('C:\GoldenSoft\logs\error.txt', Err) then
+    for I := 0 to GetArrayLength(Err) - 1 do
+      if (I < 8) and (Trim(Err[I]) <> '') then Result := Result + Trim(Err[I]) + #13#10;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;
-  Params, ParamsFile: String;
+  Params, ParamsFile, Reason: String;
   Lines: TArrayOfString;
 begin
   if CurStep <> ssPostInstall then Exit;
@@ -144,9 +166,17 @@ begin
     Lines[0] := Trim(InfoPage.Values[0]); Lines[1] := InfoPage.Values[1];
   end;
   SaveStringsToUTF8File(ParamsFile, Lines, False);
-  Params := '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{app}\gs-setup.ps1') + '"' +
-    ' -ParamsFile "' + ParamsFile + '" -OdooInstaller "' + ExpandConstant('{tmp}\odoo_20.exe') + '"';
+  // the script is run from its text, not with -File: a script execution policy set on the PC
+  // (group policy, security tools) cannot stop it, and any error is written to logs\error.txt
+  Params := ' -ParamsFile ' + Q(ParamsFile) + ' -OdooInstaller ' + Q(ExpandConstant('{tmp}\odoo_20.exe')) +
+    ' -AppDir ' + Q(ExpandConstant('{app}'));
   if ExpandConstant('{param:NOSERVICE|0}') = '1' then Params := Params + ' -NoServiceStart';
+  Params := '-NoProfile -ExecutionPolicy Bypass -Command "& { try { & ([scriptblock]::Create([IO.File]::ReadAllText(' +
+    Q(ExpandConstant('{app}\gs-setup.ps1')) + ')))' + Params + ' } catch { $d = ''C:\GoldenSoft\logs''; ' +
+    'New-Item -ItemType Directory -Force -Path $d | Out-Null; ($_ | Out-String) | Out-File (Join-Path $d ''error.txt'') -Encoding UTF8; exit 3 } }"';
+  ForceDirectories('C:\GoldenSoft\logs');
+  DeleteFile('C:\GoldenSoft\logs\error.txt');
+  Log('powershell.exe ' + Params);
   WizardForm.StatusLabel.Caption := 'جارٍ تجهيز Odoo وقاعدة البيانات ونظام المطعم... قد يستغرق من 10 إلى 25 دقيقة، لا تغلق هذه النافذة.';
   WizardForm.FilenameLabel.Caption := '';
   WizardForm.ProgressGauge.Style := npbstMarquee;
@@ -159,8 +189,11 @@ begin
   if Code <> 0 then
   begin
     Failed := True;
-    MsgBox('لم يكتمل التثبيت (الرمز ' + IntToStr(Code) + ').' + #13#10 +
-      'السجل في المجلد C:\GoldenSoft\logs، أرسله للدعم الفني.' + #13#10 +
+    Reason := SetupError;
+    Log('setup failed, code ' + IntToStr(Code) + ': ' + Reason);
+    if Reason <> '' then Reason := #13#10 + 'السبب: ' + Reason;
+    MsgBox('لم يكتمل التثبيت (الرمز ' + IntToStr(Code) + ').' + Reason + #13#10 +
+      'صوّر هذه الرسالة وأرسلها للدعم الفني. السجل في المجلد C:\GoldenSoft\logs' + #13#10 +
       'يمكنك تشغيل ملف التثبيت مرة أخرى بعد حل المشكلة، ولن تُفقد أي بيانات.', mbError, MB_OK);
   end;
 end;

@@ -12,17 +12,29 @@ param(
     [string]$ParamsFile = "",      # line 1: restaurant name, line 2: admin password (deleted after reading)
     [string]$Database = "restaurant",
     [string]$OdooInstaller = "",
-    [switch]$NoServiceStart
+    [switch]$NoServiceStart,
+    [string]$AppDir = ""           # where GoldenSoft-Setup.exe put these files (the script may run from memory)
 )
 $ErrorActionPreference = "Stop"
+$Here = if ($PSScriptRoot) { $PSScriptRoot } elseif ($AppDir) { $AppDir } else { Join-Path $env:ProgramFiles "GoldenSoft" }
 $GS = "C:\GoldenSoft"
 $Logs = "$GS\logs"
 New-Item -ItemType Directory -Force -Path $GS, $Logs, "$GS\tmp" | Out-Null
-# only administrators and Windows itself may read this folder (it holds the master password)
-icacls $GS /inheritance:r /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" | Out-Null
+# only administrators and Windows itself may read this folder (it holds the master password);
+# the logs stay readable so they can be sent to support
+& icacls $GS /inheritance:r /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" 2>&1 | Out-Null
+& icacls $Logs /grant "*S-1-5-32-545:(OI)(CI)RX" 2>&1 | Out-Null
 $stamp = Get-Date -Format yyyyMMdd-HHmmss
-Start-Transcript -Path "$Logs\setup-$stamp.txt" -Force | Out-Null
-Remove-Item "$Logs\result.txt" -ErrorAction SilentlyContinue
+try { Start-Transcript -Path "$Logs\setup-$stamp.txt" -Force | Out-Null } catch { }
+Remove-Item "$Logs\result.txt", "$Logs\error.txt" -ErrorAction SilentlyContinue
+
+# PowerShell scripts are run from their text, not as script files, so a script execution
+# policy set on the PC (group policy, security tools) does not stop the setup
+function Ps1-Block([string]$Path) { [scriptblock]::Create([IO.File]::ReadAllText($Path)) }
+function Ps1-TaskArgs([string]$Path, [string]$ArgText) {
+    $cmd = "& ([scriptblock]::Create([IO.File]::ReadAllText('$($Path.Replace("'", "''"))'))) $ArgText"
+    "-NoProfile -ExecutionPolicy Bypass -EncodedCommand " + [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+}
 
 function Step($t) { Write-Host ""; Write-Host "==== $t" }
 function Find-Odoo {
@@ -37,7 +49,7 @@ function Run-AsSystem([string]$Script, [string]$Arguments, [int]$TimeoutMin) {
     $name = "Golden Soft setup"
     $done = "$GS\tmp\task-exit.txt"
     Remove-Item $done -ErrorAction SilentlyContinue
-    $a = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$Script`" $Arguments -Done `"$done`""
+    $a = New-ScheduledTaskAction -Execute "powershell.exe" -Argument (Ps1-TaskArgs $Script "$Arguments -Done '$done'")
     $p = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
     $s = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Hours 3) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
     Register-ScheduledTask -TaskName $name -Action $a -Principal $p -Settings $s -Force | Out-Null
@@ -86,7 +98,7 @@ try {
     $svc = Odoo-Service
     if ($svc -and $svc.Status -ne "Stopped") { Stop-Service $svc.Name -Force; Start-Sleep 3 }
     $addons = Join-Path $root "server\odoo\addons"
-    $modules = Get-ChildItem (Join-Path $PSScriptRoot "addons") -Directory -Filter "gs_*"
+    $modules = Get-ChildItem (Join-Path $Here "addons") -Directory -Filter "gs_*"
     foreach ($m in $modules) {
         $dest = Join-Path $addons $m.Name
         if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
@@ -99,7 +111,7 @@ try {
     try {
         $ver = (& $py -c "import sys; print(f'{sys.version_info[0]}{sys.version_info[1]}')").Trim()
         $site = (& $py -c "import sys; print([p for p in sys.path if p.endswith('site-packages')][0])").Trim()
-        $wheels = Join-Path $PSScriptRoot "wheels\cp$ver"
+        $wheels = Join-Path $Here "wheels\cp$ver"
         & $py -c "import cffi" 2>$null
         $hasCffi = ($LASTEXITCODE -eq 0)
         if ((Test-Path $wheels) -and $site) {
@@ -117,17 +129,17 @@ try {
     $params = "$GS\tmp\params.json"
     $json = @{ company = $company; password = $password; modules = @($modules | ForEach-Object Name) } | ConvertTo-Json -Compress
     [IO.File]::WriteAllText($params, $json, [Text.UTF8Encoding]::new($false))
-    $task = Join-Path $PSScriptRoot "gs-odoo-task.ps1"
+    $task = Join-Path $Here "gs-odoo-task.ps1"
     $tlog = "$Logs\database-$stamp.txt"
-    $code = Run-AsSystem $task "-Root `"$root`" -Database $Database -ParamsFile `"$params`" -Log `"$tlog`"" 150
+    $code = Run-AsSystem $task "-Root '$root' -Database $Database -ParamsFile '$params' -Log '$tlog'" 150
     Remove-Item $params -Force -ErrorAction SilentlyContinue
     if (Test-Path $tlog) { Get-Content $tlog -Encoding UTF8 | Select-Object -Last 40 | ForEach-Object { Write-Host "  | $_" } }
     if ($code -ne 0) { throw "Database step failed (code $code). See $tlog" }
 
     # ------------------------------------------------------------ 4. server
     Step "4/5 Server: network, firewall, service, daily backup"
-    $setup = Join-Path $PSScriptRoot "server\setup-server.ps1"
-    & $setup -Database $Database -NoServiceRestart
+    $setup = Join-Path $Here "server\setup-server.ps1"
+    & (Ps1-Block $setup) -Database $Database -NoServiceRestart -ScriptDir (Split-Path $setup)
     $svc = Odoo-Service
     $up = $false
     if ($svc -and -not $NoServiceStart) {
@@ -168,6 +180,7 @@ try {
     Write-Host ""
     Write-Host "[!] FAILED: $($_.Exception.Message)"
     Write-Host $_.ScriptStackTrace
+    try { "$($_.Exception.Message)" | Out-File "$Logs\error.txt" -Encoding UTF8 } catch { }
 } finally {
     Remove-Item "$GS\tmp\*" -Force -ErrorAction SilentlyContinue
     Set-Content "$Logs\result.txt" $(if ($ok) { "OK" } else { "FAIL" })

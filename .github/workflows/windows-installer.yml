@@ -74,6 +74,12 @@ jobs:
           "ROOT=$root" | Out-File -Append $env:GITHUB_ENV -Encoding utf8
           "--- odoo.conf"; Get-Content "$root\server\odoo.conf"
           Get-CimInstance Win32_Service -Filter "Name like 'odoo%'" | Format-Table Name, StartName, State
+          # like a locked-down customer PC: a group policy that blocks unsigned PowerShell scripts
+          $k = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
+          New-Item -Path $k -Force | Out-Null
+          Set-ItemProperty $k -Name EnableScripts -Value 1 -Type DWord
+          Set-ItemProperty $k -Name ExecutionPolicy -Value "AllSigned"
+          "policy: " + (powershell.exe -NoProfile -Command "Get-ExecutionPolicy -List | Out-String")
       - name: Install silently (new restaurant)
         timeout-minutes: 40
         shell: pwsh
@@ -90,6 +96,12 @@ jobs:
           "--- info file"; Get-Content "C:\GoldenSoft\معلومات الدخول.txt" -Encoding UTF8 | Where-Object { $_ -notmatch "^\s{4}\S+$" }
           "desktop shortcut: $(Test-Path "$env:PUBLIC\Desktop\Golden Soft.url")"
           if (Get-ChildItem C:\GoldenSoft\tmp -File) { throw "temporary files left behind" }
+          # the daily backup task also runs under the policy
+          Start-ScheduledTask -TaskName "Golden Soft daily backup"
+          for ($i = 0; $i -lt 60 -and (Get-ScheduledTask -TaskName "Golden Soft daily backup").State -eq "Running"; $i++) { Start-Sleep 5 }
+          $bk = Get-ChildItem "C:\GoldenSoft-Backups", "D:\GoldenSoft-Backups" -Filter "*.zip" -ErrorAction SilentlyContinue
+          "BACKUP " + (($bk | ForEach-Object { "$($_.Name) $([math]::Round($_.Length/1KB)) KB" }) -join ", ")
+          if (-not $bk) { throw "the daily backup did not run" }
       - name: Check the restaurant, sign in with the chosen password
         timeout-minutes: 15
         shell: pwsh

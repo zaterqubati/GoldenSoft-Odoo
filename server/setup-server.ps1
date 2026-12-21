@@ -14,7 +14,8 @@ param(
     [string]$BackupTime = "23:30",
     [int]$KeepDays = 30,
     [switch]$KeepDatabaseManager,
-    [switch]$NoServiceRestart
+    [switch]$NoServiceRestart,
+    [string]$ScriptDir = ""
 )
 $ErrorActionPreference = "Stop"
 
@@ -73,8 +74,11 @@ if (-not $BackupDir) {
     $BackupDir = if (Test-Path "D:\") { "D:\GoldenSoft-Backups" } else { "C:\GoldenSoft-Backups" }
 }
 New-Item -ItemType Directory -Force -Path $BackupDir, "C:\GoldenSoft" | Out-Null
-Copy-Item (Join-Path $PSScriptRoot "backup-goldensoft.ps1") "C:\GoldenSoft\backup-goldensoft.ps1" -Force
-$arg = "-NoProfile -ExecutionPolicy Bypass -File `"C:\GoldenSoft\backup-goldensoft.ps1`" -Database $Database -BackupDir `"$BackupDir`" -KeepDays $KeepDays"
+$here = if ($PSScriptRoot) { $PSScriptRoot } else { $ScriptDir }
+Copy-Item (Join-Path $here "backup-goldensoft.ps1") "C:\GoldenSoft\backup-goldensoft.ps1" -Force
+# run from the script's text so a script execution policy on the PC does not stop the backup
+$cmd = "& ([scriptblock]::Create([IO.File]::ReadAllText('C:\GoldenSoft\backup-goldensoft.ps1'))) -Database $Database -BackupDir '$BackupDir' -KeepDays $KeepDays"
+$arg = "-NoProfile -ExecutionPolicy Bypass -EncodedCommand " + [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arg
 $trigger = New-ScheduledTaskTrigger -Daily -At $BackupTime
 $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
