@@ -10,7 +10,7 @@ param(
     [string]$CopyTo = ""
 )
 $ErrorActionPreference = "Stop"
-$root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Sort-Object Name | Select-Object -Last 1).FullName
+$root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object { $_.Name -like "Odoo 20*" -and (Test-Path (Join-Path $_.FullName "server\odoo.conf")) } | Sort-Object Name | Select-Object -Last 1).FullName
 $conf = Join-Path $root "server\odoo.conf"
 $opts = @{}
 foreach ($l in Get-Content $conf) { if ($l -match "^\s*([a-z_]+)\s*=\s*(.*)$") { $opts[$Matches[1]] = $Matches[2].Trim() } }

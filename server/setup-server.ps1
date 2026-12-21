@@ -23,7 +23,7 @@ function Say($t) { Write-Host "  $t" }
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $admin) { throw "Run this script as administrator." }
 
-$root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Sort-Object Name | Select-Object -Last 1).FullName
+$root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object { $_.Name -like "Odoo 20*" -and (Test-Path (Join-Path $_.FullName "server\odoo.conf")) } | Sort-Object Name | Select-Object -Last 1).FullName
 if (-not $root) { throw "Odoo 20 not found in C:\Program Files." }
 $conf = Join-Path $root "server\odoo.conf"
 Say "Odoo: $root"
