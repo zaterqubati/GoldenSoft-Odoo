@@ -1,0 +1,31 @@
+name: odoo-probe
+on: { push: { branches: ["ci/odoo-probe2"] } }
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Odoo installer next to an old PostgreSQL_For_Odoo service
+        shell: pwsh
+        run: |
+          $ProgressPreference = "SilentlyContinue"
+          Invoke-WebRequest "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe" -OutFile odoo.exe
+          New-Item -ItemType Directory C:\probe | Out-Null
+          & 7z x odoo.exe '[NSIS].nsi' -oC:\probe -y | Out-Null
+          if (Test-Path 'C:\probe\[NSIS].nsi') {
+            "---- NSIS lines about PostgreSQL"
+            Select-String -Path 'C:\probe\[NSIS].nsi' -Pattern 'PostgreSQL_For_Odoo|pg_ctl|initdb|5432|ReadRegStr|Abort|MessageBox|GetOptions|/S' | Select-Object -First 90 | ForEach-Object { $_.Line.Trim() }
+          } else { "no NSIS script extracted" }
+          "---- services before"
+          Get-CimInstance Win32_Service | Where-Object { $_.Name -match "postgres|odoo" } | Format-Table Name, DisplayName, State, StartMode, PathName -AutoSize | Out-String -Width 400
+          sc.exe create PostgreSQL_For_Odoo binPath= "C:\OldOdoo\PostgreSQL\bin\pg_ctl.exe runservice -N PostgreSQL_For_Odoo -D C:\OldOdoo\PostgreSQL\data" DisplayName= "PostgreSQL_For_Odoo - PostgreSQL Server 9.5" start= auto
+          $t = Get-Date
+          $p = Start-Process .\odoo.exe -ArgumentList "/S" -Wait -PassThru
+          "odoo installer exit $($p.ExitCode) after $([int]((Get-Date)-$t).TotalSeconds)s"
+          $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*").FullName
+          "ROOT $root"
+          foreach ($f in "python\python.exe", "server\odoo-bin", "server\odoo.conf", "PostgreSQL\bin\pg_ctl.exe", "PostgreSQL\data\PG_VERSION") { "$f : $(Test-Path (Join-Path $root $f))" }
+          Get-ChildItem $root | Format-Table Name | Out-String
+          if (Test-Path "$root\server\odoo.conf") { Get-Content "$root\server\odoo.conf" }
+          "---- services after"
+          Get-CimInstance Win32_Service | Where-Object { $_.Name -match "postgres|odoo" } | Format-Table Name, DisplayName, State, StartMode, PathName -AutoSize | Out-String -Width 400
