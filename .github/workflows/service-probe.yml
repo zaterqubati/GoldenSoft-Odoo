@@ -1,0 +1,40 @@
+name: service-probe
+on: { push: { branches: ["ci/service-probe"] } }
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Odoo service on a clean PC
+        shell: pwsh
+        run: |
+          $ProgressPreference = "SilentlyContinue"; $ErrorActionPreference = "Continue"
+          Invoke-WebRequest "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe" -OutFile odoo.exe
+          sc.exe delete postgresql-x64-17; Remove-Item "HKLM:\SOFTWARE\PostgreSQL" -Recurse -Force -ErrorAction SilentlyContinue
+          Rename-Item "C:\Program Files\PostgreSQL" "PostgreSQL-image"
+          Start-Process .\odoo.exe -ArgumentList "/S" -Wait
+          $root = (Get-ChildItem "C:\Program Files" -Directory -Filter "Odoo 20*").FullName; "ROOT $root"
+          "--- conf"; Get-Content "$root\server\odoo.conf"
+          "--- server"; Get-ChildItem "$root\server" | Format-Table Name, Length
+          "--- log"; Get-Content "$root\server\odoo.log" -Tail 25 -ErrorAction SilentlyContinue
+          $s = (Get-Service odoo-server-20*).Name
+          function State($t) { "[$t] service $((Get-Service $s).Status) | 8069: $(try { (Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing -TimeoutSec 20).StatusCode } catch { $_.Exception.Message })" }
+          State "after install"
+          "--- nssm"; Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$s\Parameters" | Format-List Application, AppDirectory, AppParameters, AppEnvironment*, AppStd*
+          "--- events"; Get-WinEvent -ProviderName nssm -MaxEvents 12 -ErrorAction SilentlyContinue | ForEach-Object { "$($_.TimeCreated) $($_.Message)" }
+          "--- port"; Get-NetTCPConnection -LocalPort 8069,8072 -State Listen -ErrorAction SilentlyContinue | Format-Table LocalAddress, LocalPort, OwningProcess
+          "--- by hand, 15 s"
+          $p = Start-Process "$root\python\python.exe" -ArgumentList "`"$root\server\odoo-bin`" -c `"$root\server\odoo.conf`"" -WorkingDirectory "$root\python" -PassThru -RedirectStandardError C:\e.txt -RedirectStandardOutput C:\o.txt
+          Start-Sleep 15; "exited $($p.HasExited) $($p.ExitCode)"; State "by hand"; if (-not $p.HasExited) { $p.Kill($true) }; Get-Content C:\e.txt, C:\o.txt -Tail 30
+          $n = "$root\nssm\win64\nssm.exe"
+          "--- service with its output kept"
+          & $n stop $s; & $n set $s AppStdout C:\svc.txt; & $n set $s AppStderr C:\svc.txt; & $n start $s
+          Start-Sleep 20; State "with output"; Get-Content C:\svc.txt -Tail 40 -ErrorAction SilentlyContinue
+          "--- AppDirectory without quotes"
+          & $n stop $s; & $n set $s AppDirectory "$root\python"; & $n start $s; Start-Sleep 20; State "directory"; Get-Content C:\svc.txt -Tail 15 -ErrorAction SilentlyContinue
+          "--- without output again"
+          & $n stop $s; & $n reset $s AppStdout; & $n reset $s AppStderr; & $n start $s; Start-Sleep 20; State "directory only"
+          "--- events"; Get-WinEvent -ProviderName nssm -MaxEvents 30 -ErrorAction SilentlyContinue | ForEach-Object { "$($_.TimeCreated) $($_.Message)" }
+          "--- logfile option"
+          & $n stop $s; Add-Content "$root\server\odoo.conf" "logfile = $root\server\odoo.log"; & $n start $s; Start-Sleep 20; State "logfile"; Get-Content "$root\server\odoo.log" -Tail 25
+          exit 0
