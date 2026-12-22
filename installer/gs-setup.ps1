@@ -125,7 +125,8 @@ try {
         foreach ($d in Odoo-Folders) {
             Write-Host "Incomplete Odoo folder (an earlier install did not finish): $d - missing: $((Odoo-Missing $d) -join ', '). Installing Odoo again."
         }
-        $freeGB = [math]::Round((Get-PSDrive C).Free / 1GB, 1)
+        # not Get-PSDrive: under a strict script policy (AllSigned) it waits forever for an answer nobody sees
+        $freeGB = [math]::Round(([IO.DriveInfo]::new("C")).AvailableFreeSpace / 1GB, 1)
         Write-Host "Free space on C: $freeGB GB"
         if ($freeGB -lt 4) { throw "المساحة الفارغة في القرص C هي $freeGB جيجا فقط، والنظام يحتاج 4 جيجا على الأقل. وفّر مساحة ثم أعد التثبيت." }
         Write-Host "Installing Odoo 20 (this takes several minutes) ..."
@@ -275,8 +276,7 @@ try {
         }
         Write-Host "Odoo answering on http://localhost:8069: $up"
         if (-not $up) {
-            # its own words, from the Windows log of the service and from a short run by hand
-            Get-WinEvent -ProviderName nssm -MaxEvents 5 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $($_.Message)" }
+            # its own words, from a short run by hand
             $e = "$GS\tmp\odoo-start.txt"
             $q = Start-Process $py -ArgumentList "`"$root\server\odoo-bin`" -c `"$conf`"" -WorkingDirectory "$root\python" -WindowStyle Hidden -PassThru -RedirectStandardError $e
             if (-not $q.WaitForExit(20000)) { Stop-Process -Id $q.Id -Force -ErrorAction SilentlyContinue }

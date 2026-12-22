@@ -204,10 +204,11 @@ begin
   SaveStringsToUTF8File(ParamsFile, Lines, False);
   // the script is run from its text, not with -File: a script execution policy set on the PC
   // (group policy, security tools) cannot stop it, and any error is written to logs\error.txt
-  Params := ' -ParamsFile ' + Q(ParamsFile) + ' -OdooInstaller ' + Q(OdooSetupFile) + ' -OdooSha256 {#OdooSHA256}' +
+  Params := ' -ParamsFile ' + Q(ParamsFile) + ' -OdooInstaller ' + Q(OdooSetupFile) + ' -OdooSha256 ' + Q('{#OdooSHA256}') +
     ' -AppDir ' + Q(ExpandConstant('{app}'));
   if ExpandConstant('{param:NOSERVICE|0}') = '1' then Params := Params + ' -NoServiceStart';
-  Params := '-NoProfile -ExecutionPolicy Bypass -Command "& { try { & ([scriptblock]::Create([IO.File]::ReadAllText(' +
+  // NonInteractive: a question nobody can see becomes an error with its text, not an endless wait
+  Params := '-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "& { try { & ([scriptblock]::Create([IO.File]::ReadAllText(' +
     Q(ExpandConstant('{app}\gs-setup.ps1')) + ')))' + Params + ' } catch { $d = ''C:\GoldenSoft\logs''; ' +
     'New-Item -ItemType Directory -Force -Path $d | Out-Null; ($_ | Out-String) | Out-File (Join-Path $d ''error.txt'') -Encoding UTF8; exit 3 } }"';
   ForceDirectories('C:\GoldenSoft\logs');
