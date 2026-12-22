@@ -3,38 +3,37 @@ on: { push: { branches: ["ci/service-probe"] } }
 jobs:
   probe:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
-      - name: Odoo service on a clean PC
+      - name: Which command waits forever under the AllSigned policy
         shell: pwsh
         run: |
           $ProgressPreference = "SilentlyContinue"; $ErrorActionPreference = "Continue"
-          Invoke-WebRequest "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe" -OutFile odoo.exe
-          sc.exe delete postgresql-x64-17; Remove-Item "HKLM:\SOFTWARE\PostgreSQL" -Recurse -Force -ErrorAction SilentlyContinue
-          Rename-Item "C:\Program Files\PostgreSQL" "PostgreSQL-image"
-          Start-Process .\odoo.exe -ArgumentList "/S" -Wait
-          $root = (Get-ChildItem "C:\Program Files" -Directory -Filter "Odoo 20*").FullName; "ROOT $root"
-          "--- conf"; Get-Content "$root\server\odoo.conf"
-          "--- server"; Get-ChildItem "$root\server" | Format-Table Name, Length
-          "--- log"; Get-Content "$root\server\odoo.log" -Tail 25 -ErrorAction SilentlyContinue
-          $s = (Get-Service odoo-server-20*).Name
-          function State($t) { "[$t] service $((Get-Service $s).Status) | 8069: $(try { (Invoke-WebRequest http://localhost:8069/web/database/selector -UseBasicParsing -TimeoutSec 20).StatusCode } catch { $_.Exception.Message })" }
-          State "after install"
-          "--- nssm"; Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$s\Parameters" | Format-List Application, AppDirectory, AppParameters, AppEnvironment*, AppStd*
-          "--- events"; Get-WinEvent -ProviderName nssm -MaxEvents 12 -ErrorAction SilentlyContinue | ForEach-Object { "$($_.TimeCreated) $($_.Message)" }
-          "--- port"; Get-NetTCPConnection -LocalPort 8069,8072 -State Listen -ErrorAction SilentlyContinue | Format-Table LocalAddress, LocalPort, OwningProcess
-          "--- by hand, 15 s"
-          $p = Start-Process "$root\python\python.exe" -ArgumentList "`"$root\server\odoo-bin`" -c `"$root\server\odoo.conf`"" -WorkingDirectory "$root\python" -PassThru -RedirectStandardError C:\e.txt -RedirectStandardOutput C:\o.txt
-          Start-Sleep 15; "exited $($p.HasExited) $($p.ExitCode)"; State "by hand"; if (-not $p.HasExited) { $p.Kill($true) }; Get-Content C:\e.txt, C:\o.txt -Tail 30
-          $n = "$root\nssm\win64\nssm.exe"
-          "--- service with its output kept"
-          & $n stop $s; & $n set $s AppStdout C:\svc.txt; & $n set $s AppStderr C:\svc.txt; & $n start $s
-          Start-Sleep 20; State "with output"; Get-Content C:\svc.txt -Tail 40 -ErrorAction SilentlyContinue
-          "--- AppDirectory without quotes"
-          & $n stop $s; & $n set $s AppDirectory "$root\python"; & $n start $s; Start-Sleep 20; State "directory"; Get-Content C:\svc.txt -Tail 15 -ErrorAction SilentlyContinue
-          "--- without output again"
-          & $n stop $s; & $n reset $s AppStdout; & $n reset $s AppStderr; & $n start $s; Start-Sleep 20; State "directory only"
-          "--- events"; Get-WinEvent -ProviderName nssm -MaxEvents 30 -ErrorAction SilentlyContinue | ForEach-Object { "$($_.TimeCreated) $($_.Message)" }
-          "--- logfile option"
-          & $n stop $s; Add-Content "$root\server\odoo.conf" "logfile = $root\server\odoo.log"; & $n start $s; Start-Sleep 20; State "logfile"; Get-Content "$root\server\odoo.log" -Tail 25
+          New-Item -ItemType Directory -Force C:\t | Out-Null
+          Invoke-WebRequest "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe" -OutFile C:\t\odoo_20.exe
+          "real hash " + (Get-FileHash C:\t\odoo_20.exe).Hash
+          [IO.File]::WriteAllText("C:\t\h.iss", "#define H GetSHA256OfFile(`"odoo_20.exe`")`n#pragma message H`n[Setup]`nAppName=x`nAppVersion=1`nDefaultDirName=x`nOutput=no`n")
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" C:\t\h.iss | Select-String "\[ISPP\]|Error|message"
+          sc.exe create PostgreSQL_For_Odoo binPath= "C:\OldOdoo\PostgreSQL\bin\pg_ctl.exe runservice" start= auto
+          New-Item -ItemType Directory -Force "C:\Program Files\Odoo 20.0.29991231\server" | Out-Null
+          $k = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"; New-Item -Path $k -Force | Out-Null
+          Set-ItemProperty $k -Name EnableScripts -Value 1 -Type DWord; Set-ItemProperty $k -Name ExecutionPolicy -Value "AllSigned"
+          function Try-It($name, $code, $sec = 60) {
+            $p = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -EncodedCommand $([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("try { $code } catch { `$_ | Out-String | Out-File C:\t\err.txt }")))"
+            $t = Get-Date; $done = $p.WaitForExit($sec * 1000)
+            "$name : $(if ($done) { 'ends' } else { 'WAITS FOREVER' }) $([int]((Get-Date) - $t).TotalSeconds)s $(Get-Content C:\t\err.txt -Raw -ErrorAction SilentlyContinue)"
+            Remove-Item C:\t\err.txt -ErrorAction SilentlyContinue
+            if (-not $done) { Get-Process | Where-Object StartTime -gt $t | Format-Table Name, Id; $p.Kill($true) }
+          }
+          Try-It "Get-PSDrive" '(Get-PSDrive C -ErrorAction Stop).Free'
+          Try-It "SHA256" '$f=[IO.File]::OpenRead("C:\t\odoo_20.exe"); [Security.Cryptography.SHA256]::Create().ComputeHash($f)'
+          Try-It "Get-MpThreatDetection" 'Get-MpThreatDetection -ErrorAction Stop'
+          Try-It "Get-NetIPAddress" 'Get-NetIPAddress -ErrorAction Stop'
+          Try-It "New-ScheduledTaskAction" 'New-ScheduledTaskAction -Execute x -ErrorAction Stop'
+          Try-It "Get-NetFirewallRule" 'Get-NetFirewallRule -DisplayName "x*" -ErrorAction Stop'
+          Try-It "Get-WinEvent" 'Get-WinEvent -LogName Application -MaxEvents 1 -ErrorAction Stop'
+          Try-It "Get-FileHash" 'Get-FileHash C:\Windows\win.ini -ErrorAction Stop'
+          Try-It "Compress-Archive" 'Compress-Archive C:\Windows\win.ini C:\t\x.zip -ErrorAction Stop'
+          Try-It "Odoo installer" 'Start-Process C:\t\odoo_20.exe -ArgumentList "/S" -Wait' 420
+          Get-ChildItem "C:\Program Files" -Directory -Filter "Odoo*" | ForEach-Object { "$($_.Name): $(Test-Path "$($_.FullName)\server\odoo.conf")" }
           exit 0
