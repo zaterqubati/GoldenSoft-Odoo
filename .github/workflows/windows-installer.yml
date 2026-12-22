@@ -4,7 +4,7 @@
 name: windows-installer
 on:
   push:
-    branches: ["feature/windows-installer"]
+    branches: ["feature/windows-installer", "ci/clean-pc"]
     paths: ["installer/**", "addons/**", "server/**", "docs/**", ".github/workflows/windows-installer.yml"]
   workflow_dispatch:
 permissions:
@@ -67,30 +67,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
           $exe = Get-Item installer\Output\GoldenSoft-Setup.exe
           "SETUP $($exe.Name) $([math]::Round($exe.Length/1MB)) MB"
-      - name: Prepare the runner like a customer PC
+      - name: Make the runner a clean PC (no Odoo, no PostgreSQL)
         shell: pwsh
         run: |
-          # the GitHub image has its own disabled PostgreSQL 17 under the service name the Odoo
-          # installer uses, so Odoo is installed first here and the database account created by hand;
-          # on a customer PC GoldenSoft-Setup.exe installs Odoo and its PostgreSQL itself
-          $p = Start-Process installer\odoo_20.exe -ArgumentList "/S" -Wait -PassThru; "odoo installer exit: $($p.ExitCode)"
-          # like the customer PC: no database server answers for Odoo, and an old PostgreSQL_For_Odoo
-          # 9.5 service whose program is gone; the setup must bring its own PostgreSQL
-          sc.exe create PostgreSQL_For_Odoo binPath= "C:\OldOdoo\PostgreSQL\bin\pg_ctl.exe runservice -N PostgreSQL_For_Odoo -D C:\OldOdoo\PostgreSQL\data" DisplayName= "PostgreSQL_For_Odoo - PostgreSQL Server 9.5" start= auto
-          # and a folder left by an interrupted Odoo install, which must not be taken for Odoo
-          New-Item -ItemType Directory -Force "C:\Program Files\Odoo 20.0.29991231\server" | Out-Null
-          $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object { $_.Name -like "Odoo 20*" -and (Test-Path "$($_.FullName)\python\python.exe") }).FullName
-          "ROOT=$root" | Out-File -Append $env:GITHUB_ENV -Encoding utf8
-          "--- odoo.conf"; Get-Content "$root\server\odoo.conf"
-          Get-CimInstance Win32_Service -Filter "Name like 'odoo%'" | Format-Table Name, StartName, State
-          # like a locked-down customer PC: a group policy that blocks unsigned PowerShell scripts
-          $k = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
-          New-Item -Path $k -Force | Out-Null
-          Set-ItemProperty $k -Name EnableScripts -Value 1 -Type DWord
-          Set-ItemProperty $k -Name ExecutionPolicy -Value "AllSigned"
-          "policy: " + (powershell.exe -NoProfile -Command "Get-ExecutionPolicy -List | Out-String")
+          Get-Service postgresql* -ErrorAction SilentlyContinue | ForEach-Object { Stop-Service $_.Name -Force -ErrorAction SilentlyContinue; sc.exe delete $_.Name }
+          Remove-Item "HKLM:\SOFTWARE\PostgreSQL" -Recurse -Force -ErrorAction SilentlyContinue
+          Rename-Item "C:\Program Files\PostgreSQL" "PostgreSQL-hidden" -ErrorAction SilentlyContinue
+          foreach ($v in "PGROOT", "PGBIN", "PGDATA", "PGUSER", "PGPASSWORD") { [Environment]::SetEnvironmentVariable($v, $null, "Machine") }
+          ($env:PATH -split ";" | Where-Object { $_ -notmatch "PostgreSQL" }) -join ";" | ForEach-Object { [Environment]::SetEnvironmentVariable("PATH", $_, "Machine") }
+          "services: " + ((Get-Service | Where-Object { $_.Name -match "postgres|odoo" }).Name -join ", ")
+          "odoo folders: " + ((Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo*").Name -join ", ")
       - name: Install silently (new restaurant)
-        timeout-minutes: 20
+        timeout-minutes: 35
         shell: pwsh
         run: |
           $t = Get-Date
@@ -102,6 +90,10 @@ jobs:
           Get-Content (Get-ChildItem C:\GoldenSoft\logs -Filter "setup-*.txt" | Sort-Object Name | Select-Object -Last 1).FullName -Encoding UTF8 | Select-Object -Last 80
           $r = Get-Content C:\GoldenSoft\logs\result.txt; "RESULT $r"
           if ($r -ne "OK") { Get-Content C:\inno.log -Tail 30; throw "setup failed" }
+          $root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object { $_.Name -like "Odoo 20*" -and (Test-Path "$($_.FullName)\python\python.exe") }).FullName
+          "ROOT=$root" | Out-File -Append $env:GITHUB_ENV -Encoding utf8
+          "ODOO $root"; Get-ChildItem $root | Format-Table Name | Out-String
+          Get-CimInstance Win32_Service | Where-Object { $_.Name -match "postgres|odoo" } | Format-Table Name, State, StartName, PathName -AutoSize | Out-String -Width 300
           "--- info file"; Get-Content "C:\GoldenSoft\معلومات الدخول.txt" -Encoding UTF8 | Where-Object { $_ -notmatch "^\s{4}\S+$" }
           "desktop shortcut: $(Test-Path "$env:PUBLIC\Desktop\Golden Soft.url")"
           if (Get-ChildItem C:\GoldenSoft\tmp -File) { throw "temporary files left behind" }
@@ -148,6 +140,7 @@ jobs:
           $env:PGUSER = "openpg"; $env:PGPASSWORD = "openpgpwd"; $env:PYTHONIOENCODING = "utf-8"
           Get-Content C:\check.py -Raw | & "$env:ROOT\python\python.exe" "$env:ROOT\server\odoo-bin" shell -c "$env:ROOT\server\odoo.conf" -d restaurant --no-http --log-level=warn 2>&1 | Select-String "CHECK"
       - name: Publish
+        if: github.ref_name == 'feature/windows-installer'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
