@@ -3,6 +3,7 @@
 #ifndef AppVersion
   #define AppVersion "1.0.0"
 #endif
+#define OdooSHA256 GetSHA256OfFile("odoo_20.exe")
 
 [Setup]
 AppId={{6F3B2A71-9C4D-4E2B-A8F1-3D5C7E9B1A20}
@@ -42,7 +43,8 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 [Files]
 Source: "payload\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "goldensoft.ico"; DestDir: "{app}"; Flags: ignoreversion
-Source: "odoo_20.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall nocompression; Check: not OdooInstalled
+; not in the user's Temp folder: programs that run from there are what security software removes first
+Source: "odoo_20.exe"; DestDir: "C:\GoldenSoft\setup"; Flags: deleteafterinstall ignoreversion nocompression; Check: not OdooInstalled
 
 [Icons]
 Name: "{commondesktop}\Golden Soft"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
@@ -87,7 +89,11 @@ begin
 end;
 
 procedure InitializeWizard;
+var
+  NL: String;
 begin
+  // a variable, on purpose: #13#10 joined to an Arabic constant is turned into "?????" by the compiler
+  NL := Chr(13) + Chr(10);
   // an update only after a setup that finished (it writes the sign-in details last);
   // after a failed attempt the wizard asks for the restaurant name and password again
   Updating := FileExists(ExpandConstant('{commonpf64}\GoldenSoft\gs-setup.ps1')) and
@@ -95,7 +101,7 @@ begin
   InfoPage := CreateInputQueryPage(wpWelcome,
     'بيانات المطعم',
     'اسم المطعم وكلمة سر المدير',
-    'اكتب اسم المطعم كما سيظهر على الفواتير. مفتاح الترخيص يُربط بهذا الاسم.' + #13#10 +
+    'اكتب اسم المطعم كما سيظهر على الفواتير. مفتاح الترخيص يُربط بهذا الاسم.' + NL +
     'اسم دخول المدير هو admin.');
   InfoPage.Add('اسم المطعم:', False);
   InfoPage.Add('كلمة سر المدير (6 أحرف على الأقل):', True);
@@ -164,13 +170,29 @@ begin
       if (I < 8) and (Trim(Err[I]) <> '') then Result := Result + Trim(Err[I]) + #13#10;
 end;
 
+function OdooSetupFile: String;
+begin
+  // Odoo's installer; when something on the PC removed it after it was unpacked, unpack it again
+  Result := 'C:\GoldenSoft\setup\odoo_20.exe';
+  if OdooInstalled or FileExists(Result) then Exit;
+  Log('odoo_20.exe is gone from C:\GoldenSoft\setup, unpacking it again');
+  try
+    ExtractTemporaryFile('odoo_20.exe');
+    Result := ExpandConstant('{tmp}\odoo_20.exe');
+    Log('unpacked again: ' + Result);
+  except
+    Log('could not unpack it again: ' + GetExceptionMessage);
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;
-  Params, ParamsFile, Reason: String;
+  Params, ParamsFile, Reason, NL: String;
   Lines: TArrayOfString;
 begin
   if CurStep <> ssPostInstall then Exit;
+  NL := Chr(13) + Chr(10);
   ParamsFile := ExpandConstant('{tmp}\gs-params.txt');
   SetArrayLength(Lines, 2);
   if Updating then
@@ -182,7 +204,7 @@ begin
   SaveStringsToUTF8File(ParamsFile, Lines, False);
   // the script is run from its text, not with -File: a script execution policy set on the PC
   // (group policy, security tools) cannot stop it, and any error is written to logs\error.txt
-  Params := ' -ParamsFile ' + Q(ParamsFile) + ' -OdooInstaller ' + Q(ExpandConstant('{tmp}\odoo_20.exe')) +
+  Params := ' -ParamsFile ' + Q(ParamsFile) + ' -OdooInstaller ' + Q(OdooSetupFile) + ' -OdooSha256 {#OdooSHA256}' +
     ' -AppDir ' + Q(ExpandConstant('{app}'));
   if ExpandConstant('{param:NOSERVICE|0}') = '1' then Params := Params + ' -NoServiceStart';
   Params := '-NoProfile -ExecutionPolicy Bypass -Command "& { try { & ([scriptblock]::Create([IO.File]::ReadAllText(' +
@@ -205,9 +227,9 @@ begin
     Failed := True;
     Reason := SetupError;
     Log('setup failed, code ' + IntToStr(Code) + ': ' + Reason);
-    if Reason <> '' then Reason := #13#10 + 'السبب: ' + Reason;
-    SuppressibleMsgBox('لم يكتمل التثبيت (الرمز ' + IntToStr(Code) + ').' + Reason + #13#10 +
-      'صوّر هذه الرسالة وأرسلها للدعم الفني. السجل في المجلد C:\GoldenSoft\logs' + #13#10 +
+    if Reason <> '' then Reason := NL + 'السبب: ' + Reason;
+    SuppressibleMsgBox('لم يكتمل التثبيت (الرمز ' + IntToStr(Code) + ').' + Reason + NL +
+      'صوّر هذه الرسالة وأرسلها للدعم الفني. السجل في المجلد C:\GoldenSoft\logs' + NL +
       'يمكنك تشغيل ملف التثبيت مرة أخرى بعد حل المشكلة، ولن تُفقد أي بيانات.', mbError, MB_OK, IDOK);
   end;
 end;

@@ -12,6 +12,7 @@ param(
     [string]$ParamsFile = "",      # line 1: restaurant name, line 2: admin password (deleted after reading)
     [string]$Database = "restaurant",
     [string]$OdooInstaller = "",
+    [string]$OdooSha256 = "",      # of the bundled installer: a damaged copy is not run
     [switch]$NoServiceStart,
     [string]$AppDir = ""           # where GoldenSoft-Setup.exe put these files (the script may run from memory)
 )
@@ -74,6 +75,38 @@ function Run-AsSystem([string]$Script, [string]$Arguments, [int]$TimeoutMin) {
     return 99
 }
 
+function Get-OdooInstaller {
+    # the bundled installer; when it is missing or damaged on this PC, Odoo's official site
+    if ($OdooInstaller -and (Test-Path -LiteralPath $OdooInstaller)) {
+        try {
+            $fs = [IO.File]::OpenRead($OdooInstaller)
+            try { $h = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($fs)).Replace("-", "") } finally { $fs.Dispose() }
+            if (-not $OdooSha256 -or $h -eq $OdooSha256) { Write-Host "Odoo installer: $OdooInstaller"; return $OdooInstaller }
+            Write-Host "[!] The bundled Odoo installer is damaged (SHA256 $h)."
+        } catch { Write-Host "[!] The bundled Odoo installer cannot be read: $($_.Exception.Message)" }
+    } else { Write-Host "[!] The bundled Odoo installer is gone: $OdooInstaller" }
+    try {
+        Get-MpThreatDetection -ErrorAction Stop | Where-Object { "$($_.Resources)" -match "odoo|GoldenSoft" } | Select-Object -Last 3 |
+            ForEach-Object { Write-Host "    Windows Defender: $($_.InitialDetectionTime) $($_.Resources -join ' ')" }
+    } catch { }
+    $url = "https://nightly.odoo.com/20.0/nightly/windows/odoo_20.0.latest.exe"
+    $web = "$GS\setup\odoo-web.exe"
+    New-Item -ItemType Directory -Force -Path "$GS\setup" | Out-Null
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $ProgressPreference = "SilentlyContinue"
+    for ($i = 1; $i -le 3; $i++) {
+        try {
+            Write-Host "Downloading Odoo 20 from its official site (try $i) ..."
+            Invoke-WebRequest $url -OutFile $web -UseBasicParsing
+            $mb = [math]::Round((Get-Item -LiteralPath $web).Length / 1MB)
+            Write-Host "Downloaded: $mb MB"
+            if ($mb -ge 200) { return $web }
+        } catch { Write-Host "  $($_.Exception.Message)" }
+        Start-Sleep 5
+    }
+    throw "ملف تثبيت Odoo 20 حُذف من هذا الجهاز أثناء التثبيت (غالباً من برنامج الحماية)، وتعذّر تنزيله من الإنترنت. أضف المجلد C:\GoldenSoft إلى استثناءات برنامج الحماية، أو صِل الجهاز بالإنترنت، ثم أعد التثبيت."
+}
+
 $ok = $false
 try {
     # ------------------------------------------------------------ input
@@ -92,12 +125,11 @@ try {
         foreach ($d in Odoo-Folders) {
             Write-Host "Incomplete Odoo folder (an earlier install did not finish): $d - missing: $((Odoo-Missing $d) -join ', '). Installing Odoo again."
         }
-        if (-not $OdooInstaller -or -not (Test-Path $OdooInstaller)) { throw "ملف تثبيت Odoo 20 غير موجود داخل ملف التثبيت." }
         $freeGB = [math]::Round((Get-PSDrive C).Free / 1GB, 1)
         Write-Host "Free space on C: $freeGB GB"
         if ($freeGB -lt 4) { throw "المساحة الفارغة في القرص C هي $freeGB جيجا فقط، والنظام يحتاج 4 جيجا على الأقل. وفّر مساحة ثم أعد التثبيت." }
         Write-Host "Installing Odoo 20 (this takes several minutes) ..."
-        $p = Start-Process $OdooInstaller -ArgumentList "/S" -Wait -PassThru
+        $p = Start-Process (Get-OdooInstaller) -ArgumentList "/S" -Wait -PassThru
         Write-Host "Odoo installer exit: $($p.ExitCode)"
         $root = Find-Odoo
         if (-not $root) {
@@ -276,6 +308,7 @@ try {
     try { "$($_.Exception.Message)" | Out-File "$Logs\error.txt" -Encoding UTF8 } catch { }
 } finally {
     Remove-Item "$GS\tmp\*" -Force -ErrorAction SilentlyContinue
+    Remove-Item "$GS\setup\odoo-web.exe" -Force -ErrorAction SilentlyContinue
     Set-Content "$Logs\result.txt" $(if ($ok) { "OK" } else { "FAIL" })
     Stop-Transcript | Out-Null
 }
