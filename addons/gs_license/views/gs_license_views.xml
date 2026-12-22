@@ -14,10 +14,10 @@
                         <field name="message" invisible="not message"/>
                     </group>
                     <group string="بيانات للطلب">
-                        <field name="request_code"/>
+                        <field name="request_code" widget="CopyClipboardChar"/>
                         <field name="db_uuid"/>
                         <field name="company_name"/>
-                        <div colspan="2" class="text-muted">انسخ "رمز الطلب" وألصقه في تطبيق مفاتيح Golden Soft. المفتاح يصدر لهذه القاعدة ولهذا الاسم فقط.</div>
+                        <div colspan="2" class="text-muted">انسخ "رمز الطلب" بزر النسخ بجانبه وألصقه في تطبيق مفاتيح Golden Soft. المفتاح يصدر لهذه القاعدة ولهذا الاسم فقط.</div>
                     </group>
                 </group>
                 <field name="key" placeholder="GS1...." nolabel="1"/>

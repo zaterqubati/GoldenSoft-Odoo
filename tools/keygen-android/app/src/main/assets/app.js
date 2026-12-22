@@ -103,6 +103,8 @@ function readRequest() {
     reqCompany = r.company; $('#isDb').value = r.db_uuid;
     if (!$('#isCustomer').value.trim()) $('#isCustomer').value = r.company;
     $('#isReq').innerHTML = `<span class="ok">✓ رمز طلب صحيح</span> · الشركة: <b>${esc(r.company)}</b>`;
+  } else if (GsLicense.looksLikeRequest(v)) {
+    reqCompany = ''; $('#isReq').innerHTML = '<span class="bad">رمز الطلب ناقص. انسخه كاملاً بزر النسخ بجانبه في شاشة الترخيص</span>';
   } else if (!/^[0-9a-fA-F-]{8,}$/.test(v)) { reqCompany = ''; $('#isReq').textContent = ''; }
 }
 $('#isDb').addEventListener('input', readRequest);
@@ -111,10 +113,13 @@ $('#isPaste').onclick = async () => { await pasteInto($('#isDb')); readRequest()
 let last = null;
 $('#isGo').onclick = async () => {
   const err = $('#isErr'); err.textContent = '';
+  readRequest();   // pasted from the keyboard's clipboard bar, the field may not have reported it
   const customer = $('#isCustomer').value.trim(), db_uuid = $('#isDb').value.trim(), expires = $('#isExpires').value;
   const terminals = Math.max(1, parseInt($('#isTerm').value) || 1);
   if (!customer) return err.textContent = 'اكتب اسم العميل';
-  if (!/^[0-9a-fA-F-]{8,}$/.test(db_uuid)) return err.textContent = 'الصق رمز الطلب من شاشة الترخيص عند العميل';
+  if (!/^[0-9a-fA-F-]{8,}$/.test(db_uuid)) return err.textContent = GsLicense.looksLikeRequest(db_uuid)
+    ? 'رمز الطلب ناقص أو تغيّر أثناء النسخ. انسخه كاملاً بزر النسخ بجانبه في شاشة الترخيص عند العميل'
+    : 'الصق رمز الطلب من شاشة الترخيص عند العميل';
   if (!reqCompany && !confirm('هذا رقم قاعدة بيانات فقط بدون اسم الشركة، فلن يُربط المفتاح باسم الشركة. الأفضل لصق رمز الطلب. متابعة؟')) return;
   if (!expires || daysLeft(expires) < 1) return err.textContent = 'اختر تاريخ انتهاء بعد اليوم';
   if (!seed) return lock();

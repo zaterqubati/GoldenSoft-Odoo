@@ -20,11 +20,24 @@
 
   /** "GSREQ1.<base64url {u: database uuid, c: company name}>" from the license screen in Odoo. */
   function parseRequest(text) {
-    const m = String(text || '').match(/GSREQ1\.([\w-]+)/);
+    // the code often reaches the phone through WhatsApp or a screenshot: line breaks, spaces and
+    // invisible direction marks end up inside it, or standard base64 instead of base64url
+    const clean = String(text || '').replace(/[\s\u00AD\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '');
+    const m = clean.match(/GSREQ1[.\u06D4\u3002,]?([A-Za-z0-9_\-+\/]+)/i);
     if (!m) return null;
-    try { const d = JSON.parse(dec.decode(unb64u(m[1]))); return d && d.u ? { db_uuid: d.u, company: d.c || '' } : null; }
-    catch { return null; }
+    const body = m[1].replace(/\+/g, '-').replace(/\//g, '_');
+    // text glued right after the code (a word, a full stop) is cut off until the rest decodes
+    for (let end = body.length; end >= Math.max(8, body.length - 12); end--) {
+      try {
+        const d = JSON.parse(dec.decode(unb64u(body.slice(0, end)), { fatal: true }));
+        if (d && d.u) return { db_uuid: String(d.u), company: d.c || '' };
+      } catch { /* try a shorter cut */ }
+    }
+    return null;
   }
+
+  /** The text mentions a request code but it cannot be read: a part of it is missing. */
+  function looksLikeRequest(text) { return /GSREQ/i.test(String(text || '')); }
 
   async function issue({ customer, db_uuid, company, expires, terminals }, seed, sha512) {
     const payload = { customer: String(customer).trim(), db_uuid: String(db_uuid).trim(), expires,
@@ -48,6 +61,6 @@
     return toB64(await ed.publicKey(seed, sha512)) === GS_PUBLIC_KEY_B64;
   }
 
-  const api = { issue, check, parseRequest, seedFromPem, matchesGoldenSoft, GS_PUBLIC_KEY_B64, b64u, unb64u };
+  const api = { issue, check, parseRequest, looksLikeRequest, seedFromPem, matchesGoldenSoft, GS_PUBLIC_KEY_B64, b64u, unb64u };
   if (typeof module !== 'undefined') module.exports = api; else root.GsLicense = api;
 })(this);
