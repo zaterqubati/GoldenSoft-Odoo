@@ -64,6 +64,17 @@ Say "Firewall: port 8069 open on private networks."
 $svc = Get-Service | Where-Object { $_.Name -like "odoo-server-20*" } | Select-Object -First 1
 if ($svc) {
     Set-Service $svc.Name -StartupType Automatic
+    # PG* variables another PostgreSQL left on this PC would win over odoo.conf and stop Odoo:
+    # the service gets its own, taken from odoo.conf
+    $pgVars = @()
+    foreach ($o in @("PGUSER", "db_user"), @("PGPASSWORD", "db_password"), @("PGHOST", "db_host"), @("PGPORT", "db_port"), @("PGDATABASE", "db_name")) {
+        if ([Environment]::GetEnvironmentVariable($o[0], "Machine") -and (Get-Opt $o[1])) { $pgVars += "$($o[0])=$(Get-Opt $o[1])" }
+    }
+    $svcKey = "HKLM:\SYSTEM\CurrentControlSet\Services\$($svc.Name)\Parameters"
+    if ($pgVars -and (Test-Path $svcKey)) {
+        New-ItemProperty $svcKey -Name AppEnvironmentExtra -PropertyType MultiString -Value $pgVars -Force | Out-Null
+        Say "PostgreSQL variables of another program found; the service uses odoo.conf instead."
+    }
     sc.exe failure $svc.Name reset= 86400 actions= restart/60000/restart/60000/restart/60000 | Out-Null
     if (-not $NoServiceRestart) { Restart-Service $svc.Name -Force }
     Say "Service $($svc.Name): automatic start, restart after a crash."

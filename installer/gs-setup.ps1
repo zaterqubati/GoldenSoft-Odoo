@@ -268,11 +268,22 @@ try {
     $svc = Odoo-Service
     $up = $false
     if ($svc -and -not $NoServiceStart) {
-        Start-Service $svc.Name
+        # a start that fails at first is tried again by the service itself, so wait for the page
+        try { Start-Service $svc.Name } catch { Write-Host "  $($_.Exception.Message)" }
         for ($i = 0; $i -lt 60; $i++) {
             try { $r = Invoke-WebRequest "http://localhost:8069/web/login" -UseBasicParsing -TimeoutSec 15; if ($r.StatusCode -eq 200) { $up = $true; break } } catch { Start-Sleep 5 }
         }
         Write-Host "Odoo answering on http://localhost:8069: $up"
+        if (-not $up) {
+            # its own words, from the Windows log of the service and from a short run by hand
+            Get-WinEvent -ProviderName nssm -MaxEvents 5 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $($_.Message)" }
+            $e = "$GS\tmp\odoo-start.txt"
+            $q = Start-Process $py -ArgumentList "`"$root\server\odoo-bin`" -c `"$conf`"" -WorkingDirectory "$root\python" -WindowStyle Hidden -PassThru -RedirectStandardError $e
+            if (-not $q.WaitForExit(20000)) { Stop-Process -Id $q.Id -Force -ErrorAction SilentlyContinue }
+            $why = Get-Content $e -Tail 15 -ErrorAction SilentlyContinue
+            $why | ForEach-Object { Write-Host "  | $_" }
+            throw "تم تثبيت النظام لكنه لم يفتح على هذا الجهاز. $(@($why | Where-Object { $_ })[-1])"
+        }
     }
 
     # ------------------------------------------------------------ 5. sign-in details
