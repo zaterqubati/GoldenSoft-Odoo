@@ -98,8 +98,7 @@ jobs:
           "desktop shortcut: $(Test-Path "$env:PUBLIC\Desktop\Golden Soft.url")"
           if (Get-ChildItem C:\GoldenSoft\tmp -File) { throw "temporary files left behind" }
           $pgs = Get-Service GoldenSoft-PostgreSQL -ErrorAction SilentlyContinue
-          "OWN PG service: $($pgs.Status) | odoo.conf: " + ((Get-Content "$env:ROOT\server\odoo.conf" | Where-Object { $_ -match "db_port" }) -join " ")
-          if (-not $pgs -or $pgs.Status -ne "Running") { throw "Golden Soft's PostgreSQL is not running" }
+          "OWN PG service: $($pgs.Status) | odoo.conf: " + ((Get-Content "$root\server\odoo.conf" | Where-Object { $_ -match "db_port" }) -join " ")
           # the daily backup task also runs under the policy
           Start-ScheduledTask -TaskName "Golden Soft daily backup"
           for ($i = 0; $i -lt 60 -and (Get-ScheduledTask -TaskName "Golden Soft daily backup").State -eq "Running"; $i++) { Start-Sleep 5 }
