@@ -39,7 +39,7 @@ class TestGsWaiter(HttpCase):
         session = self.config.current_session_id
         data = session.with_user(self.device.user_id).load_data({"records": {}, "search_params": {}})
         self.assertIn("hr.employee", data)
-        self.assertIn("gs_pos_role_id", data["hr.employee"]["fields"])
+        self.assertTrue(data["hr.employee"]["records"], "the waiters to pick from")
         cashier = self.env["res.users"].with_context(no_reset_password=True).create(
             {"name": "كاشير بلا موارد بشرية", "login": "plain-cashier", "password": "Plain-Cashier-1"})
         self.env["gs.user.role"].create({"user_id": cashier.id, "role_id": self.env.ref("gs_access.role_cashier").id})
