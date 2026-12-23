@@ -96,10 +96,11 @@ ROLES = [
 
 # role code: (max discount %, change price, cancel sent to kitchen, remove sent to kitchen)
 POS_RIGHTS = {
-    "company_manager": (100, True, True, True),
-    "branch_manager": (50, True, True, True),
-    "hall_supervisor": (25, False, True, True),
-    "cashier": (10, False, False, False),
+    # discount ceiling, change price, cancel sent, remove sent, take payment
+    "company_manager": (100, True, True, True, True),
+    "branch_manager": (50, True, True, True, True),
+    "hall_supervisor": (25, False, True, True, True),
+    "cashier": (10, False, False, False, True),
 }
 
 def gen():
@@ -136,7 +137,8 @@ def gen():
               *([f'        <field name="pos_max_discount">{POS_RIGHTS[code][0]}</field>',
                  f'        <field name="pos_can_change_price" eval="{POS_RIGHTS[code][1]}"/>',
                  f'        <field name="pos_can_cancel_sent" eval="{POS_RIGHTS[code][2]}"/>',
-                 f'        <field name="pos_can_remove_sent" eval="{POS_RIGHTS[code][3]}"/>'] if code in POS_RIGHTS else []),
+                 f'        <field name="pos_can_remove_sent" eval="{POS_RIGHTS[code][3]}"/>',
+                 f'        <field name="pos_can_pay" eval="{POS_RIGHTS[code][4]}"/>'] if code in POS_RIGHTS else []),
               f'        <field name="implied_group_ids" eval="[Command.set([{grp}])]"/>',
               f'        <field name="permission_line_ids" eval="[Command.clear(), {lines}]"/>',
               "    </record>"]

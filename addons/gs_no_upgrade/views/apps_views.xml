@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Apps screen lists only apps that can really be installed here:
+         the paid ones (to_buy) only show an "Upgrade" button. -->
+    <record id="base.open_module_tree" model="ir.actions.act_window">
+        <field name="domain">[("to_buy", "=", False)]</field>
+    </record>
+</odoo>
