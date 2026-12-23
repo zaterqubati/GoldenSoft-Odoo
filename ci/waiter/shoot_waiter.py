@@ -85,6 +85,12 @@ def run(pw):
     for step in range(10):
         if phone.locator(".o_fp_table").count() and phone.locator(".o_fp_table").first.is_visible():
             break
+        pin_box = phone.locator("input[placeholder*='رقمك'], .login-overlay input, .login-screen input").first
+        if not pin_done and pin_box.count() and pin_box.is_visible():
+            shot(phone, "w2_pin_screen", 0.5)
+            pin_box.fill("3333"); time.sleep(0.4)
+            shot(phone, "w3_pin_typed", 0.3)
+            pin_box.press("Enter"); pin_done = True; time.sleep(3); continue
         modal = phone.locator(".modal-dialog").last
         if modal.count() and modal.is_visible():
             text = modal.inner_text()
