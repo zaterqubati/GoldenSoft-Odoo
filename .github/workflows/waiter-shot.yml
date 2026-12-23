@@ -1,0 +1,46 @@
+# The waiter app end to end, in a real browser.
+name: waiter-shot
+on:
+  push:
+    branches: ["ci/waiter-shot"]
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Database
+        run: |
+          set -o pipefail
+          PW=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n'); echo "PW=$PW" >> "$GITHUB_ENV"
+          docker network create gs
+          docker run -d --name db --network gs -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PW" -e POSTGRES_DB=postgres postgres:17
+          for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+          mkdir -p out && chmod 777 out
+          printf 'FROM odoo:20\nUSER root\nRUN pip3 install --no-cache-dir --break-system-packages argon2-cffi\nUSER odoo\n' | docker build -q -t odoo20-gs -
+          D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo20-gs odoo"
+          A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
+          echo "D=$D" >> "$GITHUB_ENV"; echo "A=$A" >> "$GITHUB_ENV"
+          $D $A -i base --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -2
+          $D shell $A --no-http < ci/waiter/setup_company.py 2>&1 | tail -5 | tee s1.log; grep -q SETUP1 s1.log
+          $D $A -i gs_restaurant --without-demo=all --stop-after-init 2>&1 | grep -E "ERROR|CRITICAL" -A15 | head -40 || true
+          $D shell $A --no-http < ci/waiter/setup_waiter.py 2>&1 | tail -6 | tee s2.log; grep -q SETUPW s2.log
+      - name: Start Odoo
+        run: |
+          docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
+          for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
+      - name: Browser
+        run: |
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          python ci/waiter/shoot_waiter.py
+      - name: Odoo errors
+        if: always()
+        run: docker logs odoo 2>&1 | grep -E "ERROR|Traceback" -A8 | tail -60 || true
+      - name: Publish screenshots to branch shots/waiter-e2e
+        if: always()
+        run: |
+          cd out && git init -q && git checkout -q -b shots/waiter-e2e
+          git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "access screenshots $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots/waiter-e2e
