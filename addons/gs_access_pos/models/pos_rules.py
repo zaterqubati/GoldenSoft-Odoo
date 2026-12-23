@@ -131,6 +131,30 @@ def _may(employee, config, action, value):
     return rights[action]
 
 
+def _takes_payment(order, existing):
+    """Does this save add a payment or close the order as paid?"""
+    for cmd in order.get("payment_ids") or []:
+        if isinstance(cmd, (list, tuple)) and cmd and cmd[0] in (Command.CREATE, Command.UPDATE):
+            vals = cmd[2] if len(cmd) > 2 and isinstance(cmd[2], dict) else {}
+            if vals.get("payment_status") != "cancelled":
+                return True
+    if order.get("state") in ("paid", "done", "invoiced"):
+        return not (existing and existing.state in ("paid", "done", "invoiced"))
+    return False
+
+
+class PosSessionCash(models.Model):
+    _inherit = "pos.session"
+
+    def try_cash_in_out(self, _type, amount, reason, partner_id, **kwargs):
+        employee = self.env["hr.employee"].browse(kwargs.get("employee_id") or 0).exists().sudo()
+        if employee and not employee._gs_pos_can_pay():
+            _log_kept(self.env, [{"session_id": self.id, "employee_id": employee.id, "user_id": self.env.uid,
+                                  "action": "refused", "detail": "إيداع أو سحب نقدي بلا صلاحية"}])
+            raise UserError(f"الموظف «{employee.name}» لا يملك صلاحية إيداع أو سحب النقد.")
+        return super().try_cash_in_out(_type, amount, reason, partner_id, **kwargs)
+
+
 class PosOrder(models.Model):
     _inherit = "pos.order"
 
@@ -163,6 +187,11 @@ class PosOrder(models.Model):
         if table and employee.gs_pos_floor_ids and table.floor_id not in employee.gs_pos_floor_ids:
             _log_kept(self.env, [dict(base, action="refused", detail=f"طاولة خارج صالاته: {table.table_number}")])
             raise UserError(f"الطاولة في «{table.floor_id.name}»، وهي خارج الصالات المسموحة للموظف «{employee.name}».")
+
+        if not rights["pay"] and _takes_payment(order, existing):
+            _log_kept(self.env, [dict(base, action="refused", detail="قبض بلا صلاحية")])
+            raise UserError(f"الموظف «{employee.name}» لا يملك صلاحية القبض.\n"
+                            "أرسل الطلب للمطبخ، والكاشير يقبضه.")
 
         needs, logs = {}, []
         lines = existing.lines if existing else self.env["pos.order.line"]

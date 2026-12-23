@@ -40,6 +40,9 @@ class GsRole(models.Model):
     pos_can_change_price = fields.Boolean("تعديل السعر في الكاشير")
     pos_can_cancel_sent = fields.Boolean("إلغاء طلب أُرسل للمطبخ")
     pos_can_remove_sent = fields.Boolean("حذف صنف أُرسل للمطبخ")
+    pos_can_pay = fields.Boolean("القبض في الكاشير",
+                                 help="الدفع وإيداع وسحب النقد. من لا يملكها يأخذ الطلب ويرسله للمطبخ فقط، "
+                                      "والكاشير يقبضه.")
     user_count = fields.Integer("المستخدمون", compute="_compute_user_count")
 
     _code_unique = models.Constraint("unique(code)", "كود الدور مكرر.")

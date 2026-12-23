@@ -12,6 +12,7 @@
                         <field name="gs_pos_discount_limit"/>
                         <field name="gs_pos_max_discount" invisible="not gs_pos_discount_limit"/>
                         <field name="gs_pos_floor_ids" widget="many2many_tags"/>
+                        <field name="gs_pos_pay"/>
                     </group>
                 </page>
             </xpath>
