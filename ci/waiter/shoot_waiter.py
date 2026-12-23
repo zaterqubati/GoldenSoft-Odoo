@@ -1,0 +1,143 @@
+"""The waiter's phone end to end: pair, PIN, a table order to the kitchen, and the 'ready' alert."""
+import json, sys, time
+from playwright.sync_api import sync_playwright
+
+cfg, device_id, code = open("out/ids.txt").read().split()
+base = "http://localhost:8069"
+UA = ("Mozilla/5.0 (Linux; Android 14; SM-G996B) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0 Mobile Safari/537.36 GoldenSoftWaiter/1")
+logs, results = [], []
+
+
+def shot(page, name, wait=1.5):
+    time.sleep(wait)
+    page.screenshot(path=f"out/{name}.png")
+    print("shot", name, flush=True)
+
+
+def ok(cond, what):
+    results.append((bool(cond), what))
+    print(("ok  " if cond else "FAIL") + " " + what, flush=True)
+    return cond
+
+
+def admin_login(page):
+    page.goto(base + "/web/login")
+    page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
+    page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
+    page.wait_for_selector(".o_main_navbar", timeout=60000)
+
+
+def rpc(page, model, method, args, kwargs=None):
+    return page.evaluate("""async ([model, method, args, kwargs]) => {
+        const r = await fetch('/web/dataset/call_kw', {method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({jsonrpc: '2.0', method: 'call', params: {model, method, args, kwargs}})});
+        return (await r.json());
+    }""", [model, method, args, kwargs or {}])
+
+
+def run(pw):
+    b = pw.chromium.launch()
+    admin = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar").new_page()
+    admin_login(admin)
+    admin.goto(f"{base}/odoo/action-gs_waiter.action_gs_waiter_device/{device_id}")
+    admin.wait_for_selector(".o_form_view", timeout=60000)
+    shot(admin, "a1_device_pairing_code", 2.5)
+    admin.goto(f"{base}/odoo/action-gs_waiter.action_gs_waiter_device")
+    admin.wait_for_selector(".o_list_view", timeout=60000)
+
+    phone_ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True,
+                              has_touch=True, user_agent=UA, locale="ar")
+    phone = phone_ctx.new_page()
+    phone.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
+    phone.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}"))
+    # what the app does: pair with the code, then post the secret to /gs/waiter/start
+    r = phone.request.post(base + "/gs/waiter/pair", data=json.dumps({"code": code}), headers={"Content-Type": "application/json"})
+    ok(r.status == 200, f"pairing with the manager's code (status {r.status})")
+    paired = r.json()
+    r2 = phone.request.post(base + "/gs/waiter/pair", data=json.dumps({"code": code}), headers={"Content-Type": "application/json"})
+    ok(r2.status == 403, "the same code does not work twice")
+    phone.goto(base + "/web/login")       # any page of the server, then the form post like WebView.postUrl
+    phone.evaluate("""([login, token]) => { const f = document.createElement('form'); f.method = 'POST'; f.action = '/gs/waiter/start';
+        for (const [k, v] of [['login', login], ['token', token]]) { const i = document.createElement('input'); i.name = k; i.value = v; f.appendChild(i); }
+        document.body.appendChild(f); f.submit(); }""", [paired["login"], paired["token"]])
+    phone.wait_for_url("**/pos/**", timeout=120000)
+    ok("/pos/" in phone.url, "the phone opens the register without a password")
+    phone.wait_for_selector(".login-overlay, .login-screen, .o_fp_table, .modal-dialog, .open-register-btn, .selection-item", timeout=120000)
+    shot(phone, "w1_after_start", 3)
+
+    # pick the waiter and type his PIN
+    for _ in range(6):
+        if phone.locator(".o_fp_table").count() and phone.locator(".o_fp_table").first.is_visible():
+            break
+        if phone.locator(".selection-item, .list-group-item", has_text="نادل").count():
+            phone.locator(".selection-item, .list-group-item", has_text="نادل").first.click(); time.sleep(1.5)
+            shot(phone, "w3_pin", 0.5)
+            for ch in "3333":
+                btn = phone.locator(".modal-dialog button", has_text=ch)
+                if btn.count():
+                    btn.first.click()
+                else:
+                    phone.keyboard.type(ch)
+                time.sleep(0.25)
+            confirm = phone.locator(".modal-dialog .btn-primary, .modal-dialog button:has-text('تأكيد'), .modal-dialog button:has-text('Ok')")
+            if confirm.count():
+                confirm.first.click()
+            time.sleep(2.5); continue
+        btn = phone.locator(".login-overlay button, .login-screen button, button:has-text('تسجيل'), button:has-text('فتح')")
+        if btn.count():
+            shot(phone, "w2_login", 0.5)
+            btn.first.click(); time.sleep(2); continue
+        if phone.locator(".modal-dialog .btn-primary").count():
+            phone.locator(".modal-dialog .btn-primary").first.click(); time.sleep(2); continue
+        time.sleep(2)
+    ok(phone.locator(".o_fp_table").count(), "the waiter is in, the floor plan shows")
+    shot(phone, "w4_floor")
+    phone.locator(".o_fp_table").first.click()
+    phone.wait_for_selector("article.product", timeout=60000)
+    shot(phone, "w5_menu")
+    for name in ["نص مندي لحم", "سلطة خضراء", "عصير مانجو"]:
+        phone.locator("article.product", has_text=name).first.click(); time.sleep(0.5)
+    shot(phone, "w6_items")
+    sent = phone.locator(".submit-order, button:has-text('طلب'), button:has-text('Order')")
+    if not (sent.count() and sent.first.is_visible()):
+        review = phone.locator(".btn-switchpane, button:has-text('مراجعة'), button:has-text('Review')")
+        if review.count():
+            review.first.click(); time.sleep(1.5)
+            shot(phone, "w6b_review")
+    phone.locator(".submit-order, button:has-text('طلب'), button:has-text('Order')").first.click(); time.sleep(5)
+    shot(phone, "w7_sent")
+
+    # the kitchen: start, then ready
+    preps = rpc(admin, "pos.prep.order", "search_read", [[]], {"fields": ["id", "gs_state", "pos_order_id"], "order": "id desc", "limit": 5})
+    ids = [p["id"] for p in preps.get("result", [])]
+    ok(ids, f"the order reached the kitchen screen ({len(ids)} ticket)")
+    admin.goto(base + "/odoo/action-gs_pos_kds.action_gs_kds")
+    admin.wait_for_selector(".gs-kds-ticket", timeout=60000)
+    shot(admin, "k1_kitchen_received", 2)
+    for _ in range(2):
+        admin.locator(".gs-kds-next").first.click(); time.sleep(2)
+    shot(admin, "k2_kitchen_ready", 1)
+    try:
+        phone.wait_for_selector(".o_notification:has-text('جاهز')", timeout=30000)
+        ok(True, "the waiter's phone shows 'ready for serving'")
+    except Exception:
+        ok(False, "the waiter's phone shows 'ready for serving'")
+    shot(phone, "w8_ready_alert", 0.5)
+    order = rpc(admin, "pos.order", "search_read", [[]], {"fields": ["name", "employee_id", "table_id", "amount_total"], "order": "id desc", "limit": 1})
+    print("ORDER", order.get("result"))
+    rec = (order.get("result") or [{}])[0]
+    ok(rec.get("employee_id") and "نادل" in rec["employee_id"][1], "the order is in the waiter's name")
+    b.close()
+
+
+with sync_playwright() as pw:
+    try:
+        run(pw)
+    except Exception as e:
+        results.append((False, "run: " + repr(e)[:300])); print("ERROR", repr(e)[:600])
+open("out/console.txt", "w").write("\n".join(logs))
+print("\n".join(l for l in logs if "error" in l.lower())[:2000])
+bad = [w for c, w in results if not c]
+print("DONE", len(results) - len(bad), "ok,", len(bad), "failed:", bad)
+sys.exit(1 if bad else 0)
