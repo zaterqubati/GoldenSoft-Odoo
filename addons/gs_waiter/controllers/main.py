@@ -13,6 +13,12 @@ from odoo import SUPERUSER_ID, http
 from odoo.exceptions import AccessDenied
 from odoo.http import request
 
+try:                                    # Odoo 20: the session functions live in odoo.http.session
+    from odoo.http.session import authenticate as _session_authenticate
+except ImportError:                     # older versions: a method of the session
+    def _session_authenticate(session, env, credential):
+        return session.authenticate(env, credential)
+
 WINDOW = 600            # seconds
 PER_IP = 10             # wrong codes from one address in the window
 OVERALL = 50            # wrong codes from everywhere in the window
@@ -71,10 +77,7 @@ class GsWaiter(http.Controller):
     def start(self, login=None, token=None, **_kw):
         credential = {"type": "gs_waiter", "login": login or "", "token": token or ""}
         try:
-            try:
-                request.session.authenticate(request.env, credential)
-            except TypeError:                       # older signature: the database name
-                request.session.authenticate(request.db, credential)
+            _session_authenticate(request.session, request.env, credential)
         except AccessDenied:
             return request.make_response(
                 "<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'>"

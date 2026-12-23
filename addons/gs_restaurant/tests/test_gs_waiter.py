@@ -1,5 +1,6 @@
 # Copyright Golden Soft. Proprietary module.
 import json
+from unittest.mock import patch
 
 from odoo.exceptions import AccessDenied
 from odoo.tests import HttpCase, tagged
@@ -73,7 +74,16 @@ class TestGsWaiter(HttpCase):
         mandi = self.env["product.product"].search([("name", "=", "نص مندي لحم")], limit=1)
         res = self.env["pos.order"]._gs_api_create({"external_ref": "W-1", "lines": [{"product_id": mandi.id, "qty": 1}]})
         order = self.env["pos.order"].browse(res["id"])
-        self.env["bus.bus"].search([]).unlink()
-        order.prep_order_ids.with_context(gs_kds=True).write({"gs_state": "ready"})
-        messages = self.env["bus.bus"].search([]).mapped("message")
-        self.assertTrue(any("GS_KITCHEN_READY" in m for m in messages), messages)
+        sent = []
+        Config = type(self.env["pos.config"])
+        original = Config._notify
+
+        def spy(config, *notifications, **kw):
+            sent.append(notifications)
+            return original(config, *notifications, **kw)
+
+        with patch.object(Config, "_notify", spy):
+            order.prep_order_ids.with_context(gs_kds=True).write({"gs_state": "ready"})
+        ready = [n for n in sent if n and n[0] == "GS_KITCHEN_READY"]
+        self.assertTrue(ready, sent)
+        self.assertEqual(ready[0][1]["order_id"], order.id)
