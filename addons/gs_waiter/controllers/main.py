@@ -44,6 +44,21 @@ def _json(data, status=200):
     return request.make_json_response(data, status=status)
 
 
+def _guard(func):
+    """Public calls of the phone: too many wrong codes or secrets from one place are refused for a while."""
+    def wrapper(*args, **kwargs):
+        ip = request.httprequest.remote_addr or "?"
+        if _limited(ip):
+            return _json({"error": "too_many_attempts"}, 429)
+        try:
+            return func(*args, **kwargs)
+        except AccessDenied:
+            _failed(ip)
+            return _json({"error": "denied"}, 403)
+    wrapper.__name__ = func.__name__
+    return wrapper
+
+
 def _body():
     try:
         return json.loads(request.httprequest.get_data() or b"{}")
@@ -54,31 +69,27 @@ def _body():
 class GsWaiter(http.Controller):
 
     @http.route("/gs/waiter/pair", type="http", auth="none", methods=["POST"], csrf=False, readonly=False)
+    @_guard
     def pair(self, **_kw):
-        ip = request.httprequest.remote_addr or "?"
-        if _limited(ip):
-            return _json({"error": "too_many_attempts"}, 429)
-        try:
-            res = request.env(user=SUPERUSER_ID)["gs.waiter.device"]._gs_pair(_body().get("code"))
-        except AccessDenied:
-            _failed(ip)
-            return _json({"error": "wrong_code"}, 403)
-        return _json(res)
+        return _json(request.env(user=SUPERUSER_ID)["gs.waiter.device"]._gs_pair(_body().get("code")))
 
     @http.route("/gs/waiter/check", type="http", auth="none", methods=["POST"], csrf=False, readonly=True)
+    @_guard
     def check(self, **_kw):
         data = _body()
         device = request.env(user=SUPERUSER_ID)["gs.waiter.device"]._gs_device(data.get("login"), data.get("token"))
         if not device or not device.active:
-            return _json({"error": "not_paired"}, 403)
+            raise AccessDenied()
         return _json({"ok": True, "restaurant": device.config_id.company_id.name, "device": device.name})
 
     @http.route("/gs/waiter/start", type="http", auth="none", methods=["POST"], csrf=False, readonly=False)
+    @_guard
     def start(self, login=None, token=None, **_kw):
         credential = {"type": "gs_waiter", "login": login or "", "token": token or ""}
         try:
             _session_authenticate(request.session, request.env, credential)
         except AccessDenied:
+            _failed(request.httprequest.remote_addr or "?")
             return request.make_response(
                 "<html dir='rtl'><body style='font-family:sans-serif;text-align:center;padding:40px'>"
                 "<h2>هذا الجهاز غير مربوط</h2><p>اطلب من المدير رمز ربط جديد.</p></body></html>",
