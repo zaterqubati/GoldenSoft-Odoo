@@ -1,0 +1,45 @@
+# Golden Soft waiter app (Android): screens in a browser, build the APK, publish it as a release.
+name: waiter-apk
+on:
+  push:
+    paths: ["tools/waiter-android/**", ".github/workflows/waiter-apk.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  VERSION_CODE: ${{ github.run_number }}
+  VERSION_NAME: 1.0.${{ github.run_number }}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Screens in a real browser
+        run: |
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          python tools/waiter-android/tests/ui_test.py tools/waiter-android/app/src/main/assets
+      - name: Publish screenshots to branch shots/waiter
+        if: always()
+        run: |
+          cd tools/waiter-android/out && git init -q && git checkout -q -b shots/waiter
+          git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "waiter screenshots $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots/waiter
+  apk:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: gradle -p tools/waiter-android :app:assembleDebug --no-daemon
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp tools/waiter-android/app/build/outputs/apk/debug/app-debug.apk GoldenSoftWaiter.apk
+          TAG="waiter-v$VERSION_NAME"
+          gh release create "$TAG" GoldenSoftWaiter.apk -R "${{ github.repository }}" --target "$GITHUB_SHA" \
+            --title "نادل Golden Soft $VERSION_NAME" \
+            --notes "تطبيق النادل لأندرويد. نزّل GoldenSoftWaiter.apk على جوال النادل وثبّته، ثم اكتب عنوان الخادم ورمز الربط من نقطة البيع ← التهيئة ← أجهزة النُدُل."
