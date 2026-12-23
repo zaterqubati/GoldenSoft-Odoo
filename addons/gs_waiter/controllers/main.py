@@ -53,7 +53,7 @@ def _body():
 
 class GsWaiter(http.Controller):
 
-    @http.route("/gs/waiter/pair", type="http", auth="none", methods=["POST"], csrf=False)
+    @http.route("/gs/waiter/pair", type="http", auth="none", methods=["POST"], csrf=False, readonly=False)
     def pair(self, **_kw):
         ip = request.httprequest.remote_addr or "?"
         if _limited(ip):
@@ -65,7 +65,7 @@ class GsWaiter(http.Controller):
             return _json({"error": "wrong_code"}, 403)
         return _json(res)
 
-    @http.route("/gs/waiter/check", type="http", auth="none", methods=["POST"], csrf=False)
+    @http.route("/gs/waiter/check", type="http", auth="none", methods=["POST"], csrf=False, readonly=True)
     def check(self, **_kw):
         data = _body()
         device = request.env(user=SUPERUSER_ID)["gs.waiter.device"]._gs_device(data.get("login"), data.get("token"))
@@ -73,7 +73,7 @@ class GsWaiter(http.Controller):
             return _json({"error": "not_paired"}, 403)
         return _json({"ok": True, "restaurant": device.config_id.company_id.name, "device": device.name})
 
-    @http.route("/gs/waiter/start", type="http", auth="none", methods=["POST"], csrf=False)
+    @http.route("/gs/waiter/start", type="http", auth="none", methods=["POST"], csrf=False, readonly=False)
     def start(self, login=None, token=None, **_kw):
         credential = {"type": "gs_waiter", "login": login or "", "token": token or ""}
         try:
