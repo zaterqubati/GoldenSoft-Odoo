@@ -80,30 +80,39 @@ def run(pw):
         raise
     shot(phone, "w1_after_start", 3)
 
-    # pick the waiter and type his PIN
-    for _ in range(6):
+    # unlock, pick the waiter and type his PIN
+    pin_done = False
+    for step in range(10):
         if phone.locator(".o_fp_table").count() and phone.locator(".o_fp_table").first.is_visible():
             break
-        if phone.locator(".selection-item, .list-group-item", has_text="نادل").count():
-            phone.locator(".selection-item, .list-group-item", has_text="نادل").first.click(); time.sleep(1.5)
-            shot(phone, "w3_pin", 0.5)
-            for ch in "3333":
-                btn = phone.locator(".modal-dialog button", has_text=ch)
-                if btn.count():
-                    btn.first.click()
+        modal = phone.locator(".modal-dialog").last
+        if modal.count() and modal.is_visible():
+            text = modal.inner_text()
+            print("MODAL", step, text[:120].replace("\n", " / "), flush=True)
+            if "نادل" in text and not pin_done:
+                shot(phone, "w2_pick_waiter", 0.5)
+                modal.get_by_text("نادل", exact=True).first.click(); time.sleep(1.5)
+                continue
+            if not pin_done:
+                shot(phone, "w3_pin", 0.5)
+                for ch in "3333":
+                    btn = phone.locator(".modal-dialog").last.get_by_role("button", name=ch, exact=True)
+                    if btn.count():
+                        btn.first.click()
+                    else:
+                        phone.keyboard.type(ch)
+                    time.sleep(0.25)
+                shot(phone, "w3b_pin_typed", 0.3)
+                confirm = phone.locator(".modal-dialog").last.locator(".btn-primary, button:has-text('تأكيد'), button:has-text('Ok')")
+                if confirm.count():
+                    confirm.first.click()
                 else:
-                    phone.keyboard.type(ch)
-                time.sleep(0.25)
-            confirm = phone.locator(".modal-dialog .btn-primary, .modal-dialog button:has-text('تأكيد'), .modal-dialog button:has-text('Ok')")
-            if confirm.count():
-                confirm.first.click()
-            time.sleep(2.5); continue
-        btn = phone.locator(".login-overlay button, .login-screen button, button:has-text('تسجيل'), button:has-text('فتح')")
-        if btn.count():
-            shot(phone, "w2_login", 0.5)
-            btn.first.click(); time.sleep(2); continue
-        if phone.locator(".modal-dialog .btn-primary").count():
-            phone.locator(".modal-dialog .btn-primary").first.click(); time.sleep(2); continue
+                    phone.keyboard.press("Enter")
+                pin_done = True; time.sleep(2.5); continue
+            modal.locator(".btn-primary").first.click(); time.sleep(2); continue
+        unlock = phone.get_by_text("إلغاء قفل الكاشير")
+        if unlock.count() and unlock.first.is_visible():
+            unlock.first.click(); time.sleep(1.5); continue
         time.sleep(2)
     ok(phone.locator(".o_fp_table").count(), "the waiter is in, the floor plan shows")
     shot(phone, "w4_floor")
