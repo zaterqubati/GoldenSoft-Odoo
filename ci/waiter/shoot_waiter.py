@@ -50,7 +50,7 @@ def run(pw):
                               has_touch=True, user_agent=UA, locale="ar")
     phone = phone_ctx.new_page()
     phone.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
-    phone.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}"))
+    phone.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}\n{getattr(e, 'stack', '')}"))
     # what the app does: pair with the code, then post the secret to /gs/waiter/start
     r = phone.request.post(base + "/gs/waiter/pair", data=json.dumps({"code": code}), headers={"Content-Type": "application/json"})
     ok(r.status == 200, f"pairing with the manager's code (status {r.status})")
@@ -63,7 +63,17 @@ def run(pw):
         document.body.appendChild(f); f.submit(); }""", [paired["login"], paired["token"]])
     phone.wait_for_url("**/pos/**", timeout=120000)
     ok("/pos/" in phone.url, "the phone opens the register without a password")
-    phone.wait_for_selector(".login-overlay, .login-screen, .o_fp_table, .modal-dialog, .open-register-btn, .selection-item", timeout=120000)
+    try:
+        phone.wait_for_selector(".login-overlay, .login-screen, .o_fp_table, .modal-dialog, .open-register-btn, .selection-item", timeout=90000)
+    except Exception:
+        shot(phone, "w0_stuck", 0.5)
+        me = phone.evaluate("""async () => { const r = await fetch('/web/session/get_session_info', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0', method:'call', params:{}})}); const j = await r.json(); return [j.result && j.result.uid, j.result && j.result.name]; }""")
+        print("PHONE USER", me)
+        for model in ("hr.employee", "pos.session", "pos.config", "product.product", "restaurant.floor", "restaurant.table", "pos.category", "res.company"):
+            res = rpc(phone, model, "search_count", [[]])
+            print("PHONE READS", model, res.get("result"), (res.get("error") or {}).get("data", {}).get("message", "")[:200])
+        res = rpc(phone, "pos.session", "load_data", [[int(phone.evaluate("odoo.pos_session_id || 0") or 0)], []]) if False else {}
+        raise
     shot(phone, "w1_after_start", 3)
 
     # pick the waiter and type his PIN
