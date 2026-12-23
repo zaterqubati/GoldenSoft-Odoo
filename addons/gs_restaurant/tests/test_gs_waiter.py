@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from odoo.exceptions import AccessDenied
 from odoo.tests import HttpCase, tagged
+from odoo.tools import mute_logger
 
 
 @tagged("post_install", "-at_install", "gs")
@@ -49,7 +50,9 @@ class TestGsWaiter(HttpCase):
         self.assertIn(f"/pos/ui?config_id={self.config.id}", res.headers.get("Location", ""))
         info = self._post("/web/session/get_session_info", {"jsonrpc": "2.0", "method": "call", "params": {}}).json()
         self.assertEqual(info["result"]["uid"], self.device.user_id.id)
-        bad = self.url_open("/gs/waiter/start", data={"login": data["login"], "token": "wrong"}, allow_redirects=False)
+        # the failed sign-in is counted in its own transaction, which waits on this test's row: silence it here
+        with mute_logger("odoo.sql_db", "odoo.addons.gs_access.models.gs_security"):
+            bad = self.url_open("/gs/waiter/start", data={"login": data["login"], "token": "wrong"}, allow_redirects=False)
         self.assertEqual(bad.status_code, 403)
 
     def test_new_code_and_archive_stop_the_phone(self):
