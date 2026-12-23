@@ -72,7 +72,11 @@ def run(pw):
         for model in ("hr.employee", "pos.session", "pos.config", "product.product", "restaurant.floor", "restaurant.table", "pos.category", "res.company"):
             res = rpc(phone, model, "search_count", [[]])
             print("PHONE READS", model, res.get("result"), (res.get("error") or {}).get("data", {}).get("message", "")[:200])
-        res = rpc(phone, "pos.session", "load_data", [[int(phone.evaluate("odoo.pos_session_id || 0") or 0)], []]) if False else {}
+        sid = phone.evaluate("(window.odoo && odoo.pos_session_id) || 0")
+        res = rpc(phone, "pos.session", "load_data", [sid, {"records": {}, "search_params": {}}])
+        err = res.get("error") or {}
+        print("LOAD_DATA", sid, "ok" if "result" in res else "ERROR", (err.get("data") or {}).get("name"), ((err.get("data") or {}).get("message") or "")[:600].replace("\n", " | "))
+        print("LOAD_DEBUG", ((err.get("data") or {}).get("debug") or "")[-2500:].replace("\n", " | "))
         raise
     shot(phone, "w1_after_start", 3)
 
