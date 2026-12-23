@@ -1,0 +1,79 @@
+# Copyright Golden Soft. Proprietary module.
+import json
+
+from odoo.exceptions import AccessDenied
+from odoo.tests import HttpCase, tagged
+
+
+@tagged("post_install", "-at_install", "gs")
+class TestGsWaiter(HttpCase):
+    """Waiters' phones: pairing, signing in with the device secret, and the 'ready' alert."""
+
+    def setUp(self):
+        super().setUp()
+        self.config = self.env["pos.config"].search([("name", "=", "كاشير المطعم")], limit=1)
+        self.device = self.env["gs.waiter.device"].create({"name": "جوال أحمد", "config_id": self.config.id})
+
+    def _post(self, path, body):
+        return self.url_open(path, data=json.dumps(body), headers={"Content-Type": "application/json"})
+
+    def _pair(self):
+        res = self._post("/gs/waiter/pair", {"code": self.device.pair_code})
+        self.assertEqual(res.status_code, 200, res.text)
+        return res.json()
+
+    def test_device_user_is_a_waiter(self):
+        user = self.device.user_id
+        self.assertTrue(user and user.active)
+        self.assertIn(self.env.ref("gs_access.role_waiter"), user.gs_user_role_ids.role_id if "gs_user_role_ids" in user._fields
+                      else self.env["gs.user.role"].search([("user_id", "=", user.id)]).role_id)
+        self.assertTrue(user.has_group("point_of_sale.group_pos_user"))
+        self.assertFalse(user.has_group("point_of_sale.group_pos_manager"), "a waiter's phone is not a manager")
+        self.assertRegex(self.device.pair_code, r"^\d{6}$")
+
+    def test_pair_check_start(self):
+        self.assertEqual(self._post("/gs/waiter/pair", {"code": "000000" if self.device.pair_code != "000000" else "111111"}).status_code, 403)
+        data = self._pair()
+        self.assertEqual(data["login"], self.device.user_id.login)
+        self.assertEqual(data["config_id"], self.config.id)
+        self.assertFalse(self.device.pair_code, "a code works once")
+        self.assertEqual(self.device.state, "paired")
+        self.assertEqual(self._post("/gs/waiter/pair", {"code": data["token"][:6]}).status_code, 403)
+        ok = self._post("/gs/waiter/check", {"login": data["login"], "token": data["token"]})
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(self._post("/gs/waiter/check", {"login": data["login"], "token": "nope"}).status_code, 403)
+        # signing in with the secret opens the register as the device's user
+        res = self.url_open("/gs/waiter/start", data={"login": data["login"], "token": data["token"]}, allow_redirects=False)
+        self.assertIn(res.status_code, (302, 303), res.text[:300])
+        self.assertIn(f"/pos/ui?config_id={self.config.id}", res.headers.get("Location", ""))
+        info = self._post("/web/session/get_session_info", {"jsonrpc": "2.0", "method": "call", "params": {}}).json()
+        self.assertEqual(info["result"]["uid"], self.device.user_id.id)
+        bad = self.url_open("/gs/waiter/start", data={"login": data["login"], "token": "wrong"}, allow_redirects=False)
+        self.assertEqual(bad.status_code, 403)
+
+    def test_new_code_and_archive_stop_the_phone(self):
+        data = self._pair()
+        Users = self.env["res.users"]
+        credential = {"type": "gs_waiter", "login": data["login"], "token": data["token"]}
+        self.assertEqual(Users.authenticate(credential, {"interactive": False})["uid"], self.device.user_id.id)
+        self.device.action_pair_code()
+        with self.assertRaises(AccessDenied):
+            Users.authenticate(credential, {"interactive": False})
+        self.assertEqual(self._post("/gs/waiter/check", {"login": data["login"], "token": data["token"]}).status_code, 403)
+        self.device.active = False
+        self.assertFalse(self.device.user_id.active)
+        with self.assertRaises(AccessDenied):
+            Users.authenticate({"type": "password", "login": data["login"], "password": "x"}, {"interactive": False})
+
+    def test_ready_alert_reaches_the_register(self):
+        settings = self.env["gs.delivery.settings"].create({"config_id": self.config.id})
+        settings.action_new_token()
+        self.config.open_ui()
+        self.config.current_session_id.set_opening_control(0, "")
+        mandi = self.env["product.product"].search([("name", "=", "نص مندي لحم")], limit=1)
+        res = self.env["pos.order"]._gs_api_create({"external_ref": "W-1", "lines": [{"product_id": mandi.id, "qty": 1}]})
+        order = self.env["pos.order"].browse(res["id"])
+        self.env["bus.bus"].search([]).unlink()
+        order.prep_order_ids.with_context(gs_kds=True).write({"gs_state": "ready"})
+        messages = self.env["bus.bus"].search([]).mapped("message")
+        self.assertTrue(any("GS_KITCHEN_READY" in m for m in messages), messages)
