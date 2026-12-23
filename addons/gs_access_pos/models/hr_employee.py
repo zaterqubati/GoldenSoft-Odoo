@@ -35,3 +35,14 @@ class HrEmployee(models.Model):
             "cancel": any(roles.mapped("pos_can_cancel_sent")),
             "remove": any(roles.mapped("pos_can_remove_sent")),
         }
+
+
+class HrEmployeePublic(models.Model):
+    """The register reads employees as a plain user: their register rights must be on the public profile."""
+    _inherit = "hr.employee.public"
+
+    gs_pos_role_id = fields.Many2one("gs.role", "دوره في الكاشير", readonly=True)
+    gs_pos_discount_limit = fields.Boolean("سقف خصم خاص بالموظف", readonly=True)
+    gs_pos_max_discount = fields.Float("سقف خصمه %", readonly=True)
+    gs_pos_floor_ids = fields.Many2many("restaurant.floor", "gs_employee_floor_rel", "employee_id", "floor_id",
+                                        string="الصالات المسموحة", readonly=True)

@@ -33,6 +33,18 @@ class TestGsWaiter(HttpCase):
         self.assertFalse(user.has_group("point_of_sale.group_pos_manager"), "a waiter's phone is not a manager")
         self.assertRegex(self.device.pair_code, r"^\d{6}$")
 
+    def test_register_loads_for_the_phone(self):
+        """The phone's user (waiter role, no HR rights) can load the register: employees and their rights."""
+        self.config.open_ui()
+        session = self.config.current_session_id
+        data = session.with_user(self.device.user_id).load_data({"records": {}, "search_params": {}})
+        self.assertIn("hr.employee", data)
+        self.assertIn("gs_pos_role_id", data["hr.employee"]["fields"])
+        cashier = self.env["res.users"].with_context(no_reset_password=True).create(
+            {"name": "كاشير بلا موارد بشرية", "login": "plain-cashier", "password": "Plain-Cashier-1"})
+        self.env["gs.user.role"].create({"user_id": cashier.id, "role_id": self.env.ref("gs_access.role_cashier").id})
+        self.assertTrue(session.with_user(cashier).load_data({"records": {}, "search_params": {}}))
+
     def test_pair_check_start(self):
         self.assertEqual(self._post("/gs/waiter/pair", {"code": "000000" if self.device.pair_code != "000000" else "111111"}).status_code, 403)
         data = self._pair()
