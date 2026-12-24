@@ -1,0 +1,1 @@
+feature/gs-no-upgrade 24baa1898ced9a25e2efdf146b0dcb17b1637d33 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/13
