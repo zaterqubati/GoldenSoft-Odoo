@@ -21,7 +21,7 @@ class TestGsQuickCode(TransactionCase):
                                                      "default_code": "777", "pos_categ_ids": [(6, 0, categ.ids)]})
         new = self.env["product.template"].create({"name": "صنف جديد", "available_in_pos": True,
                                                     "pos_categ_ids": [(6, 0, categ.ids)]})
-        done = self.env["product.template"].gs_number_pos_products()
+        done = self.env["product.template"].gs_number_pos_products(kept | new)
         self.assertEqual(done, 1)
         self.assertEqual(kept.default_code, "777")
         self.assertTrue(new.default_code)

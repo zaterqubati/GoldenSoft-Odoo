@@ -75,7 +75,7 @@ class PosPrepOrder(models.Model):
         for prep in active | served:
             lines = []
             for pl in prep.prep_line_ids.filtered(lambda l: not l.combo_parent_id):
-                product = pl.product_id
+                product = pl.product_id.with_context(display_default_code=False)  # no "[104] " in the kitchen
                 if categ_ids is not None and not (set(product.pos_categ_ids.ids) & categ_ids):
                     continue
                 pol = pl.pos_order_line_id
@@ -86,7 +86,7 @@ class PosPrepOrder(models.Model):
                     "cancelled": pl.cancelled,
                     "note": (pol.note or "") if pol.exists() else "",
                     "attributes": ", ".join(pl.attribute_value_ids.mapped("name")),
-                    "combo": [c.product_id.display_name for c in pl.combo_line_ids],
+                    "combo": [c.product_id.with_context(display_default_code=False).display_name for c in pl.combo_line_ids],
                     "done": pl.gs_done,
                 })
             if not lines:
