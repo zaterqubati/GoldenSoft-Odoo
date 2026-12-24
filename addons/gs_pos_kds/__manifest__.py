@@ -12,6 +12,7 @@
     ],
     "assets": {
         "web.assets_backend": ["gs_pos_kds/static/src/kds/**/*"],
+        "point_of_sale._assets_pos": ["gs_pos_kds/static/src/pos/**/*"],
     },
     "installable": True,
 }
