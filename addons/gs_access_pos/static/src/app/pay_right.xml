@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="gs_access_pos.ProductScreenPay" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
-        <xpath expr="//ActionpadWidget" position="attributes">
-            <attribute name="showActionButton">!this.currentOrder?.isEmpty() and this.pos.gsCanPay</attribute>
+        <!-- the action pad also holds "Send to kitchen": only the payment buttons go (see pay_right.scss) -->
+        <xpath expr="//div[hasclass('subpads')]" position="attributes">
+            <attribute name="t-att-class">{'gs-no-pay': !this.pos.gsCanPay}</attribute>
         </xpath>
         <xpath expr="//button[hasclass('pay-button')]" position="attributes">
             <attribute name="t-if">!this.pos.scanning and this.pos.gsCanPay</attribute>

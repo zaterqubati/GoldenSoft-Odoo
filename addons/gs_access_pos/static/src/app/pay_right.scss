@@ -1,0 +1,7 @@
+// Golden Soft: no payment buttons for an employee without the payment right.
+.gs-no-pay {
+    .pay-order-button,
+    .fast-pay-button {
+        display: none !important;
+    }
+}
