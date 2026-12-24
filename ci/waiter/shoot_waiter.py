@@ -128,13 +128,14 @@ def run(pw):
     for name in ["نص مندي لحم", "سلطة خضراء", "عصير مانجو"]:
         phone.locator("article.product", has_text=name).first.click(); time.sleep(0.5)
     shot(phone, "w6_items")
-    sent = phone.locator(".submit-order, button:has-text('طلب'), button:has-text('Order')")
-    if not (sent.count() and sent.first.is_visible()):
-        review = phone.locator(".btn-switchpane, button:has-text('مراجعة'), button:has-text('Review')")
-        if review.count():
-            review.first.click(); time.sleep(1.5)
-            shot(phone, "w6b_review")
-    phone.locator(".submit-order, button:has-text('طلب'), button:has-text('Order')").first.click(); time.sleep(5)
+    # on a phone the products and the order are two panes: open the order, then send it
+    review = phone.locator(".review-button")
+    if review.count() and review.first.is_visible():
+        review.first.click(); time.sleep(1.5)
+    shot(phone, "w6b_review")
+    send = phone.locator(".submit-order").first
+    send.wait_for(state="visible", timeout=30000)
+    send.click(); time.sleep(5)
     shot(phone, "w7_sent")
 
     # the kitchen: start, then ready
