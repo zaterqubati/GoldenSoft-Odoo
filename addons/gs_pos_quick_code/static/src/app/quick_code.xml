@@ -5,7 +5,7 @@
             <div class="gs-quick-code d-flex gap-2 px-2 pt-2">
                 <input type="text" inputmode="tel" autocomplete="off" dir="ltr"
                     class="form-control form-control-lg gs-quick-code-input"
-                    placeholder="رقم الصنف ثم Enter  (3*12 = ثلاثة من الصنف 12)"
+                    placeholder="رقم الصنف ثم Enter (3*12)" title="اكتب رقم الصنف ثم Enter. لكمية: 3*12 = ثلاثة من الصنف 12"
                     t-on-keydown="(ev) => this.gsQuickKeydown(ev)"/>
                 <button type="button" class="btn btn-lg btn-light border gs-quick-code-pad" title="لوحة الأرقام"
                     t-on-click="() => this.gsQuickPad()">
