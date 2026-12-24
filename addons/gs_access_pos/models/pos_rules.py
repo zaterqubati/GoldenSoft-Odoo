@@ -223,7 +223,9 @@ class PosOrder(models.Model):
                                      value_before=before, value_after=discount))
             if "price_unit" in vals and product and qty > 0 and not (
                     vals.get("combo_parent_id") or vals.get("combo_line_ids") or vals.get("attribute_value_ids")
-                    or vals.get("refunded_orderline_id") or (old and (old.combo_parent_id or old.combo_line_ids))):
+                    or vals.get("refunded_orderline_id") or (old and (old.combo_parent_id or old.combo_line_ids))
+                    # an offer's reward line (gs_promotions checks its days and hours)
+                    or vals.get("is_reward_line") or (old and getattr(old, "is_reward_line", False))):
                 expected = pricelist._get_product_price(product, qty or 1.0) if pricelist else product.lst_price
                 if abs((vals["price_unit"] or 0.0) - expected) > max(0.01, config.currency_id.rounding):
                     if not rights["price"]:
