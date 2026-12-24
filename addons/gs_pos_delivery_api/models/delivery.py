@@ -52,12 +52,13 @@ class PosOrder(models.Model):
     def _gs_api_menu(self):
         config = self._gs_api_config()
         self = self.with_context(allowed_company_ids=config.company_id.ids)
-        products = self.env["product.product"].search(self._gs_api_menu_domain(config))
+        # names without the item number ([104] ...): the number comes as its own field
+        products = self.env["product.product"].with_context(display_default_code=False).search(self._gs_api_menu_domain(config))
         categories = products.pos_categ_ids
         return {
             "currency": config.currency_id.name,
             "categories": [{"id": c.id, "name": c.name, "sequence": c.sequence} for c in categories.sorted("sequence")],
-            "products": [{"id": p.id, "name": p.display_name, "price": p.lst_price,
+            "products": [{"id": p.id, "name": p.display_name, "price": p.lst_price, "code": p.default_code or "",
                           "category_ids": p.pos_categ_ids.ids} for p in products],
         }
 

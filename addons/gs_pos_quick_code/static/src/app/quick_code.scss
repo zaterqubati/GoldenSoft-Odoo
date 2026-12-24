@@ -1,0 +1,10 @@
+.gs-quick-code-input { font-size: 1.15rem; flex: 1 1 auto; min-width: 0; }
+.gs-quick-code-pad { flex: 0 0 auto; }
+.gs-item-code {
+    font-size: 0.7rem;
+    line-height: 1.2;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    pointer-events: none;
+    z-index: 1;
+}

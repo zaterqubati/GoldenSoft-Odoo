@@ -106,11 +106,11 @@ class PosPrinter(models.Model):
         d = ImageDraw.Draw(img)
         d.rectangle((4, 4, img.width - 5, 155), outline=0, width=4)
         d.text((24, 40), f"Golden Soft - {self.printer_ip}:{self.gs_port}", fill=0)
-        d.text((24, 90), "Printer test OK", fill=0)
+        d.text((24, 90), "Golden Soft - Printer ready", fill=0)
         buf = io.BytesIO()
         img.save(buf, "PNG")
         res = self.gs_print_image(base64.b64encode(buf.getvalue()).decode())
         return {"type": "ir.actions.client", "tag": "display_notification",
                 "params": {"type": "success" if res["result"] else "danger",
-                           "title": "اختبار الطابعة",
+                           "title": "فحص الطابعة",
                            "message": "تمت الطباعة." if res["result"] else res["error"]}}

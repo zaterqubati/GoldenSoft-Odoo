@@ -44,6 +44,37 @@ class TestGsLicense(TransactionCase):
         with self.assertRaises(UserError):
             self.lic._check("فتح الكاشير")
 
+    def test_trial_cannot_be_extended_by_editing_the_parameter(self):
+        old = self.today - timedelta(days=40)
+        with patch.object(GsLicense, "_db_created", lambda _self: old):
+            set_param(self.env, "gs_license.trial_start", str(self.today + timedelta(days=365)))
+            self.assertEqual(self.lic._status()["state"], "trial_over")
+
+    def test_db_created_is_real(self):
+        self.assertLessEqual(self.lic._db_created(), self.today)
+
+    def test_key_bound_to_company(self):
+        company = self.lic._company_name()
+        self.lic._set_key(self._key(company=company))
+        self.assertEqual(self.lic._check()["state"], "valid")
+        with self.assertRaises(UserError):
+            self.lic._set_key(self._key(company="مطعم آخر"))
+        # a copied key stops working when the company is not the one it was issued for
+        set_param(self.env, "gs_license.key", self._key(company="مطعم آخر"))
+        self.assertEqual(self.lic._status()["state"], "other_company")
+        with self.assertRaises(UserError):
+            self.lic._check()
+        # spacing and letter case do not matter
+        self.lic._set_key(self._key(company="  " + company.upper() + " "))
+
+    def test_request_code(self):
+        code = self.lic._request_code()
+        head, body = code.split(".")
+        self.assertEqual(head, "GSREQ1")
+        data = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+        self.assertEqual(data, {"u": self.lic._db_uuid(), "c": self.lic._company_name()})
+        self.assertEqual(self.env["gs.license.wizard"].create({}).request_code, code)
+
     def test_valid_key_and_terminals(self):
         self.lic._set_key(self._key())
         self.assertEqual(self.lic._check(terminals_in_use=2)["state"], "valid")

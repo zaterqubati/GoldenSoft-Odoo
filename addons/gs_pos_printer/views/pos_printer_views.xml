@@ -20,7 +20,7 @@
             </xpath>
             <xpath expr="//sheet" position="before">
                 <header invisible="printer_type != 'gs_escpos'">
-                    <button name="action_gs_test_print" type="object" string="اختبار الطباعة" class="btn-primary"/>
+                    <button name="action_gs_test_print" type="object" string="فحص الطابعة" class="btn-primary"/>
                 </header>
             </xpath>
         </field>

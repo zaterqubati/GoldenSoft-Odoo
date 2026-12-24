@@ -14,7 +14,8 @@ param(
     [string]$BackupTime = "23:30",
     [int]$KeepDays = 30,
     [switch]$KeepDatabaseManager,
-    [switch]$NoServiceRestart
+    [switch]$NoServiceRestart,
+    [string]$ScriptDir = ""
 )
 $ErrorActionPreference = "Stop"
 
@@ -22,7 +23,7 @@ function Say($t) { Write-Host "  $t" }
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $admin) { throw "Run this script as administrator." }
 
-$root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -like "Odoo 20*" | Sort-Object Name | Select-Object -Last 1).FullName
+$root = (Get-ChildItem "C:\Program Files" -Directory | Where-Object { $_.Name -like "Odoo 20*" -and (Test-Path (Join-Path $_.FullName "server\odoo.conf")) } | Sort-Object Name | Select-Object -Last 1).FullName
 if (-not $root) { throw "Odoo 20 not found in C:\Program Files." }
 $conf = Join-Path $root "server\odoo.conf"
 Say "Odoo: $root"
@@ -63,6 +64,17 @@ Say "Firewall: port 8069 open on private networks."
 $svc = Get-Service | Where-Object { $_.Name -like "odoo-server-20*" } | Select-Object -First 1
 if ($svc) {
     Set-Service $svc.Name -StartupType Automatic
+    # PG* variables another PostgreSQL left on this PC would win over odoo.conf and stop Odoo:
+    # the service gets its own, taken from odoo.conf
+    $pgVars = @()
+    foreach ($o in @("PGUSER", "db_user"), @("PGPASSWORD", "db_password"), @("PGHOST", "db_host"), @("PGPORT", "db_port"), @("PGDATABASE", "db_name")) {
+        if ([Environment]::GetEnvironmentVariable($o[0], "Machine") -and (Get-Opt $o[1])) { $pgVars += "$($o[0])=$(Get-Opt $o[1])" }
+    }
+    $svcKey = "HKLM:\SYSTEM\CurrentControlSet\Services\$($svc.Name)\Parameters"
+    if ($pgVars -and (Test-Path $svcKey)) {
+        New-ItemProperty $svcKey -Name AppEnvironmentExtra -PropertyType MultiString -Value $pgVars -Force | Out-Null
+        Say "PostgreSQL variables of another program found; the service uses odoo.conf instead."
+    }
     sc.exe failure $svc.Name reset= 86400 actions= restart/60000/restart/60000/restart/60000 | Out-Null
     if (-not $NoServiceRestart) { Restart-Service $svc.Name -Force }
     Say "Service $($svc.Name): automatic start, restart after a crash."
@@ -73,8 +85,11 @@ if (-not $BackupDir) {
     $BackupDir = if (Test-Path "D:\") { "D:\GoldenSoft-Backups" } else { "C:\GoldenSoft-Backups" }
 }
 New-Item -ItemType Directory -Force -Path $BackupDir, "C:\GoldenSoft" | Out-Null
-Copy-Item (Join-Path $PSScriptRoot "backup-goldensoft.ps1") "C:\GoldenSoft\backup-goldensoft.ps1" -Force
-$arg = "-NoProfile -ExecutionPolicy Bypass -File `"C:\GoldenSoft\backup-goldensoft.ps1`" -Database $Database -BackupDir `"$BackupDir`" -KeepDays $KeepDays"
+$here = if ($PSScriptRoot) { $PSScriptRoot } else { $ScriptDir }
+Copy-Item (Join-Path $here "backup-goldensoft.ps1") "C:\GoldenSoft\backup-goldensoft.ps1" -Force
+# run from the script's text so a script execution policy on the PC does not stop the backup
+$cmd = "& ([scriptblock]::Create([IO.File]::ReadAllText('C:\GoldenSoft\backup-goldensoft.ps1'))) -Database $Database -BackupDir '$BackupDir' -KeepDays $KeepDays"
+$arg = "-NoProfile -ExecutionPolicy Bypass -EncodedCommand " + [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arg
 $trigger = New-ScheduledTaskTrigger -Daily -At $BackupTime
 $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest

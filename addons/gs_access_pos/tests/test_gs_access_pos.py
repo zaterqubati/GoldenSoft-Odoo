@@ -198,3 +198,41 @@ class TestGsRegisterRules(TransactionCase):
         with self.assertRaises(AccessError):
             tmpl.with_user(pos_user).read(["gs_recipe_cost"])
         self.assertGreater(tmpl.with_user(keeper).read(["gs_recipe_cost"])[0]["gs_recipe_cost"], 0)
+
+    # -------------------------------------------------------------- payment: the waiter takes orders, the cashier the money
+    def _paid(self, employee, state="paid"):
+        return {"uuid": str(uuid.uuid4()), "session_id": self.session.id, "employee_id": employee.id,
+                "table_id": self.config.floor_ids.table_ids[:1].id, "state": state, "lines": [],
+                "payment_ids": [Command.create({"amount": 10, "payment_method_id": self.config.payment_method_ids[:1].id})]}
+
+    def test_rights_by_role(self):
+        self.assertFalse(self.waiter._gs_pos_can_pay())
+        self.assertTrue(self.cashier._gs_pos_can_pay())
+        self.assertTrue(self.manager._gs_pos_can_pay())
+
+    def test_waiter_payment_refused_on_server(self):
+        with self.assertRaises(UserError) as err:
+            self.Order._gs_check_register(self._paid(self.waiter), None)
+        self.assertIn("القبض", str(err.exception))
+        self.Order._gs_check_register(self._paid(self.cashier), None)
+
+    def test_waiter_sends_to_kitchen_without_paying(self):
+        order, _ = self._sync(self.waiter, [self._line()])
+        self.assertEqual(order.state, "draft")
+
+    def test_employee_choice_beats_role(self):
+        self.waiter.gs_pos_pay = "yes"
+        self.Order._gs_check_register(self._paid(self.waiter), None)
+        self.cashier.gs_pos_pay = "no"
+        with self.assertRaises(UserError):
+            self.Order._gs_check_register(self._paid(self.cashier), None)
+
+    def test_waiter_cash_move_refused(self):
+        with self.assertRaises(UserError):
+            self.session.try_cash_in_out("in", 5, "test", False, employee_id=self.waiter.id)
+
+    def test_register_knows_who_may_pay(self):
+        data = self.session.load_data({"records": {}, "search_params": {}})
+        recs = {r["id"]: r for r in data["hr.employee"]["records"]}
+        self.assertIs(recs[self.waiter.id]["_gs_can_pay"], False)
+        self.assertIs(recs[self.cashier.id]["_gs_can_pay"], True)

@@ -1,0 +1,49 @@
+# Golden Soft key generator (Android): test, build the APK, publish it as a release.
+name: keygen-apk
+on:
+  push:
+    paths: ["tools/keygen-android/**", ".github/workflows/keygen-apk.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  VERSION_CODE: ${{ github.run_number }}
+  VERSION_NAME: 1.0.${{ github.run_number }}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Signatures identical to Python
+        run: pip install -q cryptography && python tools/keygen-android/tests/compare_ed25519.py
+      - name: Screens in a real browser
+        run: |
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          cd tools/keygen-android && python tests/ui_test.py app/src/main/assets
+      - name: Publish screenshots to branch shots/keygen
+        if: always()
+        run: |
+          cd tools/keygen-android/out && git init -q && git checkout -q -b shots/keygen
+          git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "keygen screenshots $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots/keygen
+  apk:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: gradle -p tools/keygen-android :app:assembleDebug --no-daemon
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp tools/keygen-android/app/build/outputs/apk/debug/app-debug.apk GoldenSoftKeyGen.apk
+          TAG="keygen-v$VERSION_NAME"
+          gh release create "$TAG" GoldenSoftKeyGen.apk -R "${{ github.repository }}" --target "$GITHUB_SHA" \
+            --title "مولد مفاتيح Golden Soft $VERSION_NAME" \
+            --notes "تطبيق أندرويد لإصدار تراخيص Golden Soft. نزّل GoldenSoftKeyGen.apk على جوالك وثبّته، ثم أدخل ملف المفتاح السري واختر رقماً سرياً. لا يحتاج إنترنت."

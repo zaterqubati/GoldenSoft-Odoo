@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gs_waiter_device_list" model="ir.ui.view">
+        <field name="name">gs.waiter.device.list</field>
+        <field name="model">gs.waiter.device</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="config_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'paired'" decoration-warning="state == 'new'"/>
+                <field name="last_seen"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_waiter_device_form" model="ir.ui.view">
+        <field name="name">gs.waiter.device.form</field>
+        <field name="model">gs.waiter.device</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pair_code" type="object" string="رمز ربط جديد" class="btn-primary"
+                            confirm="الجوال المربوط حالياً سيتوقف حتى يُربط بالرمز الجديد. متابعة؟" invisible="not id"/>
+                    <button name="action_unpair" type="object" string="فك الربط" invisible="state != 'paired'"
+                            confirm="سيتوقف هذا الجوال فوراً. متابعة؟"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="مؤرشف" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="مثلاً: جوال أحمد، تابلت الصالة"/>
+                            <field name="config_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="paired_at"/>
+                            <field name="last_seen"/>
+                            <field name="user_id" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="not pair_code">
+                        <p class="mb-1">في تطبيق نادل Golden Soft على الجوال اكتب:</p>
+                        <p class="mb-1">عنوان الخادم: <b><field name="server_hint" readonly="1" class="d-inline"/></b></p>
+                        <p class="mb-1">رمز الربط: <b style="font-size:26px;letter-spacing:6px" dir="ltr"><field name="pair_code" class="d-inline"/></b></p>
+                        <p class="mb-0 text-muted">الرمز صالح حتى <field name="pair_until" class="d-inline"/> ولمرة واحدة.</p>
+                    </div>
+                    <p class="text-muted">بعد الربط يفتح الجوال الكاشير مباشرة، ويختار النادل اسمه ويدخل رقمه السري. صلاحيات الجهاز هي صلاحيات النادل فقط.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_waiter_device" model="ir.actions.act_window">
+        <field name="name">أجهزة النُدُل</field>
+        <field name="res_model">gs.waiter.device</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف جوال النادل</p>
+            <p>يظهر لك رمز ربط تكتبه في تطبيق نادل Golden Soft مرة واحدة.</p>
+        </field>
+    </record>
+    <menuitem id="menu_gs_waiter_device" name="أجهزة النُدُل" parent="point_of_sale.menu_point_config_product"
+              action="action_gs_waiter_device" sequence="95" groups="point_of_sale.group_pos_manager"/>
+</odoo>

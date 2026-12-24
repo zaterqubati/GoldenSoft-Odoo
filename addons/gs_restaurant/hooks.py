@@ -257,7 +257,8 @@ def post_init_hook(env):
     for pm in config.payment_method_ids.filtered(lambda p: p.type == "bank"):
         pm.name = "بطاقة / تحويل"
 
-    _create_menu(env)
+    menu = _create_menu(env)
+    env["product.template"].gs_number_pos_products(menu)
     _create_recipes(env)
     _create_stations(env, config)
     _create_staff(env, config)

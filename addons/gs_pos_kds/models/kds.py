@@ -75,7 +75,7 @@ class PosPrepOrder(models.Model):
         for prep in active | served:
             lines = []
             for pl in prep.prep_line_ids.filtered(lambda l: not l.combo_parent_id):
-                product = pl.product_id
+                product = pl.product_id.with_context(display_default_code=False)  # no "[104] " in the kitchen
                 if categ_ids is not None and not (set(product.pos_categ_ids.ids) & categ_ids):
                     continue
                 pol = pl.pos_order_line_id
@@ -86,7 +86,7 @@ class PosPrepOrder(models.Model):
                     "cancelled": pl.cancelled,
                     "note": (pol.note or "") if pol.exists() else "",
                     "attributes": ", ".join(pl.attribute_value_ids.mapped("name")),
-                    "combo": [c.product_id.display_name for c in pl.combo_line_ids],
+                    "combo": [c.product_id.with_context(display_default_code=False).display_name for c in pl.combo_line_ids],
                     "done": pl.gs_done,
                 })
             if not lines:
@@ -155,3 +155,26 @@ class PosPrepLine(models.Model):
         for line in self.with_context(gs_kds=True):
             line.gs_done = not line.gs_done
         return True
+
+
+class PosConfigKds(models.Model):
+    _inherit = "pos.config"
+
+    def _gs_kds_category_ids(self):
+        """Menu sections whose dishes go to a kitchen screen of this register.
+        Odoo shows the register's "Send" button only for sections that have a kitchen printer;
+        with a kitchen screen and no printer the waiter could not send anything."""
+        self.ensure_one()
+        stations = self.env["gs.kitchen.station"].sudo().search([]).filtered(
+            lambda s: not s.config_ids or self in s.config_ids)
+        if not stations:
+            return []
+        if any(not s.pos_category_ids for s in stations):
+            return self.env["pos.category"].sudo().search([]).ids
+        return stations.pos_category_ids.ids
+
+    def _load_pos_data_read(self, records, config):
+        read = super()._load_pos_data_read(records, config)
+        for rec in read:
+            rec["_gs_kds_categ_ids"] = self.browse(rec["id"])._gs_kds_category_ids()
+        return read
