@@ -26,6 +26,9 @@ for login, name, role in [("gs_cashier", "كاشير الوردية", "gs_access
         "company_id": env.company.id, "company_ids": [(6, 0, env.company.ids)]})
     env["gs.user.role"].create({"user_id": u.id, "role_id": env.ref(role).id,
                                 "company_ids": [(6, 0, env.company.ids)]})
+    env.flush_all()
+    print("GROUPS", login, "system=%s" % u.has_group("base.group_system"),
+          sorted(g.full_name for g in u.all_group_ids if "Technical" not in (g.full_name or ""))[:80])
 open("/out/offers.txt", "w").write(f"{now_offer.reward_ids.id} {later_offer.reward_ids.id}")
 env.cr.commit()
 print(f"SETUPW config={cfg.id} pos_hr={cfg.module_pos_hr} session={cfg.current_session_id.state} device={device.id} code={device.pair_code} waiter={waiter.id} pin={bool(waiter.pin)}")

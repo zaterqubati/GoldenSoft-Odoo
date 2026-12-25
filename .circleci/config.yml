@@ -75,7 +75,7 @@ jobs:
             $D $A -i base --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -2
             $D shell $A --no-http < ci/waiter/setup_company.py 2>&1 | tail -5 | tee s1.log; grep -q SETUP1 s1.log
             $D $A -i gs_restaurant --without-demo=all --stop-after-init 2>&1 | grep -E "ERROR|CRITICAL" -A15 | head -40 || true
-            $D shell $A --no-http < ci/waiter/setup_waiter.py 2>&1 | tail -6 | tee s2.log; grep -q SETUPW s2.log
+            $D shell $A --no-http < ci/waiter/setup_waiter.py 2>&1 | tail -12 | tee s2.log; cp s2.log out/setup_waiter.txt; grep -q SETUPW s2.log
             docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
             for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
       - run:
