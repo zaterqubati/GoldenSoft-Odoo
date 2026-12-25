@@ -218,6 +218,15 @@ jobs:
             $body = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = "Check-Pass-2026" } } | ConvertTo-Json
             $l = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body
             "LOGIN uid $($l.result.uid)"; if (-not $l.result.uid) { throw "sign-in refused" }
+            # the database manager (backup, delete, restore every database) must be closed on a customer PC
+            $dm = try { Invoke-WebRequest http://localhost:8069/web/database/manager -UseBasicParsing -TimeoutSec 30 } catch { $_.Exception.Response }
+            $dmCode = [int]$dm.StatusCode; $dmText = "$($dm.Content)"
+            "DATABASE MANAGER $dmCode"
+            if ($dmCode -eq 200 -and $dmText -match "o_database_list|Create Database|master password") { throw "the database manager is open" }
+            $wrong = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = "admin" } } | ConvertTo-Json
+            $w = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $wrong
+            if ($w.result.uid) { throw "the default password admin/admin works" }
+            "DEFAULT PASSWORD REFUSED"
             Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
             if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
             $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1", "/LOG=C:\inno-update.log")
