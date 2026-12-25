@@ -173,6 +173,11 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
             $exe = Get-Item installer\Output\GoldenSoft-Setup.exe
             "SETUP 1.0.$n $([math]::Round($exe.Length/1MB)) MB"
+            # the update for PCs that already have Golden Soft: without Odoo's own installer
+            & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=1.0.$n" /DUpdateOnly=1 installer\goldensoft.iss
+            if ($LASTEXITCODE -ne 0) { throw "ISCC (update) failed" }
+            $up = Get-Item installer\Output\GoldenSoft-Update.exe
+            "UPDATE PACKAGE 1.0.$n $([math]::Round($up.Length/1MB)) MB"
       - run:
           name: Install silently like on a customer PC
           no_output_timeout: 40m
@@ -212,7 +217,8 @@ jobs:
             "LOGIN uid $($l.result.uid)"; if (-not $l.result.uid) { throw "sign-in refused" }
             Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
             if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
-            $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1", "/LOG=C:\inno-update.log")
+            # the update package (without Odoo) over the installed system
+            $p = Start-Process installer\Output\GoldenSoft-Update.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1", "/LOG=C:\inno-update.log")
             $r = Get-Content C:\GoldenSoft\logs\result.txt; "UPDATE $r"
             if ($r -ne "OK") { throw "update failed" }
             # a file the update could not replace (in use) is skipped silently with /SUPPRESSMSGBOXES
@@ -224,7 +230,7 @@ jobs:
           name: Publish GoldenSoft-Setup.exe
           command: |
             $v = Get-Content C:\version.txt
-            python ci\circle\release.py "setup-v$v" "Golden Soft Setup $v" "ملف تثبيت Golden Soft لويندوز 10/11 (64 بت): Odoo 20 + وحدات Golden Soft + تجهيز السيرفر." installer\Output\GoldenSoft-Setup.exe
+            python ci\circle\release.py "setup-v$v" "Golden Soft Setup $v" "GoldenSoft-Setup.exe: التثبيت الأول على جهاز جديد (فيه Odoo 20). GoldenSoft-Update.exe: تحديث جهاز عليه Golden Soft مسبقاً، أصغر بكثير." installer\Output\GoldenSoft-Setup.exe
       - run:
           name: Publish the logs to GitHub
           when: always
