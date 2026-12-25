@@ -17,7 +17,7 @@ function norm(text) {
         .replace(/ى/g, "ي");
 }
 const PLURALS = {
-    فاتوره: ["فواتير", "فوتره"], سند: ["سندات", "مدفوعات", "دفعات"], صنف: ["اصناف", "منتجات", "منتج"],
+    فاتوره: ["فواتير"], سند: ["سندات", "مدفوعات", "دفعات"], صنف: ["اصناف", "منتجات", "منتج"],
     عميل: ["عملاء", "زبائن"], مورد: ["موردين", "موردون"], قيد: ["قيود"], موظف: ["موظفين", "موظفون"],
     طلب: ["طلبات", "اوامر"], تقرير: ["تقارير"], حساب: ["حسابات"], مخزن: ["مخازن", "مستودع", "مستودعات"],
     طاوله: ["طاولات", "طابق"], صاله: ["طابق"], كاشير: ["نقطه البيع", "جلسات"], راتب: ["رواتب", "قسائم"],
@@ -96,6 +96,13 @@ export class GsHome extends Component {
                 const path = norm(l.path);
                 return options.every((alts) => alts.some((a) => path.includes(a)));
             })
+            // screens whose own name matches come first
+            .map((l) => {
+                const name = norm(l.menu.name);
+                return { l, score: options.every((alts) => alts.some((a) => name.includes(a))) ? 0 : 1 };
+            })
+            .sort((a, b) => a.score - b.score)
+            .map((x) => x.l)
             .slice(0, 40);
     }
 
