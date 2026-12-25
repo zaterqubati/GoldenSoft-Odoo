@@ -1,0 +1,1 @@
+feature/gs-promotions d6f4ff78b0ca1f4f84f9f92a319a42134ec11183 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/35
