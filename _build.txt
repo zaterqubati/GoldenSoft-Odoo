@@ -1,0 +1,1 @@
+feature/gs-home d7b51904af87f568c1e8b2b0f210dacf568fc623 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/70
