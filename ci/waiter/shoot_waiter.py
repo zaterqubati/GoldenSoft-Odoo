@@ -172,9 +172,7 @@ def run(pw):
         shot(admin, "h1_home")
         admin.locator(".gs-home-root > .gs-home-node > .gs-home-row", has_text="نقطة البيع").first.click(); time.sleep(1)
         shot(admin, "h2_home_open")
-        sub = admin.locator(".gs-home-root > .gs-home-node.gs-home-open .gs-home-children .gs-home-row").first
-        sub.click(); time.sleep(1)
-        leaf = admin.locator(".gs-home-open .gs-home-children .gs-home-node:not(:has(.gs-home-children)) .gs-home-row").first
+        leaf = admin.locator(".gs-home-root > .gs-home-open > .gs-home-children > .gs-home-node:not(:has(ul)) > .gs-home-row").first
         leaf.locator(".gs-home-star").click(force=True); time.sleep(1)
         shot(admin, "h3_home_fav")
         name = leaf.locator(".gs-home-name").inner_text()
