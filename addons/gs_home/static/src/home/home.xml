@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gs_home.Node">
+        <li class="gs-home-node" t-att-class="{'gs-home-open': this.isOpen(node), 'gs-home-sel': this.state.selected === node.id}">
+            <div class="gs-home-row" t-on-click="() => this.onNode(node)" tabindex="0"
+                 t-on-keydown="(ev) => ev.key === 'Enter' and this.onNode(node)">
+                <span class="gs-home-caret">
+                    <t t-if="node.childrenTree.length"><t t-if="this.isOpen(node)">▾</t><t t-else="">◂</t></t>
+                    <t t-else="">•</t>
+                </span>
+                <span class="gs-home-name" t-out="node.name"/>
+                <button t-if="!node.childrenTree.length and node.actionID" type="button" class="gs-home-star"
+                        t-att-class="{'on': this.isFavorite(node)}" title="إضافة إلى المفضلة"
+                        t-on-click="(ev) => this.toggleFavorite(node, ev)">★</button>
+            </div>
+            <ul t-if="node.childrenTree.length and this.isOpen(node)" class="gs-home-children">
+                <t t-foreach="node.childrenTree" t-as="node" t-key="node.id">
+                    <t t-call="gs_home.Node"/>
+                </t>
+            </ul>
+        </li>
+    </t>
+
+    <t t-name="gs_home.Home">
+        <div class="gs-home o_action" dir="rtl">
+            <!-- the systems (right, where Arabic reading starts) -->
+            <aside class="gs-home-tree">
+                <div class="gs-home-tree-head">
+                    <span>الأنظمة</span>
+                    <span class="gs-home-tree-tools">
+                        <button type="button" class="btn btn-link btn-sm" t-on-click="() => this.expandAll(true)">فتح الكل</button>
+                        <button type="button" class="btn btn-link btn-sm" t-on-click="() => this.expandAll(false)">طي الكل</button>
+                    </span>
+                </div>
+                <ul class="gs-home-children gs-home-root">
+                    <t t-foreach="this.systems" t-as="node" t-key="node.id">
+                        <t t-call="gs_home.Node"/>
+                    </t>
+                </ul>
+            </aside>
+
+            <!-- the middle: who and where, and a search over every screen -->
+            <main class="gs-home-main">
+                <div class="gs-home-brand">
+                    <div class="gs-home-logo">Golden Soft</div>
+                    <div class="gs-home-sub">نظام إدارة المطاعم والحسابات</div>
+                    <div class="gs-home-company" t-out="this.state.company"/>
+                </div>
+                <div class="gs-home-search">
+                    <input type="search" class="form-control form-control-lg" placeholder="ابحث عن أي شاشة… (مثلاً: فاتورة، صنف، سند)"
+                           t-att-value="this.state.query" t-on-input="this.onQuery" t-on-keydown="this.onSearchKey"/>
+                    <ul t-if="this.found.length" class="gs-home-found">
+                        <li t-foreach="this.found" t-as="hit" t-key="hit.menu.id" t-on-click="() => this.openMenu(hit.menu)">
+                            <span t-out="hit.path"/>
+                        </li>
+                    </ul>
+                    <div t-elif="this.state.query.trim()" class="gs-home-none">لا توجد شاشة بهذا الاسم</div>
+                </div>
+                <div class="gs-home-user">المستخدم: <b t-out="this.state.user"/></div>
+            </main>
+
+            <!-- the left: favourites and recently opened -->
+            <aside class="gs-home-side">
+                <div class="gs-home-box">
+                    <div class="gs-home-box-head">★ المفضلة</div>
+                    <ul>
+                        <li t-foreach="this.favoriteMenus" t-as="m" t-key="m.id" t-on-click="() => this.openMenu(m)" t-out="m.name"/>
+                    </ul>
+                    <div t-if="!this.favoriteMenus.length" class="gs-home-hint">اضغط ★ بجانب أي شاشة في الشجرة لتظهر هنا.</div>
+                </div>
+                <div class="gs-home-box">
+                    <div class="gs-home-box-head">آخر ما فتحت</div>
+                    <ul>
+                        <li t-foreach="this.recentMenus" t-as="m" t-key="m.id" t-on-click="() => this.openMenu(m)" t-out="m.name"/>
+                    </ul>
+                    <div t-if="!this.recentMenus.length" class="gs-home-hint">الشاشات التي تفتحها تظهر هنا.</div>
+                </div>
+            </aside>
+        </div>
+    </t>
+</templates>
