@@ -36,3 +36,18 @@ class TestGsRoleAccess(TransactionCase):
         self.assertTrue(manager.has_group("account.group_account_user"))
         visible = self.env["ir.ui.menu"].with_user(manager)._visible_menu_ids()
         self.assertIn(self.env.ref("account.menu_finance").id, visible)
+
+
+@tagged("post_install", "-at_install", "gs")
+class TestGsDatabaseManager(TransactionCase):
+
+    def test_manager_hidden_when_switched_off(self):
+        from unittest.mock import patch
+        from werkzeug.exceptions import NotFound
+        from odoo.addons.gs_access.controllers.database import GsDatabase
+        from odoo.tools import config
+        with patch.dict(config.options, {"list_db": False}):
+            with self.assertRaises(NotFound):
+                GsDatabase().manager()
+            with self.assertRaises(NotFound):
+                GsDatabase().selector()
