@@ -211,9 +211,15 @@ jobs:
             $l = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body
             "LOGIN uid $($l.result.uid)"; if (-not $l.result.uid) { throw "sign-in refused" }
             Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
-            $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1")
+            if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
+            $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1", "/LOG=C:\inno-update.log")
             $r = Get-Content C:\GoldenSoft\logs\result.txt; "UPDATE $r"
             if ($r -ne "OK") { throw "update failed" }
+            # a file the update could not replace (in use) is skipped silently with /SUPPRESSMSGBOXES
+            $skip = Select-String -Path C:\inno-update.log -Pattern "DeleteFile failed|Access is denied|being used by another" -SimpleMatch:$false
+            if ($skip) { $skip | Select-Object -First 5 | ForEach-Object { $_.Line }; throw "the update could not replace files in use" }
+            if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { throw "the database service did not start again after the update" }
+            "UPDATE FILES OK"
       - run:
           name: Publish GoldenSoft-Setup.exe
           command: |
@@ -225,7 +231,7 @@ jobs:
           command: |
             New-Item -ItemType Directory -Force C:\report | Out-Null
             Copy-Item C:\GoldenSoft\logs\* C:\report\ -ErrorAction SilentlyContinue
-            Copy-Item C:\inno.log, C:\odoo-run.log C:\report\ -ErrorAction SilentlyContinue
+            Copy-Item C:\inno.log, C:\inno-update.log, C:\odoo-run.log C:\report\ -ErrorAction SilentlyContinue
             Get-CimInstance Win32_Service | Where-Object { $_.Name -match "postgres|odoo" } | Format-Table Name, State, StartName -AutoSize | Out-String -Width 300 | Set-Content C:\report\services.txt
             $b = "ci-logs/setup-" + ($env:CIRCLE_BRANCH -replace "/", "-")
             & "C:\Program Files\Git\bin\bash.exe" ci/circle/report.sh /c/report $b
