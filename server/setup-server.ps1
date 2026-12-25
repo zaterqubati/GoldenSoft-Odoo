@@ -51,7 +51,9 @@ if (-not $master -or $master -eq "admin") {
     Set-Opt "admin_passwd" $newMaster
 }
 [IO.File]::WriteAllLines($conf, $lines)
-Say "odoo.conf updated (network access, database '$Database')."
+# it holds the database and master passwords: administrators and the system account only
+& icacls $conf /inheritance:r /grant:r "*S-1-5-32-544:(F)" "*S-1-5-18:(F)" /Q 2>&1 | Out-Null
+Say "odoo.conf updated (network access, database '$Database'); readable by administrators only."
 
 # ---------------------------------------------------------------- 2. firewall
 if (-not (Get-NetFirewallRule -DisplayName "Golden Soft Odoo 8069" -ErrorAction SilentlyContinue)) {
