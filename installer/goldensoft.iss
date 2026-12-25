@@ -185,6 +185,17 @@ begin
   end;
 end;
 
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Code: Integer;
+begin
+  // an update replaces Golden Soft's own PostgreSQL files: its service holds them open, so it is
+  // stopped here (the setup step after the copy starts it again). Odoo waits for it for a moment.
+  // Another PostgreSQL on the PC is never touched.
+  Result := '';
+  Exec(ExpandConstant('{sys}\net.exe'), 'stop GoldenSoft-PostgreSQL /y', '', SW_HIDE, ewWaitUntilTerminated, Code);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;

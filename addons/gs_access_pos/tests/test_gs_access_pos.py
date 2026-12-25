@@ -236,3 +236,14 @@ class TestGsRegisterRules(TransactionCase):
         recs = {r["id"]: r for r in data["hr.employee"]["records"]}
         self.assertIs(recs[self.waiter.id]["_gs_can_pay"], False)
         self.assertIs(recs[self.cashier.id]["_gs_can_pay"], True)
+
+    def test_offer_line_is_not_a_price_change(self):
+        """An offer's discount line has its own price: it does not need the price right."""
+        order = {"uuid": str(uuid.uuid4()), "session_id": self.session.id, "employee_id": self.cashier.id,
+                 "table_id": self.config.floor_ids.table_ids[:1].id, "state": "draft",
+                 "lines": [Command.create({"product_id": self.mandi.id, "qty": 1, "price_unit": -150.0,
+                                           "is_reward_line": True, "uuid": str(uuid.uuid4())})]}
+        self.Order._gs_check_register(order, None)
+        order["lines"][0][2].pop("is_reward_line")
+        with self.assertRaises(UserError):
+            self.Order._gs_check_register(order, None)
