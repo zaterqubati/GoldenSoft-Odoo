@@ -161,6 +161,8 @@ def run(pw):
     on_r, later_r = map(int, open("out/offers.txt").read().split())
     rl = rpc(admin, "pos.order.line", "search_read", [[["order_id", "=", rec["id"]], ["is_reward_line", "=", True]]],
              {"fields": ["reward_id", "price_subtotal_incl"]})
+    rl = rl.get("result") if isinstance(rl, dict) and isinstance(rl.get("result"), list) else []
+    shot(phone, "w8_offer")
     got = {l["reward_id"][0] for l in rl if l.get("reward_id")}
     ok(on_r in got, f"the offer of this hour applied ({rl})")
     ok(later_r not in got, "the evening offer did not apply now")
