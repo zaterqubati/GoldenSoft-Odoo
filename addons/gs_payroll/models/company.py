@@ -1,6 +1,11 @@
 # Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
 from odoo import fields, models
 
+# rates and rules HR sets; the accounts and journal stay with accounting
+GS_PAYROLL_HR_FIELDS = {"gs_tax_exempt", "gs_tax_band1", "gs_tax_rate1", "gs_tax_band2", "gs_tax_rate2",
+                        "gs_tax_band3", "gs_tax_rate3", "gs_tax_rate4", "gs_day_hours", "gs_month_days",
+                        "gs_overtime_factor", "gs_si_employee_rate", "gs_si_employer_rate"}
+
 
 class ResCompany(models.Model):
     _inherit = "res.company"
@@ -61,3 +66,13 @@ class ResCompany(models.Model):
         band1 = min(taxable, self.gs_tax_band1) - self.gs_tax_exempt
         above = max(taxable - self.gs_tax_band1, 0.0)
         return round(band1 * self.gs_tax_rate1 / 100.0 + above * self.gs_tax_rate2 / 100.0, 2)
+
+    def write(self, vals):
+        """The HR manager saves the payroll rates from «إعدادات الرواتب» without the right to edit
+        the company itself: only those fields, and only for his companies."""
+        if (vals and set(vals) <= GS_PAYROLL_HR_FIELDS and not self.env.su
+                and not self.env.user.has_group("base.group_erp_manager")
+                and self.env.user.has_group("hr.group_hr_manager")
+                and set(self.ids) <= set(self.env.user.company_ids.ids)):
+            return super(ResCompany, self.sudo()).write(vals)
+        return super().write(vals)

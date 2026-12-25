@@ -48,7 +48,7 @@ ROLES = [
     ("system_admin", "مدير النظام", "all", ["base.group_system", "base.group_erp_manager"],
      {"res.partner": CRUD}, "المستخدمون والأدوار والإعدادات التقنية والترخيص. لا يعتمد المستندات المالية."),
     ("company_manager", "مدير الشركة", "company",
-     ["point_of_sale.group_pos_manager", "account.group_account_manager", "hr.group_hr_manager",
+     ["point_of_sale.group_pos_manager", "account.group_account_manager", "account.group_account_user", "hr.group_hr_manager",
       "stock.group_stock_manager", "base.group_allow_export"],
      {m: all_of(m) for m in MODELS}, "كل الوحدات والاعتماد النهائي في جميع فروع شركته."),
     ("branch_manager", "مدير الفرع", "branch",

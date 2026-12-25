@@ -7,3 +7,4 @@ from . import test_gs_quick_code
 from . import test_gs_send_kitchen
 from . import test_gs_promotions
 from . import test_gs_home
+from . import test_gs_role_access
