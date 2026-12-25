@@ -238,6 +238,15 @@ jobs:
             try { $w = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $wrong } catch { }
             if ($w -and $w.result -and $w.result.uid) { throw "the default password admin/admin works" }
             "DEFAULT PASSWORD REFUSED" | Tee-Object -FilePath C:\report\security.txt -Append
+            # files with passwords: not readable by an ordinary user of the PC
+            $conf = Get-ChildItem "C:\Program Files\Odoo*\server\odoo.conf" | Select-Object -First 1
+            foreach ($f in @($conf.FullName, "C:\GoldenSoft\معلومات الدخول.txt")) {
+              $acl = (Get-Acl $f).Access | Where-Object { $_.IdentityReference -match "Users|Everyone|Authenticated" }
+              "ACL $f : $(($acl | ForEach-Object { $_.IdentityReference }) -join ', ')" | Tee-Object -FilePath C:\report\security.txt -Append
+              if ($acl) { throw "$f is readable by every user of the PC" }
+            }
+            if ((Select-String -Path $conf.FullName -Pattern "^db_password\s*=\s*openpgpwd" -Quiet)) { throw "the database still has the shared default password" }
+            "FILES AND DATABASE PASSWORD OK" | Tee-Object -FilePath C:\report\security.txt -Append
             Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
             if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
             $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1", "/LOG=C:\inno-update.log")
