@@ -72,8 +72,8 @@ with sync_playwright() as pw:
     report = {}
     # what each one must and must not see in the tree (top systems)
     rules = {
-        "cashier": {"must": ["نقطة البيع"], "never": ["الحسابات", "الصلاحيات", "الإعدادات", "الرواتب", "الموظفون"]},
-        "accountant": {"must": ["الحسابات"], "never": ["الصلاحيات", "الإعدادات"]},
+        "cashier": {"must": ["نقطة البيع"], "never": ["الحسابات", "الصلاحيات", "الإعدادات", "الرواتب", "الموظفون", "التطبيقات"]},
+        "accountant": {"must": ["الحسابات"], "never": ["الصلاحيات", "الإعدادات", "التطبيقات", "الموظفون"]},
     }
     for tag, user, password in [("admin", "admin", "admin"), ("cashier", "gs_cashier", "Check-gs_cashier"),
                                 ("accountant", "gs_accountant", "Check-gs_accountant")]:
