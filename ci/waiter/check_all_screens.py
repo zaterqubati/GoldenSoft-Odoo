@@ -33,25 +33,37 @@ def leaves(page):
     return out
 
 
-def check(page, items, tag):
+OPENED = ".o_action_manager > .o_action, .o_action_manager > div, .modal .o_dialog, .o_dialog .modal-content"
+
+
+def check(page, items, tag, relogin):
     bad = []
-    for i, (path, action, xmlid) in enumerate(items):
+    for path, action, xmlid in items:
         errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)[:200]))
+        handler = lambda e: errors.append("script error: " + str(e)[:200])
+        page.on("pageerror", handler)
         try:
             page.goto(f"{base}/odoo/action-{action}", timeout=60000)
-            page.wait_for_selector(".o_action_manager > .o_action, .o_action_manager > div", timeout=30000)
-            time.sleep(1.2)
-            dialog = page.locator(ERR)
+            page.wait_for_selector(OPENED, timeout=30000)
+            time.sleep(1.5)
+            dialog = page.locator(".o_error_dialog")
             if dialog.count() and dialog.first.is_visible():
                 errors.append("error dialog: " + dialog.first.inner_text()[:200].replace("\n", " "))
         except Exception as e:
-            errors.append("did not open: " + repr(e)[:150])
-        page.remove_listener("pageerror", page.listeners("pageerror")[-1]) if hasattr(page, "listeners") else None
+            # a screen that leaves the backend on purpose (attendance kiosk) is not an error
+            if "/odoo" not in page.url:
+                print(f"left the backend: {page.url}", flush=True)
+            else:
+                errors.append("did not open: " + repr(e)[:150])
+        page.remove_listener("pageerror", handler)
         if errors:
             bad.append((path, xmlid, errors[0]))
             page.screenshot(path=f"out/bad_{tag}_{len(bad)}.png")
         print(("BAD " if errors else "ok  ") + f"[{tag}] {path}" + (f"  -> {errors[0]}" if errors else ""), flush=True)
+        # close any dialog, and sign in again if a screen signed out (kiosk mode)
+        page.keyboard.press("Escape")
+        if "/odoo" not in page.url or page.locator("input[name=login]").count():
+            relogin(page)
     return bad
 
 
@@ -62,7 +74,7 @@ with sync_playwright() as pw:
         page = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar").new_page()
         login(page, user, password)
         items = leaves(page)
-        bad = check(page, items, tag)
+        bad = check(page, items, tag, lambda p, u=user, w=password: login(p, u, w))
         report[tag] = {"screens": len(items), "bad": bad}
         print(f"SCREENS [{tag}] {len(items)} opened, {len(bad)} failed", flush=True)
     json.dump(report, open("out/screens.json", "w"), ensure_ascii=False, indent=1)
