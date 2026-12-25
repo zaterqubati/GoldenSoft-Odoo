@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="loyalty_program_view_form_gs_hours" model="ir.ui.view">
+        <field name="name">loyalty.program.form.gs.hours</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_to']" position="after">
+                <field name="gs_hours" invisible="program_type in ('gift_card', 'ewallet', 'loyalty')"/>
+                <label for="gs_hour_from" string="الساعات" invisible="not gs_hours"/>
+                <div class="o_row" invisible="not gs_hours">
+                    <field name="gs_hour_from" widget="float_time" nolabel="1"/>
+                    <span>إلى</span>
+                    <field name="gs_hour_to" widget="float_time" nolabel="1"/>
+                </div>
+                <label for="gs_sat" string="الأيام" invisible="not gs_hours"/>
+                <div class="d-flex flex-wrap gap-3" invisible="not gs_hours">
+                    <span><field name="gs_sat" nolabel="1"/> السبت</span>
+                    <span><field name="gs_sun" nolabel="1"/> الأحد</span>
+                    <span><field name="gs_mon" nolabel="1"/> الاثنين</span>
+                    <span><field name="gs_tue" nolabel="1"/> الثلاثاء</span>
+                    <span><field name="gs_wed" nolabel="1"/> الأربعاء</span>
+                    <span><field name="gs_thu" nolabel="1"/> الخميس</span>
+                    <span><field name="gs_fri" nolabel="1"/> الجمعة</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
