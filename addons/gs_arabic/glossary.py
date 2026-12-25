@@ -51,6 +51,7 @@ EXACT = {
     ("Availability Dates", LOYALTY): "فترة السريان",
     ("Settings", LOYALTY): "الإعدادات",
     ("Pricelist", LOYALTY): "قائمة الأسعار",
+    ("For", LOYALTY): "لقوائم الأسعار",
     ("All Pricelist", LOYALTY): "كل قوائم الأسعار",
     ("Discount & Loyalty", LOYALTY): "العروض والخصومات",
     ("Point of Sale", LOYALTY): "نقطة البيع",
