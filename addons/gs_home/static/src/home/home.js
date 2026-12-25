@@ -7,6 +7,27 @@ import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 const RECENT_KEY = "gs_home_recent";
 const HIDDEN = new Set(["gs_home.menu_gs_home"]);
 
+// Arabic search: letters written several ways, and the plural Odoo uses in its menus
+function norm(text) {
+    return (text || "")
+        .toLowerCase()
+        .replace(/[\u064B-\u0652\u0640]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
+}
+const PLURALS = {
+    فاتوره: ["فواتير", "فوتره"], سند: ["سندات", "مدفوعات", "دفعات"], صنف: ["اصناف", "منتجات", "منتج"],
+    عميل: ["عملاء", "زبائن"], مورد: ["موردين", "موردون"], قيد: ["قيود"], موظف: ["موظفين", "موظفون"],
+    طلب: ["طلبات", "اوامر"], تقرير: ["تقارير"], حساب: ["حسابات"], مخزن: ["مخازن", "مستودع", "مستودعات"],
+    طاوله: ["طاولات", "طابق"], صاله: ["طابق"], كاشير: ["نقطه البيع", "جلسات"], راتب: ["رواتب", "قسائم"],
+    مشتريات: ["شراء", "مشتريات"], مبيعات: ["بيع", "مبيعات"], جرد: ["تعديلات المخزون", "جرد"],
+};
+function alternatives(word) {
+    const w = norm(word).replace(/^ال/, "");
+    return [w, ...(PLURALS[w] || []).map(norm)];
+}
+
 function readRecent() {
     try {
         return JSON.parse(window.localStorage.getItem(RECENT_KEY) || "[]");
@@ -65,11 +86,17 @@ export class GsHome extends Component {
     }
 
     get found() {
-        const q = this.state.query.trim().toLowerCase();
-        if (!q) {
+        const words = this.state.query.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) {
             return [];
         }
-        return this.leaves.filter((l) => l.path.toLowerCase().includes(q)).slice(0, 40);
+        const options = words.map(alternatives);
+        return this.leaves
+            .filter((l) => {
+                const path = norm(l.path);
+                return options.every((alts) => alts.some((a) => path.includes(a)));
+            })
+            .slice(0, 40);
     }
 
     isOpen(node) {
