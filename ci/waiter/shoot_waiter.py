@@ -166,6 +166,14 @@ def run(pw):
     got = {l["reward_id"][0] for l in rl if l.get("reward_id")}
     ok(on_r in got, f"the offer of this hour applied ({rl})")
     ok(later_r not in got, "the evening offer did not apply now")
+    # screens for the guide: the offers list and the offer form with its days and hours
+    for name, url in [("g1_offers", "/odoo/action-loyalty.loyalty_program_discount_loyalty_action"),
+                      ("g2_offer_form", "/odoo/action-loyalty.loyalty_program_discount_loyalty_action/%s" % (
+                          (rpc(admin, "loyalty.reward", "read", [[on_r]], {"fields": ["program_id"]}).get("result") or [{}])[0].get("program_id", [0])[0]))]:
+        try:
+            admin.goto(base + url); time.sleep(4); shot(admin, name)
+        except Exception as e:  # screenshots only, never fail the run for them
+            print("SHOT FAIL", name, e)
     b.close()
 
 
