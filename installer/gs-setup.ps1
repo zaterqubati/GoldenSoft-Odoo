@@ -192,13 +192,16 @@ try {
         if (-not (Test-Path "$own\pg_ctl.exe")) { throw "لا يوجد خادم قاعدة بيانات يعمل لـ Odoo على هذا الجهاز." }
         Write-Host "No working database server on port $pgPort. Setting up Golden Soft's own on port 5433."
         $data = "$GS\pgdata"
+        $pgPass = $null
         if (-not (Test-Path "$data\PG_VERSION")) {
             New-Item -ItemType Directory -Force -Path $data | Out-Null
             # initdb drops administrator rights, so this user and the service account get the folder
             $me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
             & icacls $data /grant "*$($me):(OI)(CI)F" "*S-1-5-20:(OI)(CI)F" /T /Q 2>&1 | Out-Null
             $pwf = Join-Path $env:TEMP "gs-pgpw-$stamp.txt"
-            [IO.File]::WriteAllText($pwf, "openpgpwd")
+            # a password of its own for each new install (older installs keep theirs)
+            $pgPass = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 24 | ForEach-Object { [char]$_ })
+            [IO.File]::WriteAllText($pwf, $pgPass)
             $rc = Run-Native { & "$own\initdb.exe" -D $data -U openpg "--pwfile=$pwf" -E UTF8 --locale=C -A scram-sha-256 }
             Remove-Item $pwf -Force -ErrorAction SilentlyContinue
             if (-not (Test-Path "$data\PG_VERSION")) { throw "تعذّر تجهيز قاعدة البيانات (initdb $rc)." }
@@ -211,7 +214,11 @@ try {
             Write-Host "  pg_ctl register: $rc"
         }
         Start-Service $ownSvc
-        Conf-Set "db_host" "localhost"; Conf-Set "db_port" "5433"; Conf-Set "db_user" "openpg"; Conf-Set "db_password" "openpgpwd"
+        if (-not $pgPass) {
+            # existing data folder: the password it was made with (Golden Soft's own, or the first installs' one)
+            $pgPass = if ((Conf-Get "db_port") -eq "5433" -and (Conf-Get "db_password")) { Conf-Get "db_password" } else { "openpgpwd" }
+        }
+        Conf-Set "db_host" "localhost"; Conf-Set "db_port" "5433"; Conf-Set "db_user" "openpg"; Conf-Set "db_password" $pgPass
         if (-not (Pg-Answers "5433" 10)) { throw "خادم قاعدة البيانات الخاص بـ Golden Soft لا يستجيب. السجل في $data\log" }
         Write-Host "Golden Soft database server answers on port 5433."
     }
@@ -311,6 +318,9 @@ try {
     [void]$t.AppendLine("الترخيص: الإعدادات ← ترخيص Golden Soft (مهلة التفعيل 14 يوماً).")
     [void]$t.AppendLine("ثبّت عنوان IP لهذا الحاسوب في الراوتر حتى تجده الكاشيرات دائماً.")
     [IO.File]::WriteAllText("$GS\معلومات الدخول.txt", $t.ToString(), [Text.UTF8Encoding]::new($true))
+    # passwords inside: the account that installed, administrators and the system only (not every user of this PC)
+    $meSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    & icacls "$GS\معلومات الدخول.txt" /inheritance:r /grant:r "*$($meSid):(F)" "*S-1-5-32-544:(F)" "*S-1-5-18:(F)" /Q 2>&1 | Out-Null
     $ok = $true
 } catch {
     Write-Host ""
