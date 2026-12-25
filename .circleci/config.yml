@@ -84,6 +84,10 @@ jobs:
             pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
             python3 ci/waiter/shoot_waiter.py 2>&1 | tee out/run.txt
       - run:
+          name: Every screen of the menu opens
+          when: always
+          command: python3 ci/waiter/check_all_screens.py 2>&1 | tee out/screens.txt
+      - run:
           name: Publish screenshots to GitHub
           when: always
           command: |

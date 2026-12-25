@@ -1,0 +1,71 @@
+"""Open every screen of the main menu (every leaf of the main screen's tree) and report the ones that fail."""
+import json, sys, time
+from playwright.sync_api import sync_playwright
+
+base = "http://localhost:8069"
+ERR = ".o_error_dialog, .o_dialog .modal-body .o_error_detail, .o_notification.border-danger, .o_notification_bar.bg-danger"
+
+
+def login(page, user, pw):
+    page.goto(base + "/web/login")
+    page.fill("input[name=login]", user); page.fill("input[name=password]", pw)
+    page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
+    page.wait_for_selector(".o_main_navbar", timeout=60000)
+
+
+def leaves(page):
+    menus = page.evaluate("""async () => {
+        const r = await fetch('/web/webclient/load_menus', {method: 'GET'});
+        return await r.json();
+    }""")
+    out = []
+    def walk(mid, path):
+        m = menus.get(str(mid))
+        if not m:
+            return
+        here = path + ([m["name"]] if mid != "root" else [])
+        if m.get("children"):
+            for c in m["children"]:
+                walk(c, here)
+        elif m.get("actionID"):
+            out.append((" / ".join(here), m["actionID"], m.get("xmlid") or ""))
+    walk("root", [])
+    return out
+
+
+def check(page, items, tag):
+    bad = []
+    for i, (path, action, xmlid) in enumerate(items):
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)[:200]))
+        try:
+            page.goto(f"{base}/odoo/action-{action}", timeout=60000)
+            page.wait_for_selector(".o_action_manager > .o_action, .o_action_manager > div", timeout=30000)
+            time.sleep(1.2)
+            dialog = page.locator(ERR)
+            if dialog.count() and dialog.first.is_visible():
+                errors.append("error dialog: " + dialog.first.inner_text()[:200].replace("\n", " "))
+        except Exception as e:
+            errors.append("did not open: " + repr(e)[:150])
+        page.remove_listener("pageerror", page.listeners("pageerror")[-1]) if hasattr(page, "listeners") else None
+        if errors:
+            bad.append((path, xmlid, errors[0]))
+            page.screenshot(path=f"out/bad_{tag}_{len(bad)}.png")
+        print(("BAD " if errors else "ok  ") + f"[{tag}] {path}" + (f"  -> {errors[0]}" if errors else ""), flush=True)
+    return bad
+
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    report = {}
+    for tag, user, password in [("admin", "admin", "admin")]:
+        page = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar").new_page()
+        login(page, user, password)
+        items = leaves(page)
+        bad = check(page, items, tag)
+        report[tag] = {"screens": len(items), "bad": bad}
+        print(f"SCREENS [{tag}] {len(items)} opened, {len(bad)} failed", flush=True)
+    json.dump(report, open("out/screens.json", "w"), ensure_ascii=False, indent=1)
+    b.close()
+total_bad = sum(len(r["bad"]) for r in report.values())
+sys.exit(1 if total_bad else 0)
