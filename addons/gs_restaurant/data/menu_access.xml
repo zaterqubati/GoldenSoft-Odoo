@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo shows these to every user (a sub-menu whose parent is for admins becomes its own app).
+         Golden Soft keeps them for the people whose job they are. -->
+    <record id="base.menu_apps" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+    <record id="spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+    <!-- the staff directory: HR and managers, not the register's staff -->
+    <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('hr.group_hr_user'), ref('point_of_sale.group_pos_manager'), ref('base.group_system')])]"/>
+    </record>
+</odoo>

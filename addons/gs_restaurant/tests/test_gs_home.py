@@ -23,3 +23,13 @@ class TestGsHome(TransactionCase):
         self.assertEqual(Users.gs_home_data()["favorites"], [menu.id, menu.id])
         self.assertEqual(self.env["res.users"].gs_home_data()["favorites"], [], "the admin's list is separate")
         self.assertTrue(Users.gs_home_data()["company"])
+
+    def test_cashier_sees_only_the_register(self):
+        cashier = self.env["res.users"].create({
+            "name": "كاشير القوائم", "login": "gs_menu_cashier",
+            "group_ids": [Command.set([self.env.ref("point_of_sale.group_pos_user").id])]})
+        visible = self.env["ir.ui.menu"].with_user(cashier)._visible_menu_ids()
+        for xmlid in ("base.menu_apps", "base.menu_module_tree", "hr.menu_hr_root",
+                      "spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration"):
+            self.assertNotIn(self.env.ref(xmlid).id, visible, xmlid)
+        self.assertIn(self.env.ref("point_of_sale.menu_point_root").id, visible)
