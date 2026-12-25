@@ -83,8 +83,12 @@ for tag in ROLES:
     for what, model, method, args, *kw in attempts:
         r = c.call(model, method, args, kw[0] if kw else None)
         ok(refused(r), f"[{tag}] cannot: {what}")
-    r = c.call("account.move", "search_read", [[]], {"fields": ["name", "amount_total"], "limit": 1})
-    ok(refused(r) != (tag in MAY_READ_ACCOUNTING), f"[{tag}] accounting entries: {'readable' if tag in MAY_READ_ACCOUNTING else 'refused'}")
+    # the register's staff may read only the invoices of register orders (to print them), no other entry
+    r = c.call("account.move", "search_read", [[["pos_order_ids", "=", False]]], {"fields": ["name"], "limit": 1})
+    if tag in MAY_READ_ACCOUNTING:
+        ok(not refused(r), f"[{tag}] accounting entries readable")
+    else:
+        ok(refused(r) or not r.get("result"), f"[{tag}] no accounting entry outside register invoices ({r.get('result') or 'refused'})")
     r = c.call("gs.payslip", "search_read", [[]], {"fields": ["name"], "limit": 1})
     if tag not in MAY_READ_PAYROLL:
         ok(refused(r), f"[{tag}] payslips refused")

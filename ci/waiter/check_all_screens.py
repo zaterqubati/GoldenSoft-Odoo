@@ -88,7 +88,8 @@ with sync_playwright() as pw:
     LOGIN = {"supervisor": "gs_supervisor"}
     people = [("admin", "admin", "admin")] + [(t, LOGIN.get(t, "gs_" + t), "Check-" + LOGIN.get(t, "gs_" + t)) for t in rules]
     for tag, user, password in people:
-        page = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar").new_page()
+        ctx = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar")
+        page = ctx.new_page()
         login(page, user, password)
         try:
             page.wait_for_selector(".gs-home-tree", timeout=40000)
@@ -108,6 +109,7 @@ with sync_playwright() as pw:
         bad += check(page, items, tag, lambda p, u=user, w=password: login(p, u, w))
         report[tag] = {"screens": len(items), "bad": bad}
         print(f"SCREENS [{tag}] {len(items)} opened, {len(bad)} failed", flush=True)
+        ctx.close()
     json.dump(report, open("out/screens.json", "w"), ensure_ascii=False, indent=1)
     b.close()
 total_bad = sum(len(r["bad"]) for r in report.values())
