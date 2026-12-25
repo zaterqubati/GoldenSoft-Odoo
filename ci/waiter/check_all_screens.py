@@ -71,12 +71,23 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     report = {}
     # what each one must and must not see in the tree (top systems)
+    FLOOR = ["الحسابات", "الفوترة", "الرواتب", "الموظفون", "الصلاحيات", "الإعدادات", "التطبيقات", "التصنيع"]
+    ADMIN = ["الإعدادات", "التطبيقات"]
     rules = {
-        "cashier": {"must": ["نقطة البيع"], "never": ["الحسابات", "الصلاحيات", "الإعدادات", "الرواتب", "الموظفون", "التطبيقات"]},
-        "accountant": {"must": ["الحسابات"], "never": ["الصلاحيات", "الإعدادات", "التطبيقات", "الموظفون"]},
+        "cashier": {"must": ["نقطة البيع"], "never": FLOOR},
+        "supervisor": {"must": ["نقطة البيع"], "never": FLOOR},
+        "cook": {"never": FLOOR},
+        "storekeeper": {"must": ["المخزون"], "never": ["الحسابات", "الرواتب", "الصلاحيات", "الإعدادات", "التطبيقات", "نقطة البيع"]},
+        "accountant": {"must": ["الحسابات"], "never": ["الصلاحيات", "الإعدادات", "التطبيقات", "الموظفون", "نقطة البيع"]},
+        "hr": {"must": ["الموظفون"], "never": ["الحسابات", "الصلاحيات", "الإعدادات", "التطبيقات", "نقطة البيع"]},
+        "hrm": {"must": ["الموظفون"], "never": ["الحسابات", "الصلاحيات", "الإعدادات", "التطبيقات", "نقطة البيع"]},
+        "auditor": {"never": ADMIN},
+        "branch": {"must": ["نقطة البيع"], "never": ADMIN},
+        "company": {"must": ["نقطة البيع", "الحسابات"], "never": ADMIN},
     }
-    for tag, user, password in [("admin", "admin", "admin"), ("cashier", "gs_cashier", "Check-gs_cashier"),
-                                ("accountant", "gs_accountant", "Check-gs_accountant")]:
+    LOGIN = {"supervisor": "gs_supervisor"}
+    people = [("admin", "admin", "admin")] + [(t, LOGIN.get(t, "gs_" + t), "Check-" + LOGIN.get(t, "gs_" + t)) for t in rules]
+    for tag, user, password in people:
         page = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar").new_page()
         login(page, user, password)
         try:

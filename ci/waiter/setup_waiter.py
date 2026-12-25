@@ -19,12 +19,17 @@ def _offer(name, pct, start, end):
 now_offer = _offer("خصم الساعة", 10, _h, _h + 2)
 later_offer = _offer("خصم المساء", 50, _h + 4, _h + 5)
 # back-office users for the screens check: a cashier and an accountant, by Golden Soft roles
-for login, name, role in [("gs_cashier", "كاشير الوردية", "gs_access.role_cashier"),
-                          ("gs_accountant", "المحاسب", "gs_access.role_accountant")]:
+ROLE_USERS = [("gs_cashier", "كاشير الوردية", "role_cashier"), ("gs_accountant", "المحاسب", "role_accountant"),
+              ("gs_storekeeper", "أمين المخزن", "role_storekeeper"), ("gs_supervisor", "مشرف الصالة", "role_hall_supervisor"),
+              ("gs_cook", "الطباخ", "role_cook"), ("gs_hr", "موظف الموارد البشرية", "role_hr_officer"),
+              ("gs_hrm", "مدير الموارد البشرية", "role_hr_manager"), ("gs_auditor", "المدقق", "role_auditor"),
+              ("gs_branch", "مدير الفرع", "role_branch_manager"), ("gs_company", "مدير الشركة", "role_company_manager"),
+              ("gs_lockme", "حساب قفل الدخول", "role_cashier")]
+for login, name, role in ROLE_USERS:
     u = env["res.users"].with_context(no_reset_password=True).create({
         "name": name, "login": login, "password": "Check-" + login, "lang": "ar_001",
         "company_id": env.company.id, "company_ids": [(6, 0, env.company.ids)]})
-    env["gs.user.role"].create({"user_id": u.id, "role_id": env.ref(role).id,
+    env["gs.user.role"].create({"user_id": u.id, "role_id": env.ref("gs_access." + role).id,
                                 "company_ids": [(6, 0, env.company.ids)]})
     env.flush_all()
     print("GROUPS", login, "system=%s" % u.has_group("base.group_system"),

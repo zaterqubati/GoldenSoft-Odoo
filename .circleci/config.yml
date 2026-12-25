@@ -88,6 +88,10 @@ jobs:
           when: always
           command: python3 ci/waiter/check_all_screens.py 2>&1 | tee out/screens.txt
       - run:
+          name: Security check (each role, straight to the server, and open entry points)
+          when: always
+          command: python3 ci/waiter/security_check.py 2>&1 | tee out/security.txt
+      - run:
           name: Publish screenshots to GitHub
           when: always
           command: |
