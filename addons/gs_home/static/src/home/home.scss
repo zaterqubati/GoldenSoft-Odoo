@@ -21,7 +21,7 @@ $gs-gold: #e8b64a;
 .gs-home-tree-head {
     position: sticky; top: 0; z-index: 1;
     display: flex; justify-content: space-between; align-items: center;
-    background: $gs-purple; color: #fff; padding: 0.5rem 0.75rem; font-weight: 600;
+    background: $gs-purple; color: #fff; padding: 0.5rem 0.75rem; padding-inline-start: 2.75rem; font-weight: 600;
     .btn-link { color: #fff; padding: 0 0.25rem; text-decoration: none; }
 }
 .gs-home-children { list-style: none; margin: 0; padding-inline-start: 1rem; }
