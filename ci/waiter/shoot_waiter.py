@@ -47,7 +47,7 @@ def run(pw):
     admin.wait_for_selector(".o_list_view", timeout=60000)
 
     phone_ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True,
-                              has_touch=True, user_agent=UA, locale="ar")
+                              has_touch=True, user_agent=UA, locale="ar", timezone_id="Asia/Aden")
     phone = phone_ctx.new_page()
     phone.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
     phone.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}\n{getattr(e, 'stack', '')}"))
@@ -154,10 +154,16 @@ def run(pw):
     except Exception:
         ok(False, "the waiter's phone shows 'ready for serving'")
     shot(phone, "w8_ready_alert", 0.5)
-    order = rpc(admin, "pos.order", "search_read", [[]], {"fields": ["name", "employee_id", "table_id", "amount_total"], "order": "id desc", "limit": 1})
+    order = rpc(admin, "pos.order", "search_read", [[]], {"fields": ["id", "name", "employee_id", "table_id", "amount_total"], "order": "id desc", "limit": 1})
     print("ORDER", order.get("result"))
     rec = (order.get("result") or [{}])[0]
     ok(rec.get("employee_id") and "نادل" in rec["employee_id"][1], "the order is in the waiter's name")
+    on_r, later_r = map(int, open("out/offers.txt").read().split())
+    rl = rpc(admin, "pos.order.line", "search_read", [[["order_id", "=", rec["id"]], ["is_reward_line", "=", True]]],
+             {"fields": ["reward_id", "price_subtotal_incl"]})
+    got = {l["reward_id"][0] for l in rl if l.get("reward_id")}
+    ok(on_r in got, f"the offer of this hour applied ({rl})")
+    ok(later_r not in got, "the evening offer did not apply now")
     b.close()
 
 
