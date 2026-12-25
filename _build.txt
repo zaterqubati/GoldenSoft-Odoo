@@ -1,0 +1,1 @@
+fix/role-access 5629c7f8d6cb4f71e7a1fd307f653c27751268fe https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/101
