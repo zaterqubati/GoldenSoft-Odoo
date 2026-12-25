@@ -166,6 +166,28 @@ def run(pw):
     got = {l["reward_id"][0] for l in rl if l.get("reward_id")}
     ok(on_r in got, f"the offer of this hour applied ({rl})")
     ok(later_r not in got, "the evening offer did not apply now")
+    # the main screen: opens after signing in, its tree opens real screens
+    try:
+        admin.goto(base + "/odoo"); admin.wait_for_selector(".gs-home-tree", timeout=40000); time.sleep(2)
+        shot(admin, "h1_home")
+        admin.locator(".gs-home-root > .gs-home-node > .gs-home-row", has_text="نقطة البيع").first.click(); time.sleep(1)
+        shot(admin, "h2_home_open")
+        sub = admin.locator(".gs-home-root > .gs-home-node.gs-home-open .gs-home-children .gs-home-row").first
+        sub.click(); time.sleep(1)
+        leaf = admin.locator(".gs-home-open .gs-home-children .gs-home-node:not(:has(.gs-home-children)) .gs-home-row").first
+        leaf.locator(".gs-home-star").click(force=True); time.sleep(1)
+        shot(admin, "h3_home_fav")
+        name = leaf.locator(".gs-home-name").inner_text()
+        leaf.click(); admin.wait_for_selector(".o_action_manager .o_control_panel, .o_action_manager .o_view_controller", timeout=40000); time.sleep(2)
+        shot(admin, "h4_opened")
+        ok(admin.locator(".gs-home").count() == 0, f"a branch of the tree opened its real screen ({name})")
+        admin.goto(base + "/odoo"); admin.wait_for_selector(".gs-home-tree", timeout=40000); time.sleep(2)
+        ok(admin.locator(".gs-home-side .gs-home-box li").count() >= 2, "favourite and recent are listed")
+        admin.locator(".gs-home-search input").fill("فاتورة"); time.sleep(1)
+        shot(admin, "h5_search")
+        ok(admin.locator(".gs-home-found li").count() > 0, "the search finds screens")
+    except Exception as e:
+        shot(admin, "h9_fail"); print("FAIL main screen:", e)
     # screens for the guide: the offers list and the offer form with its days and hours
     for name, url in [("g1_offers", "/odoo/action-loyalty.loyalty_program_discount_loyalty_action"),
                       ("g2_offer_form", "/odoo/action-loyalty.loyalty_program_discount_loyalty_action/%s" % (
