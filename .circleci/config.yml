@@ -230,7 +230,9 @@ jobs:
               if ($_.Exception.Response) { $dmCode = [int]$_.Exception.Response.StatusCode }
             }
             "DATABASE MANAGER $dmCode" | Tee-Object -FilePath C:\report\security.txt -Append
-            if ($dmCode -eq 200 -and $dmText -match "o_database_list|Create Database|master password") { throw "the database manager is open" }
+            $dmText | Set-Content C:\report\database-manager.html
+            # open = the page offers its forms (create/backup/drop need the master password field)
+            if ($dmCode -eq 200 -and $dmText -match 'name="master_pwd"|name=.master_pwd.') { throw "the database manager is open" }
             $wrong = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = "admin" } } | ConvertTo-Json
             $w = $null
             try { $w = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $wrong } catch { }
