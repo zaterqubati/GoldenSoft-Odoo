@@ -30,3 +30,7 @@ class TestGsNoUpgrade(TransactionCase):
         self.assertTrue(Module.search_count([("to_buy", "=", True)]), "Odoo lists paid apps")
         self.assertFalse(Module.search_count(domain + [("to_buy", "=", True)]))
         self.assertTrue(Module.search_count(domain + [("name", "=", "point_of_sale")]))
+
+    def test_online_store_links_hidden(self):
+        for xmlid in ("base.menu_theme_store", "base.menu_third_party"):
+            self.assertFalse(self.env.ref(xmlid).with_context(active_test=False).active, xmlid)
