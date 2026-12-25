@@ -280,16 +280,16 @@
                     </group>
                     <group string="الحسابات">
                         <group>
-                            <field name="gs_payroll_journal_id"/>
-                            <field name="gs_salary_expense_account_id"/>
-                            <field name="gs_si_expense_account_id"/>
-                            <field name="gs_salary_payable_account_id"/>
+                            <field name="gs_payroll_journal_id" groups="account.group_account_manager,account.group_account_user"/>
+                            <field name="gs_salary_expense_account_id" groups="account.group_account_manager,account.group_account_user"/>
+                            <field name="gs_si_expense_account_id" groups="account.group_account_manager,account.group_account_user"/>
+                            <field name="gs_salary_payable_account_id" groups="account.group_account_manager,account.group_account_user"/>
                         </group>
                         <group>
-                            <field name="gs_tax_payable_account_id"/>
-                            <field name="gs_si_payable_account_id"/>
-                            <field name="gs_advance_account_id"/>
-                            <field name="gs_penalty_account_id"/>
+                            <field name="gs_tax_payable_account_id" groups="account.group_account_manager,account.group_account_user"/>
+                            <field name="gs_si_payable_account_id" groups="account.group_account_manager,account.group_account_user"/>
+                            <field name="gs_advance_account_id" groups="account.group_account_manager,account.group_account_user"/>
+                            <field name="gs_penalty_account_id" groups="account.group_account_manager,account.group_account_user"/>
                         </group>
                     </group>
                 </sheet>
@@ -299,6 +299,7 @@
     <record id="action_gs_payroll_settings" model="ir.actions.server">
         <field name="name">إعدادات الرواتب</field>
         <field name="model_id" ref="base.model_res_company"/>
+        <field name="group_ids" eval="[Command.set([ref('hr.group_hr_manager')])]"/>
         <field name="state">code</field>
         <field name="code">action = {"type": "ir.actions.act_window", "name": "إعدادات الرواتب", "res_model": "res.company",
     "res_id": env.company.id, "view_mode": "form",
