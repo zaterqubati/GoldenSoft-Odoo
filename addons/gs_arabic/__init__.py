@@ -19,6 +19,8 @@ if not getattr(_CT, "_gs_arabic", False):
         tr = _orig_code(module_name, lang, filter_func)
         if lang and lang.startswith("ar"):
             tr = {src: glossary.fix(src, value, module_name, lang) for src, value in tr.items()}
+            for src, value in glossary.extra(module_name).items():
+                tr.setdefault(src, value)
         return tr
 
     _CT._get_code_translations = staticmethod(_get_code_translations)
@@ -29,9 +31,10 @@ if not getattr(_CT, "_gs_arabic", False):
     def _load(self, reader, lang, xmlids=None):
         def rows():
             for row in reader:
-                if row.get("value") and (row.get("lang") or lang or "").startswith("ar"):
-                    row = dict(row)
-                    row["value"] = glossary.fix(row.get("src"), row["value"], row.get("module"), "ar")
+                if (row.get("lang") or lang or "").startswith("ar"):
+                    fixed = glossary.fix(row.get("src"), row.get("value") or "", row.get("module"), "ar")
+                    if fixed != (row.get("value") or ""):
+                        row = dict(row, value=fixed)
                 yield row
         return _orig_load(self, rows(), lang, xmlids=xmlids)
 

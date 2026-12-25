@@ -34,3 +34,9 @@ class TestGsArabic(TransactionCase):
         field = self.env["ir.model.fields"]._get("pos.order", "table_id")
         label = field.with_context(lang="ar_001").field_description
         self.assertNotIn("جدول", label)
+
+    def test_untranslated_offer_words_filled(self):
+        from odoo.addons.gs_arabic import glossary
+        self.assertEqual(glossary.fix("Availability Dates", "", "loyalty"), "فترة السريان")
+        self.assertEqual(glossary.fix("Availability Dates", "", "web"), "")
+        self.assertEqual(glossary.extra("loyalty").get("Type"), "النوع")

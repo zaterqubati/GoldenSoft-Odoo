@@ -6,6 +6,7 @@ Odoo itself is edited and later Odoo updates keep the corrections."""
 
 # English text -> the Arabic we show, whatever Odoo's file says.
 # Keys may be limited to some Odoo modules: (english, (modules...)).
+LOYALTY = ("loyalty", "pos_loyalty", "sale_loyalty")
 POS = ("point_of_sale", "pos_restaurant", "pos_hr", "pos_self_order", "pos_sale", "pos_discount")
 EXACT = {
     "Discard": "إلغاء",
@@ -44,6 +45,15 @@ EXACT = {
     ("Plan", POS): "المخطط",
     ("Floor Plan", POS): "مخطط الطابق",
     ("Bill", POS): "الفاتورة",
+    # offers (loyalty): labels Odoo's Arabic file leaves in English or empty
+    ("Type", LOYALTY): "النوع",
+    ("Program Type", LOYALTY): "نوع العرض",
+    ("Availability Dates", LOYALTY): "فترة السريان",
+    ("Settings", LOYALTY): "الإعدادات",
+    ("Pricelist", LOYALTY): "قائمة الأسعار",
+    ("All Pricelist", LOYALTY): "كل قوائم الأسعار",
+    ("Discount & Loyalty", LOYALTY): "العروض والخصومات",
+    ("Point of Sale", LOYALTY): "نقطة البيع",
 }
 
 # Arabic words fixed wherever they appear in a translation.
@@ -81,11 +91,13 @@ def _exact(src, module):
 
 def fix(src, value, module=None, lang="ar"):
     """Return the corrected Arabic for one translation."""
-    if not value or not lang or not lang.startswith("ar"):
+    if not lang or not lang.startswith("ar"):
         return value
     hit = _exact(src or "", module)
     if hit:
         return hit
+    if not value:
+        return value
     for old, new in WORDS:
         if old in value:
             value = value.replace(old, new)
@@ -97,3 +109,12 @@ def fix(src, value, module=None, lang="ar"):
             continue
         value = value.replace(old, new)
     return value
+
+
+def extra(module):
+    """Arabic for English words Odoo's file leaves untranslated in this module."""
+    out = {}
+    for key, value in EXACT.items():
+        if isinstance(key, tuple) and module in key[1]:
+            out[key[0]] = value
+    return out
