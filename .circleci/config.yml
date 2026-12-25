@@ -230,7 +230,7 @@ jobs:
           name: Publish GoldenSoft-Setup.exe
           command: |
             $v = Get-Content C:\version.txt
-            python ci\circle\release.py "setup-v$v" "Golden Soft Setup $v" "GoldenSoft-Setup.exe: التثبيت الأول على جهاز جديد (فيه Odoo 20). GoldenSoft-Update.exe: تحديث جهاز عليه Golden Soft مسبقاً، أصغر بكثير." installer\Output\GoldenSoft-Setup.exe
+            python ci\circle\release.py "setup-v$v" "Golden Soft Setup $v" "GoldenSoft-Setup.exe: التثبيت الأول على جهاز جديد (فيه Odoo 20). GoldenSoft-Update.exe: تحديث جهاز عليه Golden Soft مسبقاً، أصغر بكثير." installer\Output\GoldenSoft-Setup.exe installer\Output\GoldenSoft-Update.exe
       - run:
           name: Publish the logs to GitHub
           when: always
