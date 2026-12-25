@@ -18,6 +18,14 @@ def _offer(name, pct, start, end):
         "gs_hours": True, "gs_hour_from": start % 24, "gs_hour_to": end % 24 or 24})
 now_offer = _offer("خصم الساعة", 10, _h, _h + 2)
 later_offer = _offer("خصم المساء", 50, _h + 4, _h + 5)
+# back-office users for the screens check: a cashier and an accountant, by Golden Soft roles
+for login, name, role in [("gs_cashier", "كاشير الوردية", "gs_access.role_cashier"),
+                          ("gs_accountant", "المحاسب", "gs_access.role_accountant")]:
+    u = env["res.users"].with_context(no_reset_password=True).create({
+        "name": name, "login": login, "password": "Check-" + login, "lang": "ar_001",
+        "company_id": env.company.id, "company_ids": [(6, 0, env.company.ids)]})
+    env["gs.user.role"].create({"user_id": u.id, "role_id": env.ref(role).id,
+                                "company_ids": [(6, 0, env.company.ids)]})
 open("/out/offers.txt", "w").write(f"{now_offer.reward_ids.id} {later_offer.reward_ids.id}")
 env.cr.commit()
 print(f"SETUPW config={cfg.id} pos_hr={cfg.module_pos_hr} session={cfg.current_session_id.state} device={device.id} code={device.pair_code} waiter={waiter.id} pin={bool(waiter.pin)}")

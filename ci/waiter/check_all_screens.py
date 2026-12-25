@@ -70,11 +70,31 @@ def check(page, items, tag, relogin):
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     report = {}
-    for tag, user, password in [("admin", "admin", "admin")]:
+    # what each one must and must not see in the tree (top systems)
+    rules = {
+        "cashier": {"must": ["نقطة البيع"], "never": ["الحسابات", "الصلاحيات", "الإعدادات", "الرواتب", "الموظفون"]},
+        "accountant": {"must": ["الحسابات"], "never": ["الصلاحيات", "الإعدادات"]},
+    }
+    for tag, user, password in [("admin", "admin", "admin"), ("cashier", "gs_cashier", "Check-gs_cashier"),
+                                ("accountant", "gs_accountant", "Check-gs_accountant")]:
         page = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar").new_page()
         login(page, user, password)
+        try:
+            page.wait_for_selector(".gs-home-tree", timeout=40000)
+            home_ok = True
+        except Exception:
+            home_ok = False
+        page.screenshot(path=f"out/home_{tag}.png")
         items = leaves(page)
-        bad = check(page, items, tag, lambda p, u=user, w=password: login(p, u, w))
+        systems = sorted({p.split(" / ")[0] for p, _a, _x in items})
+        print(f"SYSTEMS [{tag}] " + " | ".join(systems), flush=True)
+        bad = [] if home_ok else [("الشاشة الرئيسية", "", "did not open after signing in")]
+        rule = rules.get(tag, {})
+        bad += [(m, "", "must be in the tree") for m in rule.get("must", []) if m not in systems]
+        bad += [(m, "", "must NOT be in the tree") for m in rule.get("never", []) if m in systems]
+        for b_ in bad:
+            print(f"BAD [{tag}] {b_[0]} -> {b_[2]}", flush=True)
+        bad += check(page, items, tag, lambda p, u=user, w=password: login(p, u, w))
         report[tag] = {"screens": len(items), "bad": bad}
         print(f"SCREENS [{tag}] {len(items)} opened, {len(bad)} failed", flush=True)
     json.dump(report, open("out/screens.json", "w"), ensure_ascii=False, indent=1)
