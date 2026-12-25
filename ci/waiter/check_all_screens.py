@@ -33,7 +33,7 @@ def leaves(page):
     return out
 
 
-OPENED = ".o_action_manager > .o_action, .o_action_manager > div, .modal .o_dialog, .o_dialog .modal-content"
+OPENED = ".o_action_manager > .o_action, .o_action_manager > div, .modal .o_dialog, .o_dialog .modal-content, .o_notification"
 
 
 def check(page, items, tag, relogin):
