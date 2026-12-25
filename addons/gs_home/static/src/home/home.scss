@@ -2,9 +2,11 @@
 $gs-purple: #7a3b69;
 $gs-gold: #e8b64a;
 
-.gs-home {
-    display: grid;
-    grid-template-columns: minmax(260px, 22%) 1fr minmax(220px, 18%);
+.o_action.gs-home {
+    display: grid !important;
+    flex-direction: initial;
+    grid-template-columns: 300px 1fr 240px;
+    grid-template-rows: 100%;
     height: 100%;
     background: #f4f1f4;
     font-size: 0.95rem;
@@ -62,7 +64,7 @@ $gs-gold: #e8b64a;
 .gs-home-box li:hover { background: #f3e9f0; }
 
 @media (max-width: 768px) {
-    .gs-home { grid-template-columns: 1fr; grid-auto-rows: auto; overflow-y: auto; }
+    .o_action.gs-home { grid-template-columns: 1fr; grid-auto-rows: auto; overflow-y: auto; }
     .gs-home-main { order: -1; padding: 1rem; }
     .gs-home-logo { font-size: 2rem; }
 }
