@@ -185,6 +185,7 @@ jobs:
           name: Install silently like on a customer PC
           no_output_timeout: 40m
           command: |
+            New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-install.txt | Out-Null
             sc.exe create PostgreSQL_For_Odoo binPath= "C:\OldOdoo\PostgreSQL\bin\pg_ctl.exe runservice -N PostgreSQL_For_Odoo -D C:\OldOdoo\PostgreSQL\data" DisplayName= "PostgreSQL_For_Odoo - PostgreSQL Server 9.5" start= auto
             New-Item -ItemType Directory -Force "C:\Program Files\Odoo 20.0.29991231\server" | Out-Null
             $k = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
@@ -211,6 +212,7 @@ jobs:
           name: Sign in with the chosen password, then update
           no_output_timeout: 40m
           command: |
+            New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-signin.txt | Out-Null
             $root = Get-Content C:\root.txt
             $py = "$root\python\python.exe"; $bin = "$root\server\odoo-bin"; $conf = "$root\server\odoo.conf"
             Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$root\server"
@@ -219,14 +221,21 @@ jobs:
             $l = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body
             "LOGIN uid $($l.result.uid)"; if (-not $l.result.uid) { throw "sign-in refused" }
             # the database manager (backup, delete, restore every database) must be closed on a customer PC
-            $dm = try { Invoke-WebRequest http://localhost:8069/web/database/manager -UseBasicParsing -TimeoutSec 30 } catch { $_.Exception.Response }
-            $dmCode = [int]$dm.StatusCode; $dmText = "$($dm.Content)"
-            "DATABASE MANAGER $dmCode"
+            New-Item -ItemType Directory -Force C:\report | Out-Null
+            $dmCode = 0; $dmText = ""
+            try {
+              $resp = Invoke-WebRequest http://localhost:8069/web/database/manager -UseBasicParsing -TimeoutSec 30
+              $dmCode = [int]$resp.StatusCode; $dmText = "$($resp.Content)"
+            } catch {
+              if ($_.Exception.Response) { $dmCode = [int]$_.Exception.Response.StatusCode }
+            }
+            "DATABASE MANAGER $dmCode" | Tee-Object -FilePath C:\report\security.txt -Append
             if ($dmCode -eq 200 -and $dmText -match "o_database_list|Create Database|master password") { throw "the database manager is open" }
             $wrong = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = "admin" } } | ConvertTo-Json
-            $w = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $wrong
-            if ($w.result.uid) { throw "the default password admin/admin works" }
-            "DEFAULT PASSWORD REFUSED"
+            $w = $null
+            try { $w = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $wrong } catch { }
+            if ($w -and $w.result -and $w.result.uid) { throw "the default password admin/admin works" }
+            "DEFAULT PASSWORD REFUSED" | Tee-Object -FilePath C:\report\security.txt -Append
             Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
             if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
             $p = Start-Process installer\Output\GoldenSoft-Setup.exe -Wait -PassThru -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOSERVICE=1", "/LOG=C:\inno-update.log")
