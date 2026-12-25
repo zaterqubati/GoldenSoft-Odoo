@@ -1,0 +1,1 @@
+feature/update-package 67ae7d5accd7686424c31861d5b6a06e1aa27463 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/110
