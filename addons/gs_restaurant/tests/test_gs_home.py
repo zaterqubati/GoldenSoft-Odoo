@@ -31,5 +31,7 @@ class TestGsHome(TransactionCase):
         visible = self.env["ir.ui.menu"].with_user(cashier)._visible_menu_ids()
         for xmlid in ("base.menu_apps", "base.menu_module_tree", "hr.menu_hr_root",
                       "spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration"):
-            self.assertNotIn(self.env.ref(xmlid).id, visible, xmlid)
+            menu = self.env.ref(xmlid)
+            self.assertNotIn(menu.id, visible, "%s groups=%s user groups=%s" % (
+                xmlid, menu.group_ids.mapped("full_name"), cashier.all_group_ids.mapped("full_name")))
         self.assertIn(self.env.ref("point_of_sale.menu_point_root").id, visible)
