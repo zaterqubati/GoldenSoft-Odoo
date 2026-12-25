@@ -67,7 +67,11 @@ class TestGsPromotions(TransactionCase):
             Order._gs_check_reward_hours(order("2026-12-24 16:30:00"))   # Thursday 19:30
 
     def test_offers_only_managers_edit(self):
-        Access = self.env["ir.model.access"]
-        cashier = self.env.ref("point_of_sale.group_pos_user")
-        self.assertFalse(any(a.perm_write for a in Access.search([("model_id.model", "=", "loyalty.program"),
-                                                                   ("group_id", "=", cashier.id)])))
+        from odoo.exceptions import AccessError
+        cashier = self.env["res.users"].create({
+            "name": "كاشير العروض", "login": "gs_promo_cashier",
+            "group_ids": [Command.set([self.env.ref("point_of_sale.group_pos_user").id])]})
+        programs = self.env["loyalty.program"].with_user(cashier)
+        programs.check_access("read")
+        with self.assertRaises(AccessError):
+            programs.check_access("write")
