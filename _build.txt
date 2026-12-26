@@ -1,0 +1,1 @@
+feature/golden-erp-brand 29b78335a4d54e1f69a2e8df926b144d95940575 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/145
