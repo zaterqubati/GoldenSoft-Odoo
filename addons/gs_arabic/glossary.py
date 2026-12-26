@@ -1,5 +1,5 @@
-# Copyright Golden Soft. Proprietary module.
-"""Golden Soft's Arabic wording on top of Odoo's own Arabic files.
+# Copyright GOLDEN ERP. Proprietary module.
+"""GOLDEN ERP's Arabic wording on top of Odoo's own Arabic files.
 
 Two parts, applied when Odoo reads its Arabic files, so nothing of Odoo itself is edited and
 Odoo's updates keep the corrections:
@@ -50,7 +50,7 @@ def _exact(src, module):
 
 
 def fix(src, value, module=None, lang="ar"):
-    """Return the Arabic Golden Soft shows for one translation."""
+    """Return the Arabic GOLDEN ERP shows for one translation."""
     if not lang or not lang.startswith("ar"):
         return value
     hit = _exact(src or "", module)
@@ -62,5 +62,5 @@ def fix(src, value, module=None, lang="ar"):
 
 
 def extra(module):
-    """Texts of this module that Odoo leaves untranslated and Golden Soft translates."""
+    """Texts of this module that Odoo leaves untranslated and GOLDEN ERP translates."""
     return dict(_BY_MODULE.get(module, {}))

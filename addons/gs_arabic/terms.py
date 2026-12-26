@@ -1,8 +1,8 @@
-# Copyright Golden Soft. Proprietary module.
-"""Unified dictionary of Golden Soft's Arabic terms (قاموس المصطلحات الموحد).
+# Copyright GOLDEN ERP. Proprietary module.
+"""Unified dictionary of GOLDEN ERP's Arabic terms (قاموس المصطلحات الموحد).
 
 Each term: the English word that must be in the original text, the Odoo modules it applies to
-(None = all), and the Arabic Odoo used -> the Arabic Golden Soft uses. Whole words only, with
+(None = all), and the Arabic Odoo used -> the Arabic GOLDEN ERP uses. Whole words only, with
 Arabic prefixes kept (و، ف، ب، ل، ك، ال، لل، بال) and endings kept (ها، ه، ك، ي، نا ...).
 
 Approved by the owner: Product = الصنف everywhere, Product Category = مجموعة الأصناف,
@@ -156,7 +156,7 @@ for _english, _mods, _pairs in TERMS:
 
 
 def apply(src, value, module=None):
-    """Use Golden Soft's terms in one Arabic text (the English original decides which terms apply)."""
+    """Use GOLDEN ERP's terms in one Arabic text (the English original decides which terms apply)."""
     if not value:
         return value
     text = value

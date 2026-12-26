@@ -1,4 +1,4 @@
-/** Golden Soft - reserved tables on the register's floor plan. */
+/** GOLDEN ERP - reserved tables on the register's floor plan. */
 import { patch } from "@web/core/utils/patch";
 import { onMounted, onWillUnmount } from "@odoo/owl";
 import { FloorPlan } from "@pos_restaurant/app/screens/floor_screen/floor_plan/floor_plan";

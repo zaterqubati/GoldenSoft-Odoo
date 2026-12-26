@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module.
+# Copyright GOLDEN ERP. Proprietary module.
 from . import models
 
 

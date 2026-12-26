@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 import hashlib
 import hmac
 import secrets

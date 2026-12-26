@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE.
 from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged

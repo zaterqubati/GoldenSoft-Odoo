@@ -1,4 +1,4 @@
-/** Golden Soft - ESC/POS network printer: the ticket image goes through the Odoo server. */
+/** GOLDEN ERP - ESC/POS network printer: the ticket image goes through the Odoo server. */
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { BasePrinter } from "@point_of_sale/app/utils/printer/base_printer";

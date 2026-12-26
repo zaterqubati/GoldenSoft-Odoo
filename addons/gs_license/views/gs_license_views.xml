@@ -4,7 +4,7 @@
         <field name="name">gs.license.wizard.form</field>
         <field name="model">gs.license.wizard</field>
         <field name="arch" type="xml">
-            <form string="ترخيص Golden Soft">
+            <form string="ترخيص GOLDEN ERP">
                 <group>
                     <group string="الترخيص الحالي">
                         <field name="state"/>
@@ -17,7 +17,7 @@
                         <field name="request_code" widget="CopyClipboardChar"/>
                         <field name="db_uuid"/>
                         <field name="company_name"/>
-                        <div colspan="2" class="text-muted">انسخ "رمز الطلب" بزر النسخ بجانبه وألصقه في تطبيق مفاتيح Golden Soft. المفتاح يصدر لهذه القاعدة ولهذا الاسم فقط.</div>
+                        <div colspan="2" class="text-muted">انسخ "رمز الطلب" بزر النسخ بجانبه وألصقه في تطبيق مفاتيح GOLDEN ERP. المفتاح يصدر لهذه القاعدة ولهذا الاسم فقط.</div>
                     </group>
                 </group>
                 <field name="key" placeholder="GS1...." nolabel="1"/>
@@ -29,11 +29,11 @@
         </field>
     </record>
     <record id="action_gs_license" model="ir.actions.act_window">
-        <field name="name">ترخيص Golden Soft</field>
+        <field name="name">ترخيص GOLDEN ERP</field>
         <field name="res_model">gs.license.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
     </record>
-    <menuitem id="menu_gs_license" name="ترخيص Golden Soft" parent="base.menu_administration"
+    <menuitem id="menu_gs_license" name="ترخيص GOLDEN ERP" parent="base.menu_administration"
               action="action_gs_license" sequence="90" groups="base.group_system"/>
 </odoo>

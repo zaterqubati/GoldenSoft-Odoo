@@ -1,9 +1,9 @@
 {
-    "name": "Golden Soft - Restaurant",
+    "name": "GOLDEN ERP - Restaurant",
     "summary": "Ready restaurant point of sale: halls and tables, Arabic menu, YER with SAR/USD cash, staff levels",
     "version": "20.0.1.0.0",
     "category": "Sales/Point of Sale",
-    "author": "Golden Soft",
+    "author": "GOLDEN ERP",
     "license": "OPL-1",
     "application": True,
     "depends": ["pos_restaurant", "pos_hr", "gs_pos_multicurrency", "gs_accounting", "gs_pos_printer", "gs_pos_recipes", "gs_pos_kds", "gs_payroll", "gs_pos_delivery_api", "gs_pos_reservation",

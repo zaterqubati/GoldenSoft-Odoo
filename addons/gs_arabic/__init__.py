@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module.
+# Copyright GOLDEN ERP. Proprietary module.
 """Plug the glossary into the two places Odoo reads its Arabic files:
 words of screens and buttons (code translations) and names of menus, fields
 and views (loaded into the database when a module is installed or updated)."""

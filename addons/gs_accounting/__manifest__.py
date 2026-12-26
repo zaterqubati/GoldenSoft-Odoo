@@ -1,9 +1,9 @@
 {
-    "name": "Golden Soft - Accounting",
+    "name": "GOLDEN ERP - Accounting",
     "summary": "Arabic accounting screen: chart of accounts, entries, general ledger, trial balance, profit and loss, balance sheet",
     "version": "20.0.1.0.0",
     "category": "Accounting/Accounting",
-    "author": "Golden Soft",
+    "author": "GOLDEN ERP",
     "license": "OPL-1",
     "application": True,
     "depends": ["account", "gs_license"],

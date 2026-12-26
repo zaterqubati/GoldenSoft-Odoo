@@ -1,4 +1,4 @@
-/** Golden Soft - offers limited to days and hours (checked again on the server). */
+/** GOLDEN ERP - offers limited to days and hours (checked again on the server). */
 import { patch } from "@web/core/utils/patch";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 

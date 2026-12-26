@@ -16,7 +16,7 @@ OWNER_FIELD = {
 class ResUsers(models.Model):
     _inherit = "res.users"
 
-    gs_user_role_ids = fields.One2many("gs.user.role", "user_id", "أدوار Golden Soft")
+    gs_user_role_ids = fields.One2many("gs.user.role", "user_id", "أدوار GOLDEN ERP")
     gs_role_ids = fields.Many2many("gs.role", string="الأدوار السارية", compute="_compute_gs_role_ids", compute_sudo=True)
 
     @api.depends("gs_user_role_ids.role_id", "gs_user_role_ids.active", "gs_user_role_ids.valid_until")
@@ -61,7 +61,7 @@ class ResUsers(models.Model):
 
     def gs_scope_domain(self, model):
         """Record restriction for the "own" and "department" scopes (used by the generated ir.access
-        restrictions).  [] = no extra restriction: no Golden Soft role on that model, or branch and wider
+        restrictions).  [] = no extra restriction: no GOLDEN ERP role on that model, or branch and wider
         (branches and companies are enforced by Odoo's own multi-company rules on company_ids)."""
         user = self.sudo()
         if len(user) != 1 or model not in OWNER_FIELD:
@@ -120,7 +120,7 @@ class ResUsers(models.Model):
             res = super().write(vals)
             for user in self.sudo():
                 if user.group_ids & managed != before[user.id]:
-                    raise ValidationError("مجموعات أدوار Golden Soft تُسند من شاشة الصلاحيات فقط، لا من صفحة المستخدم.")
+                    raise ValidationError("مجموعات أدوار GOLDEN ERP تُسند من شاشة الصلاحيات فقط، لا من صفحة المستخدم.")
             return res
         return super().write(vals)
 

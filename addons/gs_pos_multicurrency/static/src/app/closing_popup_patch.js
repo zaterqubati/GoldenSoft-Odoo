@@ -1,4 +1,4 @@
-/** Golden Soft - count the cash drawer per currency when closing the POS. */
+/** GOLDEN ERP - count the cash drawer per currency when closing the POS. */
 import { patch } from "@web/core/utils/patch";
 import { onWillStart, proxy } from "@odoo/owl";
 import { ClosePosPopup } from "@point_of_sale/app/components/popups/closing_popup/closing_popup";

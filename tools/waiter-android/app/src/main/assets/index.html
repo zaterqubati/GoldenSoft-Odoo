@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>نادل Golden Soft</title>
+<title>نادل GOLDEN ERP</title>
 <style>
-  :root { --gold: #d4af37; --dark: #1f1b16; --ink: #1d1d22; --muted: #6b6450; --bg: #f6f3ea; --red: #c0503c; }
+  :root { --gold: #B09A63; --dark: #23272E; --ink: #23272E; --muted: #6b6450; --bg: #F6F3EC; --red: #c0503c; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
   header { background: var(--dark); color: #f3f0e6; padding: 28px 20px 22px; text-align: center; }
@@ -31,7 +31,7 @@
 </style>
 </head>
 <body>
-<header><div class="logo">GS</div><h1>نادل Golden Soft</h1><p id="sub">ربط الجوال بنظام المطعم</p></header>
+<header><div class="logo">G</div><h1>نادل GOLDEN ERP</h1><p id="sub">ربط الجوال بنظام المطعم</p></header>
 <main>
   <section id="pair" class="hidden">
     <div class="card">
@@ -122,7 +122,7 @@ $("#pairBtn").onclick = async () => {
   show("pair");
   err.textContent = r.status === 403 ? "رمز الربط غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً من المدير."
     : r.status === 429 ? "محاولات كثيرة. انتظر 10 دقائق ثم أعد المحاولة."
-    : r.status === 404 ? "الخادم لا يعرف تطبيق النادل. اطلب تحديث نظام Golden Soft."
+    : r.status === 404 ? "الخادم لا يعرف تطبيق النادل. اطلب تحديث نظام GOLDEN ERP."
     : "لا يصل الجوال إلى الخادم. تأكد من العنوان ومن الاتصال بواي فاي المطعم.";
 };
 $("#openBtn").onclick = () => connect(true);
@@ -131,7 +131,7 @@ $("#retryBtn").onclick = () => connect(true);
 $("#offRepair").onclick = pairScreen;
 $("#unRepair").onclick = pairScreen;
 
-if (!B) { document.body.innerHTML = "<main><div class='card'>افتح هذه الصفحة من تطبيق نادل Golden Soft.</div></main>"; }
+if (!B) { document.body.innerHTML = "<main><div class='card'>افتح هذه الصفحة من تطبيق نادل GOLDEN ERP.</div></main>"; }
 else if (location.hash === "#offline") { $("#offServer").textContent = saved().server; show("offline"); }
 else connect(location.hash !== "#menu");
 </script>

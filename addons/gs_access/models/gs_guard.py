@@ -66,7 +66,7 @@ class ResUsersGuard(models.Model):
             return
         user = env.user
         if not user._gs_effective_assignments():
-            return          # not managed by Golden Soft roles yet: Odoo's groups decide
+            return          # not managed by GOLDEN ERP roles yet: Odoo's groups decide
         Permission = env["gs.permission"].sudo()
         perm = Permission.search([("code", "=", f"{model}.{operation}")], limit=1)
         if not perm:
@@ -75,7 +75,7 @@ class ResUsersGuard(models.Model):
         if roles.permission_line_ids.filtered(lambda l: l.permission_id == perm):
             return
         granting = env["gs.role"].sudo().search([("permission_line_ids.permission_id", "=", perm.id)], limit=4)
-        _logger.info("Golden Soft: %s (id=%s) refused %s", user.login, user.id, perm.code)
+        _logger.info("GOLDEN ERP: %s (id=%s) refused %s", user.login, user.id, perm.code)
         env["gs.audit.log"].gs_log_kept({"action": "denied", "model": model, "is_sensitive": True,
                                          "detail": f"{perm.name} ({perm.code})"})
         names = "، ".join(granting.mapped("name")) or "لا يوجد دور يمنحها حالياً"

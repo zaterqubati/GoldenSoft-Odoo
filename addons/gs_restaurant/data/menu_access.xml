@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Odoo shows these to every user (a sub-menu whose parent is for admins becomes its own app).
-         Golden Soft keeps them for the people whose job they are. -->
+         GOLDEN ERP keeps them for the people whose job they are. -->
     <record id="base.menu_apps" model="ir.ui.menu">
         <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
     </record>
