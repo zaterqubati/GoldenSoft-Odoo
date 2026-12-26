@@ -7,7 +7,7 @@ Odoo's updates keep the corrections:
 1. data/gs_terms_ar.po - exact translations (PO format, kept out of i18n/ so Odoo does not load it as this module's own file). msgctxt names the Odoo module a text
    belongs to; an entry without msgctxt applies to every module. It also fills texts Odoo left
    untranslated.
-2. terms.py - the unified dictionary of terms (الصنف، مجموعة الأصناف، الوصفة، الصالة ...),
+2. terms.py - the unified dictionary of terms (الصنف، مجموعة الأصناف، الوصفة، الدور ...),
    applied word by word to every other Arabic text, so a term reads the same on every screen.
 """
 import os
