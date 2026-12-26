@@ -54,11 +54,11 @@ Source: "odoo_20.exe"; DestDir: "C:\GoldenSoft\setup"; Flags: deleteafterinstall
 #endif
 
 [InstallDelete]
-; the shortcuts of the old name (GOLDEN ERP), replaced by the GOLDEN ERP ones below
-Type: files; Name: "{commondesktop}\GOLDEN ERP.url"
-Type: files; Name: "{commondesktop}\GOLDEN ERP.lnk"
-Type: files; Name: "{group}\GOLDEN ERP.url"
-Type: files; Name: "{group}\GOLDEN ERP.lnk"
+; the shortcuts of the old name (Golden Soft), replaced by the GOLDEN ERP ones below
+Type: files; Name: "{commondesktop}\Golden Soft.url"
+Type: files; Name: "{commondesktop}\Golden Soft.lnk"
+Type: files; Name: "{group}\Golden Soft.url"
+Type: files; Name: "{group}\Golden Soft.lnk"
 
 [Icons]
 Name: "{commondesktop}\GOLDEN ERP"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
