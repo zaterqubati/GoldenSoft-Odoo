@@ -9,10 +9,22 @@ UA = ("Mozilla/5.0 (Linux; Android 14; SM-G996B) AppleWebKit/537.36 (KHTML, like
 logs, results = [], []
 
 
+POS_LATIN = {}
+_LATIN_JS = """() => [...document.querySelectorAll('button, span, div, label, th, td, a, h1, h2, h3, h4, p, [placeholder]')]
+  .filter(el => el.offsetParent && el.children.length === 0)
+  .map(el => (el.innerText || el.placeholder || '').trim()).filter(t => /[A-Za-z]{3,}/.test(t)).map(t => t.slice(0, 120))"""
+
+
 def shot(page, name, wait=1.5):
     time.sleep(wait)
     page.screenshot(path=f"out/{name}.png")
     print("shot", name, flush=True)
+    try:   # English left on the register's screens, for the Arabic review
+        for t in page.evaluate(_LATIN_JS):
+            POS_LATIN.setdefault(t, set()).add(name)
+        json.dump({t: sorted(v) for t, v in POS_LATIN.items()}, open("out/english_pos.json", "w"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
 
 
 def ok(cond, what):
