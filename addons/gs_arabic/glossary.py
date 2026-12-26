@@ -4,7 +4,7 @@
 Two parts, applied when Odoo reads its Arabic files, so nothing of Odoo itself is edited and
 Odoo's updates keep the corrections:
 
-1. i18n/ar.po - exact translations (standard PO format). msgctxt names the Odoo module a text
+1. data/gs_terms_ar.po - exact translations (PO format, kept out of i18n/ so Odoo does not load it as this module's own file). msgctxt names the Odoo module a text
    belongs to; an entry without msgctxt applies to every module. It also fills texts Odoo left
    untranslated.
 2. terms.py - the unified dictionary of terms (الصنف، مجموعة الأصناف، الوصفة، الصالة ...),
@@ -15,7 +15,7 @@ import re
 
 from . import terms
 
-_PO = os.path.join(os.path.dirname(__file__), "i18n", "ar.po")
+_PO = os.path.join(os.path.dirname(__file__), "data", "gs_terms_ar.po")
 _ENTRY = re.compile(r'(?:msgctxt ((?:"(?:[^"\\]|\\.)*"\s*)+))?msgid ((?:"(?:[^"\\]|\\.)*"\s*)+)msgstr ((?:"(?:[^"\\]|\\.)*"\s*)+)')
 
 
