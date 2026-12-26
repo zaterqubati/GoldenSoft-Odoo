@@ -60,7 +60,7 @@ def _context_info():
 
 class GsAuditLog(models.Model):
     _name = "gs.audit.log"
-    _description = "Golden Soft audit log"
+    _description = "GOLDEN ERP audit log"
     _inherit = ["gs.uuid.mixin"]
     _order = "id desc"
     _log_access = False     # no write_date / write_uid: rows are never written twice
@@ -187,7 +187,7 @@ class GsAuditLog(models.Model):
                 raise psycopg2.IntegrityError("chain busy in this transaction")
         except Exception:      # noqa: BLE001 - logging never blocks the operation itself
             if getattr(self.env.cr, "readonly", False):
-                _logger.warning("Golden Soft audit: could not log %s", [v.get("action") for v in vals_list])
+                _logger.warning("GOLDEN ERP audit: could not log %s", [v.get("action") for v in vals_list])
                 return False
             # rows referenced are not committed yet, or this transaction holds the chain: log here
             return self.sudo().with_context(gs_audit_internal=True)._gs_chain_create(vals_list)

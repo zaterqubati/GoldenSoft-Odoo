@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module.
+# Copyright GOLDEN ERP. Proprietary module.
 import json
 
 from odoo.tests import HttpCase, tagged

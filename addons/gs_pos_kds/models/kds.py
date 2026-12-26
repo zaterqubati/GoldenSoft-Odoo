@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 """Kitchen display on top of Odoo's own preparation records.
 
 Every time a register sends an order to the kitchen, Odoo stores a pos.prep.order with its

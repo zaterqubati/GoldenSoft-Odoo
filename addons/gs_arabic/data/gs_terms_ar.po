@@ -3518,3 +3518,209 @@ msgstr "مدى التخطيط"
 msgctxt "web"
 msgid "Active"
 msgstr "نشط"
+
+# ---- texts the Odoo build leaves in English on settings screens ----
+
+msgctxt "account"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "account"
+msgid "Administrator"
+msgstr "المدير"
+
+msgctxt "account_payment"
+msgid "Provider"
+msgstr "المزود"
+
+msgctxt "analytic"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "base"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "base"
+msgid "Administrator"
+msgstr "المدير"
+
+msgctxt "google_gmail"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "hr"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "hr"
+msgid "Administrator"
+msgstr "المدير"
+
+msgctxt "hr"
+msgid "Company Timezone"
+msgstr "المنطقة الزمنية للشركة"
+
+msgctxt "hr"
+msgid "Skills Management"
+msgstr "إدارة المهارات"
+
+msgctxt "hr_attendance"
+msgid "Administrator"
+msgstr "المدير"
+
+msgctxt "hr_skills"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "hr_work_entry"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "loyalty"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "mail"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "mail"
+msgid "Leave"
+msgstr "مغادرة"
+
+msgctxt "microsoft_outlook"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "mrp"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "mrp"
+msgid "Administrator"
+msgstr "المدير"
+
+msgctxt "mrp"
+msgid "Leave"
+msgstr "مغادرة"
+
+msgctxt "payment"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "payment"
+msgid "Provider"
+msgstr "المزود"
+
+msgctxt "phone_validation"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "point_of_sale"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "point_of_sale"
+msgid "Administrator"
+msgstr "المدير"
+
+msgctxt "pos_restaurant"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "pos_self_order"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "product"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "resource"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "stock"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "stock"
+msgid "Administrator"
+msgstr "المدير"
+
+msgctxt "stock"
+msgid "Annual Inventory Date"
+msgstr "تاريخ الجرد السنوي"
+
+msgctxt "stock"
+msgid "Batch, Wave & Cluster Transfers"
+msgstr "التحويلات على دفعات والتحويل على دفعات حسب المنطقة وجمع العمليات من شحنات مختلفة"
+
+msgctxt "stock"
+msgid "By default, next physical inventory will be scheduled at this date"
+msgstr "افتراضيًا، ستتم جدولة الجرد الفعلي القادم في هذا التاريخ"
+
+msgctxt "stock"
+msgid "Configure your horizon to trigger reordering rules earlier to get\n                                a head start on replenishment and avoid delays, or trigger it just-in-time\n                                ('0 days') to avoid overstocking."
+msgstr "اضبط الأفق الزمني لتفعيل قواعد إعادة الطلب مبكرًا للحصول على\n                                وقت كافٍ لإعادة التزويد وتجنّب التأخير، أو فعّلها في الوقت المحدد تمامًا\n                                ('0 يوم') لتجنّب تكدّس المخزون."
+
+msgctxt "stock"
+msgid "Configure your horizon to trigger reordering rules earlier to get a head start on replenishment and avoid delays, or trigger it just-in-time ('0 days') to avoid overstocking."
+msgstr "اضبط الأفق الزمني لتفعيل قواعد إعادة الطلب مبكرًا للحصول على وقت كافٍ لإعادة التزويد وتجنّب التأخير، أو فعّلها في الوقت المحدد تمامًا ('0 يوم') لتجنّب تكدّس المخزون."
+
+msgctxt "stock"
+msgid "Find a Delivery Provider"
+msgstr "البحث عن مزوّد خدمة توصيل"
+
+msgctxt "stock"
+msgid "Organize deliveries by dock, assign drivers and vehicles, and print consignment notes."
+msgstr "تنظيم عمليات التسليم حسب رصيف التحميل، وتعيين السائقين والمركبات، وطباعة إشعارات الشحن."
+
+msgctxt "stock"
+msgid "Replenishment Horizon"
+msgstr "الأفق الزمني لإعادة التزويد"
+
+msgctxt "stock"
+msgid "Select a date..."
+msgstr "اختر تاريخًا..."
+
+msgctxt "stock"
+msgid "Transport Management"
+msgstr "إدارة النقل"
+
+msgctxt "uom"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "utm"
+msgid "Active"
+msgstr "نشط"
+
+msgctxt "google_address_autocomplete"
+msgid "Switch to the new one"
+msgstr "التحويل إلى الواجهة الجديدة"
+
+msgctxt "google_address_autocomplete"
+msgid "This API is deprecated."
+msgstr "هذه الواجهة قديمة."
+
+msgctxt "base_geolocalize"
+msgid "Provider"
+msgstr "المزوّد"
+
+msgctxt "hr_skills"
+msgid "Skills Management"
+msgstr "إدارة المهارات"
+
+msgctxt "hr_attendance"
+msgid "Automatically check out employees based on their working schedule with an additional tolerance, or at a specific time each day. Does not apply to employees with a flexible working schedule."
+msgstr "تسجيل انصراف الموظفين تلقائياً حسب جدول عملهم مع هامش سماح."
+
+msgctxt "hr_attendance"
+msgid "Capture a photo at the time of check-in using the device camera (if available). Images are automatically optimized for performance and storage."
+msgstr "التقاط صورة عند تسجيل الحضور بكاميرا الجهاز (إن وُجدت)."
+
+msgctxt "hr_attendance"
+msgid "When enabled, attendance records must be validated by an officer before they count toward work entries and time rules."
+msgstr "عند التفعيل يجب أن يعتمد مسؤول سجلات الحضور قبل احتسابها."

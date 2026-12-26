@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module.
+# Copyright GOLDEN ERP. Proprietary module.
 from lxml import etree
 
 from odoo.tests import TransactionCase, tagged

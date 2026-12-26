@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 """REST API for the delivery app.  Authorization: Bearer <key from POS > Configuration > Delivery app>.
 
 GET  /gs/api/v1/menu                      categories and products with Odoo prices

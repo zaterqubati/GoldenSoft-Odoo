@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module.
+# Copyright GOLDEN ERP. Proprietary module.
 import base64
 import json
 from datetime import timedelta
@@ -19,7 +19,7 @@ def b64e(data):
 
 @tagged("post_install", "-at_install", "gs")
 class TestGsLicense(TransactionCase):
-    """Uses a throw-away key pair: the real private key never leaves Golden Soft."""
+    """Uses a throw-away key pair: the real private key never leaves GOLDEN ERP."""
 
     def setUp(self):
         super().setUp()

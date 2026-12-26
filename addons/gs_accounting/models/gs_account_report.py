@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -24,7 +24,7 @@ PAYABLE = ("liability_payable",)
 
 class GsAccountReport(models.TransientModel):
     _name = "gs.account.report"
-    _description = "Golden Soft accounting report"
+    _description = "GOLDEN ERP accounting report"
 
     report_type = fields.Selection(
         [("trial", "ميزان المراجعة"), ("pl", "الأرباح والخسائر"), ("bs", "الميزانية العمومية"),
@@ -258,7 +258,7 @@ class GsAccountReport(models.TransientModel):
 
 class GsAccountReportLine(models.TransientModel):
     _name = "gs.account.report.line"
-    _description = "Golden Soft accounting report line"
+    _description = "GOLDEN ERP accounting report line"
     _order = "sequence, id"
 
     report_id = fields.Many2one("gs.account.report", required=True, ondelete="cascade")

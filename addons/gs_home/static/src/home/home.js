@@ -1,4 +1,4 @@
-/** Golden Soft - main screen: the systems as a tree on the side, each branch opens its real screen. */
+/** GOLDEN ERP - main screen: the systems as a tree on the side, each branch opens its real screen. */
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";

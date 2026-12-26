@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 """Waiters' phones.
 
 A manager adds a device and gets a 6-digit pairing code (30 minutes). The phone app sends the code

@@ -59,7 +59,7 @@ class ResUsers(models.Model):
     def _register_hook(self):
         super()._register_hook()
         if not argon2_available():
-            _logger.warning("Golden Soft: argon2-cffi is not installed, passwords stay on PBKDF2-SHA512.")
+            _logger.warning("GOLDEN ERP: argon2-cffi is not installed, passwords stay on PBKDF2-SHA512.")
 
     # ------------------------------------------------------------------ least privilege
     def _default_groups(self):
@@ -159,7 +159,7 @@ class IrHttp(models.AbstractModel):
         now = _now()
         last = session.get("gs_last_seen")
         if minutes > 0 and last and not session.get("gs_pos") and now - last > minutes * 60:
-            return {"logout": True, "log_reason": f"Golden Soft: no activity for {minutes} minutes"}
+            return {"logout": True, "log_reason": f"GOLDEN ERP: no activity for {minutes} minutes"}
         if not last or now - last > 30:         # write the session at most every 30 seconds
             session["gs_last_seen"] = now
         return res

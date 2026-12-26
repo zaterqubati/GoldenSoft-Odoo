@@ -1,4 +1,4 @@
-/** Golden Soft - waiter app: the waiter is told on his phone when his order is ready. */
+/** GOLDEN ERP - waiter app: the waiter is told on his phone when his order is ready. */
 import { patch } from "@web/core/utils/patch";
 import { PosStore } from "@point_of_sale/app/services/pos_store";
 

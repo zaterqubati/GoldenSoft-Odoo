@@ -28,7 +28,7 @@ class TestGsOperations(HttpCase):
         cls.boss = user("gs_ops_boss")
         cls.payer = user("gs_ops_payer")
         cls.viewer = user("gs_ops_viewer")
-        cls.legacy = user("gs_ops_legacy", "account.group_account_manager")     # no Golden Soft role
+        cls.legacy = user("gs_ops_legacy", "account.group_account_manager")     # no GOLDEN ERP role
         Assign = env["gs.user.role"]
         Assign.create({"user_id": cls.accountant.id, "role_id": env.ref("gs_access.role_accountant").id})
         Assign.create({"user_id": cls.boss.id, "role_id": env.ref("gs_access.role_company_manager").id})

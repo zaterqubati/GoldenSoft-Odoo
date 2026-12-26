@@ -1,4 +1,4 @@
-/** Golden Soft - add an item by typing its number: "12" Enter, or "3*12" for three of item 12. */
+/** GOLDEN ERP - add an item by typing its number: "12" Enter, or "3*12" for three of item 12. */
 import { patch } from "@web/core/utils/patch";
 import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
 import { NumberPopup } from "@point_of_sale/app/components/popups/number_popup/number_popup";

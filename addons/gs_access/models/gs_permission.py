@@ -15,7 +15,7 @@ SCOPES = [
 class GsPermission(models.Model):
     """One operation on one screen. Loaded from module data, read-only in the UI."""
     _name = "gs.permission"
-    _description = "Golden Soft permission"
+    _description = "GOLDEN ERP permission"
     _inherit = ["gs.uuid.mixin"]
     _order = "unit, sequence, id"
 

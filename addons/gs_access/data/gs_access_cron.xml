@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="cron_gs_user_role_dates" model="ir.cron">
-        <field name="name">Golden Soft: تفعيل وإنهاء الأدوار المؤقتة</field>
+        <field name="name">GOLDEN ERP: تفعيل وإنهاء الأدوار المؤقتة</field>
         <field name="model_id" ref="model_gs_user_role"/>
         <field name="state">code</field>
         <field name="code">model._cron_sync_dates()</field>

@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Arabic names for Odoo's generic chart of accounts and journals.
+# Copyright GOLDEN ERP. Arabic names for Odoo's generic chart of accounts and journals.
 ACCOUNTS = {
     "Current Assets": "الأصول المتداولة",
     "Inventory Valuation": "المخزون",

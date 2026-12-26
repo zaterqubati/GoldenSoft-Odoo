@@ -1,7 +1,7 @@
-# Copyright Golden Soft. Proprietary module.
+# Copyright GOLDEN ERP. Proprietary module.
 """Offers that work only on some days and hours (happy hour).
 
-Odoo's own offers have a first and a last day. Golden Soft adds the days of the week and the
+Odoo's own offers have a first and a last day. GOLDEN ERP adds the days of the week and the
 hours, checked in the register (offer shown or not) and on the server (points, and any reward
 line sent outside its hours is refused)."""
 from datetime import datetime

@@ -123,7 +123,7 @@ class PosSession(models.Model):
 
 def _may(employee, config, action, value):
     rights = employee._gs_pos_rights()
-    if rights is None:      # employee without a Golden Soft role: a manager of this register may approve
+    if rights is None:      # employee without a GOLDEN ERP role: a manager of this register may approve
         return employee in config.manager_employee_ids or bool(
             employee.user_id and employee.user_id.has_group("point_of_sale.group_pos_manager"))
     if action == "discount":
