@@ -42,7 +42,7 @@
             <!-- the middle: who and where, and a search over every screen -->
             <main class="gs-home-main">
                 <div class="gs-home-brand">
-                    <div class="gs-home-logo"><img src="/gs_home/static/src/brand/mark.svg" alt=""/>GOLDEN <span>ERP</span></div>
+                    <div class="gs-home-logo" dir="ltr"><img src="/gs_home/static/src/brand/mark.svg" alt=""/>GOLDEN <span>ERP</span></div>
                     <div class="gs-home-sub">نظام إدارة المطاعم والحسابات</div>
                     <div class="gs-home-company" t-out="this.state.company"/>
                 </div>
