@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module.
+# Copyright GOLDEN ERP. Proprietary module.
 """Odoo's database manager (create, copy, back up, delete every database) answers "not found" when it
 is switched off (list_db = False, as the installer sets it). Odoo itself already refuses its operations
 then, but still shows the page with the database names and its forms."""

@@ -1,9 +1,9 @@
 {
-    "name": "Golden Soft - Payroll (Yemen)",
+    "name": "GOLDEN ERP - Payroll (Yemen)",
     "summary": "Monthly payroll: allowances, overtime, absences, advances, Yemeni salary tax and social insurance, accounting entries, payslips",
     "version": "20.0.1.0.0",
     "category": "Human Resources/Payroll",
-    "author": "Golden Soft",
+    "author": "GOLDEN ERP",
     "license": "OPL-1",
     "application": True,
     "depends": ["hr", "hr_attendance", "account", "gs_license"],

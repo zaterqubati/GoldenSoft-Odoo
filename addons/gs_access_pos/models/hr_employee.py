@@ -25,7 +25,7 @@ class HrEmployee(models.Model):
         return roles
 
     def _gs_pos_rights(self):
-        """None = not managed by Golden Soft roles (Odoo's own register rules apply)."""
+        """None = not managed by GOLDEN ERP roles (Odoo's own register rules apply)."""
         self.ensure_one()
         roles = self._gs_pos_roles()
         if not roles:
@@ -48,7 +48,7 @@ class HrEmployee(models.Model):
         if choice != "role":
             return choice == "yes"
         roles = self._gs_pos_roles() if roles is None else roles
-        if not roles:       # not managed by Golden Soft roles: Odoo's own rules apply
+        if not roles:       # not managed by GOLDEN ERP roles: Odoo's own rules apply
             return True
         return any(roles.mapped("pos_can_pay"))
 

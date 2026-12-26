@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Issue a Golden Soft license key.
+"""Issue a GOLDEN ERP license key.
 
   GS_LICENSE_PRIVATE_KEY=<PEM text> python3 issue_license.py --customer "..." --db-uuid "..." \
       --expires 2027-12-31 --terminals 3

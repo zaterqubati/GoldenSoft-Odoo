@@ -1,4 +1,4 @@
-/** Golden Soft - permission matrix: one row per screen, one column per operation, per role. */
+/** GOLDEN ERP - permission matrix: one row per screen, one column per operation, per role. */
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";

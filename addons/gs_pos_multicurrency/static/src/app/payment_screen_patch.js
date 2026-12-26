@@ -1,4 +1,4 @@
-/** Golden Soft - allow adding a payment line in another currency than the first one. */
+/** GOLDEN ERP - allow adding a payment line in another currency than the first one. */
 import { patch } from "@web/core/utils/patch";
 import { PaymentScreen } from "@point_of_sale/app/screens/payment_screen/payment_screen";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";

@@ -1,4 +1,4 @@
-/** Golden Soft - the register's "Send" button also for sections served by a kitchen screen. */
+/** GOLDEN ERP - the register's "Send" button also for sections served by a kitchen screen. */
 import { patch } from "@web/core/utils/patch";
 import { PosConfig } from "@point_of_sale/app/models/pos_config";
 

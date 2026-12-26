@@ -115,7 +115,7 @@ jobs:
           command: |
             N=$(( << pipeline.number >> + << pipeline.parameters.offset >> ))
             cp tools/waiter-android/app/build/outputs/apk/debug/app-debug.apk GoldenSoftWaiter.apk
-            python3 ci/circle/release.py "waiter-v1.0.$N" "نادل Golden Soft 1.0.$N" \
+            python3 ci/circle/release.py "waiter-v1.0.$N" "نادل GOLDEN ERP 1.0.$N" \
               "تطبيق النادل لأندرويد. نزّل GoldenSoftWaiter.apk على جوال النادل وثبّته، ثم اكتب عنوان الخادم ورمز الربط من نقطة البيع ← التهيئة ← أجهزة النُدُل." \
               GoldenSoftWaiter.apk
 
@@ -230,7 +230,7 @@ jobs:
           name: Publish GoldenSoft-Setup.exe
           command: |
             $v = Get-Content C:\version.txt
-            python ci\circle\release.py "setup-v$v" "Golden Soft Setup $v" "GoldenSoft-Setup.exe: التثبيت الأول على جهاز جديد (فيه Odoo 20). GoldenSoft-Update.exe: تحديث جهاز عليه Golden Soft مسبقاً، أصغر بكثير." installer\Output\GoldenSoft-Setup.exe installer\Output\GoldenSoft-Update.exe
+            python ci\circle\release.py "setup-v$v" "GOLDEN ERP Setup $v" "GoldenSoft-Setup.exe: التثبيت الأول على جهاز جديد (فيه Odoo 20). GoldenSoft-Update.exe: تحديث جهاز عليه GOLDEN ERP مسبقاً، أصغر بكثير." installer\Output\GoldenSoft-Setup.exe installer\Output\GoldenSoft-Update.exe
       - run:
           name: Publish the logs to GitHub
           when: always

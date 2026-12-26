@@ -1,4 +1,4 @@
-/** Golden Soft - mixed currencies and change in the base currency (POS frontend). */
+/** GOLDEN ERP - mixed currencies and change in the base currency (POS frontend). */
 import { patch } from "@web/core/utils/patch";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 

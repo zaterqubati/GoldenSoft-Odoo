@@ -1,12 +1,12 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
-"""Golden Soft license keys.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
+"""GOLDEN ERP license keys.
 
 A key is  GS1.<payload>.<signature>  (base64url). The payload is JSON:
   {"customer": str, "db_uuid": str, "company": str (optional), "expires": "YYYY-MM-DD",
    "terminals": int, "issued": "YYYY-MM-DD"}
 When "company" is present the key only works for a database whose main company has that name
 (the name printed on the receipts), so a key copied to another database is useless.
-signed with Golden Soft's Ed25519 private key. Only the public key is in this module.
+signed with GOLDEN ERP's Ed25519 private key. Only the public key is in this module.
 """
 import base64
 import json
@@ -50,7 +50,7 @@ def _b64d(text):
 
 class GsLicense(models.AbstractModel):
     _name = "gs.license"
-    _description = "Golden Soft license"
+    _description = "GOLDEN ERP license"
 
     # ---------------------------------------------------------------- keys
     @api.model
@@ -139,10 +139,10 @@ class GsLicense(models.AbstractModel):
 
     @api.model
     def _check(self, feature="", terminals_in_use=0):
-        """Raises when the Golden Soft modules may not be used now."""
+        """Raises when the GOLDEN ERP modules may not be used now."""
         status = self._status()
         if status["state"] not in ("valid", "grace", "trial"):
-            contact = get_param(self.env, "gs_license.contact", "Golden Soft")
+            contact = get_param(self.env, "gs_license.contact", "GOLDEN ERP")
             raise UserError(f"{status.get('message', '')}\nلا يمكن {feature or 'المتابعة'} بدون ترخيص ساري.\n"
                             f"رمز الطلب: {self._request_code()}\nللتجديد تواصل مع: {contact}")
         allowed = status.get("terminals") or 0
@@ -166,7 +166,7 @@ class GsLicense(models.AbstractModel):
 
 class GsLicenseWizard(models.TransientModel):
     _name = "gs.license.wizard"
-    _description = "Golden Soft license screen"
+    _description = "GOLDEN ERP license screen"
 
     db_uuid = fields.Char(string="رقم قاعدة البيانات", readonly=True,
                           default=lambda self: self.env["gs.license"]._db_uuid())

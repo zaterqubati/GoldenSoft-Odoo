@@ -1,9 +1,9 @@
 {
-    "name": "Golden Soft - License",
-    "summary": "License keys for the Golden Soft modules (per database, expiry, number of registers)",
+    "name": "GOLDEN ERP - License",
+    "summary": "License keys for the GOLDEN ERP modules (per database, expiry, number of registers)",
     "version": "20.0.1.0.0",
     "category": "Hidden",
-    "author": "Golden Soft",
+    "author": "GOLDEN ERP",
     "license": "OPL-1",
     "depends": ["base"],
     "data": [

@@ -39,7 +39,7 @@
                         </group>
                     </group>
                     <div class="alert alert-info" role="alert" invisible="not pair_code">
-                        <p class="mb-1">في تطبيق نادل Golden Soft على الجوال اكتب:</p>
+                        <p class="mb-1">في تطبيق نادل GOLDEN ERP على الجوال اكتب:</p>
                         <p class="mb-1">عنوان الخادم: <b><field name="server_hint" readonly="1" class="d-inline"/></b></p>
                         <p class="mb-1">رمز الربط: <b style="font-size:26px;letter-spacing:6px" dir="ltr"><field name="pair_code" class="d-inline"/></b></p>
                         <p class="mb-0 text-muted">الرمز صالح حتى <field name="pair_until" class="d-inline"/> ولمرة واحدة.</p>
@@ -55,7 +55,7 @@
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">أضف جوال النادل</p>
-            <p>يظهر لك رمز ربط تكتبه في تطبيق نادل Golden Soft مرة واحدة.</p>
+            <p>يظهر لك رمز ربط تكتبه في تطبيق نادل GOLDEN ERP مرة واحدة.</p>
         </field>
     </record>
     <menuitem id="menu_gs_waiter_device" name="أجهزة النُدُل" parent="point_of_sale.menu_point_config_product"
