@@ -1,0 +1,12 @@
+// GOLDEN ERP colours: a matte, cool gold that is easy on the eyes, on a warm off-white.
+// Prepended to Odoo's primary variables, so every button, link, tab and check box takes it
+// (Odoo's own value is set with !default, ours comes first and wins).
+$gb-gold: #8A7446;          // buttons and links (white text on it stays readable)
+$gb-gold-light: #CDBB8A;
+$gb-gold-mid: #B09A63;
+$gb-ink: #23272E;
+$gb-paper: #F6F3EC;
+
+$o-community-color: $gb-gold !default;
+$o-brand-odoo: $gb-gold !default;
+$o-brand-primary: $gb-gold !default;

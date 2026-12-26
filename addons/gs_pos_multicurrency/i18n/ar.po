@@ -1,7 +1,7 @@
-# Arabic translation of gs_pos_multicurrency (Golden Soft)
+# Arabic translation of gs_pos_multicurrency (GOLDEN ERP)
 msgid ""
 msgstr ""
-"Project-Id-Version: Golden Soft 20.0\n"
+"Project-Id-Version: GOLDEN ERP 20.0\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"

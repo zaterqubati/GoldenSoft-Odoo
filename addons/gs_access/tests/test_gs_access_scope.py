@@ -118,7 +118,7 @@ class TestGsAccessScope(ScopeSetup, TransactionCase):
         self.assertIn(b3, self.user.company_ids)
 
     def test_unmanaged_user_untouched(self):
-        """A user without Golden Soft roles keeps Odoo's behaviour (migration safety)."""
+        """A user without GOLDEN ERP roles keeps Odoo's behaviour (migration safety)."""
         self.assertEqual(self.env["res.users"].browse(self.user.id).gs_scope_domain("hr.employee"), [])
         self.assertEqual(self.user.company_ids, self.b1)
 
@@ -168,7 +168,7 @@ class TestGsAccessApi(ScopeSetup, HttpCase):
 
 @tagged("post_install", "-at_install")
 class TestGsRoutesGuarded(TransactionCase):
-    """Every Golden Soft HTTP route without an Odoo login must go through a reviewed guard.
+    """Every GOLDEN ERP HTTP route without an Odoo login must go through a reviewed guard.
     A new route that skips it fails this test."""
 
     GUARDS = {"_guard"}

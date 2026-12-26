@@ -7,7 +7,7 @@ class PosSession(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        # Golden Soft license: valid key (or trial) and number of registers open at the same time
+        # GOLDEN ERP license: valid key (or trial) and number of registers open at the same time
         open_configs = self.search([("state", "!=", "closed")]).config_id.ids
         new_configs = {v.get("config_id") for v in vals_list}
         self.env["gs.license"]._check("فتح الكاشير", len(set(open_configs) | new_configs))

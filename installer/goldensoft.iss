@@ -1,4 +1,4 @@
-﻿; Golden Soft - Windows installer (Inno Setup 6)
+﻿; GOLDEN ERP - Windows installer (Inno Setup 6)
 ; Built by .github/workflows/windows-installer.yml; payload\ and odoo_20.exe are staged by the workflow.
 #ifndef AppVersion
   #define AppVersion "1.0.0"
@@ -7,14 +7,14 @@
 
 [Setup]
 AppId={{6F3B2A71-9C4D-4E2B-A8F1-3D5C7E9B1A20}
-AppName=Golden Soft
-AppVerName=Golden Soft {#AppVersion}
+AppName=GOLDEN ERP
+AppVerName=GOLDEN ERP {#AppVersion}
 AppVersion={#AppVersion}
-AppPublisher=Golden Soft
+AppPublisher=GOLDEN ERP
 DefaultDirName={autopf}\GoldenSoft
 DisableDirPage=yes
 DisableProgramGroupPage=yes
-DefaultGroupName=Golden Soft
+DefaultGroupName=GOLDEN ERP
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -23,7 +23,7 @@ OutputDir=Output
 OutputBaseFilename=GoldenSoft-Setup
 SetupIconFile=goldensoft.ico
 UninstallDisplayIcon={app}\goldensoft.ico
-UninstallDisplayName=Golden Soft
+UninstallDisplayName=GOLDEN ERP
 WizardStyle=modern
 WizardImageFile=wizard-large.bmp,wizard-large-2x.bmp
 WizardSmallImageFile=wizard-small.bmp,wizard-small-2x.bmp
@@ -46,15 +46,22 @@ Source: "goldensoft.ico"; DestDir: "{app}"; Flags: ignoreversion
 ; not in the user's Temp folder: programs that run from there are what security software removes first
 Source: "odoo_20.exe"; DestDir: "C:\GoldenSoft\setup"; Flags: deleteafterinstall ignoreversion nocompression; Check: not OdooInstalled
 
+[InstallDelete]
+; the shortcuts of the old name (Golden Soft), replaced by the GOLDEN ERP ones below
+Type: files; Name: "{commondesktop}\Golden Soft.url"
+Type: files; Name: "{commondesktop}\Golden Soft.lnk"
+Type: files; Name: "{group}\Golden Soft.url"
+Type: files; Name: "{group}\Golden Soft.lnk"
+
 [Icons]
-Name: "{commondesktop}\Golden Soft"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
-Name: "{group}\Golden Soft"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
+Name: "{commondesktop}\GOLDEN ERP"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
+Name: "{group}\GOLDEN ERP"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
 Name: "{group}\طريقة التثبيت والاستخدام"; Filename: "{app}\docs\طريقة التثبيت.html"
 Name: "{group}\سجل التثبيت"; Filename: "C:\GoldenSoft\logs"
 
 [Run]
 Filename: "notepad.exe"; Parameters: """C:\GoldenSoft\معلومات الدخول.txt"""; Description: "عرض معلومات الدخول وكلمة السر الرئيسية (احفظها)"; Flags: postinstall runascurrentuser nowait skipifsilent; Check: SetupSucceeded
-Filename: "http://localhost:8069"; Description: "فتح Golden Soft"; Flags: postinstall shellexec nowait skipifsilent; Check: SetupSucceeded
+Filename: "http://localhost:8069"; Description: "فتح GOLDEN ERP"; Flags: postinstall shellexec nowait skipifsilent; Check: SetupSucceeded
 
 [Code]
 var
@@ -145,7 +152,7 @@ function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoType
   MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
 begin
   if Updating then
-    Result := 'تحديث Golden Soft على هذا الحاسوب.' + NewLine + 'البيانات الموجودة تبقى كما هي.'
+    Result := 'تحديث GOLDEN ERP على هذا الحاسوب.' + NewLine + 'البيانات الموجودة تبقى كما هي.'
   else
     Result := 'المطعم: ' + Trim(InfoPage.Values[0]) + NewLine +
       'سيتم تثبيت Odoo 20 وقاعدة البيانات ونظام المطعم، وتجهيز هذا الحاسوب كسيرفر للكاشيرات.' + NewLine +
@@ -189,7 +196,7 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Code: Integer;
 begin
-  // an update replaces Golden Soft's own PostgreSQL files: its service holds them open, so it is
+  // an update replaces GOLDEN ERP's own PostgreSQL files: its service holds them open, so it is
   // stopped here (the setup step after the copy starts it again). Odoo waits for it for a moment.
   // Another PostgreSQL on the PC is never touched.
   Result := '';

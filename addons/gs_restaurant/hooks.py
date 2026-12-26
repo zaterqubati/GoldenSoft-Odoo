@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 """Sets up a ready-to-use Yemeni restaurant on a fresh database."""
 import logging
 
@@ -84,7 +84,7 @@ def _set_currencies(env):
             [("company_id", "=", company.id)], limit=1):
         company.currency_id = yer
     if company.currency_id != yer:
-        _logger.warning("Golden Soft: company currency is %s, not YER (entries exist)", company.currency_id.name)
+        _logger.warning("GOLDEN ERP: company currency is %s, not YER (entries exist)", company.currency_id.name)
     foreign = env["res.currency"]
     today = fields.Date.context_today(env.user)
     for code, yer_per_unit in DEFAULT_RATES.items():
@@ -105,7 +105,7 @@ def _ensure_accounting(env):
     Journal = env["account.journal"]
     domain = [*Journal._check_company_domain(company), ("type", "=", "bank")]
     banks = Journal.search(domain)
-    _logger.info("Golden Soft: chart %s, bank journals %s", company.chart_template,
+    _logger.info("GOLDEN ERP: chart %s, bank journals %s", company.chart_template,
                  [(j.name, j.currency_id.name) for j in banks])
     if banks.filtered(lambda j: j.currency_id in (company.currency_id, env["res.currency"])):
         return
@@ -235,7 +235,7 @@ def post_init_hook(env):
         env["account.chart.template"].try_loading("generic_coa", company=env.company, install_demo=False)
     base, foreign = _set_currencies(env)
     if env.company.name in ("My Company", "YourCompany", "شركتي"):
-        env.company.name = "مطعم Golden Soft"
+        env.company.name = "مطعم GOLDEN ERP"
 
     _ensure_accounting(env)
     res = env["pos.config"].load_onboarding_restaurant_scenario(with_demo_data=False)
@@ -268,6 +268,6 @@ def post_init_hook(env):
     if cash and cash.journal_id.default_account_id:
         for lang in ["en_US"] + [code for code, _n in env["res.lang"].get_installed() if code != "en_US"]:
             cash.journal_id.default_account_id.with_context(lang=lang).name = "صندوق المطعم"
-    _logger.info("Golden Soft: company currency %s", env.company.currency_id.name)
-    _logger.info("Golden Soft restaurant ready: config %s, base %s, cash in %s",
+    _logger.info("GOLDEN ERP: company currency %s", env.company.currency_id.name)
+    _logger.info("GOLDEN ERP restaurant ready: config %s, base %s, cash in %s",
                  config.id, base.name, ", ".join((base | foreign).mapped("name")))

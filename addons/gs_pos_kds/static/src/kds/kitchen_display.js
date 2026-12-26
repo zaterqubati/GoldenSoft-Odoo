@@ -1,4 +1,4 @@
-/** Golden Soft - kitchen display (KDS). Polls the server every few seconds. */
+/** GOLDEN ERP - kitchen display (KDS). Polls the server every few seconds. */
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";

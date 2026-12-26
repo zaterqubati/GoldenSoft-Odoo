@@ -1,4 +1,4 @@
-/** Golden Soft - who may take payment at the register (the server checks it too). */
+/** GOLDEN ERP - who may take payment at the register (the server checks it too). */
 import { patch } from "@web/core/utils/patch";
 import { PosStore } from "@point_of_sale/app/services/pos_store";
 

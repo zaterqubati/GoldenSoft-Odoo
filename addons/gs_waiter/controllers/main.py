@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 """The waiter app's three calls.
 
 POST /gs/waiter/pair    {"code": "123456"}           -> {"login", "token", "device", "restaurant", "config_id"}

@@ -1,6 +1,6 @@
-// Golden Soft main screen: tree of systems | brand and search | favourites
-$gs-purple: #7a3b69;
-$gs-gold: #e8b64a;
+// GOLDEN ERP main screen: tree of systems | brand and search | favourites
+$gs-purple: #8A7446;   // GOLDEN ERP matte gold (name kept for the rules below)
+$gs-gold: #CDBB8A;
 
 .o_action.gs-home {
     display: grid !important;
@@ -8,7 +8,7 @@ $gs-gold: #e8b64a;
     grid-template-columns: 300px 1fr 240px;
     grid-template-rows: 100%;
     height: 100%;
-    background: #f4f1f4;
+    background: #F6F3EC;
     font-size: 0.95rem;
     overflow: hidden;
 }
@@ -29,10 +29,10 @@ $gs-gold: #e8b64a;
 .gs-home-row {
     display: flex; align-items: center; gap: 0.4rem;
     padding: 0.3rem 0.4rem; border-radius: 4px; cursor: pointer; user-select: none;
-    &:hover, &:focus { background: #f3e9f0; outline: none; }
+    &:hover, &:focus { background: #EFE8D8; outline: none; }
 }
 .gs-home-root > .gs-home-node > .gs-home-row { font-weight: 600; color: $gs-purple; }
-.gs-home-sel > .gs-home-row { background: #f0e0eb; }
+.gs-home-sel > .gs-home-row { background: #E6DCC4; }
 .gs-home-caret { width: 1rem; text-align: center; color: $gs-purple; }
 .gs-home-name { flex: 1 1 auto; }
 .gs-home-star {
@@ -45,7 +45,10 @@ $gs-gold: #e8b64a;
     gap: 1.5rem; padding: 2rem; overflow-y: auto;
 }
 .gs-home-brand { text-align: center; }
-.gs-home-logo { font-size: 3rem; font-weight: 700; color: $gs-purple; letter-spacing: 1px; }
+.gs-home-logo { font-size: 3rem; font-weight: 700; color: #23272E; letter-spacing: 4px; display: flex; align-items: center; gap: 0.75rem; justify-content: center;
+    img { width: 4rem; height: 4rem; }
+    span { color: #A99057; }
+}
 .gs-home-sub { color: #777; font-size: 1.1rem; }
 .gs-home-company { margin-top: 0.75rem; font-size: 1.4rem; color: #333; font-weight: 600; }
 .gs-home-search { width: 560px; max-width: 100%; position: relative; }
@@ -53,7 +56,7 @@ $gs-gold: #e8b64a;
     list-style: none; margin: 0.25rem 0 0; padding: 0; background: #fff;
     border: 1px solid #ddd; border-radius: 6px; max-height: 45vh; overflow-y: auto;
     li { padding: 0.5rem 0.75rem; cursor: pointer; border-bottom: 1px solid #f0f0f0; }
-    li:hover { background: #f3e9f0; }
+    li:hover { background: #EFE8D8; }
 }
 .gs-home-none, .gs-home-hint { color: #888; padding: 0.5rem; font-size: 0.85rem; }
 .gs-home-user { color: #666; }
@@ -61,7 +64,7 @@ $gs-gold: #e8b64a;
 .gs-home-box-head { font-weight: 600; color: $gs-purple; border-bottom: 2px solid $gs-gold; padding-bottom: 0.25rem; margin-bottom: 0.25rem; }
 .gs-home-box ul { list-style: none; margin: 0; padding: 0; }
 .gs-home-box li { padding: 0.35rem 0.25rem; cursor: pointer; border-radius: 4px; }
-.gs-home-box li:hover { background: #f3e9f0; }
+.gs-home-box li:hover { background: #EFE8D8; }
 
 @media (max-width: 768px) {
     .o_action.gs-home { grid-template-columns: 1fr; grid-auto-rows: auto; overflow-y: auto; }

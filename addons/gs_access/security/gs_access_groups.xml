@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="res_groups_privilege_gs_access" model="res.groups.privilege">
-        <field name="name">صلاحيات Golden Soft</field>
+        <field name="name">صلاحيات GOLDEN ERP</field>
         <field name="sequence">90</field>
         <field name="category_id" ref="base.module_category_administration"/>
     </record>

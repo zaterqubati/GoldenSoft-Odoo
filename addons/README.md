@@ -1,3 +1,3 @@
-# Golden Soft modules
+# GOLDEN ERP modules
 
-Golden Soft's own Odoo modules go here (`gs_*`). The folder is mounted into Odoo at `/mnt/extra-addons`.
+GOLDEN ERP's own Odoo modules go here (`gs_*`). The folder is mounted into Odoo at `/mnt/extra-addons`.

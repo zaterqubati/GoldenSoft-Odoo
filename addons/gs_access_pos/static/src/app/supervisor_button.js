@@ -1,4 +1,4 @@
-/** Golden Soft - supervisor approval: the server checks the supervisor's PIN and issues a short approval. */
+/** GOLDEN ERP - supervisor approval: the server checks the supervisor's PIN and issues a short approval. */
 import { patch } from "@web/core/utils/patch";
 import { ControlButtons } from "@point_of_sale/app/screens/product_screen/control_buttons/control_buttons";
 import { SelectionPopup } from "@point_of_sale/app/components/popups/selection_popup/selection_popup";

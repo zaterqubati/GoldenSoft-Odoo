@@ -1,9 +1,9 @@
 {
-    "name": "Golden Soft - Clean screens",
+    "name": "GOLDEN ERP - Clean screens",
     "summary": "Hides the paid Odoo apps and the settings that only ask for an upgrade",
     "version": "20.0.1.0.0",
     "category": "Hidden",
-    "author": "Golden Soft",
+    "author": "GOLDEN ERP",
     "license": "OPL-1",
     "depends": ["base"],
     "data": ["views/apps_views.xml"],

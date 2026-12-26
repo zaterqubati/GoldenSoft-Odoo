@@ -96,7 +96,7 @@ class TestGsAccess(TransactionCase):
         self.assertEqual(copy.permission_line_ids.permission_id, cashier.permission_line_ids.permission_id)
         self.assertEqual(copy.group_id.implied_ids, cashier.group_id.implied_ids)
         copy.with_user(self.manager).write({"name": "أمين صندوق الفرع 2"})
-        self.assertEqual(copy.group_id.name, "Golden Soft: أمين صندوق الفرع 2")
+        self.assertEqual(copy.group_id.name, "GOLDEN ERP: أمين صندوق الفرع 2")
 
     # -------------------------------------------------------------- matrix -> access
     def test_matrix_generates_access(self):

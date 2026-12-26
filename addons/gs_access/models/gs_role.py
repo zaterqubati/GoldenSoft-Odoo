@@ -14,7 +14,7 @@ class GsRole(models.Model):
     Templates (the 12 ready roles) are locked: copy one to customise it.
     """
     _name = "gs.role"
-    _description = "Golden Soft role"
+    _description = "GOLDEN ERP role"
     _inherit = ["gs.uuid.mixin"]
     _order = "sequence, id"
 
@@ -106,7 +106,7 @@ class GsRole(models.Model):
         """Keep the role's group and its generated ir.access records in step with the matrix."""
         for role in self.sudo():
             group_vals = {
-                "name": f"Golden Soft: {role.name}",
+                "name": f"GOLDEN ERP: {role.name}",
                 "implied_ids": [Command.set(role.implied_group_ids.ids)],
                 "comment": role.description or False,
             }
@@ -188,7 +188,7 @@ class GsRole(models.Model):
 
 class GsRolePermission(models.Model):
     _name = "gs.role.permission"
-    _description = "Golden Soft role permission"
+    _description = "GOLDEN ERP role permission"
     _order = "role_id, permission_id"
 
     role_id = fields.Many2one("gs.role", "الدور", required=True, ondelete="cascade", index=True)

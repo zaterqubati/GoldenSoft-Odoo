@@ -1,5 +1,5 @@
-# Copyright Golden Soft. Proprietary module.
-"""Golden Soft's corrections to Odoo's Arabic wording.
+# Copyright GOLDEN ERP. Proprietary module.
+"""GOLDEN ERP's corrections to Odoo's Arabic wording.
 
 Applied on top of Odoo's own Arabic files when they are read, so nothing in
 Odoo itself is edited and later Odoo updates keep the corrections."""

@@ -5,7 +5,7 @@ from odoo.exceptions import ValidationError
 class GsUserRole(models.Model):
     """Which role a user holds, in which branches, and until when (v3: user_access)."""
     _name = "gs.user.role"
-    _description = "Golden Soft role assignment"
+    _description = "GOLDEN ERP role assignment"
     _inherit = ["gs.uuid.mixin"]
     _order = "user_id, role_id"
     _rec_name = "role_id"

@@ -1,4 +1,4 @@
-# Copyright Golden Soft. Proprietary module, see LICENSE-GOLDENSOFT.md.
+# Copyright GOLDEN ERP. Proprietary module, see LICENSE-GOLDENSOFT.md.
 """ESC/POS network printers driven by the Odoo server.
 
 The POS renders each ticket to an image (as it does for Epson printers) and hands it to the
@@ -87,7 +87,7 @@ class PosPrinter(models.Model):
             self._gs_send(self._gs_raster(base64.b64decode(image_b64)))
             return {"result": True}
         except OSError as e:
-            _logger.warning("Golden Soft printer %s (%s:%s): %s", self.name, self.printer_ip, self.gs_port, e)
+            _logger.warning("GOLDEN ERP printer %s (%s:%s): %s", self.name, self.printer_ip, self.gs_port, e)
             return {"result": False, "error": f"لا يمكن الوصول إلى الطابعة {self.name} ({self.printer_ip}:{self.gs_port}): {e}"}
 
     def gs_open_cashbox(self):
@@ -105,8 +105,8 @@ class PosPrinter(models.Model):
         img = Image.new("L", (DOTS.get(str(self.paper_size), 576), 160), 255)
         d = ImageDraw.Draw(img)
         d.rectangle((4, 4, img.width - 5, 155), outline=0, width=4)
-        d.text((24, 40), f"Golden Soft - {self.printer_ip}:{self.gs_port}", fill=0)
-        d.text((24, 90), "Golden Soft - Printer ready", fill=0)
+        d.text((24, 40), f"GOLDEN ERP - {self.printer_ip}:{self.gs_port}", fill=0)
+        d.text((24, 90), "GOLDEN ERP - Printer ready", fill=0)
         buf = io.BytesIO()
         img.save(buf, "PNG")
         res = self.gs_print_image(base64.b64encode(buf.getvalue()).decode())

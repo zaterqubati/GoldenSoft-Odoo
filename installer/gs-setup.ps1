@@ -219,12 +219,12 @@ try {
             $pgPass = if ((Conf-Get "db_port") -eq "5433" -and (Conf-Get "db_password")) { Conf-Get "db_password" } else { "openpgpwd" }
         }
         Conf-Set "db_host" "localhost"; Conf-Set "db_port" "5433"; Conf-Set "db_user" "openpg"; Conf-Set "db_password" $pgPass
-        if (-not (Pg-Answers "5433" 10)) { throw "خادم قاعدة البيانات الخاص بـ Golden Soft لا يستجيب. السجل في $data\log" }
+        if (-not (Pg-Answers "5433" 10)) { throw "خادم قاعدة البيانات الخاص بـ GOLDEN ERP لا يستجيب. السجل في $data\log" }
         Write-Host "Golden Soft database server answers on port 5433."
     }
 
     # ------------------------------------------------------------ 2. modules
-    Step "2/5 Golden Soft modules"
+    Step "2/5 GOLDEN ERP modules"
     $svc = Odoo-Service
     if ($svc -and $svc.Status -ne "Stopped") { Stop-Service $svc.Name -Force; Start-Sleep 3 }
     $addons = Join-Path $root "server\odoo\addons"
@@ -299,7 +299,7 @@ try {
     $backupDir = if (Test-Path "D:\") { "D:\GoldenSoft-Backups" } else { "C:\GoldenSoft-Backups" }
     $ips = @(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } | Select-Object -ExpandProperty IPAddress)
     $t = New-Object System.Text.StringBuilder
-    [void]$t.AppendLine("Golden Soft — معلومات الدخول")
+    [void]$t.AppendLine("GOLDEN ERP — معلومات الدخول")
     [void]$t.AppendLine("تاريخ التثبيت: $(Get-Date -Format 'yyyy-MM-dd HH:mm')")
     [void]$t.AppendLine("")
     if ($company) { [void]$t.AppendLine("اسم المطعم: $company") }
@@ -315,7 +315,7 @@ try {
     [void]$t.AppendLine("")
     [void]$t.AppendLine("الأرقام السرية للموظفين في الكاشير: المدير 1111، الكاشير 2222، النادل 3333 (غيّرها من الموظفين).")
     [void]$t.AppendLine("النسخ الاحتياطي: كل يوم الساعة 23:30 في $backupDir")
-    [void]$t.AppendLine("الترخيص: الإعدادات ← ترخيص Golden Soft (مهلة التفعيل 14 يوماً).")
+    [void]$t.AppendLine("الترخيص: الإعدادات ← ترخيص GOLDEN ERP (مهلة التفعيل 14 يوماً).")
     [void]$t.AppendLine("ثبّت عنوان IP لهذا الحاسوب في الراوتر حتى تجده الكاشيرات دائماً.")
     [IO.File]::WriteAllText("$GS\معلومات الدخول.txt", $t.ToString(), [Text.UTF8Encoding]::new($true))
     # passwords inside: the account that installed, administrators and the system only (not every user of this PC)

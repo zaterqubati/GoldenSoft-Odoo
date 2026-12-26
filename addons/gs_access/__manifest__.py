@@ -1,10 +1,10 @@
 {
-    "name": "Golden Soft - Users, roles and permissions",
+    "name": "GOLDEN ERP - Users, roles and permissions",
     "summary": "Ready roles that can be copied and edited, a permission per operation and screen, "
                "role assignment per branch with an end date, UUIDv7 keys (batch 1 of the access system)",
     "version": "20.0.1.0.0",
     "category": "Administration",
-    "author": "Golden Soft",
+    "author": "GOLDEN ERP",
     "license": "OPL-1",
     "depends": ["point_of_sale", "account", "hr", "stock"],
     "data": [
