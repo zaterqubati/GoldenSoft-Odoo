@@ -36,6 +36,25 @@ def leaves(page):
 OPENED = ".o_action_manager > .o_action, .o_action_manager > div, .modal .o_dialog, .o_dialog .modal-content, .o_notification"
 
 
+# English left on screen (labels, buttons, headers, menus, placeholders), for the Arabic review
+LATIN_JS = r"""() => {
+  const out = new Set();
+  const sel = 'label, .o_form_label, th, button, .btn, .dropdown-item, .o_menu_sections a, .o_menu_sections button,'
+    + ' .breadcrumb-item, .o_last_breadcrumb_item, .nav-link, .o_horizontal_separator, .o_field_widget .badge,'
+    + ' .o_statusbar_status button, .o_stat_text, .o_kanban_header, .o_column_title, .o_facet_value, .o_searchview_input,'
+    + ' .modal-title, .o_notification_content, .alert, h1, h2, h3, h4, .o_setting_right_pane, .o_list_button, legend';
+  document.querySelectorAll(sel).forEach(el => {
+    if (el.closest('.o_data_row, .o_kanban_record .o_kanban_record_title, .o_field_char input')) return;
+    const t = (el.innerText || el.value || '').trim();
+    if (t) out.add(t.slice(0, 120));
+  });
+  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => out.add(el.placeholder.slice(0, 120)));
+  document.querySelectorAll('[title]').forEach(el => { if (el.title && el.offsetParent) out.add(el.title.slice(0, 120)); });
+  return [...out].filter(t => /[A-Za-z]{3,}/.test(t));
+}"""
+LATIN = {}
+
+
 def check(page, items, tag, relogin):
     bad = []
     for path, action, xmlid in items:
@@ -46,6 +65,12 @@ def check(page, items, tag, relogin):
             page.goto(f"{base}/odoo/action-{action}", timeout=60000)
             page.wait_for_selector(OPENED, timeout=30000)
             time.sleep(1.5)
+            if tag == "admin":
+                try:
+                    for t in page.evaluate(LATIN_JS):
+                        LATIN.setdefault(t, set()).add(path)
+                except Exception:
+                    pass
             dialog = page.locator(".o_error_dialog")
             if dialog.count() and dialog.first.is_visible():
                 errors.append("error dialog: " + dialog.first.inner_text()[:200].replace("\n", " "))
@@ -111,6 +136,8 @@ with sync_playwright() as pw:
         print(f"SCREENS [{tag}] {len(items)} opened, {len(bad)} failed", flush=True)
         ctx.close()
     json.dump(report, open("out/screens.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({t: sorted(p) for t, p in LATIN.items()}, open("out/english_on_screen.json", "w"), ensure_ascii=False, indent=1)
+    print(f"ENGLISH ON SCREEN: {len(LATIN)} different texts", flush=True)
     b.close()
 total_bad = sum(len(r["bad"]) for r in report.values())
 sys.exit(1 if total_bad else 0)
