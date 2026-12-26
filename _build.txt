@@ -1,0 +1,1 @@
+feature/arabic-terms 3704cd76dab232934b1d93a8b42fcfc6e6e1ff99 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/130
