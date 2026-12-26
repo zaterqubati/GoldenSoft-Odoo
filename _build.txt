@@ -1,0 +1,1 @@
+backup/before-arabic-review f2423f6f08013d72c26dcc416f24fa46fc0a0df8 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/113

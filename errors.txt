@@ -1,0 +1,128 @@
+2026-12-26 00:52:45,876 1 WARNING ? odoo.tools.config: option --without-demo: since 19.0, invalid boolean value: 'all', assume True
+2026-12-26 00:53:38,325 1 WARNING gs_test odoo.addons.base.models.ir_ui_view: <b>Access Rights Inconsistency</b><br/>This view may not work for all users: some users may have a combination of groups where the elements <b><tt>&lt;button&gt;</tt></b> are displayed, but they depend on the field <b><tt>gs_locked_until</tt></b> that is not accessible. You might fix this by modifying user groups to make sure that all users who have access to those elements also have access to the field, typically via group implications. Alternatively, you could adjust the “<i>groups</i>” or “<i>invisible</i>” attributes for these fields, to make sure they are always available together.<br/>Debugging information:<br/>- field “gs_locked_until” is accessible for groups: &#39;base.group_system&#39;<br/>- element “&lt;button name=&#34;action_gs_unlock&#34; type=&#34;object&#34; string=&#34;فتح قفل الحساب&#34; groups=&#34;gs_access.group_access_admin&#34; invisible=&#34;not gs_locked_until&#34;/&gt;” is shown in the view for groups: &#39;gs_access.group_access_admin&#39;
+View error context:
+{'file': '/mnt/extra-addons/gs_access/views/gs_security_views.xml',
+ 'line': 1,
+ 'name': 'res.users.form.gs.security',
+ 'view': ir.ui.view(1560,),
+ 'view.model': 'res.users',
+ 'view.parent': ir.ui.view(168,),
+ 'xmlid': ''}
+2026-12-26 00:53:50,474 1 WARNING gs_test odoo.addons.base.models.ir_ui_view: An alert (class alert-*) must have an alert, alertdialog or status role or an alert-link class. Please use alert and alertdialog only for what expects to stop any activity to be read immediately.
+View error context:
+{'file': '/mnt/extra-addons/gs_pos_delivery_api/views/delivery_views.xml',
+ 'line': 7,
+ 'name': 'gs.delivery.settings.form',
+ 'view': ir.ui.view(1689,),
+ 'view.model': 'gs.delivery.settings',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': ''}
+2026-12-26 00:53:57,967 1 WARNING gs_test py.warnings: /usr/lib/python3/dist-packages/passlib/handlers/argon2.py:715: DeprecationWarning: Accessing argon2.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for argon2-cffi's packaging metadata.
+  File "/usr/bin/odoo", line 6, in <module>
+    odoo.cli.main()
+  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 139, in main
+    command().run(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 125, in run
+    main(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 116, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1614, in start
+    rc = server.run(preload, stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 587, in run
+    rc = preload_registries(preload)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1525, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 67, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 239, in new
+    contextvars.Context().run(
+  File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 594, in load_modules
+    model._register_hook()
+  File "/mnt/extra-addons/gs_access/models/gs_security.py", line 61, in _register_hook
+    if not argon2_available():
+  File "/mnt/extra-addons/gs_access/models/gs_security.py", line 29, in argon2_available
+    return bool(argon2.has_backend())
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2109, in has_backend
+    cls.set_backend(name, dryrun=True)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2162, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2187, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2310, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2223, in _set_backend
+    ok = loader(**kwds)
+  File "/usr/lib/python3/dist-packages/passlib/handlers/argon2.py", line 715, in _load_backend_mixin
+    _argon2_cffi.__version__, max_version)
+
+2026-12-26 00:54:22,564 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: اعتماد».
+تمنحها الأدوار: مدير الشركة.
+اطلبها من مدير النظام. (الكود: account.move.approve)
+2026-12-26 00:54:22,768 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: إلغاء».
+تمنحها الأدوار: مدير الشركة.
+اطلبها من مدير النظام. (الكود: account.move.cancel)
+2026-12-26 00:54:22,791 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: إعادة فتح».
+تمنحها الأدوار: مدير الشركة.
+اطلبها من مدير النظام. (الكود: account.move.reopen)
+2026-12-26 00:54:23,178 1 WARNING gs_test odoo.http: ليست لديك صلاحية «شجرة الحسابات: تصدير».
+تمنحها الأدوار: مدير الشركة، المحاسب، مراقب ومراجع.
+اطلبها من مدير النظام. (الكود: account.account.export)
+2026-12-26 00:54:23,607 1 WARNING gs_test odoo.addons.gs_access.models.gs_audit: Golden Soft audit: could not log ['denied']
+2026-12-26 00:54:23,695 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: طباعة».
+تمنحها الأدوار: مدير الشركة، المحاسب، مراقب ومراجع.
+اطلبها من مدير النظام. (الكود: account.move.print)
+2026-12-26 00:54:23,718 1 WARNING gs_test odoo.addons.gs_access.models.gs_audit: Golden Soft audit: could not log ['print']
+2026-12-26 00:54:31,186 1 WARNING gs_test odoo.http: Uh-oh! Looks like you have stumbled upon some top-secret records.
+
+Sorry, موظف الفرع (id=16) doesn't have 'read' access to:
+- Employee (hr.employee)
+
+If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies.
+
+This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow.
+2026-12-26 00:54:31,213 1 WARNING gs_test odoo.http: Uh-oh! Looks like you have stumbled upon some top-secret records.
+
+Sorry, موظف الفرع (id=16) doesn't have 'write' access to:
+- Employee (hr.employee)
+
+If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies.
+
+This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow.
+2026-12-26 00:54:31,218 1 WARNING gs_test odoo.http: Access to unauthorized or invalid companies.
+2026-12-26 00:54:31,473 1 WARNING gs_test odoo.http: Private methods (such as 'res.users._gs_sync_roles') cannot be called remotely.
+2026-12-26 00:54:31,535 1 WARNING gs_test odoo.http: You are not allowed to access 'Point of Sale Session' (pos.session) records.
+
+This operation is allowed for the following groups:
+	- Point of Sale / User
+	- Point of Sale / Administrator
+	- Default access for new users
+	- Golden Soft: أمين الصندوق
+	- Golden Soft: الطباخ
+	- Golden Soft: النادل
+	- Golden Soft: مدير الشركة
+	- Golden Soft: مدير الفرع
+	- Golden Soft: مراقب ومراجع
+	- Golden Soft: مشرف الصالة
+
+Contact your administrator to request access if necessary.
+2026-12-26 00:54:32,575 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد القيد اليدوي أعددته بنفسك (Draft Entry (قيد يدوي)).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-26 00:54:33,779 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد سند الصرف أعددته بنفسك (Draft Payment).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-26 00:54:33,809 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد سند الصرف أعددته بنفسك (Draft Payment).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-26 00:54:34,402 1 WARNING gs_test odoo.http: ليست لديك صلاحية «المخزون الحالي والجرد: اعتماد».
+تمنحها الأدوار: مدير الشركة، مدير الفرع.
+اطلبها من مدير النظام. (الكود: stock.quant.approve)
+2026-12-26 00:54:34,517 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد فرق الجرد أعددته بنفسك (WH/Stock).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-26 00:54:38,124 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد السلفة أعددته بنفسك (سلفة).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-26 00:54:38,298 1 WARNING gs_test odoo.http: ليست لديك صلاحية «مسيرات الرواتب: اعتماد».
+تمنحها الأدوار: مدير الشركة، مدير الموارد البشرية.
+اطلبها من مدير النظام. (الكود: gs.payslip.run.approve)
+2026-12-26 00:54:38,355 1 WARNING gs_test odoo.http: فصل الصلاحيات: سبق أن اعتمدت مسير الرواتب (رواتب الاختبار). يحتاج اعتماداً من شخص آخر.
+2026-12-26 00:54:38,462 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد مسير الرواتب أعددته بنفسك (مسير المدير).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-26 00:54:45,943 1 WARNING gs_test odoo.addons.gs_pos_printer.models.pos_printer: Golden Soft printer بار (127.0.0.1:58731): [Errno 111] Connection refused
+2026-12-26 00:54:46,479 1 WARNING gs_test odoo.http: Private methods (such as 'pos.order._gs_api_cancel') cannot be called remotely.
