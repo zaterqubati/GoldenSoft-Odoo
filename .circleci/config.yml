@@ -74,7 +74,7 @@ jobs:
             A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
             $D $A -i base --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -40 > out/install_base.txt; tail -2 out/install_base.txt
             $D shell $A --no-http < ci/waiter/setup_company.py 2>&1 | tail -60 > s1.log; cp s1.log out/setup_company.txt; tail -5 s1.log; grep -q SETUP1 s1.log
-            $D $A -i gs_restaurant --without-demo=all --stop-after-init 2>&1 | grep -E "ERROR|CRITICAL" -A15 | head -40 || true
+            $D $A -i gs_restaurant --without-demo=all --stop-after-init > out/install_gs.txt 2>&1 || true; grep -E "ERROR|CRITICAL" -A15 out/install_gs.txt | head -40 || true
             $D shell $A --no-http < ci/waiter/setup_waiter.py 2>&1 | tail -12 | tee s2.log; cp s2.log out/setup_waiter.txt; grep -q SETUPW s2.log
             docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
             for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
