@@ -15,6 +15,8 @@ class TestArabicTerms(TransactionCase):
             ("pos_restaurant", "Floor", "الطابق", "الدور"),
             ("base", "Discard", "إهمال", "إلغاء"),
             ("base", "Edit", "تحرير", "تعديل"),
+            ("mrp", "Manufacturing", "التصنيع", "الإنتاج"),
+            ("base", "Desk Manufacturers", "مُصنّعي المكتب", "مُصنّعي المكتب"),
         ]
         for module, src, value, want in cases:
             self.assertEqual(glossary.fix(src, value, module, "ar_001"), want, value)
