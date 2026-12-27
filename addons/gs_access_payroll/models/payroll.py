@@ -13,18 +13,18 @@ class GsPayslipRun(models.Model):
         gs_check_operation(self, "approve", "action_confirm")
         if _person_asked(self, "action_confirm"):
             ready = gs_sod_check(self.filtered(lambda r: r.state == "draft"), "payroll_run",
-                                 lambda r: r.create_uid, lambda r: r.total_net, "مسير الرواتب")
+                                 lambda r: r.create_uid, lambda r: r.total_net, "كشف الرواتب الشهري")
             waiting = self.filtered(lambda r: r.state == "draft") - ready
             if ready:
                 super(GsPayslipRun, ready).action_confirm()
             if waiting:
-                return gs_waiting_notification("مسير الرواتب")
+                return gs_waiting_notification("كشف الرواتب الشهري")
             return True
         return super().action_confirm()
 
     def unlink(self):
         if self.filtered(lambda r: r.state != "draft"):
-            raise UserError("لا يُحذف مسير رواتب بعد اعتماده.")
+            raise UserError("لا يُحذف كشف الرواتب بعد اعتماده.")
         return super().unlink()
 
 

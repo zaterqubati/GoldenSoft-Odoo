@@ -5,8 +5,8 @@ from odoo import api, fields, models
 class ProductTemplate(models.Model):
     _inherit = "product.template"
 
-    gs_recipe_id = fields.Many2one("mrp.bom", string="الوصفة", compute="_compute_gs_recipe")
-    gs_recipe_cost = fields.Monetary(string="تكلفة الوصفة", compute="_compute_gs_recipe",
+    gs_recipe_id = fields.Many2one("mrp.bom", string="مقادير الطبق", compute="_compute_gs_recipe")
+    gs_recipe_cost = fields.Monetary(string="تكلفة المقادير", compute="_compute_gs_recipe",
                                      currency_field="currency_id")
     gs_margin = fields.Monetary(string="الربح", compute="_compute_gs_recipe", currency_field="currency_id")
     gs_margin_pct = fields.Float(string="نسبة الربح %", compute="_compute_gs_recipe", digits=(16, 1))

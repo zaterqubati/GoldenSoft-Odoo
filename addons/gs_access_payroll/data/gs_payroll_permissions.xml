@@ -2,7 +2,7 @@
 <odoo>
     <record id="perm_gs_payslip_run_view" model="gs.permission">
         <field name="code">gs.payslip.run.view</field>
-        <field name="name">مسيرات الرواتب: عرض</field>
+        <field name="name">كشوف الرواتب الشهرية: عرض</field>
         <field name="unit">الموارد البشرية</field>
         <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
         <field name="operation">view</field>
@@ -11,7 +11,7 @@
     </record>
     <record id="perm_gs_payslip_run_create" model="gs.permission">
         <field name="code">gs.payslip.run.create</field>
-        <field name="name">مسيرات الرواتب: إنشاء</field>
+        <field name="name">كشوف الرواتب الشهرية: إنشاء</field>
         <field name="unit">الموارد البشرية</field>
         <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
         <field name="operation">create</field>
@@ -20,7 +20,7 @@
     </record>
     <record id="perm_gs_payslip_run_update" model="gs.permission">
         <field name="code">gs.payslip.run.update</field>
-        <field name="name">مسيرات الرواتب: تعديل</field>
+        <field name="name">كشوف الرواتب الشهرية: تعديل</field>
         <field name="unit">الموارد البشرية</field>
         <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
         <field name="operation">update</field>
@@ -29,7 +29,7 @@
     </record>
     <record id="perm_gs_payslip_run_delete" model="gs.permission">
         <field name="code">gs.payslip.run.delete</field>
-        <field name="name">مسيرات الرواتب: حذف</field>
+        <field name="name">كشوف الرواتب الشهرية: حذف</field>
         <field name="unit">الموارد البشرية</field>
         <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
         <field name="operation">delete</field>
@@ -38,7 +38,7 @@
     </record>
     <record id="perm_gs_payslip_run_approve" model="gs.permission">
         <field name="code">gs.payslip.run.approve</field>
-        <field name="name">مسيرات الرواتب: اعتماد</field>
+        <field name="name">كشوف الرواتب الشهرية: اعتماد</field>
         <field name="unit">الموارد البشرية</field>
         <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
         <field name="operation">approve</field>
@@ -47,7 +47,7 @@
     </record>
     <record id="perm_gs_payslip_run_print" model="gs.permission">
         <field name="code">gs.payslip.run.print</field>
-        <field name="name">مسيرات الرواتب: طباعة</field>
+        <field name="name">كشوف الرواتب الشهرية: طباعة</field>
         <field name="unit">الموارد البشرية</field>
         <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
         <field name="operation">print</field>
@@ -56,7 +56,7 @@
     </record>
     <record id="perm_gs_payslip_run_export" model="gs.permission">
         <field name="code">gs.payslip.run.export</field>
-        <field name="name">مسيرات الرواتب: تصدير</field>
+        <field name="name">كشوف الرواتب الشهرية: تصدير</field>
         <field name="unit">الموارد البشرية</field>
         <field name="model_id" ref="gs_payroll.model_gs_payslip_run"/>
         <field name="operation">export</field>

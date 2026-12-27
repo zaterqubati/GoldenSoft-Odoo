@@ -2,7 +2,7 @@
 <odoo>
     <menuitem id="menu_gs_payroll_root" name="الرواتب" sequence="76" web_icon="hr,static/description/icon.png"
               groups="hr.group_hr_user"/>
-    <menuitem id="menu_gs_payroll_runs" name="مسيرات الرواتب" parent="menu_gs_payroll_root" action="action_gs_payslip_run" sequence="10"/>
+    <menuitem id="menu_gs_payroll_runs" name="كشوف الرواتب الشهرية" parent="menu_gs_payroll_root" action="action_gs_payslip_run" sequence="10"/>
     <menuitem id="menu_gs_payroll_slips" name="قسائم الرواتب" parent="menu_gs_payroll_root" action="action_gs_payslip" sequence="20"/>
     <menuitem id="menu_gs_payroll_advances" name="السلف" parent="menu_gs_payroll_root" action="action_gs_salary_advance" sequence="30"/>
     <menuitem id="menu_gs_payroll_employees" name="الموظفون" parent="menu_gs_payroll_root" action="hr.open_view_employee_list_my" sequence="40"/>

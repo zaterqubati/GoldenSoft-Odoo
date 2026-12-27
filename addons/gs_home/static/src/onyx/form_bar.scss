@@ -1,0 +1,73 @@
+// GOLDEN ERP entry screens: a fixed toolbar and a status line, like the desktop accounting systems
+.gs-onyx-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px 8px;
+    background: #EFE8D8;
+    border-bottom: 1px solid #D9CBA3;
+    .gs-onyx-btn {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 58px;
+        padding: 3px 8px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: #23272E;
+        font-size: 0.8rem;
+        line-height: 1.2;
+        svg { width: 20px; height: 20px; fill: #8A7446; }
+        kbd { padding: 0 3px; font-size: 0.62rem; background: none; color: #8A7446; box-shadow: none; }
+        &:hover:not([disabled]) { background: #F6F3EC; border-color: #D9CBA3; }
+        &[disabled] { opacity: 0.35; }
+        &.gs-dirty { background: #8A7446; color: #fff; svg, kbd { fill: #fff; color: #fff; } }
+        &.gs-onyx-danger svg { fill: #A0473B; }
+    }
+    .gs-onyx-sep { width: 1px; margin: 4px 4px; background: #D9CBA3; }
+    .gs-onyx-print { position: relative; display: inline-flex; }
+    .gs-onyx-menu {
+        position: absolute;
+        top: 100%;
+        inset-inline-start: 0;
+        z-index: 20;
+        min-width: 200px;
+        padding: 4px;
+        background: #fff;
+        border: 1px solid #D9CBA3;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        button { display: block; width: 100%; padding: 6px 10px; border: 0; background: none; text-align: start; &:hover { background: #F6F3EC; } }
+    }
+}
+.gs-onyx-status {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    padding: 3px 12px;
+    background: #23272E;
+    color: #E9E2D0;
+    font-size: 0.78rem;
+    b { color: #CDBB8A; font-weight: 600; }
+    .gs-onyx-unsaved { color: #F0B27A; }
+    .gs-onyx-keys { margin-inline-start: auto; opacity: 0.75; }
+}
+// the bar has its own "New"; Odoo's button stays only in dialogs
+div:has(> .gs-onyx-bar) .o_control_panel .o_form_button_create { display: none; }
+@media (max-width: 767.98px) {
+    .gs-onyx-bar .gs-onyx-btn { min-width: 44px; span, kbd { display: none; } }
+    .gs-onyx-status .gs-onyx-keys { display: none; }
+}
+
+// room for the status line under the screen
+.o_action_manager:has(.gs-onyx-status) { padding-bottom: 26px; }
+// the onboarding guide's pointer sat on the toolbar's first button
+.o_tour_pointer { display: none !important; }

@@ -247,6 +247,7 @@ def post_init_hook(env):
         "show_product_images": False,
         "gs_mixed_currency": True,
         "gs_change_in_base_currency": True,
+        "gs_receipt_design_id": env.ref("gs_receipt_design.design_restaurant").id,
     })
     _rename_floors(env)
     _add_family_floor(env, config)
@@ -265,6 +266,7 @@ def post_init_hook(env):
     env.company.gs_payroll_setup_accounts()
     from odoo.addons.gs_accounting import apply_arabic_names
     apply_arabic_names(env)
+    env["ir.module.module"]._gs_name_records([c for c, _n in env["res.lang"].get_installed() if c.startswith("ar")])
     if cash and cash.journal_id.default_account_id:
         for lang in ["en_US"] + [code for code, _n in env["res.lang"].get_installed() if code != "en_US"]:
             cash.journal_id.default_account_id.with_context(lang=lang).name = "صندوق المطعم"
