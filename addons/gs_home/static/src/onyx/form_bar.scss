@@ -44,6 +44,10 @@
     }
 }
 .gs-onyx-status {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 15;
     display: flex;
     flex-wrap: wrap;
     gap: 4px 18px;
@@ -61,3 +65,8 @@ div:has(> .gs-onyx-bar) .o_control_panel .o_form_button_create { display: none; 
     .gs-onyx-bar .gs-onyx-btn { min-width: 44px; span, kbd { display: none; } }
     .gs-onyx-status .gs-onyx-keys { display: none; }
 }
+
+// room for the status line under the screen
+.o_action_manager:has(.gs-onyx-status) { padding-bottom: 26px; }
+// the onboarding guide's pointer sat on the toolbar's first button
+.o_tour_pointer { display: none !important; }
