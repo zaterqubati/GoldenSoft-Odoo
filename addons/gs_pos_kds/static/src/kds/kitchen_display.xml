@@ -5,7 +5,7 @@
             <div class="gs-kds-bar">
                 <div class="gs-kds-title">شاشة المطبخ</div>
                 <select class="form-select gs-kds-station" t-on-change="this.onStation">
-                    <option value="0" t-att-selected="!this.state.stationId">كل المحطات</option>
+                    <option value="0" t-att-selected="!this.state.stationId">كل أقسام التحضير</option>
                     <option t-foreach="this.state.stations" t-as="st" t-key="st.id"
                             t-att-value="st.id" t-att-selected="st.id === this.state.stationId" t-out="st.name"/>
                 </select>

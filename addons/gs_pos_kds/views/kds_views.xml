@@ -9,7 +9,7 @@
         <field name="name">gs.kitchen.station.list</field>
         <field name="model">gs.kitchen.station</field>
         <field name="arch" type="xml">
-            <list string="محطات المطبخ" editable="bottom">
+            <list string="أقسام التحضير" editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="pos_category_ids" widget="many2many_tags"/>
@@ -18,13 +18,13 @@
         </field>
     </record>
     <record id="action_gs_kitchen_station" model="ir.actions.act_window">
-        <field name="name">محطات المطبخ</field>
+        <field name="name">أقسام التحضير</field>
         <field name="res_model">gs.kitchen.station</field>
         <field name="view_mode">list</field>
     </record>
 
     <menuitem id="menu_gs_kds" name="شاشة المطبخ" parent="point_of_sale.menu_point_root"
               action="action_gs_kds" sequence="3" groups="point_of_sale.group_pos_user"/>
-    <menuitem id="menu_gs_kitchen_station" name="محطات المطبخ" parent="point_of_sale.menu_point_config_product"
+    <menuitem id="menu_gs_kitchen_station" name="أقسام التحضير" parent="point_of_sale.menu_point_config_product"
               action="action_gs_kitchen_station" sequence="90" groups="point_of_sale.group_pos_manager"/>
 </odoo>

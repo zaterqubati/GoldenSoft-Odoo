@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Printed at the register (converted to JavaScript), on the server and in the preview: only plain
+         values from "gs", only the directives point_of_sale/convert_python_template.js knows, and tables
+         instead of flex (the server renders with an old engine). Sizes are in em: the printer sets the base. -->
+    <template id="gs_receipt_design.receipt">
+        <div class="gs-r" t-att-dir="gs['dir']" t-att-style="gs['font']">
+            <style>
+                #pos-receipt .gs-r { line-height: 1.35; width: 100%; }
+                #pos-receipt .gs-r table { font-size: inherit; width: 100%; border-collapse: collapse; }
+                #pos-receipt .gs-r td, #pos-receipt .gs-r th { padding: 3px 4px; vertical-align: middle; font-weight: normal; }
+                #pos-receipt .gs-r .c { text-align: center; }
+                #pos-receipt .gs-r .b { font-weight: bold; }
+                #pos-receipt .gs-r .pre { white-space: pre-line; }
+                #pos-receipt .gs-r .num { font-weight: bold; font-variant-numeric: tabular-nums; }
+                #pos-receipt .gs-r .name { font-size: 1.35em; font-weight: bold; }
+                #pos-receipt .gs-r .queue { font-size: 2.6em; font-weight: bold; line-height: 1.2; }
+                #pos-receipt .gs-r .ref { font-size: 1.45em; font-weight: bold; text-align: center; margin: 6px 0; padding: 4px; }
+                #pos-receipt .gs-r .gap { margin-top: 8px; }
+                #pos-receipt .gs-r .small { font-size: 0.85em; }
+                #pos-receipt .gs-r .big td { font-size: 1.3em; font-weight: bold; }
+                #pos-receipt .gs-r .lines th { font-size: 0.85em; }
+                #pos-receipt .gs-r .lines td, #pos-receipt .gs-r .lines th { text-align: center; }
+                #pos-receipt .gs-r .lines .item { text-align: start; }
+                #pos-receipt .gs-r .sums td { width: 50%; }
+                #pos-receipt .gs-r .sums .num { text-align: end; }
+                #pos-receipt .gs-r .framed .ref { border: 3px solid #000000; }
+                #pos-receipt .gs-r .framed .place td { border: 2px solid #000000; }
+                #pos-receipt .gs-r .framed .box { border: 1px solid #000000; padding: 4px; }
+                #pos-receipt .gs-r .framed .lines th { border-bottom: 2px solid #000000; }
+                #pos-receipt .gs-r .framed .lines td { border-bottom: 1px solid #000000; }
+                #pos-receipt .gs-r .framed .sep { border-top: 2px dashed #000000; }
+                #pos-receipt .gs-r .framed .big { border: 2px solid #000000; }
+            </style>
+            <div t-att-class="{'framed': gs['show']['borders']}">
+                <div class="c" t-if="gs['show']['logo'] and gs['logo']"><img t-att-src="gs['logo']" t-att-style="gs['logo_style']"/></div>
+                <div class="c name" t-if="gs['show']['company']" t-out="gs['company']"/>
+                <div class="c small" t-if="gs['show']['phone'] and gs['address']" t-out="gs['address']"/>
+                <div class="c small" t-if="gs['show']['phone'] and gs['phone']"><t t-out="gs['labels']['phone']"/>: <span dir="ltr" t-out="gs['phone']"/></div>
+                <div class="c small" t-if="gs['show']['vat'] and gs['vat']"><t t-out="gs['labels']['vat']"/>: <span dir="ltr" t-out="gs['vat']"/></div>
+                <div class="c pre gap" t-if="gs['header']" t-out="gs['header']"/>
+                <div class="c pre gap" t-if="gs['top_text']" t-out="gs['top_text']"/>
+
+                <div class="c b gap" t-if="gs['draft']" t-out="gs['labels']['draft']"/>
+                <div class="c gap" t-if="gs['show']['type'] or gs['show']['payment']">
+                    <span t-if="gs['show']['type']" t-out="gs['type']"/>
+                    <span t-if="gs['show']['type'] and gs['show']['payment'] and gs['payment']"> - </span>
+                    <span t-if="gs['show']['payment']" t-out="gs['payment']"/>
+                </div>
+                <div class="c" t-if="gs['price_note'] and not gs['basic']" t-out="gs['price_note']"/>
+                <div class="c" t-if="gs['show']['queue'] and gs['queue']">
+                    <div t-out="gs['labels']['queue']"/>
+                    <div class="queue" t-out="gs['queue']"/>
+                </div>
+                <div class="ref" dir="ltr" t-if="gs['show']['number']" t-out="gs['number']"/>
+                <div t-if="gs['show']['date']"><t t-out="gs['labels']['date']"/>: <span dir="ltr" t-out="gs['date']"/></div>
+
+                <table class="place gap" t-if="gs['show']['table'] and gs['table']">
+                    <tbody>
+                        <tr>
+                            <td class="c b"><t t-out="gs['floor']"/> : <t t-out="gs['labels']['table']"/> <t t-out="gs['table']"/></td>
+                            <td class="c b" t-if="gs['show']['guests'] and gs['guests']"><t t-out="gs['labels']['guests']"/>: <t t-out="gs['guests']"/></td>
+                            <td class="c b" style="width: 28%;" t-out="gs['type']"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="box c b gap" t-if="gs['show']['note'] and gs['note']"><t t-out="gs['labels']['note']"/>: <t t-out="gs['note']"/></div>
+
+                <table class="lines gap">
+                    <thead>
+                        <tr>
+                            <th class="item" t-out="gs['labels']['item']"/>
+                            <th t-if="gs['show']['unit']" t-out="gs['labels']['unit']"/>
+                            <th t-out="gs['labels']['qty']"/>
+                            <th t-if="gs['show']['price'] and not gs['basic']" t-out="gs['labels']['price']"/>
+                            <th t-if="not gs['basic']" t-out="gs['labels']['amount']"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="gs['lines']" t-as="line">
+                            <td class="item">
+                                <span t-if="line['child']">- </span>
+                                <span t-att-class="{'b': not line['child']}" t-out="line['name']"/>
+                                <div class="small" t-if="gs['show']['note'] and line['note']" t-out="line['note']"/>
+                            </td>
+                            <td class="small" t-if="gs['show']['unit']" t-out="line['unit']"/>
+                            <td class="num" t-out="line['qty']"/>
+                            <td class="num" t-if="gs['show']['price'] and not gs['basic']"><t t-if="not line['child']" t-out="line['price']"/></td>
+                            <td class="num" t-if="not gs['basic']"><t t-if="not line['child']" t-out="line['amount']"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="sums gap" t-if="not gs['basic']">
+                    <tbody>
+                        <tr><td t-out="gs['labels']['gross']"/><td class="num" t-out="gs['gross']"/></tr>
+                        <tr t-if="gs['show']['count']"><td t-out="gs['labels']['count']"/><td class="num" t-out="gs['count']"/></tr>
+                        <tr class="sep" t-if="gs['show']['discount'] and (gs['has_discount'] or gs['show']['zero'])">
+                            <td t-out="gs['labels']['discount']"/><td class="num" t-out="gs['discount']"/>
+                        </tr>
+                        <tr t-if="gs['has_discount'] or gs['has_service'] or gs['show']['zero']">
+                            <td t-out="gs['labels']['final']"/><td class="num" t-out="gs['final']"/>
+                        </tr>
+                        <tr t-if="gs['show']['service'] and (gs['has_service'] or gs['show']['zero'])">
+                            <td t-out="gs['labels']['service']"/><td class="num" t-out="gs['service']"/>
+                        </tr>
+                        <t t-if="gs['show']['taxes']">
+                            <tr t-foreach="gs['taxes']" t-as="tax"><td t-out="tax['name']"/><td class="num" t-out="tax['amount']"/></tr>
+                        </t>
+                        <tr t-if="gs['rounding']"><td t-out="gs['labels']['rounding']"/><td class="num" t-out="gs['rounding']"/></tr>
+                        <tr class="big"><td><t t-out="gs['labels']['net']"/> <span class="small" t-out="gs['symbol']"/></td><td class="num" t-out="gs['net']"/></tr>
+                    </tbody>
+                </table>
+                <table class="sums gap" t-if="gs['show']['paid'] and not gs['draft'] and not gs['basic']">
+                    <tbody>
+                        <tr t-foreach="gs['payments']" t-as="payment"><td t-out="payment['name']"/><td class="num" t-out="payment['amount']"/></tr>
+                        <tr><td t-out="gs['labels']['paid']"/><td class="num" t-out="gs['paid']"/></tr>
+                        <tr t-if="gs['has_change'] or gs['show']['zero']"><td t-out="gs['labels']['change']"/><td class="num" t-out="gs['change']"/></tr>
+                    </tbody>
+                </table>
+
+                <div class="ref" dir="ltr" t-if="gs['show']['number_bottom']" t-out="gs['number']"/>
+                <table class="sums">
+                    <tbody>
+                        <tr t-if="gs['show']['waiter'] and gs['waiter']"><td t-out="gs['labels']['waiter']"/><td class="b" t-out="gs['waiter']"/></tr>
+                        <tr t-if="gs['show']['cashier'] and gs['cashier']"><td t-out="gs['labels']['cashier']"/><td class="b" t-out="gs['cashier']"/></tr>
+                        <tr t-if="gs['show']['customer'] and gs['customer']"><td t-out="gs['labels']['customer']"/><td class="b" t-out="gs['customer']"/></tr>
+                        <tr t-if="gs['show']['customer'] and gs['customer_phone']"><td t-out="gs['labels']['phone']"/><td class="b"><span dir="ltr" t-out="gs['customer_phone']"/></td></tr>
+                        <tr t-foreach="gs['loyalties']" t-as="loyalty"><td t-out="loyalty['name']"/><td class="b" t-out="loyalty['points']"/></tr>
+                    </tbody>
+                </table>
+                <div class="c gap" t-foreach="gs['coupons']" t-as="coupon">
+                    <div class="b" t-out="coupon['name']"/>
+                    <img t-att-src="coupon['barcode_base64']" style="width: 70%;"/>
+                    <div dir="ltr" t-out="coupon['code']"/>
+                </div>
+                <div class="c gap" t-if="gs['qr']"><img t-att-src="gs['qr']" style="width: 35%;"/><div class="small" dir="ltr" t-out="gs['qr_code']"/></div>
+                <div class="c pre gap" t-if="gs['footer_text']" t-out="gs['footer_text']"/>
+                <div class="c pre gap" t-if="gs['footer']" t-out="gs['footer']"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="gs_receipt_design.pos_order_receipt" inherit_id="point_of_sale.pos_order_receipt">
+        <xpath expr="//html[@id='pos-receipt']/div" position="attributes">
+            <attribute name="t-if">not gs or conditions.get('simplified_receipt')</attribute>
+        </xpath>
+        <xpath expr="//html[@id='pos-receipt']/div" position="after">
+            <div t-else="" style="padding-left: 3px; padding-right: 3px;"><t t-call="gs_receipt_design.receipt"/></div>
+        </xpath>
+    </template>
+
+    <template id="gs_receipt_design.preview">
+        <html>
+            <head><meta charset="UTF-8"/><t t-call="point_of_sale.pos_order_receipt_style"/>
+                <style>
+                    body { margin: 0; background: #EFE8D8; }
+                    .paper { width: fit-content; margin: 12px auto; padding: 14px 10px; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
+                </style>
+            </head>
+            <body>
+                <div class="paper"><div id="pos-receipt" t-attf-style="width: #{paper_width}px !important; zoom: 0.8;"><t t-call="gs_receipt_design.receipt"/></div></div>
+            </body>
+        </html>
+    </template>
+</odoo>

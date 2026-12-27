@@ -10,7 +10,7 @@ DOCUMENTS = [
     ("payment_out", "سندات الصرف"),
     ("manual_entry", "القيود اليدوية"),
     ("inventory", "تسويات الجرد"),
-    ("payroll_run", "مسيرات الرواتب"),
+    ("payroll_run", "كشوف الرواتب الشهرية"),
     ("salary_advance", "السلف"),
 ]
 RULES = [("different_user", "معتمد غير المُعِدّ"), ("two_approvers", "معتمدان غير المُعِدّ")]

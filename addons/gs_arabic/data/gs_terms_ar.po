@@ -192,7 +192,7 @@ msgstr "الطبق"
 
 msgctxt "pos_restaurant"
 msgid "Course"
-msgstr "الطبق"
+msgstr "مرحلة التقديم"
 
 msgctxt "pos_hr"
 msgid "Course"
@@ -572,11 +572,11 @@ msgstr "المخطط"
 
 msgctxt "point_of_sale"
 msgid "Floor Plan"
-msgstr "مخطط الدور"
+msgstr "مخطط الصالة"
 
 msgctxt "pos_restaurant"
 msgid "Floor Plan"
-msgstr "مخطط الدور"
+msgstr "مخطط الصالة"
 
 msgctxt "pos_hr"
 msgid "Floor Plan"
@@ -584,7 +584,7 @@ msgstr "مخطط الدور"
 
 msgctxt "pos_self_order"
 msgid "Floor Plan"
-msgstr "مخطط الدور"
+msgstr "مخطط الصالة"
 
 msgctxt "pos_sale"
 msgid "Floor Plan"
@@ -1462,7 +1462,7 @@ msgstr "حجم الدفعة"
 
 msgctxt "mrp"
 msgid "Check BoM Overview"
-msgstr "عرض ملخص الوصفة"
+msgstr "عرض ملخص مقادير الطبق"
 
 msgctxt "mrp"
 msgid "Component Count"
@@ -1502,7 +1502,7 @@ msgstr "تقديري %(date)s %(workcenter_name)s"
 
 msgctxt "mrp"
 msgid "Exploded BoM Lines"
-msgstr "بنود الوصفة المفصّلة"
+msgstr "بنود مقادير الطبق المفصّلة"
 
 msgctxt "mrp"
 msgid "Extra Content"
@@ -1646,7 +1646,7 @@ msgstr "عدد التجميعات الفرعية"
 
 msgctxt "mrp"
 msgid "Template for Bills of Materials"
-msgstr "قالب الوصفات"
+msgstr "قالب مقادير الأطباق"
 
 msgctxt "mrp"
 msgid "The backorder %s has been created."
@@ -1754,7 +1754,7 @@ msgstr "<span>%</span>"
 
 msgctxt "point_of_sale"
 msgid "An error occurred while closing the session. But don't worry, unsynced orders will be available in the next session.\nReload this page to continue."
-msgstr "حدث خطأ أثناء إغلاق جلسة الكاشير. لا تقلق، الطلبات غير المرفوعة ستكون متاحة في الجلسة القادمة.\nأعد تحميل الصفحة للمتابعة."
+msgstr "حدث خطأ أثناء إغلاق وردية الصندوق. لا تقلق، الطلبات غير المرفوعة ستكون متاحة في الوردية القادمة.\nأعد تحميل الصفحة للمتابعة."
 
 msgctxt "point_of_sale"
 msgid "Bus Mixin"
@@ -1786,7 +1786,7 @@ msgstr "رمز QR + رابط"
 
 msgctxt "point_of_sale"
 msgid "The session is being closed by another user. Reload this page to continue."
-msgstr "جلسة الكاشير يغلقها مستخدم آخر الآن. أعد تحميل الصفحة للمتابعة."
+msgstr "وردية الصندوق يغلقها مستخدم آخر الآن. أعد تحميل الصفحة للمتابعة."
 
 msgctxt "point_of_sale"
 msgid "Variant does not exist"
@@ -1798,7 +1798,7 @@ msgstr "\nتتيح هذه الوحدة للموظفين الدخول إلى ال
 
 msgctxt "pos_hr"
 msgid " Full access, including reporting, cash management, and session close."
-msgstr " صلاحيات كاملة، منها التقارير وإدارة النقد وإغلاق جلسة الكاشير."
+msgstr " صلاحيات كاملة، منها التقارير وإدارة النقد وإغلاق وردية الصندوق."
 
 msgctxt "pos_hr"
 msgid " Full register access. Can process sales, discounts, refunds, and close out payments."
@@ -1806,11 +1806,11 @@ msgstr " صلاحيات الكاشير كاملة: البيع والخصومات
 
 msgctxt "pos_hr"
 msgid "All employees who have logged into the current session"
-msgstr "كل الموظفين الذين دخلوا جلسة الكاشير الحالية"
+msgstr "كل الموظفين الذين دخلوا وردية الصندوق الحالية"
 
 msgctxt "pos_hr"
 msgid "All employees who have logged into this session"
-msgstr "كل الموظفين الذين دخلوا جلسة الكاشير هذه"
+msgstr "كل الموظفين الذين دخلوا وردية الصندوق هذه"
 
 msgctxt "pos_hr"
 msgid "Can process sales and close payments, but not apply discounts, refunds, or cancel orders."
@@ -1842,7 +1842,7 @@ msgstr "موظفون بمستوى تحت الإشراف"
 
 msgctxt "pos_hr"
 msgid "Full access, including reporting, cash management, and session close."
-msgstr "صلاحيات كاملة، منها التقارير وإدارة النقد وإغلاق جلسة الكاشير."
+msgstr "صلاحيات كاملة، منها التقارير وإدارة النقد وإغلاق وردية الصندوق."
 
 msgctxt "pos_hr"
 msgid "Full register access. Can process sales, discounts, refunds, and close out payments."
@@ -1878,7 +1878,7 @@ msgstr "دفعة نقطة البيع"
 
 msgctxt "pos_hr"
 msgid "You cannot delete an employee that may be used in an active PoS session. Close the session(s) first:\nEmployee: %(employee)s\nPoS Config(s): %(config_list)s"
-msgstr "لا يمكنك حذف موظف قد يكون مستخدماً في جلسة كاشير مفتوحة. أغلق الجلسة أولاً:\nالموظف: %(employee)s\nالكاشير: %(config_list)s"
+msgstr "لا يمكنك حذف موظف قد يكون مستخدماً في وردية صندوق مفتوحة. أغلق الوردية أولاً:\nالموظف: %(employee)s\nالكاشير: %(config_list)s"
 
 msgctxt "pos_hr_restaurant"
 msgid "\nThis module adapts the behavior of the PoS when the pos_hr and pos_restaurant are installed.\n"
@@ -2146,7 +2146,7 @@ msgstr "%sس%s'"
 
 msgctxt "pos_restaurant"
 msgid ", Guest"
-msgstr "، ضيف"
+msgstr "، شخص"
 
 msgctxt "pos_restaurant"
 msgid "<span class=\"text-bold\">T </span>"
@@ -2174,7 +2174,7 @@ msgstr "إضافة صورة"
 
 msgctxt "pos_restaurant"
 msgid "Are you sure you want to delete this floor?"
-msgstr "هل أنت متأكد من حذف هذا الدور؟"
+msgstr "هل أنت متأكد من حذف هذه الصالة؟"
 
 msgctxt "pos_restaurant"
 msgid "Assign categories to default course"
@@ -2198,7 +2198,7 @@ msgstr "اسم مرحلة التقديم"
 
 msgctxt "pos_restaurant"
 msgid "Delete Floor"
-msgstr "حذف الدور"
+msgstr "حذف الصالة"
 
 msgctxt "pos_restaurant"
 msgid "Discard all changes"
@@ -2206,11 +2206,11 @@ msgstr "إلغاء كل التغييرات"
 
 msgctxt "pos_restaurant"
 msgid "Edit Floor"
-msgstr "تعديل الدور"
+msgstr "تعديل الصالة"
 
 msgctxt "pos_restaurant"
 msgid "Edit Floor Plan"
-msgstr "تعديل مخطط الدور"
+msgstr "تعديل مخطط الصالة"
 
 msgctxt "pos_restaurant"
 msgid "Edit text"
@@ -2218,7 +2218,7 @@ msgstr "تعديل النص"
 
 msgctxt "pos_restaurant"
 msgid "Edit your floor plan"
-msgstr "عدّل مخطط الدور"
+msgstr "عدّل مخطط الصالة"
 
 msgctxt "pos_restaurant"
 msgid "Enable Course Allocation"
@@ -2242,15 +2242,15 @@ msgstr "تاريخ الإرسال للتحضير"
 
 msgctxt "pos_restaurant"
 msgid "Floor Plan Layout"
-msgstr "تخطيط مخطط الدور"
+msgstr "شكل مخطط الصالة"
 
 msgctxt "pos_restaurant"
 msgid "Floor Plan Settings"
-msgstr "إعدادات مخطط الدور"
+msgstr "إعدادات مخطط الصالة"
 
 msgctxt "pos_restaurant"
 msgid "Floor plan editor"
-msgstr "محرر مخطط الدور"
+msgstr "محرر مخطط الصالة"
 
 msgctxt "pos_restaurant"
 msgid "For the current display, an image a resolution of %s is recommended."
@@ -2266,7 +2266,7 @@ msgstr "إظهار الأصناف عند طباعة تذكرة مرحلة الت
 
 msgctxt "pos_restaurant"
 msgid "Main Floor"
-msgstr "الدور الرئيسي"
+msgstr "الصالة الرئيسية"
 
 msgctxt "pos_restaurant"
 msgid "No default"
@@ -2430,11 +2430,11 @@ msgstr "في أقرب وقت، مع طلبات متأخرة"
 
 msgctxt "pos_stock"
 msgid "At the session closing"
-msgstr "عند إغلاق جلسة الكاشير"
+msgstr "عند إغلاق وردية الصندوق"
 
 msgctxt "pos_stock"
 msgid "At the session closing: A picking is created for the entire session when it's closed\n In real time: Each order sent to the server create its own picking"
-msgstr "عند إغلاق جلسة الكاشير: تُنشأ حركة مخزون واحدة للجلسة كلها عند إغلاقها\nفوراً: كل طلب يصل للخادم تُنشأ له حركة مخزون خاصة"
+msgstr "عند إغلاق وردية الصندوق: تُنشأ حركة مخزون واحدة للوردية كلها عند إغلاقها\nفوراً: كل طلب يصل للخادم تُنشأ له حركة مخزون خاصة"
 
 msgctxt "pos_stock"
 msgid "Config Settings"
@@ -2578,7 +2578,7 @@ msgstr "مُنشئ إيصال طلب نقطة البيع"
 
 msgctxt "pos_stock"
 msgid "Point of Sale Session"
-msgstr "جلسة الكاشير"
+msgstr "وردية الصندوق"
 
 msgctxt "pos_stock"
 msgid "Pos Order"
@@ -2590,7 +2590,7 @@ msgstr "سطر طلب نقطة البيع"
 
 msgctxt "pos_stock"
 msgid "Pos Session"
-msgstr "جلسة الكاشير"
+msgstr "وردية الصندوق"
 
 msgctxt "pos_stock"
 msgid "Product Category"
@@ -3806,3 +3806,674 @@ msgstr "لا يوجد نموذج طباعة لهذه الشاشة."
 msgctxt "gs_home"
 msgid "F2 New · F10 Save · F8 Search · Ctrl+Delete Delete · Enter next field"
 msgstr "F2 جديد · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي"
+
+# ---- words of Arabic accounting systems (menus, titles and main fields) ----
+
+msgid "Reporting"
+msgstr "التقارير"
+
+msgid "Dashboard"
+msgstr "لوحة المتابعة"
+
+msgid "Dashboards"
+msgstr "لوحات المتابعة"
+
+msgctxt "mail"
+msgid "Discuss"
+msgstr "المحادثات"
+
+msgctxt "account"
+msgid "Journal Items"
+msgstr "حركات القيود"
+
+msgctxt "account"
+msgid "Refunds"
+msgstr "مردودات المشتريات"
+
+msgctxt "account"
+msgid "Bills"
+msgstr "فواتير المشتريات"
+
+msgctxt "account"
+msgid "Audit Trail"
+msgstr "سجل التدقيق"
+
+msgctxt "account"
+msgid "Control"
+msgstr "الرقابة"
+
+msgctxt "account"
+msgid "Review"
+msgstr "المراجعة"
+
+msgctxt "account"
+msgid "Closing"
+msgstr "الإقفال"
+
+msgctxt "account"
+msgid "Multi-Ledger"
+msgstr "الدفاتر المتعددة"
+
+msgctxt "account"
+msgid "Cashflow Analysis"
+msgstr "تحليل التدفق النقدي"
+
+msgctxt "account"
+msgid "Invoice Analysis"
+msgstr "تحليل الفواتير"
+
+msgctxt "account"
+msgid "Transactions"
+msgstr "الحركات اليومية"
+
+msgctxt "account"
+msgid "Partner Reports"
+msgstr "تقارير العملاء والموردين"
+
+msgctxt "account"
+msgid "Credit Notes"
+msgstr "مردودات المبيعات والإشعارات الدائنة"
+
+msgctxt "account"
+msgid "Vendors"
+msgstr "الموردون"
+
+msgctxt "account"
+msgid "Income"
+msgstr "الإيرادات"
+
+msgctxt "account"
+msgid "Income Account"
+msgstr "حساب الإيرادات"
+
+msgctxt "account"
+msgid "Default Income Account"
+msgstr "حساب الإيرادات الافتراضي"
+
+msgctxt "account"
+msgid "Other Income"
+msgstr "إيرادات أخرى"
+
+msgctxt "account"
+msgid "Debit"
+msgstr "مدين"
+
+msgctxt "account"
+msgid "Credit"
+msgstr "دائن"
+
+msgctxt "account"
+msgid "Current Statement Balance"
+msgstr "رصيد كشف الحساب الحالي"
+
+msgctxt "account"
+msgid "Amount Due Signed"
+msgstr "المبلغ المستحق بالإشارة"
+
+msgctxt "account"
+msgid "Balance Negate"
+msgstr "الرصيد بعكس الإشارة"
+
+msgctxt "account"
+msgid "Customer Payment"
+msgstr "سند قبض من عميل"
+
+msgctxt "account"
+msgid "Customer Payments"
+msgstr "سندات القبض من العملاء"
+
+msgctxt "account"
+msgid "Vendor Payment"
+msgstr "سند صرف لمورد"
+
+msgctxt "account"
+msgid "Vendor Payments"
+msgstr "سندات الصرف للموردين"
+
+msgctxt "account"
+msgid "All partners"
+msgstr "كل العملاء والموردين"
+
+msgctxt "account"
+msgid "Invoices to Validate"
+msgstr "فواتير بانتظار الاعتماد"
+
+msgctxt "account"
+msgid "Is Current"
+msgstr "الحالي"
+
+msgctxt "account"
+msgid "Label"
+msgstr "البيان"
+
+msgctxt "account"
+msgid "Entries to Review"
+msgstr "قيود بانتظار المراجعة"
+
+msgctxt "account"
+msgid "Default Journals"
+msgstr "دفاتر اليومية الافتراضية"
+
+msgctxt "account"
+msgid "Bills to Pay"
+msgstr "فواتير مشتريات غير مسددة"
+
+msgctxt "account"
+msgid "Bills Late"
+msgstr "فواتير مشتريات متأخرة"
+
+msgctxt "account"
+msgid "Accounting Dashboard"
+msgstr "متابعة الحسابات"
+
+msgctxt "account"
+msgid "Early Discount Loss"
+msgstr "خسائر خصم السداد المبكر"
+
+msgctxt "account"
+msgid "Cash Difference Expense"
+msgstr "عجز الصندوق"
+
+msgctxt "account"
+msgid "Cash Difference Income"
+msgstr "زيادة الصندوق"
+
+msgctxt "account"
+msgid "Converted credit"
+msgstr "الدائن بعد التحويل"
+
+msgctxt "account"
+msgid "Converted debit"
+msgstr "المدين بعد التحويل"
+
+msgctxt "account"
+msgid "Bring Accounts Balance Forward"
+msgstr "ترحيل رصيد الحساب للسنة التالية"
+
+msgctxt "account_payment"
+msgid "Online Payments"
+msgstr "الدفع الإلكتروني"
+
+msgctxt "point_of_sale"
+msgid "Presets"
+msgstr "أنواع الطلب"
+
+msgctxt "point_of_sale"
+msgid "Preset"
+msgstr "نوع الطلب"
+
+msgctxt "point_of_sale"
+msgid "Coins/Bills"
+msgstr "فئات النقد"
+
+msgctxt "point_of_sale"
+msgid "Combo Choices"
+msgstr "خيارات الوجبات المجمّعة"
+
+msgctxt "point_of_sale"
+msgid "Combo"
+msgstr "وجبة مجمّعة"
+
+msgctxt "point_of_sale"
+msgid "Combo Item"
+msgstr "صنف الوجبة المجمّعة"
+
+msgctxt "point_of_sale"
+msgid "Combo Line"
+msgstr "بند الوجبة"
+
+msgctxt "point_of_sale"
+msgid "Combo Lines"
+msgstr "بنود الوجبة"
+
+msgctxt "point_of_sale"
+msgid "Combo Parent"
+msgstr "الوجبة الأساسية"
+
+msgctxt "point_of_sale"
+msgid "Note Models"
+msgstr "الملاحظات الجاهزة"
+
+msgctxt "point_of_sale"
+msgid "Payments"
+msgstr "المقبوضات"
+
+msgctxt "point_of_sale"
+msgid "Dashboard"
+msgstr "نقاط البيع"
+
+msgctxt "point_of_sale"
+msgid "Sales Details"
+msgstr "تفاصيل المبيعات"
+
+msgctxt "point_of_sale"
+msgid "Refund"
+msgstr "مرتجع"
+
+msgctxt "point_of_sale"
+msgid "Refunds"
+msgstr "المرتجعات"
+
+msgctxt "point_of_sale"
+msgid "Bills & Receipts"
+msgstr "الفواتير والطباعة"
+
+msgctxt "point_of_sale"
+msgid "Automatic Receipt Printing"
+msgstr "طباعة الفاتورة تلقائياً"
+
+msgctxt "point_of_sale"
+msgid "Early Receipt Printing"
+msgstr "طباعة الفاتورة قبل الدفع"
+
+msgctxt "point_of_sale"
+msgid "Receipt Header"
+msgstr "نص أعلى الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Receipt Footer"
+msgstr "نص أسفل الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Header"
+msgstr "أعلى الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Footer"
+msgstr "أسفل الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Custom Header & Footer"
+msgstr "نص أعلى الفاتورة وأسفلها"
+
+msgctxt "point_of_sale"
+msgid "Add a custom message to header and footer"
+msgstr "اكتب نصاً يُطبع أعلى الفاتورة وأسفلها"
+
+msgctxt "point_of_sale"
+msgid "Receipt Printers"
+msgstr "طابعات الفواتير"
+
+msgctxt "point_of_sale"
+msgid "Receipt Printer"
+msgstr "طابعة الفواتير"
+
+msgctxt "point_of_sale"
+msgid "Receipt Number"
+msgstr "رقم الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Receipt Address"
+msgstr "العنوان على الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Receipt address"
+msgstr "العنوان على الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Receipt email"
+msgstr "البريد على الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Receipt logo"
+msgstr "الشعار على الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Receipt phone"
+msgstr "الهاتف على الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Receipt website"
+msgstr "الموقع على الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Print Receipt"
+msgstr "طباعة الفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Print Full Receipt"
+msgstr "طباعة الفاتورة كاملة"
+
+msgctxt "point_of_sale"
+msgid "Print Basic Receipt"
+msgstr "طباعة فاتورة بدون أسعار"
+
+msgctxt "point_of_sale"
+msgid "Gift Receipt"
+msgstr "فاتورة هدية (بدون أسعار)"
+
+msgctxt "point_of_sale"
+msgid "New Order"
+msgstr "طلب جديد"
+
+msgctxt "point_of_sale"
+msgid "Send receipt by email"
+msgstr "إرسال الفاتورة بالبريد"
+
+msgctxt "point_of_sale"
+msgid "Send receipts by email"
+msgstr "إرسال الفواتير بالبريد"
+
+msgctxt "point_of_sale"
+msgid "Pro forma receipt"
+msgstr "فاتورة مبدئية"
+
+msgctxt "point_of_sale"
+msgid "Customise info"
+msgstr "بيانات خاصة بالفاتورة"
+
+msgctxt "point_of_sale"
+msgid "Fill in if your shop has different info from your company"
+msgstr "املأها إذا كانت بيانات الفرع تختلف عن بيانات الشركة"
+
+msgctxt "point_of_sale"
+msgid "Allow to print receipt before payment"
+msgstr "السماح بطباعة الفاتورة قبل الدفع"
+
+msgctxt "point_of_sale"
+msgid "Print receipts automatically once the payment is registered"
+msgstr "تُطبع الفاتورة وحدها بعد تسجيل الدفع"
+
+msgctxt "point_of_sale"
+msgid "Opening Control"
+msgstr "فتح الصندوق"
+
+msgctxt "point_of_sale"
+msgid "Closing Control"
+msgstr "إغلاق الصندوق"
+
+msgctxt "point_of_sale"
+msgid "Opened By"
+msgstr "فتحها"
+
+msgctxt "point_of_sale"
+msgid "Opened by"
+msgstr "فتحها"
+
+msgctxt "point_of_sale"
+msgid "Total Items"
+msgstr "عدد الأصناف"
+
+msgctxt "point_of_sale"
+msgid "Session Control"
+msgstr "إدارة ورديات الصندوق"
+
+msgctxt "pos_restaurant"
+msgid "Courses"
+msgstr "مراحل التقديم"
+
+msgctxt "pos_restaurant"
+msgid "Floor Plans"
+msgstr "مخططات الصالات"
+
+msgctxt "pos_restaurant"
+msgid "Guest"
+msgstr "شخص"
+
+msgctxt "pos_restaurant"
+msgid "Guests"
+msgstr "عدد الأشخاص"
+
+msgctxt "pos_restaurant"
+msgid "Course Ref"
+msgstr "مرجع مرحلة التقديم"
+
+msgctxt "pos_restaurant"
+msgid "Course index"
+msgstr "ترتيب مرحلة التقديم"
+
+msgctxt "pos_restaurant"
+msgid "Add courses"
+msgstr "إضافة مراحل تقديم"
+
+msgctxt "stock"
+msgid "Receipts"
+msgstr "سندات الاستلام"
+
+msgctxt "stock"
+msgid "Receipt"
+msgstr "سند الاستلام"
+
+msgctxt "stock"
+msgid "Deliveries"
+msgstr "سندات الصرف المخزني"
+
+msgctxt "stock"
+msgid "Delivery Orders"
+msgstr "أوامر الصرف المخزني"
+
+msgctxt "stock"
+msgid "Delivery Slip"
+msgstr "سند صرف مخزني"
+
+msgctxt "stock"
+msgid "Physical Inventory"
+msgstr "الجرد الفعلي"
+
+msgctxt "stock"
+msgid "Replenishment"
+msgstr "إعادة الطلب"
+
+msgctxt "stock"
+msgid "Transfers"
+msgstr "الحركات المخزنية"
+
+msgctxt "stock"
+msgid "Transfer"
+msgstr "الحركة المخزنية"
+
+msgctxt "stock"
+msgid "All Transfers"
+msgstr "كل الحركات المخزنية"
+
+msgctxt "stock"
+msgid "Internal"
+msgstr "تحويلات بين المخازن"
+
+msgctxt "stock"
+msgid "Moves History"
+msgstr "سجل حركة الأصناف"
+
+msgctxt "stock"
+msgid "Moves Analysis"
+msgstr "تحليل حركة الأصناف"
+
+msgctxt "stock"
+msgid "Operations Types"
+msgstr "أنواع الحركات المخزنية"
+
+msgctxt "stock"
+msgid "Warehouse Management"
+msgstr "المخازن"
+
+msgctxt "stock"
+msgid "Locations"
+msgstr "مواقع التخزين"
+
+msgctxt "stock"
+msgid "Location"
+msgstr "موقع التخزين"
+
+msgctxt "stock"
+msgid "Adjustments"
+msgstr "الجرد والتسويات"
+
+msgctxt "stock"
+msgid "Scrap"
+msgstr "التالف"
+
+msgctxt "stock"
+msgid "Scraps"
+msgstr "التالف"
+
+msgctxt "stock"
+msgid "Jobs"
+msgstr "المهام"
+
+msgctxt "stock"
+msgid "Procurement"
+msgstr "التوريد"
+
+msgctxt "stock"
+msgid "Categories"
+msgstr "مجموعات الأصناف"
+
+msgctxt "stock"
+msgid "Overview"
+msgstr "متابعة المخزون"
+
+msgctxt "stock"
+msgid "Free to Use / On Hand"
+msgstr "المتاح / الرصيد الحالي"
+
+msgctxt "stock"
+msgid "Delivery"
+msgstr "الصرف المخزني"
+
+msgctxt "stock"
+msgid "Date of Transfer"
+msgstr "تاريخ الحركة"
+
+msgctxt "stock"
+msgid "Description on transfer"
+msgstr "وصف الحركة"
+
+msgctxt "mrp"
+msgid "Manufacturings"
+msgstr "أوامر التحضير"
+
+msgctxt "mrp"
+msgid "Scrap"
+msgstr "التالف"
+
+msgctxt "mrp"
+msgid "Unbuild Orders"
+msgstr "أوامر فك التحضير"
+
+msgctxt "mrp"
+msgid "Block"
+msgstr "إيقاف"
+
+msgctxt "mrp"
+msgid "Bill of Material"
+msgstr "مقادير الطبق"
+
+msgctxt "hr"
+msgid "Directory"
+msgstr "دليل الموظفين"
+
+msgctxt "hr"
+msgid "Management"
+msgstr "شؤون الموظفين"
+
+msgctxt "hr"
+msgid "Onboarding / Offboarding"
+msgstr "التعيين وإنهاء الخدمة"
+
+msgctxt "hr"
+msgid "Departure Reasons"
+msgstr "أسباب ترك العمل"
+
+msgctxt "hr"
+msgid "Job Positions"
+msgstr "المسميات الوظيفية"
+
+msgctxt "hr"
+msgid "Working Schedules"
+msgstr "جداول الدوام"
+
+msgctxt "hr"
+msgid "Time Management"
+msgstr "الدوام"
+
+msgctxt "hr"
+msgid "Tags"
+msgstr "وسوم الموظفين"
+
+msgctxt "resource"
+msgid "Working Schedules"
+msgstr "جداول الدوام"
+
+msgctxt "hr_work_entry"
+msgid "Time Types"
+msgstr "أنواع الدوام"
+
+msgctxt "hr_skills"
+msgid "Courses"
+msgstr "الدورات التدريبية"
+
+msgctxt "hr_skills"
+msgid "Training Attendances"
+msgstr "حضور الدورات التدريبية"
+
+msgctxt "hr_skills"
+msgid "Learning"
+msgstr "التدريب والتأهيل"
+
+msgctxt "hr_skills"
+msgid "Resume"
+msgstr "السيرة الذاتية"
+
+msgctxt "hr_skills"
+msgid "Skills Inventory"
+msgstr "مهارات الموظفين"
+
+msgctxt "hr_attendance"
+msgid "Management"
+msgstr "المتابعة"
+
+msgctxt "hr_attendance"
+msgid "Automatic Rules"
+msgstr "قواعد الاحتساب التلقائي"
+
+msgctxt "hr_attendance"
+msgid "Onboarding"
+msgstr "بدء الاستخدام"
+
+msgctxt "hr_attendance"
+msgid "Time Types"
+msgstr "أنواع الدوام"
+
+msgctxt "hr_attendance"
+msgid "Kiosk Mode"
+msgstr "جهاز الحضور"
+
+msgctxt "stock_account"
+msgid "Valuation Adjustments"
+msgstr "تسويات تقييم المخزون"
+
+msgctxt "pos_restaurant"
+msgid "Add a new restaurant floor"
+msgstr "إضافة صالة جديدة"
+
+msgctxt "point_of_sale"
+msgid "Default Preset"
+msgstr "نوع الطلب الافتراضي"
+
+msgctxt "account"
+msgid "Partners"
+msgstr "العملاء والموردون"
+
+msgctxt "pos_restaurant"
+msgid "Restaurant Floor"
+msgstr "صالة المطعم"
+
+msgctxt "stock"
+msgid "Partners"
+msgstr "العملاء والموردون"
+
+msgctxt "pos_restaurant"
+msgid "Dine In"
+msgstr "محلي"
+
+msgctxt "pos_restaurant"
+msgid "Takeout"
+msgstr "سفري"
+
+msgctxt "pos_restaurant"
+msgid "Delivery"
+msgstr "توصيل"
+
+msgctxt "point_of_sale"
+msgid "Dine in"
+msgstr "محلي"

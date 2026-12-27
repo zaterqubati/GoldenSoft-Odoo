@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gs_receipt_design_list" model="ir.ui.view">
+        <field name="name">gs.receipt.design.list</field>
+        <field name="model">gs.receipt.design</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="paper"/>
+                <field name="language"/>
+                <field name="config_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_receipt_design_form" model="ir.ui.view">
+        <field name="name">gs.receipt.design.form</field>
+        <field name="model">gs.receipt.design</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="مؤرشف" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="row">
+                        <div class="col-12 col-lg-7">
+                            <group>
+                                <field name="name" placeholder="مثلاً: فاتورة الصالة"/>
+                                <field name="config_ids" widget="many2many_tags" options="{'no_create': True}"
+                                       placeholder="اختر الكاشيرات التي تطبع بهذا التصميم"/>
+                            </group>
+                            <div class="alert alert-warning" role="alert" invisible="config_ids">
+                                لا يطبع أي كاشير بهذا التصميم بعد. اختر الكاشير من الحقل أعلاه ثم احفظ.
+                            </div>
+                            <group>
+                                <group string="الورق والخط">
+                                    <field name="paper" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="size" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="language"/>
+                                    <field name="show_borders"/>
+                                </group>
+                                <group string="أعلى الفاتورة">
+                                    <field name="show_logo"/>
+                                    <field name="logo_size" invisible="not show_logo"/>
+                                    <field name="show_company"/>
+                                    <field name="show_phone"/>
+                                    <field name="show_vat"/>
+                                </group>
+                                <group string="بيانات الطلب">
+                                    <field name="show_type"/>
+                                    <field name="show_payment"/>
+                                    <field name="show_number"/>
+                                    <field name="show_number_bottom"/>
+                                    <field name="show_queue"/>
+                                    <field name="show_date"/>
+                                    <field name="show_table"/>
+                                    <field name="show_guests"/>
+                                    <field name="show_note"/>
+                                </group>
+                                <group string="الأصناف والمبالغ">
+                                    <field name="show_unit"/>
+                                    <field name="show_price"/>
+                                    <field name="show_count"/>
+                                    <field name="show_discount"/>
+                                    <field name="show_service"/>
+                                    <field name="show_taxes"/>
+                                    <field name="show_paid"/>
+                                    <field name="show_zero"/>
+                                </group>
+                                <group string="الأسماء">
+                                    <field name="show_waiter"/>
+                                    <field name="show_cashier"/>
+                                    <field name="show_customer"/>
+                                </group>
+                                <group string="النصوص">
+                                    <field name="price_note"/>
+                                    <field name="top_text" placeholder="مثلاً: فرع الشيخ عثمان"/>
+                                    <field name="footer_text" placeholder="مثلاً: شكراً لزيارتكم"/>
+                                </group>
+                            </group>
+                        </div>
+                        <div class="col-12 col-lg-5">
+                            <h3 class="text-center">المعاينة</h3>
+                            <field name="preview" widget="iframe_wrapper" class="gs-receipt-preview w-100" nolabel="1"/>
+                            <p class="text-muted text-center">الأصناف والمبالغ في المعاينة للتوضيح. تظهر التعديلات في الكاشير بعد إعادة فتح شاشته.</p>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_receipt_design" model="ir.actions.act_window">
+        <field name="name">تصميم الفاتورة</field>
+        <field name="res_model">gs.receipt.design</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف تصميماً للفاتورة</p>
+            <p>اختر ما يُطبع وشاهد الفاتورة أمامك قبل الحفظ.</p>
+        </field>
+    </record>
+    <menuitem id="menu_gs_receipt_design" name="تصميم الفاتورة" parent="point_of_sale.menu_point_config_product"
+              action="action_gs_receipt_design" sequence="12" groups="point_of_sale.group_pos_manager"/>
+</odoo>

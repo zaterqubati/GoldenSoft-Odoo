@@ -354,7 +354,7 @@
     </record>
     <record id="perm_account_account_view" model="gs.permission">
         <field name="code">account.account.view</field>
-        <field name="name">شجرة الحسابات: عرض</field>
+        <field name="name">دليل الحسابات: عرض</field>
         <field name="unit">الحسابات</field>
         <field name="model_id" ref="account.model_account_account"/>
         <field name="operation">view</field>
@@ -363,7 +363,7 @@
     </record>
     <record id="perm_account_account_create" model="gs.permission">
         <field name="code">account.account.create</field>
-        <field name="name">شجرة الحسابات: إنشاء</field>
+        <field name="name">دليل الحسابات: إنشاء</field>
         <field name="unit">الحسابات</field>
         <field name="model_id" ref="account.model_account_account"/>
         <field name="operation">create</field>
@@ -372,7 +372,7 @@
     </record>
     <record id="perm_account_account_update" model="gs.permission">
         <field name="code">account.account.update</field>
-        <field name="name">شجرة الحسابات: تعديل</field>
+        <field name="name">دليل الحسابات: تعديل</field>
         <field name="unit">الحسابات</field>
         <field name="model_id" ref="account.model_account_account"/>
         <field name="operation">update</field>
@@ -381,7 +381,7 @@
     </record>
     <record id="perm_account_account_export" model="gs.permission">
         <field name="code">account.account.export</field>
-        <field name="name">شجرة الحسابات: تصدير</field>
+        <field name="name">دليل الحسابات: تصدير</field>
         <field name="unit">الحسابات</field>
         <field name="model_id" ref="account.model_account_account"/>
         <field name="operation">export</field>

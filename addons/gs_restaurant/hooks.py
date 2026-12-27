@@ -247,6 +247,7 @@ def post_init_hook(env):
         "show_product_images": False,
         "gs_mixed_currency": True,
         "gs_change_in_base_currency": True,
+        "gs_receipt_design_id": env.ref("gs_receipt_design.design_restaurant").id,
     })
     _rename_floors(env)
     _add_family_floor(env, config)

@@ -9,6 +9,7 @@ Odoo's updates keep the corrections:
    untranslated.
 2. terms.py - the unified dictionary of terms (الصنف، مجموعة الأصناف، الوصفة، الدور ...),
    applied word by word to every other Arabic text, so a term reads the same on every screen.
+3. MENUS - names of single menus, where one English word stands for two different screens.
 """
 import os
 import re
@@ -43,6 +44,11 @@ def _load():
 
 
 EXACT, _BY_MODULE = _load()
+
+MENUS = {
+    "account.menu_action_account_payments_receivable": "سندات القبض",
+    "account.menu_action_account_payments_payable": "سندات الصرف",
+}
 
 
 def _exact(src, module):
