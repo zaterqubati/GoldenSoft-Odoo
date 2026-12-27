@@ -1,0 +1,47 @@
+shot q1_designs
+shot q2_design_form
+ok  the preview changes with a tick, before saving
+shot q3_design_58
+shot q4_floor
+shot q5_order
+shot q6_payment
+shot q7_done
+shot q7b_print_choice
+ok  the register printed the designed receipt
+RECEIPT
+مطعم الريف اليمني
+محلي - نقدي
+السعر شامل الضريبة
+261-1-000001
+التاريخ: 28/12/2026 01:25:07 ص
+الصالة الرئيسية : طاولة رقم 1	محلي
+الصنف	الوحدة	الكمية	السعر	الإجمالي
+نص مندي لحم	حبة	1	12,500.00	12,500.00
+سلطة خضراء	حبة	1	1,000.00	1,000.00
+عصير مانجو	حبة	1	1,200.00	1,200.00
+الإجمالي	14,700.00
+عدد الأصناف	3
+الخصم	1,470.00
+الإجمالي النهائي	13,230.00
+الخدمات	0.00
+الصافي ﷼	13,230.00
+المبلغ المدفوع	13,230.00
+الباقي	0.00
+261-1-000001
+النادل	نادل
+الكاشير	كاشير
+شكراً لزيارتكم
+ok  on the receipt: كاشير
+ok  on the receipt: نادل
+ok  on the receipt: طاولة رقم
+ok  on the receipt: الصافي
+ok  on the receipt: المبلغ المدفوع
+ok  on the receipt: نص مندي لحم
+ok  no message stopped the payment 
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.woff2' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.woff' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.ttf' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+SALE ok

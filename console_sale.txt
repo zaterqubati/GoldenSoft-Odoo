@@ -1,0 +1,8 @@
+log: click .o_navbar_apps_menu button:enabled
+log: click .o_navbar_apps_menu button:enabled
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.woff2' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.woff' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.ttf' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED

@@ -1,0 +1,1418 @@
+2026-12-27 22:21:20,562 1 WARNING ? odoo.tools.config: option --without-demo: since 19.0, invalid boolean value: 'all', assume True
+2026-12-27 22:21:20,563 1 INFO ? odoo: Odoo version 20.0-20261223
+2026-12-27 22:21:20,563 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf
+2026-12-27 22:21:20,563 1 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/20.0', '/mnt/extra-addons', '/usr/lib/python3/dist-packages/addons'])
+2026-12-27 22:21:20,563 1 INFO ? odoo: database: odoo@db:5432
+2026-12-27 22:21:20,927 1 INFO shot odoo.modules.loading: loading 1 modules...
+2026-12-27 22:21:20,931 1 INFO shot odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra)
+2026-12-27 22:21:20,956 1 INFO shot odoo.modules.loading: updating modules list
+2026-12-27 22:21:20,958 1 INFO shot odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a
+2026-12-27 22:21:21,503 1 INFO shot odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['GOLDEN ERP - Restaurant'] to user __system__ #1 via n/a
+2026-12-27 22:21:21,757 1 INFO shot odoo.modules.loading: loading 104 modules...
+2026-12-27 22:21:21,879 1 WARNING shot odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered
+2026-12-27 22:21:21,889 1 INFO shot odoo.modules.loading: Loading module gs_arabic (17/104)
+2026-12-27 22:21:22,004 1 INFO shot odoo.registry: module gs_arabic: creating or updating database tables
+2026-12-27 22:21:22,038 1 INFO shot odoo.modules.loading: loading gs_arabic/data/reload.xml
+2026-12-27 22:21:22,045 1 INFO shot odoo.addons.base.models.ir_module: module gs_arabic: no translation for language ar_001
+2026-12-27 22:21:22,047 1 INFO shot odoo.addons.gs_arabic.models.ir_module_module: gs_arabic: reloading Arabic wording of 16 modules
+2026-12-27 22:21:22,049 1 INFO shot odoo.addons.base.models.ir_module: module base: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,266 1 INFO shot odoo.addons.base.models.ir_module: module web: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,455 1 INFO shot odoo.addons.base.models.ir_module: module api_doc: loading translation file /usr/lib/python3/dist-packages/odoo/addons/api_doc/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,458 1 INFO shot odoo.addons.base.models.ir_module: module base_setup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,465 1 INFO shot odoo.addons.base.models.ir_module: module auth_passkey: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_passkey/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,468 1 INFO shot odoo.addons.base.models.ir_module: module auth_totp: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,473 1 INFO shot odoo.addons.base.models.ir_module: module base_import: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,480 1 INFO shot odoo.addons.base.models.ir_module: module base_import_module: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import_module/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,485 1 INFO shot odoo.addons.base.models.ir_module: module base_report_wkhtmltox: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_report_wkhtmltox/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,486 1 INFO shot odoo.addons.base.models.ir_module: module bus: loading translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,488 1 INFO shot odoo.addons.base.models.ir_module: module html_editor: loading translation file /usr/lib/python3/dist-packages/odoo/addons/html_editor/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,509 1 INFO shot odoo.addons.base.models.ir_module: module iap: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,514 1 INFO shot odoo.addons.base.models.ir_module: module mysubscription: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mysubscription/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,516 1 INFO shot odoo.addons.base.models.ir_module: module rpc: loading translation file /usr/lib/python3/dist-packages/odoo/addons/rpc/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,517 1 INFO shot odoo.addons.base.models.ir_module: module web_tour: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_tour/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,521 1 INFO shot odoo.addons.base.models.ir_module: module web_unsplash: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/ar.po for language ar_001
+2026-12-27 22:21:22,863 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:22,885 1 INFO shot odoo.modules.loading: Module gs_arabic loaded in 1.00s, 82 queries (+82 other)
+2026-12-27 22:21:22,885 1 INFO shot odoo.modules.loading: Loading module gs_license (18/104)
+2026-12-27 22:21:22,894 1 INFO shot odoo.registry: module gs_license: creating or updating database tables
+2026-12-27 22:21:22,919 1 INFO shot odoo.modules.loading: loading gs_license/security/ir.access.csv
+2026-12-27 22:21:23,055 1 INFO shot odoo.modules.loading: loading gs_license/views/gs_license_views.xml
+2026-12-27 22:21:23,083 1 INFO shot odoo.addons.base.models.ir_module: module gs_license: no translation for language ar_001
+2026-12-27 22:21:23,086 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:23,088 1 INFO shot odoo.modules.loading: Module gs_license loaded in 0.20s, 99 queries (+99 other)
+2026-12-27 22:21:23,088 1 INFO shot odoo.modules.loading: Loading module gs_no_upgrade (19/104)
+2026-12-27 22:21:23,095 1 INFO shot odoo.registry: module gs_no_upgrade: creating or updating database tables
+2026-12-27 22:21:23,110 1 INFO shot odoo.modules.loading: loading gs_no_upgrade/views/apps_views.xml
+2026-12-27 22:21:23,124 1 INFO shot odoo.addons.base.models.ir_module: module gs_no_upgrade: no translation for language ar_001
+2026-12-27 22:21:23,126 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:23,127 1 INFO shot odoo.modules.loading: Module gs_no_upgrade loaded in 0.04s, 51 queries (+51 other)
+2026-12-27 22:21:23,127 1 INFO shot odoo.modules.loading: Loading module uom (20/104)
+2026-12-27 22:21:23,132 1 INFO shot odoo.registry: module uom: creating or updating database tables
+2026-12-27 22:21:23,171 1 INFO shot odoo.modules.loading: loading uom/data/uom_data.xml
+2026-12-27 22:21:23,241 1 INFO shot odoo.modules.loading: loading uom/security/uom_security.xml
+2026-12-27 22:21:23,266 1 INFO shot odoo.modules.loading: loading uom/views/uom_uom_views.xml
+2026-12-27 22:21:23,289 1 INFO shot odoo.modules.loading: loading uom/security/ir.access.csv
+2026-12-27 22:21:23,307 1 INFO shot odoo.addons.base.models.ir_module: module uom: loading translation file /usr/lib/python3/dist-packages/odoo/addons/uom/i18n/ar.po for language ar_001
+2026-12-27 22:21:23,323 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:23,325 1 INFO shot odoo.modules.loading: Module uom loaded in 0.20s, 344 queries (+344 other)
+2026-12-27 22:21:23,325 1 INFO shot odoo.modules.loading: Loading module barcodes (21/104)
+2026-12-27 22:21:23,332 1 INFO shot odoo.registry: module barcodes: creating or updating database tables
+2026-12-27 22:21:23,380 1 INFO shot odoo.modules.loading: loading barcodes/data/barcodes_data.xml
+2026-12-27 22:21:23,387 1 INFO shot odoo.modules.loading: loading barcodes/views/barcodes_view.xml
+2026-12-27 22:21:23,413 1 INFO shot odoo.modules.loading: loading barcodes/views/res_partner_views.xml
+2026-12-27 22:21:23,423 1 INFO shot odoo.modules.loading: loading barcodes/security/ir.access.csv
+2026-12-27 22:21:23,444 1 INFO shot odoo.addons.base.models.ir_module: module barcodes: loading translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes/i18n/ar.po for language ar_001
+2026-12-27 22:21:23,464 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:23,467 1 INFO shot odoo.modules.loading: Module barcodes loaded in 0.14s, 197 queries (+197 other)
+2026-12-27 22:21:23,467 1 INFO shot odoo.modules.loading: Loading module base_address_extended (22/104)
+2026-12-27 22:21:23,477 1 INFO shot odoo.registry: module base_address_extended: creating or updating database tables
+2026-12-27 22:21:23,486 1 INFO shot odoo.fields: Prepare computation of res.partner.street_name in 5 records
+2026-12-27 22:21:23,486 1 INFO shot odoo.fields: Prepare computation of res.partner.street_number in 5 records
+2026-12-27 22:21:23,487 1 INFO shot odoo.fields: Prepare computation of res.partner.street_number2 in 5 records
+2026-12-27 22:21:23,544 1 INFO shot odoo.modules.loading: loading base_address_extended/views/res_city_view.xml
+2026-12-27 22:21:23,568 1 INFO shot odoo.modules.loading: loading base_address_extended/views/res_country_view.xml
+2026-12-27 22:21:23,578 1 INFO shot odoo.modules.loading: loading base_address_extended/views/res_partner_views.xml
+2026-12-27 22:21:23,588 1 INFO shot odoo.modules.loading: loading base_address_extended/security/ir.access.csv
+2026-12-27 22:21:23,609 1 INFO shot odoo.addons.base.models.ir_module: module base_address_extended: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_address_extended/i18n/ar.po for language ar_001
+2026-12-27 22:21:23,623 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:23,626 1 INFO shot odoo.modules.loading: Module base_address_extended loaded in 0.16s, 218 queries (+218 other)
+2026-12-27 22:21:23,626 1 INFO shot odoo.modules.loading: Loading module google_address_autocomplete (23/104)
+2026-12-27 22:21:23,636 1 INFO shot odoo.registry: module google_address_autocomplete: creating or updating database tables
+2026-12-27 22:21:23,678 1 INFO shot odoo.modules.loading: loading google_address_autocomplete/views/res_config_settings_views.xml
+2026-12-27 22:21:23,708 1 INFO shot odoo.modules.loading: loading google_address_autocomplete/views/res_partner_views.xml
+2026-12-27 22:21:23,725 1 INFO shot odoo.modules.loading: loading google_address_autocomplete/views/res_company_views.xml
+2026-12-27 22:21:23,737 1 INFO shot odoo.addons.base.models.ir_module: module google_address_autocomplete: loading translation file /usr/lib/python3/dist-packages/odoo/addons/google_address_autocomplete/i18n/ar.po for language ar_001
+2026-12-27 22:21:23,747 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:23,748 1 INFO shot odoo.modules.loading: Module google_address_autocomplete loaded in 0.12s, 131 queries (+131 other)
+2026-12-27 22:21:23,748 1 INFO shot odoo.modules.loading: Loading module http_routing (24/104)
+2026-12-27 22:21:23,754 1 INFO shot odoo.registry: module http_routing: creating or updating database tables
+2026-12-27 22:21:23,774 1 INFO shot odoo.modules.loading: loading http_routing/views/http_routing_template.xml
+2026-12-27 22:21:23,829 1 INFO shot odoo.modules.loading: loading http_routing/views/res_lang_views.xml
+2026-12-27 22:21:23,857 1 INFO shot odoo.addons.base.models.ir_module: module http_routing: loading translation file /usr/lib/python3/dist-packages/odoo/addons/http_routing/i18n/ar.po for language ar_001
+2026-12-27 22:21:23,870 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:23,872 1 INFO shot odoo.modules.loading: Module http_routing loaded in 0.12s, 149 queries (+149 other)
+2026-12-27 22:21:23,872 1 INFO shot odoo.modules.loading: Loading module iot_webserial (25/104)
+2026-12-27 22:21:23,883 1 INFO shot odoo.addons.base.models.ir_module: module iot_webserial: no translation for language ar_001
+2026-12-27 22:21:23,888 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:21:23,889 1 INFO shot odoo.modules.loading: Module iot_webserial loaded in 0.02s, 13 queries (+13 other)
+2026-12-27 22:21:23,889 1 INFO shot odoo.modules.loading: Loading module onboarding (26/104)
+2026-12-27 22:21:23,894 1 INFO shot odoo.registry: module onboarding: creating or updating database tables
+2026-12-27 22:21:23,976 1 INFO shot odoo.modules.loading: loading onboarding/views/onboarding_templates.xml
+2026-12-27 22:21:23,990 1 INFO shot odoo.modules.loading: loading onboarding/views/onboarding_views.xml
+2026-12-27 22:21:24,016 1 INFO shot odoo.modules.loading: loading onboarding/views/onboarding_menus.xml
+2026-12-27 22:21:24,022 1 INFO shot odoo.modules.loading: loading onboarding/security/ir.access.csv
+2026-12-27 22:21:24,040 1 INFO shot odoo.addons.base.models.ir_module: module onboarding: loading translation file /usr/lib/python3/dist-packages/odoo/addons/onboarding/i18n/ar.po for language ar_001
+2026-12-27 22:21:24,063 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:24,067 1 INFO shot odoo.modules.loading: Module onboarding loaded in 0.18s, 266 queries (+266 other)
+2026-12-27 22:21:24,067 1 INFO shot odoo.modules.loading: Loading module resource (27/104)
+2026-12-27 22:21:24,080 1 INFO shot odoo.registry: module resource: creating or updating database tables
+2026-12-27 22:21:24,084 1 INFO shot odoo.fields: Prepare computation of res.company.tz in 1 records
+2026-12-27 22:21:24,203 1 INFO shot odoo.modules.loading: loading resource/data/resource_data.xml
+2026-12-27 22:21:24,222 1 INFO shot odoo.modules.loading: loading resource/data/ir_cron.xml
+2026-12-27 22:21:24,234 1 INFO shot odoo.modules.loading: loading resource/views/resource_resource_views.xml
+2026-12-27 22:21:24,261 1 INFO shot odoo.modules.loading: loading resource/views/res_company_views.xml
+2026-12-27 22:21:24,270 1 INFO shot odoo.modules.loading: loading resource/views/resource_calendar_leaves_views.xml
+2026-12-27 22:21:24,295 1 INFO shot odoo.modules.loading: loading resource/views/resource_calendar_attendance_views.xml
+2026-12-27 22:21:24,312 1 INFO shot odoo.modules.loading: loading resource/views/resource_calendar_views.xml
+2026-12-27 22:21:24,329 1 INFO shot odoo.modules.loading: loading resource/views/menuitems.xml
+2026-12-27 22:21:24,339 1 INFO shot odoo.modules.loading: loading resource/security/ir.access.csv
+2026-12-27 22:21:24,370 1 INFO shot odoo.addons.base.models.ir_module: module resource: loading translation file /usr/lib/python3/dist-packages/odoo/addons/resource/i18n/ar.po for language ar_001
+2026-12-27 22:21:24,404 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:24,407 1 INFO shot odoo.modules.loading: Module resource loaded in 0.34s, 498 queries (+498 other)
+2026-12-27 22:21:24,407 1 INFO shot odoo.modules.loading: Loading module utm (28/104)
+2026-12-27 22:21:24,415 1 INFO shot odoo.registry: module utm: creating or updating database tables
+2026-12-27 22:21:24,490 1 INFO shot odoo.modules.loading: loading utm/data/utm_medium_data.xml
+2026-12-27 22:21:24,503 1 INFO shot odoo.modules.loading: loading utm/data/utm_source_data.xml
+2026-12-27 22:21:24,524 1 INFO shot odoo.modules.loading: loading utm/data/utm_stage_data.xml
+2026-12-27 22:21:24,528 1 INFO shot odoo.modules.loading: loading utm/data/utm_tag_data.xml
+2026-12-27 22:21:24,531 1 INFO shot odoo.modules.loading: loading utm/views/utm_campaign_views.xml
+2026-12-27 22:21:24,562 1 INFO shot odoo.modules.loading: loading utm/views/utm_medium_views.xml
+2026-12-27 22:21:24,577 1 INFO shot odoo.modules.loading: loading utm/views/utm_source_views.xml
+2026-12-27 22:21:24,587 1 INFO shot odoo.modules.loading: loading utm/views/utm_stage_views.xml
+2026-12-27 22:21:24,600 1 INFO shot odoo.modules.loading: loading utm/views/utm_tag_views.xml
+2026-12-27 22:21:24,610 1 INFO shot odoo.modules.loading: loading utm/views/utm_menus.xml
+2026-12-27 22:21:24,627 1 INFO shot odoo.modules.loading: loading utm/security/ir.access.csv
+2026-12-27 22:21:24,654 1 INFO shot odoo.addons.base.models.ir_module: module utm: loading translation file /usr/lib/python3/dist-packages/odoo/addons/utm/i18n/ar.po for language ar_001
+2026-12-27 22:21:24,684 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:24,686 1 INFO shot odoo.modules.loading: Module utm loaded in 0.28s, 448 queries (+448 other)
+2026-12-27 22:21:24,686 1 INFO shot odoo.modules.loading: Loading module web_hierarchy (29/104)
+2026-12-27 22:21:24,723 1 INFO shot odoo.registry: module web_hierarchy: creating or updating database tables
+2026-12-27 22:21:25,160 1 INFO shot odoo.addons.base.models.ir_module: module web_hierarchy: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_hierarchy/i18n/ar.po for language ar_001
+2026-12-27 22:21:25,167 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:25,168 1 INFO shot odoo.modules.loading: Module web_hierarchy loaded in 0.48s, 1043 queries (+1043 other)
+2026-12-27 22:21:25,168 1 INFO shot odoo.modules.loading: Loading module barcodes_gs1_nomenclature (30/104)
+2026-12-27 22:21:25,174 1 INFO shot odoo.registry: module barcodes_gs1_nomenclature: creating or updating database tables
+2026-12-27 22:21:25,201 1 INFO shot odoo.modules.loading: loading barcodes_gs1_nomenclature/data/barcodes_gs1_rules.xml
+2026-12-27 22:21:25,247 1 INFO shot odoo.modules.loading: loading barcodes_gs1_nomenclature/views/barcodes_view.xml
+2026-12-27 22:21:25,280 1 INFO shot odoo.addons.base.models.ir_module: module barcodes_gs1_nomenclature: loading translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes_gs1_nomenclature/i18n/ar.po for language ar_001
+2026-12-27 22:21:25,292 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:25,294 1 INFO shot odoo.modules.loading: Module barcodes_gs1_nomenclature loaded in 0.13s, 205 queries (+205 other)
+2026-12-27 22:21:25,294 1 INFO shot odoo.modules.loading: Loading module base_geolocalize (31/104)
+2026-12-27 22:21:25,305 1 INFO shot odoo.registry: module base_geolocalize: creating or updating database tables
+2026-12-27 22:21:25,357 1 INFO shot odoo.modules.loading: loading base_geolocalize/views/geo_provider_view.xml
+2026-12-27 22:21:25,375 1 INFO shot odoo.modules.loading: loading base_geolocalize/views/res_partner_views.xml
+2026-12-27 22:21:25,386 1 INFO shot odoo.modules.loading: loading base_geolocalize/views/res_config_settings_views.xml
+2026-12-27 22:21:25,400 1 INFO shot odoo.modules.loading: loading base_geolocalize/data/data.xml
+2026-12-27 22:21:25,404 1 INFO shot odoo.modules.loading: loading base_geolocalize/data/ir_cron.xml
+2026-12-27 22:21:25,417 1 INFO shot odoo.modules.loading: loading base_geolocalize/security/ir.access.csv
+2026-12-27 22:21:25,437 1 INFO shot odoo.addons.base.models.ir_module: module base_geolocalize: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_geolocalize/i18n/ar.po for language ar_001
+2026-12-27 22:21:25,448 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:25,451 1 INFO shot odoo.modules.loading: Module base_geolocalize loaded in 0.16s, 209 queries (+209 other)
+2026-12-27 22:21:25,451 1 INFO shot odoo.modules.loading: Loading module gs_home (32/104)
+2026-12-27 22:21:25,462 1 INFO shot odoo.registry: module gs_home: creating or updating database tables
+2026-12-27 22:21:25,490 1 INFO shot odoo.modules.loading: loading gs_home/views/home_views.xml
+2026-12-27 22:21:25,507 1 INFO shot odoo.addons.base.models.ir_module: module gs_home: no translation for language ar_001
+2026-12-27 22:21:25,509 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:25,511 1 INFO shot odoo.modules.loading: Module gs_home loaded in 0.06s, 77 queries (+77 other)
+2026-12-27 22:21:25,511 1 INFO shot odoo.modules.loading: Loading module mail (33/104)
+2026-12-27 22:21:25,571 1 INFO shot odoo.registry: module mail: creating or updating database tables
+2026-12-27 22:21:25,705 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.partner_ids
+2026-12-27 22:21:25,707 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_user_id in 11 records
+2026-12-27 22:21:25,708 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_type_id in 11 records
+2026-12-27 22:21:25,709 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.template_id in 11 records
+2026-12-27 22:21:25,709 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_plan_id in 11 records
+2026-12-27 22:21:25,710 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_date_deadline_range in 11 records
+2026-12-27 22:21:25,711 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_role_id in 11 records
+2026-12-27 22:21:25,711 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_summary in 11 records
+2026-12-27 22:21:25,712 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.followers_type in 11 records
+2026-12-27 22:21:25,713 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.followers_partner_field_name in 11 records
+2026-12-27 22:21:25,713 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_date_deadline_range_type in 11 records
+2026-12-27 22:21:25,714 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_user_type in 11 records
+2026-12-27 22:21:25,714 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.activity_user_field_name in 11 records
+2026-12-27 22:21:25,715 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.log_note_note in 11 records
+2026-12-27 22:21:25,716 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.mail_post_autofollow in 11 records
+2026-12-27 22:21:25,828 1 INFO shot odoo.fields: Prepare computation of res.partner.email_normalized in 5 records
+2026-12-27 22:21:25,843 1 INFO shot odoo.fields: Prepare computation of mail.compose.message.attachment_ids
+2026-12-27 22:21:25,844 1 INFO shot odoo.fields: Prepare computation of mail.compose.message.partner_ids
+2026-12-27 22:21:25,846 1 INFO shot odoo.fields: Prepare computation of mail.compose.message.partner_cc_ids
+2026-12-27 22:21:25,850 1 INFO shot odoo.fields: Prepare computation of mail.activity.schedule.plan_available_ids
+2026-12-27 22:21:27,067 1 INFO shot odoo.modules.loading: loading mail/data/mail_groups.xml
+2026-12-27 22:21:27,156 1 INFO shot odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml
+2026-12-27 22:21:27,174 1 INFO shot odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml
+2026-12-27 22:21:27,179 1 INFO shot odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml
+2026-12-27 22:21:27,196 1 INFO shot odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml
+2026-12-27 22:21:27,204 1 INFO shot odoo.modules.loading: loading mail/wizard/mail_followers_edit_views.xml
+2026-12-27 22:21:27,213 1 INFO shot odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml
+2026-12-27 22:21:27,220 1 INFO shot odoo.modules.loading: loading mail/views/fetchmail_views.xml
+2026-12-27 22:21:27,235 1 INFO shot odoo.modules.loading: loading mail/views/ir_access_views.xml
+2026-12-27 22:21:27,243 1 INFO shot odoo.modules.loading: loading mail/views/ir_cron_views.xml
+2026-12-27 22:21:27,251 1 INFO shot odoo.modules.loading: loading mail/views/ir_filters_views.xml
+2026-12-27 22:21:27,270 1 INFO shot odoo.modules.loading: loading mail/views/ir_mail_server_views.xml
+2026-12-27 22:21:27,276 1 INFO shot odoo.modules.loading: loading mail/views/ir_ui_view_views.xml
+2026-12-27 22:21:27,283 1 INFO shot odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml
+2026-12-27 22:21:27,296 1 INFO shot odoo.modules.loading: loading mail/views/mail_notification_views.xml
+2026-12-27 22:21:27,306 1 INFO shot odoo.modules.loading: loading mail/views/mail_message_views.xml
+2026-12-27 22:21:27,335 1 INFO shot odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml
+2026-12-27 22:21:27,347 1 INFO shot odoo.modules.loading: loading mail/views/mail_mail_views.xml
+2026-12-27 22:21:27,368 1 INFO shot odoo.modules.loading: loading mail/views/mail_followers_views.xml
+2026-12-27 22:21:27,377 1 INFO shot odoo.modules.loading: loading mail/views/mail_ice_server_views.xml
+2026-12-27 22:21:27,393 1 INFO shot odoo.modules.loading: loading mail/views/discuss_category_views.xml
+2026-12-27 22:21:27,409 1 INFO shot odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml
+2026-12-27 22:21:27,419 1 INFO shot odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml
+2026-12-27 22:21:27,432 1 INFO shot odoo.modules.loading: loading mail/views/mail_link_preview_views.xml
+2026-12-27 22:21:27,445 1 INFO shot odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml
+2026-12-27 22:21:27,454 1 INFO shot odoo.modules.loading: loading mail/views/discuss_channel_views.xml
+2026-12-27 22:21:27,488 1 INFO shot odoo.modules.loading: loading mail/views/mail_canned_response_views.xml
+2026-12-27 22:21:27,507 1 INFO shot odoo.modules.loading: loading mail/views/res_role_views.xml
+2026-12-27 22:21:27,520 1 INFO shot odoo.modules.loading: loading mail/views/mail_activity_views.xml
+2026-12-27 22:21:27,632 1 INFO shot odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml
+2026-12-27 22:21:27,662 1 INFO shot odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml
+2026-12-27 22:21:27,672 1 INFO shot odoo.modules.loading: loading mail/views/res_config_settings_views.xml
+2026-12-27 22:21:27,694 1 INFO shot odoo.modules.loading: loading mail/data/mail_templates_chatter.xml
+2026-12-27 22:21:27,718 1 INFO shot odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml
+2026-12-27 22:21:27,722 1 INFO shot odoo.modules.loading: loading mail/data/res_partner_data.xml
+2026-12-27 22:21:27,803 1 INFO shot odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml
+2026-12-27 22:21:27,812 1 INFO shot odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml
+2026-12-27 22:21:27,831 1 INFO shot odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml
+2026-12-27 22:21:27,847 1 INFO shot odoo.modules.loading: loading mail/data/discuss_channel_data.xml
+2026-12-27 22:21:27,978 1 INFO shot odoo.modules.loading: loading mail/data/mail_activity_type_data.xml
+2026-12-27 22:21:27,989 1 INFO shot odoo.modules.loading: loading mail/data/security_notifications_templates.xml
+2026-12-27 22:21:27,994 1 INFO shot odoo.modules.loading: loading mail/data/ir_cron_data.xml
+2026-12-27 22:21:28,126 1 INFO shot odoo.modules.loading: loading mail/data/ir_actions_data.xml
+2026-12-27 22:21:28,133 1 INFO shot odoo.modules.loading: loading mail/views/discuss_public_templates.xml
+2026-12-27 22:21:28,137 1 INFO shot odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml
+2026-12-27 22:21:28,155 1 INFO shot odoo.modules.loading: loading mail/views/mail_alias_views.xml
+2026-12-27 22:21:28,170 1 INFO shot odoo.modules.loading: loading mail/views/mail_attachment_views.xml
+2026-12-27 22:21:28,178 1 INFO shot odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml
+2026-12-27 22:21:28,188 1 INFO shot odoo.modules.loading: loading mail/views/mail_guest_views.xml
+2026-12-27 22:21:28,198 1 INFO shot odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml
+2026-12-27 22:21:28,208 1 INFO shot odoo.modules.loading: loading mail/views/mail_templates_public.xml
+2026-12-27 22:21:28,216 1 INFO shot odoo.modules.loading: loading mail/views/res_users_views.xml
+2026-12-27 22:21:28,239 1 INFO shot odoo.modules.loading: loading mail/views/res_users_settings_views.xml
+2026-12-27 22:21:28,249 1 INFO shot odoo.modules.loading: loading mail/views/mail_template_views.xml
+2026-12-27 22:21:28,267 1 INFO shot odoo.modules.loading: loading mail/views/ir_actions_server_views.xml
+2026-12-27 22:21:28,281 1 INFO shot odoo.modules.loading: loading mail/views/ir_model_views.xml
+2026-12-27 22:21:28,302 1 INFO shot odoo.modules.loading: loading mail/views/res_partner_views.xml
+2026-12-27 22:21:28,343 1 INFO shot odoo.modules.loading: loading mail/views/mail_blacklist_views.xml
+2026-12-27 22:21:28,356 1 INFO shot odoo.modules.loading: loading mail/views/mail_menus.xml
+2026-12-27 22:21:28,464 1 INFO shot odoo.modules.loading: loading mail/views/discuss/discuss_call_history_views.xml
+2026-12-27 22:21:28,480 1 INFO shot odoo.modules.loading: loading mail/views/res_company_views.xml
+2026-12-27 22:21:28,488 1 INFO shot odoo.modules.loading: loading mail/views/mail_scheduled_message_views.xml
+2026-12-27 22:21:28,493 1 INFO shot odoo.modules.loading: loading mail/data/mail_canned_response_data.xml
+2026-12-27 22:21:28,499 1 INFO shot odoo.modules.loading: loading mail/data/mail_templates_invite.xml
+2026-12-27 22:21:28,509 1 INFO shot odoo.modules.loading: loading mail/data/web_tour_tour.xml
+2026-12-27 22:21:28,513 1 INFO shot odoo.modules.loading: loading mail/security/ir.access.csv
+2026-12-27 22:21:28,759 1 INFO shot odoo.addons.base.models.ir_module: module mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail/i18n/ar.po for language ar_001
+2026-12-27 22:21:29,061 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:29,076 1 INFO shot odoo.modules.loading: Module mail loaded in 3.57s, 5819 queries (+5820 other)
+2026-12-27 22:21:29,076 1 INFO shot odoo.modules.loading: Loading module analytic (34/104)
+2026-12-27 22:21:29,091 1 INFO shot odoo.registry: module analytic: creating or updating database tables
+2026-12-27 22:21:29,236 1 INFO shot odoo.modules.loading: loading analytic/security/analytic_security.xml
+2026-12-27 22:21:29,276 1 INFO shot odoo.modules.loading: loading analytic/views/analytic_line_views.xml
+2026-12-27 22:21:29,319 1 INFO shot odoo.modules.loading: loading analytic/views/analytic_account_views.xml
+2026-12-27 22:21:29,344 1 INFO shot odoo.modules.loading: loading analytic/views/analytic_plan_views.xml
+2026-12-27 22:21:29,357 1 INFO shot odoo.modules.loading: loading analytic/views/analytic_distribution_model_views.xml
+2026-12-27 22:21:29,373 1 INFO shot odoo.modules.loading: loading analytic/data/analytic_data.xml
+2026-12-27 22:21:29,435 1 INFO shot odoo.modules.loading: loading analytic/security/ir.access.csv
+2026-12-27 22:21:29,483 1 INFO shot odoo.addons.base.models.ir_module: module analytic: loading translation file /usr/lib/python3/dist-packages/odoo/addons/analytic/i18n/ar.po for language ar_001
+2026-12-27 22:21:29,519 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:29,523 1 INFO shot odoo.modules.loading: Module analytic loaded in 0.45s, 580 queries (+580 other)
+2026-12-27 22:21:29,523 1 INFO shot odoo.modules.loading: Loading module auth_signup (35/104)
+2026-12-27 22:21:29,540 1 INFO shot odoo.registry: module auth_signup: creating or updating database tables
+2026-12-27 22:21:29,617 1 INFO shot odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml
+2026-12-27 22:21:29,621 1 INFO shot odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml
+2026-12-27 22:21:29,651 1 INFO shot odoo.modules.loading: loading auth_signup/data/mail_template_data.xml
+2026-12-27 22:21:29,701 1 INFO shot odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml
+2026-12-27 22:21:29,722 1 INFO shot odoo.modules.loading: loading auth_signup/views/res_users_views.xml
+2026-12-27 22:21:29,752 1 INFO shot odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml
+2026-12-27 22:21:29,771 1 INFO shot odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml
+2026-12-27 22:21:29,775 1 INFO shot odoo.modules.loading: loading auth_signup/views/webclient_templates.xml
+2026-12-27 22:21:29,789 1 INFO shot odoo.addons.base.models.ir_module: module auth_signup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_signup/i18n/ar.po for language ar_001
+2026-12-27 22:21:29,813 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:29,815 1 INFO shot odoo.modules.loading: Module auth_signup loaded in 0.29s, 282 queries (+282 other)
+2026-12-27 22:21:29,815 1 INFO shot odoo.modules.loading: Loading module auth_totp_mail (36/104)
+2026-12-27 22:21:29,828 1 INFO shot odoo.registry: module auth_totp_mail: creating or updating database tables
+2026-12-27 22:21:29,868 1 INFO shot odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml
+2026-12-27 22:21:29,906 1 INFO shot odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml
+2026-12-27 22:21:29,931 1 INFO shot odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml
+2026-12-27 22:21:29,939 1 INFO shot odoo.modules.loading: loading auth_totp_mail/views/res_config_settings_views.xml
+2026-12-27 22:21:29,963 1 INFO shot odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml
+2026-12-27 22:21:29,983 1 INFO shot odoo.modules.loading: loading auth_totp_mail/views/templates.xml
+2026-12-27 22:21:29,995 1 INFO shot odoo.addons.base.models.ir_module: module auth_totp_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_mail/i18n/ar.po for language ar_001
+2026-12-27 22:21:30,011 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:30,014 1 INFO shot odoo.modules.loading: Module auth_totp_mail loaded in 0.20s, 211 queries (+211 other)
+2026-12-27 22:21:30,014 1 INFO shot odoo.modules.loading: Loading module base_install_request (37/104)
+2026-12-27 22:21:30,022 1 INFO shot odoo.registry: module base_install_request: creating or updating database tables
+2026-12-27 22:21:30,074 1 INFO shot odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml
+2026-12-27 22:21:30,099 1 INFO shot odoo.modules.loading: loading base_install_request/data/mail_templates.xml
+2026-12-27 22:21:30,104 1 INFO shot odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml
+2026-12-27 22:21:30,108 1 INFO shot odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml
+2026-12-27 22:21:30,121 1 INFO shot odoo.modules.loading: loading base_install_request/security/ir.access.csv
+2026-12-27 22:21:30,159 1 INFO shot odoo.addons.base.models.ir_module: module base_install_request: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_install_request/i18n/ar.po for language ar_001
+2026-12-27 22:21:30,171 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:30,173 1 INFO shot odoo.modules.loading: Module base_install_request loaded in 0.16s, 194 queries (+194 other)
+2026-12-27 22:21:30,173 1 INFO shot odoo.modules.loading: Loading module google_gmail (38/104)
+2026-12-27 22:21:30,187 1 INFO shot odoo.registry: module google_gmail: creating or updating database tables
+2026-12-27 22:21:30,240 1 INFO shot odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml
+2026-12-27 22:21:30,262 1 INFO shot odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml
+2026-12-27 22:21:30,271 1 INFO shot odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml
+2026-12-27 22:21:30,289 1 INFO shot odoo.modules.loading: loading google_gmail/views/templates.xml
+2026-12-27 22:21:30,300 1 INFO shot odoo.addons.base.models.ir_module: module google_gmail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/google_gmail/i18n/ar.po for language ar_001
+2026-12-27 22:21:30,316 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:30,319 1 INFO shot odoo.modules.loading: Module google_gmail loaded in 0.15s, 158 queries (+158 other)
+2026-12-27 22:21:30,319 1 INFO shot odoo.modules.loading: Loading module iap_mail (39/104)
+2026-12-27 22:21:30,326 1 INFO shot odoo.registry: module iap_mail: creating or updating database tables
+2026-12-27 22:21:30,353 1 INFO shot odoo.modules.loading: loading iap_mail/data/mail_templates.xml
+2026-12-27 22:21:30,366 1 INFO shot odoo.modules.loading: loading iap_mail/views/iap_views.xml
+2026-12-27 22:21:30,391 1 INFO shot odoo.addons.base.models.ir_module: module iap_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap_mail/i18n/ar.po for language ar_001
+2026-12-27 22:21:30,408 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:30,410 1 INFO shot odoo.modules.loading: Module iap_mail loaded in 0.09s, 86 queries (+86 other)
+2026-12-27 22:21:30,410 1 INFO shot odoo.modules.loading: Loading module link_tracker (40/104)
+2026-12-27 22:21:30,420 1 INFO shot odoo.registry: module link_tracker: creating or updating database tables
+2026-12-27 22:21:30,513 1 INFO shot odoo.modules.loading: loading link_tracker/views/link_tracker_views.xml
+2026-12-27 22:21:30,567 1 INFO shot odoo.modules.loading: loading link_tracker/views/utm_campaign_views.xml
+2026-12-27 22:21:30,582 1 INFO shot odoo.modules.loading: loading link_tracker/security/ir.access.csv
+2026-12-27 22:21:30,621 1 INFO shot odoo.addons.base.models.ir_module: module link_tracker: loading translation file /usr/lib/python3/dist-packages/odoo/addons/link_tracker/i18n/ar.po for language ar_001
+2026-12-27 22:21:30,644 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:30,647 1 INFO shot odoo.modules.loading: Module link_tracker loaded in 0.24s, 343 queries (+343 other)
+2026-12-27 22:21:30,647 1 INFO shot odoo.modules.loading: Loading module mail_bot (41/104)
+2026-12-27 22:21:30,660 1 INFO shot odoo.registry: module mail_bot: creating or updating database tables
+2026-12-27 22:21:30,705 1 INFO shot odoo.modules.loading: loading mail_bot/views/res_users_views.xml
+2026-12-27 22:21:30,731 1 INFO shot odoo.modules.loading: loading mail_bot/data/mailbot_data.xml
+2026-12-27 22:21:30,764 1 INFO shot odoo.addons.base.models.ir_module: module mail_bot: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot/i18n/ar.po for language ar_001
+2026-12-27 22:21:30,774 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:30,776 1 INFO shot odoo.modules.loading: Module mail_bot loaded in 0.13s, 136 queries (+136 other)
+2026-12-27 22:21:30,776 1 INFO shot odoo.modules.loading: Loading module microsoft_outlook (42/104)
+2026-12-27 22:21:30,791 1 INFO shot odoo.registry: module microsoft_outlook: creating or updating database tables
+2026-12-27 22:21:30,841 1 INFO shot odoo.modules.loading: loading microsoft_outlook/views/fetchmail_server_views.xml
+2026-12-27 22:21:30,864 1 INFO shot odoo.modules.loading: loading microsoft_outlook/views/ir_mail_server_views.xml
+2026-12-27 22:21:30,874 1 INFO shot odoo.modules.loading: loading microsoft_outlook/views/res_config_settings_views.xml
+2026-12-27 22:21:30,892 1 INFO shot odoo.modules.loading: loading microsoft_outlook/views/templates.xml
+2026-12-27 22:21:30,904 1 INFO shot odoo.addons.base.models.ir_module: module microsoft_outlook: loading translation file /usr/lib/python3/dist-packages/odoo/addons/microsoft_outlook/i18n/ar.po for language ar_001
+2026-12-27 22:21:30,919 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:30,922 1 INFO shot odoo.modules.loading: Module microsoft_outlook loaded in 0.15s, 161 queries (+161 other)
+2026-12-27 22:21:30,922 1 INFO shot odoo.modules.loading: Loading module phone_validation (43/104)
+2026-12-27 22:21:31,007 1 INFO shot odoo.registry: module phone_validation: creating or updating database tables
+2026-12-27 22:21:31,018 1 INFO shot odoo.fields: Prepare computation of res.partner.phone_sanitized in 5 records
+2026-12-27 22:21:31,652 1 INFO shot odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml
+2026-12-27 22:21:31,689 1 INFO shot odoo.modules.loading: loading phone_validation/views/res_partner_views.xml
+2026-12-27 22:21:31,729 1 INFO shot odoo.modules.loading: loading phone_validation/wizard/mail_activity_schedule_views.xml
+2026-12-27 22:21:31,736 1 INFO shot odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml
+2026-12-27 22:21:31,741 1 INFO shot odoo.modules.loading: loading phone_validation/security/ir.access.csv
+2026-12-27 22:21:31,859 1 INFO shot odoo.addons.base.models.ir_module: module phone_validation: loading translation file /usr/lib/python3/dist-packages/odoo/addons/phone_validation/i18n/ar.po for language ar_001
+2026-12-27 22:21:31,884 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:31,886 1 INFO shot odoo.modules.loading: Module phone_validation loaded in 0.96s, 2295 queries (+2295 other)
+2026-12-27 22:21:31,886 1 INFO shot odoo.modules.loading: Loading module privacy_lookup (44/104)
+2026-12-27 22:21:31,902 1 INFO shot odoo.registry: module privacy_lookup: creating or updating database tables
+2026-12-27 22:21:31,988 1 INFO shot odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml
+2026-12-27 22:21:32,060 1 INFO shot odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml
+2026-12-27 22:21:32,077 1 INFO shot odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml
+2026-12-27 22:21:32,097 1 INFO shot odoo.modules.loading: loading privacy_lookup/security/ir.access.csv
+2026-12-27 22:21:32,125 1 INFO shot odoo.addons.base.models.ir_module: module privacy_lookup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/privacy_lookup/i18n/ar.po for language ar_001
+2026-12-27 22:21:32,144 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:32,146 1 INFO shot odoo.modules.loading: Module privacy_lookup loaded in 0.26s, 330 queries (+330 other)
+2026-12-27 22:21:32,146 1 INFO shot odoo.modules.loading: Loading module product (45/104)
+2026-12-27 22:21:32,185 1 INFO shot odoo.registry: module product: creating or updating database tables
+2026-12-27 22:21:32,208 1 INFO shot odoo.fields: Prepare computation of product.attribute.product_tmpl_ids
+2026-12-27 22:21:32,714 1 INFO shot odoo.modules.loading: loading product/data/product_data.xml
+2026-12-27 22:21:32,743 1 INFO shot odoo.modules.loading: loading product/security/product_security.xml
+2026-12-27 22:21:32,841 1 INFO shot odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 2 who belonged to [5] with changes [(<Command.LINK: 4>, 23, 0)]
+2026-12-27 22:21:32,913 1 INFO shot odoo.modules.loading: loading product/data/product_attribute_data.xml
+2026-12-27 22:21:32,923 1 INFO shot odoo.modules.loading: loading product/wizard/product_label_layout_views.xml
+2026-12-27 22:21:32,942 1 INFO shot odoo.modules.loading: loading product/wizard/update_product_attribute_value_views.xml
+2026-12-27 22:21:32,947 1 INFO shot odoo.modules.loading: loading product/views/product_tag_views.xml
+2026-12-27 22:21:32,959 1 INFO shot odoo.modules.loading: loading product/views/product_views.xml
+2026-12-27 22:21:33,063 1 INFO shot odoo.modules.loading: loading product/views/res_config_settings_views.xml
+2026-12-27 22:21:33,077 1 INFO shot odoo.modules.loading: loading product/views/product_attribute_views.xml
+2026-12-27 22:21:33,108 1 INFO shot odoo.modules.loading: loading product/views/product_attribute_value_views.xml
+2026-12-27 22:21:33,116 1 INFO shot odoo.modules.loading: loading product/views/product_base_unit_views.xml
+2026-12-27 22:21:33,119 1 INFO shot odoo.modules.loading: loading product/views/product_category_views.xml
+2026-12-27 22:21:33,134 1 INFO shot odoo.modules.loading: loading product/views/product_combo_views.xml
+2026-12-27 22:21:33,143 1 INFO shot odoo.modules.loading: loading product/views/product_document_views.xml
+2026-12-27 22:21:33,161 1 INFO shot odoo.modules.loading: loading product/views/product_pricelist_item_views.xml
+2026-12-27 22:21:33,201 1 INFO shot odoo.modules.loading: loading product/views/product_pricelist_views.xml
+2026-12-27 22:21:33,221 1 INFO shot odoo.modules.loading: loading product/views/product_supplierinfo_views.xml
+2026-12-27 22:21:33,240 1 INFO shot odoo.modules.loading: loading product/views/product_template_attribute_line_views.xml
+2026-12-27 22:21:33,245 1 INFO shot odoo.modules.loading: loading product/views/product_template_views.xml
+2026-12-27 22:21:33,298 1 INFO shot odoo.modules.loading: loading product/views/res_country_group_views.xml
+2026-12-27 22:21:33,305 1 INFO shot odoo.modules.loading: loading product/views/res_partner_views.xml
+2026-12-27 22:21:33,316 1 INFO shot odoo.modules.loading: loading product/views/uom_views.xml
+2026-12-27 22:21:33,342 1 INFO shot odoo.modules.loading: loading product/report/product_reports.xml
+2026-12-27 22:21:33,355 1 INFO shot odoo.modules.loading: loading product/report/product_product_templates.xml
+2026-12-27 22:21:33,429 1 INFO shot odoo.modules.loading: loading product/report/product_template_templates.xml
+2026-12-27 22:21:33,439 1 INFO shot odoo.modules.loading: loading product/report/product_pricelist_report_templates.xml
+2026-12-27 22:21:33,448 1 INFO shot odoo.modules.loading: loading product/security/ir.access.csv
+2026-12-27 22:21:33,550 1 INFO shot odoo.addons.base.models.ir_module: module product: loading translation file /usr/lib/python3/dist-packages/odoo/addons/product/i18n/ar.po for language ar_001
+2026-12-27 22:21:33,709 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:33,715 1 INFO shot odoo.modules.loading: Module product loaded in 1.57s, 2016 queries (+2016 other)
+2026-12-27 22:21:33,715 1 INFO shot odoo.modules.loading: Loading module resource_mail (46/104)
+2026-12-27 22:21:33,727 1 INFO shot odoo.registry: module resource_mail: creating or updating database tables
+2026-12-27 22:21:33,761 1 INFO shot odoo.addons.base.models.ir_module: module resource_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/resource_mail/i18n/ar.po for language ar_001
+2026-12-27 22:21:33,767 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:33,768 1 INFO shot odoo.modules.loading: Module resource_mail loaded in 0.05s, 37 queries (+37 other)
+2026-12-27 22:21:33,768 1 INFO shot odoo.modules.loading: Loading module partner_autocomplete (47/104)
+2026-12-27 22:21:33,786 1 INFO shot odoo.registry: module partner_autocomplete: creating or updating database tables
+2026-12-27 22:21:33,852 1 INFO shot odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml
+2026-12-27 22:21:33,883 1 INFO shot odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml
+2026-12-27 22:21:33,897 1 INFO shot odoo.modules.loading: loading partner_autocomplete/views/res_partner_views.xml
+2026-12-27 22:21:33,932 1 INFO shot odoo.modules.loading: loading partner_autocomplete/data/iap_service_data.xml
+2026-12-27 22:21:33,941 1 INFO shot odoo.addons.base.models.ir_module: module partner_autocomplete: loading translation file /usr/lib/python3/dist-packages/odoo/addons/partner_autocomplete/i18n/ar.po for language ar_001
+2026-12-27 22:21:33,951 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:33,954 1 INFO shot odoo.modules.loading: Module partner_autocomplete loaded in 0.19s, 185 queries (+185 other)
+2026-12-27 22:21:33,954 1 INFO shot odoo.modules.loading: Loading module portal (48/104)
+2026-12-27 22:21:33,991 1 INFO shot odoo.registry: module portal: creating or updating database tables
+2026-12-27 22:21:34,197 1 INFO shot odoo.modules.loading: loading portal/data/mail_templates.xml
+2026-12-27 22:21:34,204 1 INFO shot odoo.modules.loading: loading portal/data/portal_entry_data.xml
+2026-12-27 22:21:34,215 1 INFO shot odoo.modules.loading: loading portal/views/address_templates.xml
+2026-12-27 22:21:34,249 1 INFO shot odoo.modules.loading: loading portal/views/mail_templates_public.xml
+2026-12-27 22:21:34,255 1 INFO shot odoo.modules.loading: loading portal/views/portal_templates.xml
+2026-12-27 22:21:34,357 1 INFO shot odoo.modules.loading: loading portal/views/res_config_settings_views.xml
+2026-12-27 22:21:34,385 1 INFO shot odoo.modules.loading: loading portal/wizard/portal_share_views.xml
+2026-12-27 22:21:34,393 1 INFO shot odoo.modules.loading: loading portal/wizard/portal_wizard_views.xml
+2026-12-27 22:21:34,428 1 INFO shot odoo.modules.loading: loading portal/security/ir.access.csv
+2026-12-27 22:21:34,477 1 INFO shot odoo.addons.base.models.ir_module: module portal: loading translation file /usr/lib/python3/dist-packages/odoo/addons/portal/i18n/ar.po for language ar_001
+2026-12-27 22:21:34,527 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:34,528 1 INFO shot odoo.modules.loading: Module portal loaded in 0.57s, 742 queries (+742 other)
+2026-12-27 22:21:34,528 1 INFO shot odoo.modules.loading: Loading module sms (49/104)
+2026-12-27 22:21:34,570 1 INFO shot odoo.registry: module sms: creating or updating database tables
+2026-12-27 22:21:34,576 1 INFO shot odoo.fields: Prepare computation of ir.actions.server.sms_template_id in 36 records
+2026-12-27 22:21:34,863 1 INFO shot odoo.modules.loading: loading sms/data/iap_service_data.xml
+2026-12-27 22:21:34,867 1 INFO shot odoo.modules.loading: loading sms/data/ir_cron_data.xml
+2026-12-27 22:21:34,899 1 INFO shot odoo.modules.loading: loading sms/wizard/sms_account_code_views.xml
+2026-12-27 22:21:34,918 1 INFO shot odoo.modules.loading: loading sms/wizard/sms_account_phone_views.xml
+2026-12-27 22:21:34,923 1 INFO shot odoo.modules.loading: loading sms/wizard/sms_account_sender_views.xml
+2026-12-27 22:21:34,928 1 INFO shot odoo.modules.loading: loading sms/wizard/sms_composer_views.xml
+2026-12-27 22:21:34,941 1 INFO shot odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml
+2026-12-27 22:21:34,948 1 INFO shot odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml
+2026-12-27 22:21:34,955 1 INFO shot odoo.modules.loading: loading sms/views/ir_actions_server_views.xml
+2026-12-27 22:21:34,969 1 INFO shot odoo.modules.loading: loading sms/views/mail_notification_views.xml
+2026-12-27 22:21:34,985 1 INFO shot odoo.modules.loading: loading sms/views/res_config_settings_views.xml
+2026-12-27 22:21:34,998 1 INFO shot odoo.modules.loading: loading sms/views/res_partner_views.xml
+2026-12-27 22:21:35,014 1 INFO shot odoo.modules.loading: loading sms/views/iap_account_views.xml
+2026-12-27 22:21:35,024 1 INFO shot odoo.modules.loading: loading sms/views/sms_sms_views.xml
+2026-12-27 22:21:35,052 1 INFO shot odoo.modules.loading: loading sms/views/sms_template_views.xml
+2026-12-27 22:21:35,070 1 INFO shot odoo.modules.loading: loading sms/security/ir.access.csv
+2026-12-27 22:21:35,129 1 INFO shot odoo.addons.base.models.ir_module: module sms: loading translation file /usr/lib/python3/dist-packages/odoo/addons/sms/i18n/ar.po for language ar_001
+2026-12-27 22:21:35,184 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:35,187 1 INFO shot odoo.modules.loading: Module sms loaded in 0.66s, 900 queries (+900 other)
+2026-12-27 22:21:35,187 1 INFO shot odoo.modules.loading: Loading module auth_passkey_portal (50/104)
+2026-12-27 22:21:35,201 1 INFO shot odoo.modules.loading: loading auth_passkey_portal/views/templates.xml
+2026-12-27 22:21:35,222 1 INFO shot odoo.addons.base.models.ir_module: module auth_passkey_portal: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_passkey_portal/i18n/ar.po for language ar_001
+2026-12-27 22:21:35,229 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable', 'templates']
+2026-12-27 22:21:35,230 1 INFO shot odoo.modules.loading: Module auth_passkey_portal loaded in 0.04s, 30 queries (+30 other)
+2026-12-27 22:21:35,230 1 INFO shot odoo.modules.loading: Loading module auth_totp_portal (51/104)
+2026-12-27 22:21:35,242 1 INFO shot odoo.registry: module auth_totp_portal: creating or updating database tables
+2026-12-27 22:21:35,264 1 INFO shot odoo.modules.loading: loading auth_totp_portal/views/templates.xml
+2026-12-27 22:21:35,303 1 INFO shot odoo.modules.loading: loading auth_totp_portal/security/ir.access.csv
+2026-12-27 22:21:35,332 1 INFO shot odoo.addons.base.models.ir_module: module auth_totp_portal: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_portal/i18n/ar.po for language ar_001
+2026-12-27 22:21:35,341 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:35,342 1 INFO shot odoo.modules.loading: Module auth_totp_portal loaded in 0.11s, 112 queries (+112 other)
+2026-12-27 22:21:35,342 1 INFO shot odoo.modules.loading: Loading module digest (52/104)
+2026-12-27 22:21:35,359 1 INFO shot odoo.registry: module digest: creating or updating database tables
+2026-12-27 22:21:35,457 1 INFO shot odoo.modules.loading: loading digest/data/digest_data.xml
+2026-12-27 22:21:35,478 1 INFO shot odoo.modules.loading: loading digest/data/digest_tips_data.xml
+2026-12-27 22:21:35,493 1 INFO shot odoo.modules.loading: loading digest/data/ir_cron_data.xml
+2026-12-27 22:21:35,523 1 INFO shot odoo.modules.loading: loading digest/data/res_config_settings_data.xml
+2026-12-27 22:21:35,528 1 INFO shot odoo.modules.loading: loading digest/views/digest_views.xml
+2026-12-27 22:21:35,584 1 INFO shot odoo.modules.loading: loading digest/views/digest_templates.xml
+2026-12-27 22:21:35,589 1 INFO shot odoo.modules.loading: loading digest/views/res_config_settings_views.xml
+2026-12-27 22:21:35,604 1 INFO shot odoo.modules.loading: loading digest/wizard/digest_test_views.xml
+2026-12-27 22:21:35,609 1 INFO shot odoo.modules.loading: loading digest/security/ir.access.csv
+2026-12-27 22:21:35,643 1 INFO shot odoo.addons.base.models.ir_module: module digest: loading translation file /usr/lib/python3/dist-packages/odoo/addons/digest/i18n/ar.po for language ar_001
+2026-12-27 22:21:35,677 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:35,679 1 INFO shot odoo.modules.loading: Module digest loaded in 0.34s, 412 queries (+412 other)
+2026-12-27 22:21:35,679 1 INFO shot odoo.modules.loading: Loading module payment (53/104)
+2026-12-27 22:21:35,712 1 INFO shot odoo.registry: module payment: creating or updating database tables
+2026-12-27 22:21:35,727 1 INFO shot odoo.fields: Prepare computation of payment.provider.available_currency_ids
+2026-12-27 22:21:35,837 1 INFO shot odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+2026-12-27 22:21:35,969 1 INFO shot odoo.modules.loading: loading payment/data/ir_actions_server_data.xml
+2026-12-27 22:21:36,017 1 INFO shot odoo.modules.loading: loading payment/data/ir_cron_data.xml
+2026-12-27 22:21:36,049 1 INFO shot odoo.modules.loading: loading payment/data/payment_provider_data.xml
+2026-12-27 22:21:36,228 1 INFO shot odoo.modules.loading: loading payment/data/portal_entry_data.xml
+2026-12-27 22:21:36,233 1 INFO shot odoo.modules.loading: loading payment/security/ir.access.csv
+2026-12-27 22:21:36,270 1 INFO shot odoo.modules.loading: loading payment/views/express_checkout_templates.xml
+2026-12-27 22:21:36,276 1 INFO shot odoo.modules.loading: loading payment/views/payment_form_templates.xml
+2026-12-27 22:21:36,320 1 INFO shot odoo.modules.loading: loading payment/views/portal_templates.xml
+2026-12-27 22:21:36,351 1 INFO shot odoo.modules.loading: loading payment/views/payment_data_views.xml
+2026-12-27 22:21:36,373 1 INFO shot odoo.modules.loading: loading payment/views/payment_provider_views.xml
+2026-12-27 22:21:36,396 1 INFO shot odoo.modules.loading: loading payment/views/payment_method_views.xml
+2026-12-27 22:21:36,415 1 INFO shot odoo.modules.loading: loading payment/views/payment_transaction_views.xml
+2026-12-27 22:21:36,434 1 INFO shot odoo.modules.loading: loading payment/views/payment_token_views.xml
+2026-12-27 22:21:36,453 1 INFO shot odoo.modules.loading: loading payment/views/res_partner_views.xml
+2026-12-27 22:21:36,466 1 INFO shot odoo.modules.loading: loading payment/wizards/payment_capture_wizard_views.xml
+2026-12-27 22:21:36,472 1 INFO shot odoo.modules.loading: loading payment/wizards/payment_link_wizard_views.xml
+2026-12-27 22:21:36,491 1 INFO shot odoo.addons.base.models.ir_module: module payment: loading translation file /usr/lib/python3/dist-packages/odoo/addons/payment/i18n/ar.po for language ar_001
+2026-12-27 22:21:36,599 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:36,602 1 INFO shot odoo.modules.loading: Module payment loaded in 0.92s, 1043 queries (+1043 other)
+2026-12-27 22:21:36,603 1 INFO shot odoo.modules.loading: Loading module portal_discuss (54/104)
+2026-12-27 22:21:36,613 1 INFO shot odoo.registry: module portal_discuss: creating or updating database tables
+2026-12-27 22:21:36,649 1 INFO shot odoo.modules.loading: loading portal_discuss/data/portal_entry_data.xml
+2026-12-27 22:21:36,657 1 INFO shot odoo.modules.loading: loading portal_discuss/views/portal_templates.xml
+2026-12-27 22:21:36,671 1 INFO shot odoo.addons.base.models.ir_module: module portal_discuss: loading translation file /usr/lib/python3/dist-packages/odoo/addons/portal_discuss/i18n/ar.po for language ar_001
+2026-12-27 22:21:36,672 1 INFO shot odoo.addons.base.models.ir_module: module portal_discuss: no translation for language ar_001
+2026-12-27 22:21:36,674 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:36,676 1 INFO shot odoo.modules.loading: Module portal_discuss loaded in 0.07s, 85 queries (+85 other)
+2026-12-27 22:21:36,676 1 INFO shot odoo.modules.loading: Loading module spreadsheet (55/104)
+2026-12-27 22:21:36,688 1 INFO shot odoo.registry: module spreadsheet: creating or updating database tables
+2026-12-27 22:21:36,739 1 INFO shot odoo.modules.loading: loading spreadsheet/views/public_readonly_spreadsheet_templates.xml
+2026-12-27 22:21:36,750 1 INFO shot odoo.addons.base.models.ir_module: module spreadsheet: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet/i18n/ar.po for language ar_001
+2026-12-27 22:21:36,872 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:36,874 1 INFO shot odoo.modules.loading: Module spreadsheet loaded in 0.20s, 91 queries (+91 other)
+2026-12-27 22:21:36,874 1 INFO shot odoo.modules.loading: Loading module account (56/104)
+2026-12-27 22:21:36,986 1 INFO shot odoo.registry: module account: creating or updating database tables
+2026-12-27 22:21:37,042 1 INFO shot odoo.fields: Prepare computation of account.account.tag_ids
+2026-12-27 22:21:37,083 1 INFO shot odoo.fields: Prepare computation of res.company.domestic_fiscal_position_id in 1 records
+2026-12-27 22:21:37,084 1 INFO shot odoo.fields: Prepare computation of res.company.account_fiscal_country_id in 1 records
+2026-12-27 22:21:37,093 1 INFO shot odoo.fields: Prepare computation of res.company.invoice_terms_html in 1 records
+2026-12-27 22:21:37,095 1 INFO shot odoo.fields: Prepare computation of res.company.qr_code in 1 records
+2026-12-27 22:21:37,097 1 INFO shot odoo.fields: Prepare computation of res.company.vat_disabled in 1 records
+2026-12-27 22:21:37,098 1 INFO shot odoo.fields: Prepare computation of res.company.account_storno in 1 records
+2026-12-27 22:21:37,289 1 INFO shot odoo.fields: Prepare computation of account.move.send.wizard.mail_partner_ids
+2026-12-27 22:21:38,666 1 INFO shot odoo.modules.loading: loading account/security/account_security.xml
+2026-12-27 22:21:38,955 1 INFO shot odoo.modules.loading: loading account/data/account_data.xml
+2026-12-27 22:21:39,073 1 INFO shot odoo.modules.loading: loading account/data/digest_data.xml
+2026-12-27 22:21:39,079 1 INFO shot odoo.modules.loading: loading account/views/account_report.xml
+2026-12-27 22:21:39,095 1 INFO shot odoo.modules.loading: loading account/data/mail_template_data.xml
+2026-12-27 22:21:39,132 1 INFO shot odoo.modules.loading: loading account/data/onboarding_data.xml
+2026-12-27 22:21:39,157 1 INFO shot odoo.modules.loading: loading account/data/account_tour.xml
+2026-12-27 22:21:39,161 1 INFO shot odoo.modules.loading: loading account/data/ir_sequence.xml
+2026-12-27 22:21:39,164 1 INFO shot odoo.modules.loading: loading account/data/res_country_group.xml
+2026-12-27 22:21:39,179 1 INFO shot odoo.modules.loading: loading account/data/portal_entry_data.xml
+2026-12-27 22:21:39,187 1 INFO shot odoo.modules.loading: loading account/views/account_payment_view.xml
+2026-12-27 22:21:39,285 1 INFO shot odoo.modules.loading: loading account/wizard/account_automatic_entry_wizard_views.xml
+2026-12-27 22:21:39,294 1 INFO shot odoo.modules.loading: loading account/wizard/account_autopost_bills_wizard.xml
+2026-12-27 22:21:39,300 1 INFO shot odoo.modules.loading: loading account/wizard/account_unreconcile_view.xml
+2026-12-27 22:21:39,312 1 INFO shot odoo.modules.loading: loading account/wizard/account_move_reversal_view.xml
+2026-12-27 22:21:39,320 1 INFO shot odoo.modules.loading: loading account/wizard/account_resequence_views.xml
+2026-12-27 22:21:39,329 1 INFO shot odoo.modules.loading: loading account/wizard/account_payment_register_views.xml
+2026-12-27 22:21:39,338 1 INFO shot odoo.modules.loading: loading account/views/account_move_views.xml
+2026-12-27 22:21:40,004 1 INFO shot odoo.modules.loading: loading account/wizard/setup_wizards_view.xml
+2026-12-27 22:21:40,026 1 INFO shot odoo.modules.loading: loading account/views/account_account_views.xml
+2026-12-27 22:21:40,065 1 INFO shot odoo.modules.loading: loading account/views/account_journal_views.xml
+2026-12-27 22:21:40,103 1 INFO shot odoo.modules.loading: loading account/views/account_account_tag_views.xml
+2026-12-27 22:21:40,116 1 INFO shot odoo.modules.loading: loading account/views/account_bank_statement_views.xml
+2026-12-27 22:21:40,158 1 INFO shot odoo.modules.loading: loading account/views/account_reconcile_model_views.xml
+2026-12-27 22:21:40,179 1 INFO shot odoo.modules.loading: loading account/views/account_tax_views.xml
+2026-12-27 22:21:40,240 1 INFO shot odoo.modules.loading: loading account/views/account_full_reconcile_views.xml
+2026-12-27 22:21:40,245 1 INFO shot odoo.modules.loading: loading account/views/account_payment_term_views.xml
+2026-12-27 22:21:40,264 1 INFO shot odoo.modules.loading: loading account/views/account_payment_method.xml
+2026-12-27 22:21:40,272 1 INFO shot odoo.modules.loading: loading account/views/res_partner_bank_views.xml
+2026-12-27 22:21:40,293 1 INFO shot odoo.modules.loading: loading account/views/report_statement.xml
+2026-12-27 22:21:40,305 1 INFO shot odoo.modules.loading: loading account/views/terms_template.xml
+2026-12-27 22:21:40,317 1 INFO shot odoo.modules.loading: loading account/wizard/account_validate_move_view.xml
+2026-12-27 22:21:40,334 1 INFO shot odoo.modules.loading: loading account/views/res_company_views.xml
+2026-12-27 22:21:40,358 1 INFO shot odoo.modules.loading: loading account/views/product_view.xml
+2026-12-27 22:21:40,402 1 INFO shot odoo.modules.loading: loading account/views/account_analytic_plan_views.xml
+2026-12-27 22:21:40,409 1 INFO shot odoo.modules.loading: loading account/views/account_analytic_account_views.xml
+2026-12-27 22:21:40,426 1 INFO shot odoo.modules.loading: loading account/views/account_analytic_distribution_model_views.xml
+2026-12-27 22:21:40,439 1 INFO shot odoo.modules.loading: loading account/views/account_analytic_line_views.xml
+2026-12-27 22:21:40,470 1 INFO shot odoo.modules.loading: loading account/views/report_invoice.xml
+2026-12-27 22:21:40,506 1 INFO shot odoo.modules.loading: loading account/report/account_invoice_report_view.xml
+2026-12-27 22:21:40,538 1 INFO shot odoo.modules.loading: loading account/views/account_cash_rounding_view.xml
+2026-12-27 22:21:40,553 1 INFO shot odoo.modules.loading: loading account/views/ir_actions_views.xml
+2026-12-27 22:21:40,561 1 INFO shot odoo.modules.loading: loading account/views/ir_module_views.xml
+2026-12-27 22:21:40,568 1 INFO shot odoo.modules.loading: loading account/views/base_document_layout_views.xml
+2026-12-27 22:21:40,577 1 INFO shot odoo.modules.loading: loading account/views/res_config_settings_views.xml
+2026-12-27 22:21:40,621 1 INFO shot odoo.modules.loading: loading account/views/partner_view.xml
+2026-12-27 22:21:40,691 1 INFO shot odoo.modules.loading: loading account/views/account_journal_dashboard_view.xml
+2026-12-27 22:21:40,711 1 INFO shot odoo.modules.loading: loading account/views/account_portal_templates.xml
+2026-12-27 22:21:40,756 1 INFO shot odoo.modules.loading: loading account/views/report_payment_receipt_templates.xml
+2026-12-27 22:21:40,766 1 INFO shot odoo.modules.loading: loading account/data/service_cron.xml
+2026-12-27 22:21:40,809 1 INFO shot odoo.modules.loading: loading account/views/account_incoterms_view.xml
+2026-12-27 22:21:40,825 1 INFO shot odoo.modules.loading: loading account/data/account_incoterms_data.xml
+2026-12-27 22:21:40,840 1 INFO shot odoo.modules.loading: loading account/views/digest_views.xml
+2026-12-27 22:21:40,850 1 INFO shot odoo.modules.loading: loading account/wizard/account_move_send_wizard.xml
+2026-12-27 22:21:40,857 1 INFO shot odoo.modules.loading: loading account/wizard/account_move_send_batch_wizard.xml
+2026-12-27 22:21:40,862 1 INFO shot odoo.modules.loading: loading account/report/account_hash_integrity_templates.xml
+2026-12-27 22:21:40,869 1 INFO shot odoo.modules.loading: loading account/report/account_stock_valuation_report.xml
+2026-12-27 22:21:40,873 1 INFO shot odoo.modules.loading: loading account/views/res_currency.xml
+2026-12-27 22:21:40,881 1 INFO shot odoo.modules.loading: loading account/views/res_country_group_view.xml
+2026-12-27 22:21:40,889 1 INFO shot odoo.modules.loading: loading account/views/account_menuitem.xml
+2026-12-27 22:21:41,006 1 INFO shot odoo.modules.loading: loading account/wizard/account_secure_entries_wizard.xml
+2026-12-27 22:21:41,017 1 INFO shot odoo.modules.loading: loading account/views/mail_message_views.xml
+2026-12-27 22:21:41,031 1 INFO shot odoo.modules.loading: loading account/wizard/accrued_orders.xml
+2026-12-27 22:21:41,037 1 INFO shot odoo.modules.loading: loading account/views/bill_preview_template.xml
+2026-12-27 22:21:41,046 1 INFO shot odoo.modules.loading: loading account/data/account_reports_data.xml
+2026-12-27 22:21:41,086 1 INFO shot odoo.modules.loading: loading account/views/uom_uom_views.xml
+2026-12-27 22:21:41,094 1 INFO shot odoo.modules.loading: loading account/views/product_views.xml
+2026-12-27 22:21:41,102 1 INFO shot odoo.modules.loading: loading account/views/tests_shared_js_python.xml
+2026-12-27 22:21:41,107 1 INFO shot odoo.modules.loading: loading account/views/account_lock_exception_views.xml
+2026-12-27 22:21:41,113 1 INFO shot odoo.modules.loading: loading account/views/report_templates.xml
+2026-12-27 22:21:41,132 1 INFO shot odoo.modules.loading: loading account/wizard/account_merge_wizard_views.xml
+2026-12-27 22:21:41,142 1 INFO shot odoo.modules.loading: loading account/data/ir_config_parameter_data.xml
+2026-12-27 22:21:41,146 1 INFO shot odoo.modules.loading: loading account/security/ir.access.csv
+2026-12-27 22:21:41,400 1 INFO shot odoo.addons.base.models.ir_module: module account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/account/i18n/ar.po for language ar_001
+2026-12-27 22:21:42,166 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:42,171 1 INFO shot odoo.modules.loading: Module account loaded in 5.30s, 6414 queries (+6414 other)
+2026-12-27 22:21:42,172 1 INFO shot odoo.modules.loading: Loading module hr (57/104)
+2026-12-27 22:21:42,330 1 INFO shot odoo.registry: module hr: creating or updating database tables
+2026-12-27 22:21:43,454 1 INFO shot odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+2026-12-27 22:21:43,703 1 INFO shot odoo.modules.loading: loading hr/security/hr_security.xml
+2026-12-27 22:21:43,827 1 INFO shot odoo.modules.loading: loading hr/data/digest_data.xml
+2026-12-27 22:21:43,831 1 INFO shot odoo.modules.loading: loading hr/data/report_paperformat.xml
+2026-12-27 22:21:43,834 1 INFO shot odoo.modules.loading: loading hr/wizard/mail_activity_schedule_views.xml
+2026-12-27 22:21:43,863 1 INFO shot odoo.modules.loading: loading hr/wizard/hr_bank_account_allocation_wizard.xml
+2026-12-27 22:21:43,871 1 INFO shot odoo.modules.loading: loading hr/wizard/hr_bank_account_allocation_wizard_line.xml
+2026-12-27 22:21:43,878 1 INFO shot odoo.modules.loading: loading hr/wizard/hr_employee_create_version_wizard.xml
+2026-12-27 22:21:43,886 1 INFO shot odoo.modules.loading: loading hr/views/mail_activity_plan_views.xml
+2026-12-27 22:21:43,931 1 INFO shot odoo.modules.loading: loading hr/views/hr_version_views.xml
+2026-12-27 22:21:43,967 1 INFO shot odoo.modules.loading: loading hr/views/hr_contract_template_views.xml
+2026-12-27 22:21:43,982 1 INFO shot odoo.modules.loading: loading hr/views/hr_departure_reason_views.xml
+2026-12-27 22:21:43,992 1 INFO shot odoo.modules.loading: loading hr/views/hr_employee_type_views.xml
+2026-12-27 22:21:44,004 1 INFO shot odoo.modules.loading: loading hr/views/hr_job_views.xml
+2026-12-27 22:21:44,026 1 INFO shot odoo.modules.loading: loading hr/views/hr_employee_category_views.xml
+2026-12-27 22:21:44,036 1 INFO shot odoo.modules.loading: loading hr/views/hr_employee_public_views.xml
+2026-12-27 22:21:44,071 1 INFO shot odoo.modules.loading: loading hr/report/hr_employee_badge.xml
+2026-12-27 22:21:44,079 1 INFO shot odoo.modules.loading: loading hr/views/hr_employee_views.xml
+2026-12-27 22:21:44,201 1 INFO shot odoo.modules.loading: loading hr/views/hr_employee_departure_views.xml
+2026-12-27 22:21:44,208 1 INFO shot odoo.modules.loading: loading hr/views/hr_department_views.xml
+2026-12-27 22:21:44,245 1 INFO shot odoo.modules.loading: loading hr/views/hr_work_location_views.xml
+2026-12-27 22:21:44,257 1 INFO shot odoo.modules.loading: loading hr/views/hr_views.xml
+2026-12-27 22:21:44,305 1 INFO shot odoo.modules.loading: loading hr/views/res_config_settings_views.xml
+2026-12-27 22:21:44,328 1 INFO shot odoo.modules.loading: loading hr/views/res_partner_views.xml
+2026-12-27 22:21:44,352 1 INFO shot odoo.modules.loading: loading hr/views/res_partner_bank_views.xml
+2026-12-27 22:21:44,363 1 INFO shot odoo.modules.loading: loading hr/views/discuss_channel_views.xml
+2026-12-27 22:21:44,372 1 INFO shot odoo.modules.loading: loading hr/views/res_users.xml
+2026-12-27 22:21:44,441 1 INFO shot odoo.modules.loading: loading hr/views/hr_templates.xml
+2026-12-27 22:21:44,445 1 INFO shot odoo.modules.loading: loading hr/views/resource_resource_views.xml
+2026-12-27 22:21:44,458 1 INFO shot odoo.modules.loading: loading hr/views/resource_calendar_views.xml
+2026-12-27 22:21:44,468 1 INFO shot odoo.modules.loading: loading hr/data/hr_data.xml
+2026-12-27 22:21:44,545 1 INFO shot odoo.modules.loading: loading hr/data/ir_cron_data.xml
+2026-12-27 22:21:44,562 1 INFO shot odoo.modules.loading: loading hr/data/hr_employee_type_data.xml
+2026-12-27 22:21:44,574 1 INFO shot odoo.modules.loading: loading hr/security/ir.access.csv
+2026-12-27 22:21:44,839 1 INFO shot odoo.addons.base.models.ir_module: module hr: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr/i18n/ar.po for language ar_001
+2026-12-27 22:21:45,028 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:45,033 1 INFO shot odoo.modules.loading: Module hr loaded in 2.86s, 5102 queries (+5102 other)
+2026-12-27 22:21:45,033 1 INFO shot odoo.modules.loading: Loading module spreadsheet_dashboard (58/104)
+2026-12-27 22:21:45,048 1 INFO shot odoo.registry: module spreadsheet_dashboard: creating or updating database tables
+2026-12-27 22:21:45,171 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard/security/security.xml
+2026-12-27 22:21:45,228 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard/views/spreadsheet_dashboard_views.xml
+2026-12-27 22:21:45,285 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard/views/menu_views.xml
+2026-12-27 22:21:45,317 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard/data/dashboard.xml
+2026-12-27 22:21:45,328 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard/security/ir.access.csv
+2026-12-27 22:21:45,375 1 INFO shot odoo.addons.base.models.ir_module: module spreadsheet_dashboard: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard/i18n/ar.po for language ar_001
+2026-12-27 22:21:45,405 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:45,408 1 INFO shot odoo.modules.loading: Module spreadsheet_dashboard loaded in 0.37s, 494 queries (+494 other)
+2026-12-27 22:21:45,408 1 INFO shot odoo.modules.loading: Loading module stock (59/104)
+2026-12-27 22:21:45,504 1 INFO shot odoo.registry: module stock: creating or updating database tables
+2026-12-27 22:21:46,878 1 INFO shot odoo.modules.loading: loading stock/security/stock_security.xml
+2026-12-27 22:21:47,362 1 INFO shot odoo.modules.loading: loading stock/data/digest_data.xml
+2026-12-27 22:21:47,372 1 INFO shot odoo.modules.loading: loading stock/data/mail_message_subtype_data.xml
+2026-12-27 22:21:47,378 1 INFO shot odoo.modules.loading: loading stock/data/mail_templates.xml
+2026-12-27 22:21:47,388 1 INFO shot odoo.modules.loading: loading stock/data/default_barcode_patterns.xml
+2026-12-27 22:21:47,398 1 INFO shot odoo.modules.loading: loading stock/data/stock_data.xml
+2026-12-27 22:21:47,734 1 INFO shot odoo.modules.loading: loading stock/data/stock_sequence_data.xml
+2026-12-27 22:21:47,770 1 INFO shot odoo.modules.loading: loading stock/data/stock_traceability_report_data.xml
+2026-12-27 22:21:47,774 1 INFO shot odoo.modules.loading: loading stock/report/report_stock_quantity.xml
+2026-12-27 22:21:47,791 1 INFO shot odoo.modules.loading: loading stock/report/report_stock_reception.xml
+2026-12-27 22:21:47,796 1 INFO shot odoo.modules.loading: loading stock/report/stock_report_views.xml
+2026-12-27 22:21:47,814 1 INFO shot odoo.modules.loading: loading stock/report/report_package_barcode.xml
+2026-12-27 22:21:47,831 1 INFO shot odoo.modules.loading: loading stock/report/report_lot_barcode.xml
+2026-12-27 22:21:47,838 1 INFO shot odoo.modules.loading: loading stock/report/report_location_barcode.xml
+2026-12-27 22:21:47,845 1 INFO shot odoo.modules.loading: loading stock/report/report_picking_batch.xml
+2026-12-27 22:21:47,856 1 INFO shot odoo.modules.loading: loading stock/report/report_stockpicking_operations.xml
+2026-12-27 22:21:47,869 1 INFO shot odoo.modules.loading: loading stock/report/report_deliveryslip.xml
+2026-12-27 22:21:47,892 1 INFO shot odoo.modules.loading: loading stock/report/report_stockinventory.xml
+2026-12-27 22:21:47,898 1 INFO shot odoo.modules.loading: loading stock/report/report_stock_rule.xml
+2026-12-27 22:21:47,918 1 INFO shot odoo.modules.loading: loading stock/report/package_templates.xml
+2026-12-27 22:21:47,926 1 INFO shot odoo.modules.loading: loading stock/report/picking_templates.xml
+2026-12-27 22:21:47,930 1 INFO shot odoo.modules.loading: loading stock/report/product_templates.xml
+2026-12-27 22:21:47,937 1 INFO shot odoo.modules.loading: loading stock/report/report_return_slip.xml
+2026-12-27 22:21:47,950 1 INFO shot odoo.modules.loading: loading stock/report/stock_allocation_report.xml
+2026-12-27 22:21:47,953 1 INFO shot odoo.modules.loading: loading stock/data/mail_template_data.xml
+2026-12-27 22:21:47,965 1 INFO shot odoo.modules.loading: loading stock/views/stock_menu_views.xml
+2026-12-27 22:21:48,007 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_add_to_wave_views.xml
+2026-12-27 22:21:48,016 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_inventory_conflict.xml
+2026-12-27 22:21:48,022 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_backorder_confirmation_views.xml
+2026-12-27 22:21:48,027 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_zero_demand_confirmation_views.xml
+2026-12-27 22:21:48,032 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_request_count.xml
+2026-12-27 22:21:48,039 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_replenishment_info.xml
+2026-12-27 22:21:48,054 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_rules_report_views.xml
+2026-12-27 22:21:48,061 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_warn_insufficient_qty_views.xml
+2026-12-27 22:21:48,070 1 INFO shot odoo.modules.loading: loading stock/wizard/product_replenish_views.xml
+2026-12-27 22:21:48,077 1 INFO shot odoo.modules.loading: loading stock/wizard/product_label_layout_views.xml
+2026-12-27 22:21:48,085 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_orderpoint_snooze_views.xml
+2026-12-27 22:21:48,091 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_orderpoint_suggest.xml
+2026-12-27 22:21:48,098 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_package_destination_views.xml
+2026-12-27 22:21:48,103 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_picking_to_batch_views.xml
+2026-12-27 22:21:48,110 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_inventory_adjustment_name.xml
+2026-12-27 22:21:48,117 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_inventory_warning.xml
+2026-12-27 22:21:48,125 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_label_type.xml
+2026-12-27 22:21:48,129 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_lot_label_layout.xml
+2026-12-27 22:21:48,133 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_quant_relocate.xml
+2026-12-27 22:21:48,138 1 INFO shot odoo.modules.loading: loading stock/wizard/stock_put_in_pack_views.xml
+2026-12-27 22:21:48,144 1 INFO shot odoo.modules.loading: loading stock/views/res_partner_views.xml
+2026-12-27 22:21:48,170 1 INFO shot odoo.modules.loading: loading stock/views/product_strategy_views.xml
+2026-12-27 22:21:48,193 1 INFO shot odoo.modules.loading: loading stock/views/stock_lot_views.xml
+2026-12-27 22:21:48,254 1 INFO shot odoo.modules.loading: loading stock/views/stock_quant_views.xml
+2026-12-27 22:21:48,557 1 INFO shot odoo.modules.loading: loading stock/views/stock_warehouse_views.xml
+2026-12-27 22:21:48,575 1 INFO shot odoo.modules.loading: loading stock/views/stock_move_line_views.xml
+2026-12-27 22:21:48,650 1 INFO shot odoo.modules.loading: loading stock/views/stock_move_views.xml
+2026-12-27 22:21:48,740 1 INFO shot odoo.modules.loading: loading stock/views/stock_picking_views.xml
+2026-12-27 22:21:48,927 1 INFO shot odoo.modules.loading: loading stock/views/stock_picking_batch_views.xml
+2026-12-27 22:21:48,981 1 INFO shot odoo.modules.loading: loading stock/views/stock_picking_type_views.xml
+2026-12-27 22:21:49,032 1 INFO shot odoo.modules.loading: loading stock/views/product_views.xml
+2026-12-27 22:21:49,203 1 INFO shot odoo.modules.loading: loading stock/views/stock_location_views.xml
+2026-12-27 22:21:49,273 1 INFO shot odoo.modules.loading: loading stock/views/stock_orderpoint_views.xml
+2026-12-27 22:21:49,330 1 INFO shot odoo.modules.loading: loading stock/views/stock_storage_category_views.xml
+2026-12-27 22:21:49,350 1 INFO shot odoo.modules.loading: loading stock/views/res_config_settings_views.xml
+2026-12-27 22:21:49,382 1 INFO shot odoo.modules.loading: loading stock/views/report_stock_traceability.xml
+2026-12-27 22:21:49,391 1 INFO shot odoo.modules.loading: loading stock/views/stock_template.xml
+2026-12-27 22:21:49,399 1 INFO shot odoo.modules.loading: loading stock/views/stock_rule_views.xml
+2026-12-27 22:21:49,425 1 INFO shot odoo.modules.loading: loading stock/views/stock_scrap_reason_tag_views.xml
+2026-12-27 22:21:49,430 1 INFO shot odoo.modules.loading: loading stock/views/stock_package_history_views.xml
+2026-12-27 22:21:49,457 1 INFO shot odoo.modules.loading: loading stock/views/stock_package_type_view.xml
+2026-12-27 22:21:49,476 1 INFO shot odoo.modules.loading: loading stock/views/stock_package_views.xml
+2026-12-27 22:21:49,524 1 INFO shot odoo.modules.loading: loading stock/views/stock_forecasted.xml
+2026-12-27 22:21:49,529 1 INFO shot odoo.modules.loading: loading stock/views/stock_reference_views.xml
+2026-12-27 22:21:49,545 1 INFO shot odoo.modules.loading: loading stock/views/uom_uom_views.xml
+2026-12-27 22:21:49,559 1 INFO shot odoo.modules.loading: loading stock/views/digest_digest_views.xml
+2026-12-27 22:21:49,568 1 INFO shot odoo.modules.loading: loading stock/security/ir.access.csv
+2026-12-27 22:21:49,749 1 INFO shot odoo.addons.base.models.ir_module: module stock: loading translation file /usr/lib/python3/dist-packages/odoo/addons/stock/i18n/ar.po for language ar_001
+2026-12-27 22:21:50,162 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:50,168 1 INFO shot odoo.modules.loading: Module stock loaded in 4.76s, 5812 queries (+5812 other)
+2026-12-27 22:21:50,168 1 INFO shot odoo.modules.loading: Loading module account_edi_ubl_cii (60/104)
+2026-12-27 22:21:50,228 1 INFO shot odoo.registry: module account_edi_ubl_cii: creating or updating database tables
+2026-12-27 22:21:50,261 1 INFO shot odoo.fields: Prepare computation of res.partner.routing_scheme in 5 records
+2026-12-27 22:21:50,262 1 INFO shot odoo.fields: Prepare computation of res.partner.routing_endpoint in 5 records
+2026-12-27 22:21:50,426 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/data/uom_data.xml
+2026-12-27 22:21:50,494 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/data/cii_22_templates.xml
+2026-12-27 22:21:50,516 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/data/ir_config_parameter_data.xml
+2026-12-27 22:21:50,520 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/views/account_tax_views.xml
+2026-12-27 22:21:50,552 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/views/account_move_views.xml
+2026-12-27 22:21:50,580 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/views/res_partner_views.xml
+2026-12-27 22:21:50,597 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/views/uom_uom_views.xml
+2026-12-27 22:21:50,605 1 INFO shot odoo.modules.loading: loading account_edi_ubl_cii/report/account_edi_ubl_cii_report_templates.xml
+2026-12-27 22:21:50,646 1 INFO shot odoo.addons.base.models.ir_module: module account_edi_ubl_cii: loading translation file /usr/lib/python3/dist-packages/odoo/addons/account_edi_ubl_cii/i18n/ar.po for language ar_001
+2026-12-27 22:21:50,700 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:50,704 1 INFO shot odoo.modules.loading: Module account_edi_ubl_cii loaded in 0.54s, 660 queries (+660 other)
+2026-12-27 22:21:50,704 1 INFO shot odoo.modules.loading: Loading module account_payment (61/104)
+2026-12-27 22:21:50,742 1 INFO shot odoo.registry: module account_payment: creating or updating database tables
+2026-12-27 22:21:50,917 1 INFO shot odoo.modules.loading: loading account_payment/data/ir_config_parameter.xml
+2026-12-27 22:21:50,921 1 INFO shot odoo.modules.loading: loading account_payment/data/portal_entry_data.xml
+2026-12-27 22:21:50,925 1 INFO shot odoo.modules.loading: loading account_payment/views/account_payment_menus.xml
+2026-12-27 22:21:50,931 1 INFO shot odoo.modules.loading: loading account_payment/views/account_portal_templates.xml
+2026-12-27 22:21:50,985 1 INFO shot odoo.modules.loading: loading account_payment/views/account_move_views.xml
+2026-12-27 22:21:51,021 1 INFO shot odoo.modules.loading: loading account_payment/views/account_journal_views.xml
+2026-12-27 22:21:51,032 1 INFO shot odoo.modules.loading: loading account_payment/views/account_payment_views.xml
+2026-12-27 22:21:51,041 1 INFO shot odoo.modules.loading: loading account_payment/views/payment_form_templates.xml
+2026-12-27 22:21:51,047 1 INFO shot odoo.modules.loading: loading account_payment/views/payment_provider_views.xml
+2026-12-27 22:21:51,054 1 INFO shot odoo.modules.loading: loading account_payment/views/payment_transaction_views.xml
+2026-12-27 22:21:51,064 1 INFO shot odoo.modules.loading: loading account_payment/wizards/account_payment_register_views.xml
+2026-12-27 22:21:51,072 1 INFO shot odoo.modules.loading: loading account_payment/wizards/payment_link_wizard_views.xml
+2026-12-27 22:21:51,082 1 INFO shot odoo.modules.loading: loading account_payment/wizards/payment_refund_wizard_views.xml
+2026-12-27 22:21:51,087 1 INFO shot odoo.modules.loading: loading account_payment/wizards/res_config_settings_views.xml
+2026-12-27 22:21:51,118 1 INFO shot odoo.modules.loading: loading account_payment/security/ir.access.csv
+2026-12-27 22:21:51,165 1 INFO shot odoo.addons.base.models.ir_module: module account_payment: loading translation file /usr/lib/python3/dist-packages/odoo/addons/account_payment/i18n/ar.po for language ar_001
+2026-12-27 22:21:51,209 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:51,212 1 INFO shot odoo.modules.loading: Module account_payment loaded in 0.51s, 569 queries (+569 other)
+2026-12-27 22:21:51,212 1 INFO shot odoo.modules.loading: Loading module account_qr_code_sepa (62/104)
+2026-12-27 22:21:51,230 1 INFO shot odoo.registry: module account_qr_code_sepa: creating or updating database tables
+2026-12-27 22:21:51,288 1 INFO shot odoo.addons.base.models.ir_module: module account_qr_code_sepa: loading translation file /usr/lib/python3/dist-packages/odoo/addons/account_qr_code_sepa/i18n/ar.po for language ar_001
+2026-12-27 22:21:51,300 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:51,302 1 INFO shot odoo.modules.loading: Module account_qr_code_sepa loaded in 0.09s, 61 queries (+61 other)
+2026-12-27 22:21:51,302 1 INFO shot odoo.modules.loading: Loading module gs_accounting (63/104)
+2026-12-27 22:21:51,320 1 INFO shot odoo.registry: module gs_accounting: creating or updating database tables
+2026-12-27 22:21:51,406 1 INFO shot odoo.modules.loading: loading gs_accounting/security/ir.access.csv
+2026-12-27 22:21:51,433 1 INFO shot odoo.modules.loading: loading gs_accounting/views/gs_account_report_views.xml
+2026-12-27 22:21:51,502 1 INFO shot odoo.modules.loading: loading gs_accounting/views/menus.xml
+2026-12-27 22:21:51,550 1 INFO shot odoo.modules.loading: loading gs_accounting/report/gs_account_report_pdf.xml
+2026-12-27 22:21:51,566 1 INFO shot odoo.addons.base.models.ir_module: module gs_accounting: no translation for language ar_001
+2026-12-27 22:21:51,581 1 INFO shot odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 2 who belonged to [30, 36, 23, 37, 39, 5] with changes [(4, 29)]
+2026-12-27 22:21:51,641 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:51,643 1 INFO shot odoo.modules.loading: Module gs_accounting loaded in 0.34s, 401 queries (+401 other)
+2026-12-27 22:21:51,643 1 INFO shot odoo.modules.loading: Loading module hr_skills (64/104)
+2026-12-27 22:21:51,675 1 INFO shot odoo.registry: module hr_skills: creating or updating database tables
+2026-12-27 22:21:51,680 1 INFO shot odoo.fields: Prepare computation of hr.employee.skill_ids
+2026-12-27 22:21:51,688 1 INFO shot odoo.fields: Prepare computation of hr.job.skill_ids
+2026-12-27 22:21:51,910 1 INFO shot odoo.modules.loading: loading hr_skills/views/hr_views.xml
+2026-12-27 22:21:52,096 1 INFO shot odoo.modules.loading: loading hr_skills/views/hr_job_views.xml
+2026-12-27 22:21:52,104 1 INFO shot odoo.modules.loading: loading hr_skills/views/hr_job_skill_views.xml
+2026-12-27 22:21:52,109 1 INFO shot odoo.modules.loading: loading hr_skills/data/hr_resume_data.xml
+2026-12-27 22:21:52,114 1 INFO shot odoo.modules.loading: loading hr_skills/data/hr_skill_data.xml
+2026-12-27 22:21:52,177 1 INFO shot odoo.modules.loading: loading hr_skills/data/ir_actions_server_data.xml
+2026-12-27 22:21:52,198 1 INFO shot odoo.modules.loading: loading hr_skills/data/ir_cron_data.xml
+2026-12-27 22:21:52,215 1 INFO shot odoo.modules.loading: loading hr_skills/data/report_paperformat.xml
+2026-12-27 22:21:52,219 1 INFO shot odoo.modules.loading: loading hr_skills/report/hr_employee_skill_history_report_views.xml
+2026-12-27 22:21:52,227 1 INFO shot odoo.modules.loading: loading hr_skills/report/hr_employee_skill_report_views.xml
+2026-12-27 22:21:52,247 1 INFO shot odoo.modules.loading: loading hr_skills/report/hr_employee_cv_report.xml
+2026-12-27 22:21:52,250 1 INFO shot odoo.modules.loading: loading hr_skills/views/hr_department_views.xml
+2026-12-27 22:21:52,257 1 INFO shot odoo.modules.loading: loading hr_skills/views/hr_employee_cv_templates.xml
+2026-12-27 22:21:52,274 1 INFO shot odoo.modules.loading: loading hr_skills/wizard/hr_employee_cv_wizard_views.xml
+2026-12-27 22:21:52,281 1 INFO shot odoo.modules.loading: loading hr_skills/security/ir.access.csv
+2026-12-27 22:21:52,347 1 INFO shot odoo.addons.base.models.ir_module: module hr_skills: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_skills/i18n/ar.po for language ar_001
+2026-12-27 22:21:52,422 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:52,427 1 INFO shot odoo.modules.loading: Module hr_skills loaded in 0.78s, 1017 queries (+1017 other)
+2026-12-27 22:21:52,427 1 INFO shot odoo.modules.loading: Loading module hr_work_entry (65/104)
+2026-12-27 22:21:52,470 1 INFO shot odoo.registry: module hr_work_entry: creating or updating database tables
+2026-12-27 22:21:52,517 1 INFO shot odoo.fields: Prepare computation of hr.export.work.entries.employee.version_ids
+2026-12-27 22:21:52,694 1 INFO shot odoo.modules.loading: loading hr_work_entry/data/hr_work_entry_type_data.xml
+2026-12-27 22:21:55,191 1 INFO shot odoo.modules.loading: loading hr_work_entry/data/hr_time_rule_data.xml
+2026-12-27 22:21:55,259 1 INFO shot odoo.modules.loading: loading hr_work_entry/wizard/hr_work_entry_export_views.xml
+2026-12-27 22:21:55,288 1 INFO shot odoo.modules.loading: loading hr_work_entry/views/hr_work_entry_type_views.xml
+2026-12-27 22:21:55,309 1 INFO shot odoo.modules.loading: loading hr_work_entry/views/hr_employee_views.xml
+2026-12-27 22:21:55,339 1 INFO shot odoo.modules.loading: loading hr_work_entry/views/res_company_views.xml
+2026-12-27 22:21:55,349 1 INFO shot odoo.modules.loading: loading hr_work_entry/views/resource_calendar_views.xml
+2026-12-27 22:21:55,403 1 INFO shot odoo.modules.loading: loading hr_work_entry/views/hr_time_rule_views.xml
+2026-12-27 22:21:55,420 1 INFO shot odoo.modules.loading: loading hr_work_entry/views/menuitems.xml
+2026-12-27 22:21:55,425 1 INFO shot odoo.modules.loading: loading hr_work_entry/security/ir.access.csv
+2026-12-27 22:21:55,475 1 INFO shot odoo.addons.base.models.ir_module: module hr_work_entry: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_work_entry/i18n/ar.po for language ar_001
+2026-12-27 22:21:55,607 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:55,629 1 INFO shot odoo.modules.loading: Module hr_work_entry loaded in 3.20s, 4229 queries (+4229 other)
+2026-12-27 22:21:55,629 1 INFO shot odoo.modules.loading: Loading module loyalty (66/104)
+2026-12-27 22:21:55,677 1 INFO shot odoo.registry: module loyalty: creating or updating database tables
+2026-12-27 22:21:55,999 1 INFO shot odoo.modules.loading: loading loyalty/report/loyalty_report_templates.xml
+2026-12-27 22:21:56,016 1 INFO shot odoo.modules.loading: loading loyalty/report/loyalty_report.xml
+2026-12-27 22:21:56,021 1 INFO shot odoo.modules.loading: loading loyalty/data/mail_template_data.xml
+2026-12-27 22:21:56,034 1 INFO shot odoo.modules.loading: loading loyalty/data/loyalty_data.xml
+2026-12-27 22:21:56,234 1 INFO shot odoo.modules.loading: loading loyalty/wizard/loyalty_card_update_balance_views.xml
+2026-12-27 22:21:56,262 1 INFO shot odoo.modules.loading: loading loyalty/wizard/loyalty_generate_wizard_views.xml
+2026-12-27 22:21:56,270 1 INFO shot odoo.modules.loading: loading loyalty/views/loyalty_card_views.xml
+2026-12-27 22:21:56,285 1 INFO shot odoo.modules.loading: loading loyalty/views/loyalty_history_views.xml
+2026-12-27 22:21:56,290 1 INFO shot odoo.modules.loading: loading loyalty/views/loyalty_mail_views.xml
+2026-12-27 22:21:56,295 1 INFO shot odoo.modules.loading: loading loyalty/views/loyalty_program_views.xml
+2026-12-27 22:21:56,328 1 INFO shot odoo.modules.loading: loading loyalty/views/loyalty_reward_views.xml
+2026-12-27 22:21:56,340 1 INFO shot odoo.modules.loading: loading loyalty/views/loyalty_rule_views.xml
+2026-12-27 22:21:56,350 1 INFO shot odoo.modules.loading: loading loyalty/views/portal_templates.xml
+2026-12-27 22:21:56,369 1 INFO shot odoo.modules.loading: loading loyalty/views/res_partner_views.xml
+2026-12-27 22:21:56,386 1 INFO shot odoo.modules.loading: loading loyalty/security/ir.access.csv
+2026-12-27 22:21:56,427 1 INFO shot odoo.addons.base.models.ir_module: module loyalty: loading translation file /usr/lib/python3/dist-packages/odoo/addons/loyalty/i18n/ar.po for language ar_001
+2026-12-27 22:21:56,504 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:56,506 1 INFO shot odoo.modules.loading: Module loyalty loaded in 0.88s, 896 queries (+896 other)
+2026-12-27 22:21:56,506 1 INFO shot odoo.modules.loading: Loading module mail_bot_hr (67/104)
+2026-12-27 22:21:56,528 1 INFO shot odoo.modules.loading: loading mail_bot_hr/views/res_users_views.xml
+2026-12-27 22:21:56,607 1 INFO shot odoo.addons.base.models.ir_module: module mail_bot_hr: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot_hr/i18n/ar.po for language ar_001
+2026-12-27 22:21:56,609 1 INFO shot odoo.addons.base.models.ir_module: module mail_bot_hr: no translation for language ar_001
+2026-12-27 22:21:56,615 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable', 'templates']
+2026-12-27 22:21:56,617 1 INFO shot odoo.modules.loading: Module mail_bot_hr loaded in 0.11s, 53 queries (+53 other)
+2026-12-27 22:21:56,617 1 INFO shot odoo.modules.loading: Loading module mrp (68/104)
+2026-12-27 22:21:56,690 1 INFO shot odoo.registry: module mrp: creating or updating database tables
+2026-12-27 22:21:56,860 1 INFO shot odoo.fields: Prepare computation of stock.replenishment.info.bom_ids
+2026-12-27 22:21:57,624 1 INFO shot odoo.modules.loading: loading mrp/security/mrp_security.xml
+2026-12-27 22:21:57,792 1 INFO shot odoo.modules.loading: loading mrp/data/digest_data.xml
+2026-12-27 22:21:57,797 1 INFO shot odoo.modules.loading: loading mrp/data/mail_templates.xml
+2026-12-27 22:21:57,809 1 INFO shot odoo.modules.loading: loading mrp/data/mrp_data.xml
+2026-12-27 22:21:58,037 1 INFO shot odoo.modules.loading: loading mrp/data/mail_message_subtype_data.xml
+2026-12-27 22:21:58,041 1 INFO shot odoo.modules.loading: loading mrp/wizard/change_production_qty_views.xml
+2026-12-27 22:21:58,065 1 INFO shot odoo.modules.loading: loading mrp/wizard/mrp_workcenter_block_view.xml
+2026-12-27 22:21:58,074 1 INFO shot odoo.modules.loading: loading mrp/wizard/stock_warn_insufficient_qty_views.xml
+2026-12-27 22:21:58,086 1 INFO shot odoo.modules.loading: loading mrp/wizard/mrp_production_backorder.xml
+2026-12-27 22:21:58,093 1 INFO shot odoo.modules.loading: loading mrp/wizard/mrp_consumption_warning_views.xml
+2026-12-27 22:21:58,101 1 INFO shot odoo.modules.loading: loading mrp/wizard/mrp_production_split.xml
+2026-12-27 22:21:58,115 1 INFO shot odoo.modules.loading: loading mrp/wizard/mrp_production_serial_numbers.xml
+2026-12-27 22:21:58,122 1 INFO shot odoo.modules.loading: loading mrp/views/mrp_views_menus.xml
+2026-12-27 22:21:58,138 1 INFO shot odoo.modules.loading: loading mrp/views/stock_move_views.xml
+2026-12-27 22:21:58,203 1 INFO shot odoo.modules.loading: loading mrp/views/mrp_workorder_views.xml
+2026-12-27 22:21:58,344 1 INFO shot odoo.modules.loading: loading mrp/views/mrp_workcenter_views.xml
+2026-12-27 22:21:58,431 1 INFO shot odoo.modules.loading: loading mrp/views/mrp_bom_views.xml
+2026-12-27 22:21:58,501 1 INFO shot odoo.modules.loading: loading mrp/views/mrp_production_views.xml
+2026-12-27 22:21:58,698 1 INFO shot odoo.modules.loading: loading mrp/views/mrp_routing_views.xml
+2026-12-27 22:21:58,734 1 INFO shot odoo.modules.loading: loading mrp/views/product_views.xml
+2026-12-27 22:21:58,794 1 INFO shot odoo.modules.loading: loading mrp/views/stock_orderpoint_views.xml
+2026-12-27 22:21:58,811 1 INFO shot odoo.modules.loading: loading mrp/views/stock_warehouse_views.xml
+2026-12-27 22:21:58,819 1 INFO shot odoo.modules.loading: loading mrp/views/stock_picking_views.xml
+2026-12-27 22:21:58,855 1 INFO shot odoo.modules.loading: loading mrp/views/stock_rule_views.xml
+2026-12-27 22:21:58,867 1 INFO shot odoo.modules.loading: loading mrp/views/mrp_unbuild_views.xml
+2026-12-27 22:21:58,894 1 INFO shot odoo.modules.loading: loading mrp/views/res_config_settings_views.xml
+2026-12-27 22:21:58,918 1 INFO shot odoo.modules.loading: loading mrp/wizard/stock_replenishment_info.xml
+2026-12-27 22:21:58,930 1 INFO shot odoo.modules.loading: loading mrp/report/report_deliveryslip.xml
+2026-12-27 22:21:58,944 1 INFO shot odoo.modules.loading: loading mrp/report/mrp_report_views_main.xml
+2026-12-27 22:21:58,956 1 INFO shot odoo.modules.loading: loading mrp/report/mrp_report_bom_structure.xml
+2026-12-27 22:21:58,969 1 INFO shot odoo.modules.loading: loading mrp/report/mrp_report_mo_overview.xml
+2026-12-27 22:21:58,990 1 INFO shot odoo.modules.loading: loading mrp/report/mrp_production_templates.xml
+2026-12-27 22:21:59,006 1 INFO shot odoo.modules.loading: loading mrp/report/report_stock_rule.xml
+2026-12-27 22:21:59,014 1 INFO shot odoo.modules.loading: loading mrp/report/mrp_zebra_production_templates.xml
+2026-12-27 22:21:59,018 1 INFO shot odoo.modules.loading: loading mrp/report/mrp_workorder_templates.xml
+2026-12-27 22:21:59,023 1 INFO shot odoo.modules.loading: loading mrp/security/ir.access.csv
+2026-12-27 22:21:59,158 1 INFO shot odoo.addons.base.models.ir_module: module mrp: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mrp/i18n/ar.po for language ar_001
+2026-12-27 22:21:59,399 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:21:59,403 1 INFO shot odoo.modules.loading: Module mrp loaded in 2.79s, 3609 queries (+3609 other)
+2026-12-27 22:21:59,403 1 INFO shot odoo.modules.loading: Loading module point_of_sale (69/104)
+2026-12-27 22:21:59,513 1 INFO shot odoo.registry: module point_of_sale: creating or updating database tables
+2026-12-27 22:21:59,589 1 INFO shot odoo.fields: Prepare computation of pos.config.fast_payment_method_ids
+2026-12-27 22:21:59,661 1 INFO shot odoo.fields: Prepare computation of res.config.settings.pos_available_pricelist_ids
+2026-12-27 22:21:59,663 1 INFO shot odoo.fields: Prepare computation of res.config.settings.pos_fiscal_position_ids
+2026-12-27 22:21:59,664 1 INFO shot odoo.fields: Prepare computation of res.config.settings.pos_iface_available_categ_ids
+2026-12-27 22:22:00,505 1 INFO shot odoo.modules.loading: loading point_of_sale/security/point_of_sale_security.xml
+2026-12-27 22:22:00,684 1 INFO shot odoo.modules.loading: loading point_of_sale/data/default_barcode_patterns.xml
+2026-12-27 22:22:00,693 1 INFO shot odoo.modules.loading: loading point_of_sale/data/digest_data.xml
+2026-12-27 22:22:00,698 1 INFO shot odoo.modules.loading: loading point_of_sale/data/pos_note_data.xml
+2026-12-27 22:22:00,705 1 INFO shot odoo.modules.loading: loading point_of_sale/data/point_of_sale_tour.xml
+2026-12-27 22:22:00,708 1 INFO shot odoo.modules.loading: loading point_of_sale/data/mail_template_data.xml
+2026-12-27 22:22:00,715 1 INFO shot odoo.modules.loading: loading point_of_sale/data/ir_config_parameter_data.xml
+2026-12-27 22:22:00,719 1 INFO shot odoo.modules.loading: loading point_of_sale/wizard/pos_details.xml
+2026-12-27 22:22:00,743 1 INFO shot odoo.modules.loading: loading point_of_sale/wizard/pos_payment.xml
+2026-12-27 22:22:00,751 1 INFO shot odoo.modules.loading: loading point_of_sale/wizard/pos_daily_sales_reports.xml
+2026-12-27 22:22:00,758 1 INFO shot odoo.modules.loading: loading point_of_sale/wizard/pos_confirmation_wizard.xml
+2026-12-27 22:22:00,765 1 INFO shot odoo.modules.loading: loading point_of_sale/wizard/pos_make_invoice.xml
+2026-12-27 22:22:00,770 1 INFO shot odoo.modules.loading: loading point_of_sale/wizard/pos_price_inclusion_wizard.xml
+2026-12-27 22:22:00,775 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_assets_index.xml
+2026-12-27 22:22:00,780 1 INFO shot odoo.modules.loading: loading point_of_sale/views/point_of_sale_report.xml
+2026-12-27 22:22:00,785 1 INFO shot odoo.modules.loading: loading point_of_sale/views/point_of_sale_view.xml
+2026-12-27 22:22:00,812 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_note_view.xml
+2026-12-27 22:22:00,822 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_order_view.xml
+2026-12-27 22:22:00,938 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_category_view.xml
+2026-12-27 22:22:00,956 1 INFO shot odoo.modules.loading: loading point_of_sale/views/product_combo_views.xml
+2026-12-27 22:22:00,966 1 INFO shot odoo.modules.loading: loading point_of_sale/views/product_pricelist_view.xml
+2026-12-27 22:22:00,977 1 INFO shot odoo.modules.loading: loading point_of_sale/views/product_view.xml
+2026-12-27 22:22:01,062 1 INFO shot odoo.modules.loading: loading point_of_sale/views/account_journal_view.xml
+2026-12-27 22:22:01,067 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_payment_method_views.xml
+2026-12-27 22:22:01,091 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_payment_views.xml
+2026-12-27 22:22:01,109 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_config_view.xml
+2026-12-27 22:22:01,139 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_bill_view.xml
+2026-12-27 22:22:01,154 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_session_view.xml
+2026-12-27 22:22:01,183 1 INFO shot odoo.modules.loading: loading point_of_sale/views/point_of_sale_sequence.xml
+2026-12-27 22:22:01,187 1 INFO shot odoo.modules.loading: loading point_of_sale/data/point_of_sale_data.xml
+2026-12-27 22:22:01,301 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_order_report_view.xml
+2026-12-27 22:22:01,332 1 INFO shot odoo.modules.loading: loading point_of_sale/views/digest_views.xml
+2026-12-27 22:22:01,343 1 INFO shot odoo.modules.loading: loading point_of_sale/views/res_partner_view.xml
+2026-12-27 22:22:01,365 1 INFO shot odoo.modules.loading: loading point_of_sale/views/report_userlabel.xml
+2026-12-27 22:22:01,370 1 INFO shot odoo.modules.loading: loading point_of_sale/views/report_saledetails.xml
+2026-12-27 22:22:01,380 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_preset_view.xml
+2026-12-27 22:22:01,394 1 INFO shot odoo.modules.loading: loading point_of_sale/views/point_of_sale_dashboard.xml
+2026-12-27 22:22:01,408 1 INFO shot odoo.modules.loading: loading point_of_sale/views/report_invoice.xml
+2026-12-27 22:22:01,420 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_printer_view.xml
+2026-12-27 22:22:01,438 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_ticket_view.xml
+2026-12-27 22:22:01,448 1 INFO shot odoo.modules.loading: loading point_of_sale/views/res_config_settings_views.xml
+2026-12-27 22:22:01,488 1 INFO shot odoo.modules.loading: loading point_of_sale/views/customer_display_index.xml
+2026-12-27 22:22:01,493 1 INFO shot odoo.modules.loading: loading point_of_sale/views/account_move_views.xml
+2026-12-27 22:22:01,508 1 INFO shot odoo.modules.loading: loading point_of_sale/views/pos_session_sales_details.xml
+2026-12-27 22:22:01,523 1 INFO shot odoo.modules.loading: loading point_of_sale/views/product_tag_views.xml
+2026-12-27 22:22:01,534 1 INFO shot odoo.modules.loading: loading point_of_sale/receipt/pos_receipt_common.xml
+2026-12-27 22:22:01,543 1 INFO shot odoo.modules.loading: loading point_of_sale/receipt/pos_order_receipt.xml
+2026-12-27 22:22:01,564 1 INFO shot odoo.modules.loading: loading point_of_sale/receipt/pos_order_change_receipt.xml
+2026-12-27 22:22:01,573 1 INFO shot odoo.modules.loading: loading point_of_sale/receipt/pos_order_change_receipt_zpl.xml
+2026-12-27 22:22:01,578 1 INFO shot odoo.modules.loading: loading point_of_sale/receipt/pos_tip_receipt.xml
+2026-12-27 22:22:01,583 1 INFO shot odoo.modules.loading: loading point_of_sale/receipt/pos_cash_move_receipt.xml
+2026-12-27 22:22:01,587 1 INFO shot odoo.modules.loading: loading point_of_sale/receipt/pos_sale_details_receipt.xml
+2026-12-27 22:22:01,596 1 INFO shot odoo.modules.loading: loading point_of_sale/data/ir_cron_data.xml
+2026-12-27 22:22:01,641 1 INFO shot odoo.modules.loading: loading point_of_sale/security/ir.access.csv
+2026-12-27 22:22:01,798 1 INFO shot odoo.addons.base.models.ir_module: module point_of_sale: loading translation file /usr/lib/python3/dist-packages/odoo/addons/point_of_sale/i18n/ar.po for language ar_001
+2026-12-27 22:22:02,091 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:02,095 1 INFO shot odoo.modules.loading: Module point_of_sale loaded in 2.69s, 3275 queries (+3275 other)
+2026-12-27 22:22:02,095 1 INFO shot odoo.modules.loading: Loading module spreadsheet_account (70/104)
+2026-12-27 22:22:02,131 1 INFO shot odoo.registry: module spreadsheet_account: creating or updating database tables
+2026-12-27 22:22:02,224 1 INFO shot odoo.addons.base.models.ir_module: module spreadsheet_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_account/i18n/ar.po for language ar_001
+2026-12-27 22:22:02,241 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:02,242 1 INFO shot odoo.modules.loading: Module spreadsheet_account loaded in 0.15s, 80 queries (+80 other)
+2026-12-27 22:22:02,242 1 INFO shot odoo.modules.loading: Loading module stock_account (71/104)
+2026-12-27 22:22:02,309 1 INFO shot odoo.registry: module stock_account: creating or updating database tables
+2026-12-27 22:22:02,345 1 INFO shot odoo.fields: Prepare computation of product.template.lot_valuated in 5 records
+2026-12-27 22:22:02,623 1 INFO shot odoo.modules.loading: loading stock_account/security/stock_account_security.xml
+2026-12-27 22:22:02,669 1 INFO shot odoo.modules.loading: loading stock_account/data/stock_account_data.xml
+2026-12-27 22:22:02,678 1 INFO shot odoo.modules.loading: loading stock_account/views/account_move_views.xml
+2026-12-27 22:22:02,721 1 INFO shot odoo.modules.loading: loading stock_account/views/res_config_settings_views.xml
+2026-12-27 22:22:02,744 1 INFO shot odoo.modules.loading: loading stock_account/views/report_invoice.xml
+2026-12-27 22:22:02,758 1 INFO shot odoo.modules.loading: loading stock_account/views/stock_quant_views.xml
+2026-12-27 22:22:02,996 1 INFO shot odoo.modules.loading: loading stock_account/views/product_views.xml
+2026-12-27 22:22:03,035 1 INFO shot odoo.modules.loading: loading stock_account/views/product_value_views.xml
+2026-12-27 22:22:03,056 1 INFO shot odoo.modules.loading: loading stock_account/views/stock_location_views.xml
+2026-12-27 22:22:03,069 1 INFO shot odoo.modules.loading: loading stock_account/views/stock_lot_views.xml
+2026-12-27 22:22:03,076 1 INFO shot odoo.modules.loading: loading stock_account/views/stock_move_views.xml
+2026-12-27 22:22:03,133 1 INFO shot odoo.modules.loading: loading stock_account/wizard/stock_inventory_adjustment_name_views.xml
+2026-12-27 22:22:03,140 1 INFO shot odoo.modules.loading: loading stock_account/report/account_invoice_report_view.xml
+2026-12-27 22:22:03,143 1 INFO shot odoo.modules.loading: loading stock_account/report/stock_avco_audit_report_views.xml
+2026-12-27 22:22:03,150 1 INFO shot odoo.modules.loading: loading stock_account/security/ir.access.csv
+2026-12-27 22:22:03,214 1 INFO shot odoo.addons.base.models.ir_module: module stock_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/stock_account/i18n/ar.po for language ar_001
+2026-12-27 22:22:03,678 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:03,680 1 INFO shot odoo.modules.loading: Module stock_account loaded in 1.44s, 1611 queries (+1611 other)
+2026-12-27 22:22:03,680 1 INFO shot odoo.modules.loading: Loading module stock_sms (72/104)
+2026-12-27 22:22:03,716 1 INFO shot odoo.registry: module stock_sms: creating or updating database tables
+2026-12-27 22:22:03,829 1 INFO shot odoo.modules.loading: loading stock_sms/data/sms_data.xml
+2026-12-27 22:22:03,836 1 INFO shot odoo.modules.loading: loading stock_sms/views/res_config_settings_views.xml
+2026-12-27 22:22:03,885 1 INFO shot odoo.modules.loading: loading stock_sms/wizard/confirm_stock_sms_views.xml
+2026-12-27 22:22:03,890 1 INFO shot odoo.modules.loading: loading stock_sms/security/ir.access.csv
+2026-12-27 22:22:03,932 1 INFO shot odoo.addons.base.models.ir_module: module stock_sms: loading translation file /usr/lib/python3/dist-packages/odoo/addons/stock_sms/i18n/ar.po for language ar_001
+2026-12-27 22:22:03,973 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:03,975 1 INFO shot odoo.modules.loading: Module stock_sms loaded in 0.30s, 235 queries (+235 other)
+2026-12-27 22:22:03,975 1 INFO shot odoo.modules.loading: Loading module gs_access (73/104)
+2026-12-27 22:22:04,251 1 INFO shot odoo.registry: module gs_access: creating or updating database tables
+2026-12-27 22:22:05,186 1 WARNING shot odoo.addons.base.models.ir_model: Two fields (record_name, document) of gs.approval() have the same label: المستند. [Modules: gs_access and gs_access]
+2026-12-27 22:22:05,809 1 INFO shot odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+2026-12-27 22:22:05,943 1 INFO shot odoo.modules.loading: loading gs_access/security/gs_access_groups.xml
+2026-12-27 22:22:06,070 1 INFO shot odoo.modules.loading: loading gs_access/security/ir.access.csv
+2026-12-27 22:22:06,121 1 INFO shot odoo.modules.loading: loading gs_access/data/gs_permissions.xml
+2026-12-27 22:22:06,227 1 INFO shot odoo.modules.loading: loading gs_access/data/gs_roles.xml
+2026-12-27 22:22:07,107 1 INFO shot odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 2 who belonged to [52, 30, 36, 23, 57, 37, 39, 5, 29] with changes [(<Command.LINK: 4>, 62, 0)]
+2026-12-27 22:22:07,157 1 INFO shot odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 2 who belonged to [52, 30, 36, 23, 57, 37, 39, 62, 5, 29] with changes [(<Command.LINK: 4>, 63, 0)]
+2026-12-27 22:22:07,210 1 INFO shot odoo.modules.loading: loading gs_access/data/gs_access_cron.xml
+2026-12-27 22:22:07,242 1 INFO shot odoo.modules.loading: loading gs_access/data/gs_scope_restrictions.xml
+2026-12-27 22:22:07,335 1 INFO shot odoo.modules.loading: loading gs_access/data/gs_audit_rules.xml
+2026-12-27 22:22:07,379 1 INFO shot odoo.modules.loading: loading gs_access/views/gs_access_views.xml
+2026-12-27 22:22:07,464 1 INFO shot odoo.modules.loading: loading gs_access/views/gs_audit_views.xml
+2026-12-27 22:22:07,516 1 INFO shot odoo.modules.loading: loading gs_access/views/gs_security_views.xml
+2026-12-27 22:22:07,533 1 WARNING shot odoo.addons.base.models.ir_ui_view: <b>هناك عدم اتساق في صلاحيات الوصول</b><br/>قد لا تعمل نافذة العرض هذه لكل المستخدمين: قد يكون لدى بعض المستخدمين مجموعة من المجموعات تكون العناصر <b><tt>&lt;button&gt;</tt></b> معروضة فيها، ولكنها تعتمد على الحقل <b><tt>gs_locked_until</tt></b> الذي لا يمكن الوصول إليه. يمكنك إصلاح ذلك عن طريق تعديل مجموعات المستخدمين للتأكد من أن كافة المستخدمين الذين يملكون صلاحية الوصول إلى تلك العناصر يملكون أيضاً صلاحية الوصول إلى الحقل، عادةً ما يكون عن طريق مضمون المجموعات. كحل بديل، يمكنك تعجيل خصائص “<i>groups</i>” أو “<i>invisible</i>” لتلك الحقول لجعلها متاحة دائماً معاً.<br/>معلومات تصحيح الأخطاء:<br/>- الحقل “gs_locked_until” يمكن الوصول إليه من قِبَل المجموعات: &#39;base.group_system&#39;<br/>- العنصر “&lt;button name=&#34;action_gs_unlock&#34; type=&#34;object&#34; string=&#34;فتح قفل الحساب&#34; groups=&#34;gs_access.group_access_admin&#34; invisible=&#34;not gs_locked_until&#34;/&gt;” مرئي في نافذة العرض للمجموعات: &#39;gs_access.group_access_admin&#39;
+View error context:
+{'file': '/mnt/extra-addons/gs_access/views/gs_security_views.xml',
+ 'line': 1,
+ 'name': 'res.users.form.gs.security',
+ 'view': ir.ui.view(1560,),
+ 'view.model': 'res.users',
+ 'view.parent': ir.ui.view(168,),
+ 'xmlid': ''}
+2026-12-27 22:22:07,536 1 INFO shot odoo.modules.loading: loading gs_access/views/gs_access_ui_views.xml
+2026-12-27 22:22:07,789 1 INFO shot odoo.addons.base.models.ir_module: module gs_access: no translation for language ar_001
+2026-12-27 22:22:07,807 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:07,810 1 INFO shot odoo.modules.loading: Module gs_access loaded in 3.84s, 6967 queries (+6967 other)
+2026-12-27 22:22:07,810 1 INFO shot odoo.modules.loading: Loading module gs_pos_multicurrency (74/104)
+2026-12-27 22:22:07,844 1 INFO shot odoo.registry: module gs_pos_multicurrency: creating or updating database tables
+2026-12-27 22:22:07,963 1 INFO shot odoo.modules.loading: loading gs_pos_multicurrency/security/ir.access.csv
+2026-12-27 22:22:07,993 1 INFO shot odoo.modules.loading: loading gs_pos_multicurrency/views/res_config_settings_views.xml
+2026-12-27 22:22:08,045 1 INFO shot odoo.modules.loading: loading gs_pos_multicurrency/views/pos_session_views.xml
+2026-12-27 22:22:08,068 1 INFO shot odoo.addons.base.models.ir_module: module gs_pos_multicurrency: loading translation file /mnt/extra-addons/gs_pos_multicurrency/i18n/ar.po for language ar_001
+2026-12-27 22:22:08,081 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:08,083 1 INFO shot odoo.modules.loading: Module gs_pos_multicurrency loaded in 0.27s, 229 queries (+229 other)
+2026-12-27 22:22:08,083 1 INFO shot odoo.modules.loading: Loading module gs_pos_printer (75/104)
+2026-12-27 22:22:08,103 1 INFO shot odoo.registry: module gs_pos_printer: creating or updating database tables
+2026-12-27 22:22:08,167 1 INFO shot odoo.modules.loading: loading gs_pos_printer/views/pos_printer_views.xml
+2026-12-27 22:22:08,209 1 INFO shot odoo.addons.base.models.ir_module: module gs_pos_printer: no translation for language ar_001
+2026-12-27 22:22:08,216 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:08,218 1 INFO shot odoo.modules.loading: Module gs_pos_printer loaded in 0.13s, 70 queries (+70 other)
+2026-12-27 22:22:08,218 1 INFO shot odoo.modules.loading: Loading module gs_pos_quick_code (76/104)
+2026-12-27 22:22:08,249 1 INFO shot odoo.registry: module gs_pos_quick_code: creating or updating database tables
+2026-12-27 22:22:08,291 1 INFO shot odoo.modules.loading: loading gs_pos_quick_code/data/actions.xml
+2026-12-27 22:22:08,359 1 INFO shot odoo.addons.base.models.ir_module: module gs_pos_quick_code: no translation for language ar_001
+2026-12-27 22:22:08,363 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:08,366 1 INFO shot odoo.modules.loading: Module gs_pos_quick_code loaded in 0.15s, 114 queries (+114 other)
+2026-12-27 22:22:08,366 1 INFO shot odoo.modules.loading: Loading module hr_attendance (77/104)
+2026-12-27 22:22:08,420 1 INFO shot odoo.registry: module hr_attendance: creating or updating database tables
+2026-12-27 22:22:08,427 1 INFO shot odoo.fields: Prepare computation of res.company.attendance_work_entry_type_id in 1 records
+2026-12-27 22:22:08,673 1 INFO shot odoo.modules.loading: loading hr_attendance/data/hr_attendance_data.xml
+2026-12-27 22:22:08,744 1 INFO shot odoo.modules.loading: loading hr_attendance/security/hr_attendance_security.xml
+2026-12-27 22:22:09,040 1 INFO shot odoo.modules.loading: loading hr_attendance/views/hr_attendance_view.xml
+2026-12-27 22:22:09,244 1 INFO shot odoo.modules.loading: loading hr_attendance/views/hr_department_view.xml
+2026-12-27 22:22:09,253 1 INFO shot odoo.modules.loading: loading hr_attendance/views/hr_employee_view.xml
+2026-12-27 22:22:09,314 1 INFO shot odoo.modules.loading: loading hr_attendance/views/hr_employee_public_views.xml
+2026-12-27 22:22:09,326 1 INFO shot odoo.modules.loading: loading hr_attendance/views/res_config_settings_views.xml
+2026-12-27 22:22:09,356 1 INFO shot odoo.modules.loading: loading hr_attendance/views/hr_attendance_kiosk_templates.xml
+2026-12-27 22:22:09,361 1 INFO shot odoo.modules.loading: loading hr_attendance/views/hr_version_views.xml
+2026-12-27 22:22:09,373 1 INFO shot odoo.modules.loading: loading hr_attendance/views/hr_contract_template_views.xml
+2026-12-27 22:22:09,380 1 INFO shot odoo.modules.loading: loading hr_attendance/security/ir.access.csv
+2026-12-27 22:22:09,434 1 INFO shot odoo.addons.base.models.ir_module: module hr_attendance: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_attendance/i18n/ar.po for language ar_001
+2026-12-27 22:22:09,528 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:09,532 1 INFO shot odoo.modules.loading: Module hr_attendance loaded in 1.17s, 1248 queries (+1248 other)
+2026-12-27 22:22:09,532 1 INFO shot odoo.modules.loading: Loading module mrp_account (78/104)
+2026-12-27 22:22:09,597 1 INFO shot odoo.registry: module mrp_account: creating or updating database tables
+2026-12-27 22:22:09,890 1 INFO shot odoo.modules.loading: loading mrp_account/views/product_views.xml
+2026-12-27 22:22:09,985 1 INFO shot odoo.modules.loading: loading mrp_account/views/mrp_bom_views.xml
+2026-12-27 22:22:09,995 1 INFO shot odoo.modules.loading: loading mrp_account/views/mrp_production_views.xml
+2026-12-27 22:22:10,017 1 INFO shot odoo.modules.loading: loading mrp_account/views/analytic_account_views.xml
+2026-12-27 22:22:10,026 1 INFO shot odoo.modules.loading: loading mrp_account/views/account_move_views.xml
+2026-12-27 22:22:10,044 1 INFO shot odoo.modules.loading: loading mrp_account/views/mrp_workcenter_views.xml
+2026-12-27 22:22:10,052 1 INFO shot odoo.modules.loading: loading mrp_account/report/report_mrp_templates.xml
+2026-12-27 22:22:10,060 1 INFO shot odoo.modules.loading: loading mrp_account/report/mrp_report_mo_overview.xml
+2026-12-27 22:22:10,067 1 INFO shot odoo.modules.loading: loading mrp_account/wizard/mrp_wip_accounting.xml
+2026-12-27 22:22:10,075 1 INFO shot odoo.modules.loading: loading mrp_account/security/ir.access.csv
+2026-12-27 22:22:10,126 1 INFO shot odoo.addons.base.models.ir_module: module mrp_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mrp_account/i18n/ar.po for language ar_001
+2026-12-27 22:22:10,161 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:10,164 1 INFO shot odoo.modules.loading: Module mrp_account loaded in 0.63s, 735 queries (+735 other)
+2026-12-27 22:22:10,164 1 INFO shot odoo.modules.loading: Loading module pos_hr (79/104)
+2026-12-27 22:22:10,235 1 INFO shot odoo.registry: module pos_hr: creating or updating database tables
+2026-12-27 22:22:10,258 1 INFO shot odoo.fields: Prepare computation of pos.session.logged_employee_ids
+2026-12-27 22:22:10,469 1 INFO shot odoo.modules.loading: loading pos_hr/views/pos_config.xml
+2026-12-27 22:22:10,508 1 INFO shot odoo.modules.loading: loading pos_hr/views/pos_order_view.xml
+2026-12-27 22:22:10,539 1 INFO shot odoo.modules.loading: loading pos_hr/views/pos_payment_view.xml
+2026-12-27 22:22:10,546 1 INFO shot odoo.modules.loading: loading pos_hr/views/pos_order_report_view.xml
+2026-12-27 22:22:10,560 1 INFO shot odoo.modules.loading: loading pos_hr/views/single_employee_sales_report.xml
+2026-12-27 22:22:10,573 1 INFO shot odoo.modules.loading: loading pos_hr/views/res_config_settings_views.xml
+2026-12-27 22:22:10,618 1 INFO shot odoo.modules.loading: loading pos_hr/views/point_of_sale_dashboard.xml
+2026-12-27 22:22:10,627 1 INFO shot odoo.modules.loading: loading pos_hr/views/pos_session_view.xml
+2026-12-27 22:22:10,639 1 INFO shot odoo.modules.loading: loading pos_hr/wizard/pos_daily_sales_reports.xml
+2026-12-27 22:22:10,661 1 INFO shot odoo.addons.base.models.ir_module: module pos_hr: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_hr/i18n/ar.po for language ar_001
+2026-12-27 22:22:10,683 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:10,686 1 INFO shot odoo.modules.loading: Module pos_hr loaded in 0.52s, 487 queries (+487 other)
+2026-12-27 22:22:10,686 1 INFO shot odoo.modules.loading: Loading module pos_loyalty (80/104)
+2026-12-27 22:22:10,730 1 INFO shot odoo.registry: module pos_loyalty: creating or updating database tables
+2026-12-27 22:22:10,748 1 INFO shot odoo.fields: Prepare computation of loyalty.program.pos_config_ids
+2026-12-27 22:22:10,755 1 INFO shot odoo.fields: Prepare computation of loyalty.rule.promo_barcode in 1 records
+2026-12-27 22:22:10,907 1 INFO shot odoo.modules.loading: loading pos_loyalty/data/default_barcode_patterns.xml
+2026-12-27 22:22:10,914 1 INFO shot odoo.modules.loading: loading pos_loyalty/data/gift_card_data.xml
+2026-12-27 22:22:10,965 1 INFO shot odoo.modules.loading: loading pos_loyalty/views/loyalty_card_views.xml
+2026-12-27 22:22:11,002 1 INFO shot odoo.modules.loading: loading pos_loyalty/views/loyalty_mail_views.xml
+2026-12-27 22:22:11,009 1 INFO shot odoo.modules.loading: loading pos_loyalty/views/pos_loyalty_menu_views.xml
+2026-12-27 22:22:11,019 1 INFO shot odoo.modules.loading: loading pos_loyalty/views/res_config_settings_view.xml
+2026-12-27 22:22:11,045 1 INFO shot odoo.modules.loading: loading pos_loyalty/views/loyalty_program_views.xml
+2026-12-27 22:22:11,062 1 INFO shot odoo.modules.loading: loading pos_loyalty/views/res_partner_views.xml
+2026-12-27 22:22:11,081 1 INFO shot odoo.modules.loading: loading pos_loyalty/receipt/pos_order_receipt.xml
+2026-12-27 22:22:11,089 1 INFO shot odoo.modules.loading: loading pos_loyalty/security/ir.access.csv
+2026-12-27 22:22:11,145 1 INFO shot odoo.addons.base.models.ir_module: module pos_loyalty: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_loyalty/i18n/ar.po for language ar_001
+2026-12-27 22:22:11,174 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:11,176 1 INFO shot odoo.modules.loading: Module pos_loyalty loaded in 0.49s, 584 queries (+584 other)
+2026-12-27 22:22:11,176 1 INFO shot odoo.modules.loading: Loading module pos_online_payment (81/104)
+2026-12-27 22:22:11,207 1 INFO shot odoo.registry: module pos_online_payment: creating or updating database tables
+2026-12-27 22:22:11,329 1 INFO shot odoo.modules.loading: loading pos_online_payment/security/ir.access.csv
+2026-12-27 22:22:11,358 1 INFO shot odoo.modules.loading: loading pos_online_payment/views/res_config_settings_views.xml
+2026-12-27 22:22:11,410 1 INFO shot odoo.modules.loading: loading pos_online_payment/views/payment_transaction_views.xml
+2026-12-27 22:22:11,420 1 INFO shot odoo.modules.loading: loading pos_online_payment/views/pos_payment_views.xml
+2026-12-27 22:22:11,429 1 INFO shot odoo.modules.loading: loading pos_online_payment/views/pos_payment_method_views.xml
+2026-12-27 22:22:11,445 1 INFO shot odoo.modules.loading: loading pos_online_payment/views/payment_portal_templates.xml
+2026-12-27 22:22:11,466 1 INFO shot odoo.modules.loading: loading pos_online_payment/views/account_payment_views.xml
+2026-12-27 22:22:11,488 1 INFO shot odoo.addons.base.models.ir_module: module pos_online_payment: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_online_payment/i18n/ar.po for language ar_001
+2026-12-27 22:22:11,514 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:11,517 1 INFO shot odoo.modules.loading: Module pos_online_payment loaded in 0.34s, 331 queries (+331 other)
+2026-12-27 22:22:11,517 1 INFO shot odoo.modules.loading: Loading module pos_partner_autocomplete (82/104)
+2026-12-27 22:22:11,550 1 INFO shot odoo.addons.base.models.ir_module: module pos_partner_autocomplete: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_partner_autocomplete/i18n/ar.po for language ar_001
+2026-12-27 22:22:11,551 1 INFO shot odoo.addons.base.models.ir_module: module pos_partner_autocomplete: no translation for language ar_001
+2026-12-27 22:22:11,589 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:22:11,591 1 INFO shot odoo.modules.loading: Module pos_partner_autocomplete loaded in 0.07s, 19 queries (+19 other)
+2026-12-27 22:22:11,591 1 INFO shot odoo.modules.loading: Loading module pos_restaurant (83/104)
+2026-12-27 22:22:11,637 1 INFO shot odoo.registry: module pos_restaurant: creating or updating database tables
+2026-12-27 22:22:11,849 1 INFO shot odoo.modules.loading: loading pos_restaurant/data/scenarios/restaurant_preset.xml
+2026-12-27 22:22:11,880 1 INFO shot odoo.modules.loading: loading pos_restaurant/views/pos_category_view.xml
+2026-12-27 22:22:11,931 1 INFO shot odoo.modules.loading: loading pos_restaurant/views/pos_course_views.xml
+2026-12-27 22:22:11,944 1 INFO shot odoo.modules.loading: loading pos_restaurant/views/pos_order_views.xml
+2026-12-27 22:22:11,957 1 INFO shot odoo.modules.loading: loading pos_restaurant/views/pos_restaurant_views.xml
+2026-12-27 22:22:11,979 1 INFO shot odoo.modules.loading: loading pos_restaurant/views/pos_preset_views.xml
+2026-12-27 22:22:11,987 1 INFO shot odoo.modules.loading: loading pos_restaurant/views/res_config_settings_views.xml
+2026-12-27 22:22:12,036 1 INFO shot odoo.modules.loading: loading pos_restaurant/receipt/pos_order_receipt.xml
+2026-12-27 22:22:12,043 1 INFO shot odoo.modules.loading: loading pos_restaurant/receipt/pos_order_change_receipt.xml
+2026-12-27 22:22:12,050 1 INFO shot odoo.modules.loading: loading pos_restaurant/security/ir.access.csv
+2026-12-27 22:22:12,101 1 INFO shot odoo.addons.base.models.ir_module: module pos_restaurant: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_restaurant/i18n/ar.po for language ar_001
+2026-12-27 22:22:12,150 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:12,170 1 INFO shot odoo.modules.loading: Module pos_restaurant loaded in 0.58s, 632 queries (+632 other)
+2026-12-27 22:22:12,170 1 INFO shot odoo.modules.loading: Loading module pos_stock (84/104)
+2026-12-27 22:22:12,244 1 INFO shot odoo.registry: module pos_stock: creating or updating database tables
+2026-12-27 22:22:12,523 1 INFO shot odoo.modules.loading: loading pos_stock/security/pos_stock_security.xml
+2026-12-27 22:22:12,574 1 INFO shot odoo.modules.loading: loading pos_stock/data/pos_stock_data.xml
+2026-12-27 22:22:12,629 1 INFO shot odoo.modules.loading: loading pos_stock/views/pos_order_view.xml
+2026-12-27 22:22:12,660 1 INFO shot odoo.modules.loading: loading pos_stock/views/product_view.xml
+2026-12-27 22:22:12,671 1 INFO shot odoo.modules.loading: loading pos_stock/views/pos_config_view.xml
+2026-12-27 22:22:12,679 1 INFO shot odoo.modules.loading: loading pos_stock/views/pos_session_view.xml
+2026-12-27 22:22:12,689 1 INFO shot odoo.modules.loading: loading pos_stock/views/res_config_settings_views.xml
+2026-12-27 22:22:12,715 1 INFO shot odoo.modules.loading: loading pos_stock/views/stock_reference_views.xml
+2026-12-27 22:22:12,722 1 INFO shot odoo.modules.loading: loading pos_stock/receipt/pos_order_receipt.xml
+2026-12-27 22:22:12,733 1 INFO shot odoo.modules.loading: loading pos_stock/security/ir.access.csv
+2026-12-27 22:22:12,789 1 INFO shot odoo.addons.base.models.ir_module: module pos_stock: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_stock/i18n/ar.po for language ar_001
+2026-12-27 22:22:12,812 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:12,813 1 INFO shot odoo.modules.loading: Module pos_stock loaded in 0.64s, 750 queries (+750 other)
+2026-12-27 22:22:12,814 1 INFO shot odoo.modules.loading: Loading module spreadsheet_dashboard_account (85/104)
+2026-12-27 22:22:12,840 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard_account/data/dashboards.xml
+2026-12-27 22:22:12,890 1 INFO shot odoo.addons.base.models.ir_module: module spreadsheet_dashboard_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_account/i18n/ar.po for language ar_001
+2026-12-27 22:22:12,903 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:22:12,904 1 INFO shot odoo.modules.loading: Module spreadsheet_dashboard_account loaded in 0.09s, 39 queries (+39 other)
+2026-12-27 22:22:12,904 1 INFO shot odoo.modules.loading: Loading module spreadsheet_dashboard_stock_account (86/104)
+2026-12-27 22:22:12,929 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard_stock_account/data/dashboards.xml
+2026-12-27 22:22:12,980 1 INFO shot odoo.addons.base.models.ir_module: module spreadsheet_dashboard_stock_account: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_stock_account/i18n/ar.po for language ar_001
+2026-12-27 22:22:12,992 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:22:12,994 1 INFO shot odoo.modules.loading: Module spreadsheet_dashboard_stock_account loaded in 0.09s, 39 queries (+39 other)
+2026-12-27 22:22:12,994 1 INFO shot odoo.modules.loading: Loading module gs_payroll (87/104)
+2026-12-27 22:22:13,045 1 INFO shot odoo.registry: module gs_payroll: creating or updating database tables
+2026-12-27 22:22:13,088 1 WARNING shot odoo.addons.base.models.ir_model: Two fields (gs_currency_id, currency_id) of hr.employee() have the same label: Currency. [Modules: gs_payroll and hr]
+2026-12-27 22:22:13,282 1 INFO shot odoo.modules.loading: loading gs_payroll/security/ir.access.csv
+2026-12-27 22:22:13,321 1 INFO shot odoo.modules.loading: loading gs_payroll/views/payroll_views.xml
+2026-12-27 22:22:13,435 1 INFO shot odoo.modules.loading: loading gs_payroll/views/menus.xml
+2026-12-27 22:22:13,457 1 INFO shot odoo.modules.loading: loading gs_payroll/report/payslip_report.xml
+2026-12-27 22:22:13,478 1 INFO shot odoo.addons.base.models.ir_module: module gs_payroll: no translation for language ar_001
+2026-12-27 22:22:13,483 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:13,485 1 INFO shot odoo.modules.loading: Module gs_payroll loaded in 0.49s, 508 queries (+508 other)
+2026-12-27 22:22:13,485 1 INFO shot odoo.modules.loading: Loading module gs_pos_kds (88/104)
+2026-12-27 22:22:13,517 1 INFO shot odoo.registry: module gs_pos_kds: creating or updating database tables
+2026-12-27 22:22:13,630 1 INFO shot odoo.modules.loading: loading gs_pos_kds/security/ir.access.csv
+2026-12-27 22:22:13,663 1 INFO shot odoo.modules.loading: loading gs_pos_kds/views/kds_views.xml
+2026-12-27 22:22:13,717 1 INFO shot odoo.addons.base.models.ir_module: module gs_pos_kds: no translation for language ar_001
+2026-12-27 22:22:13,725 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:13,727 1 INFO shot odoo.modules.loading: Module gs_pos_kds loaded in 0.24s, 238 queries (+238 other)
+2026-12-27 22:22:13,727 1 INFO shot odoo.modules.loading: Loading module gs_pos_reservation (89/104)
+2026-12-27 22:22:13,749 1 INFO shot odoo.registry: module gs_pos_reservation: creating or updating database tables
+2026-12-27 22:22:13,835 1 INFO shot odoo.modules.loading: loading gs_pos_reservation/security/ir.access.csv
+2026-12-27 22:22:13,862 1 INFO shot odoo.modules.loading: loading gs_pos_reservation/views/reservation_views.xml
+2026-12-27 22:22:13,924 1 INFO shot odoo.addons.base.models.ir_module: module gs_pos_reservation: no translation for language ar_001
+2026-12-27 22:22:13,931 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:13,933 1 INFO shot odoo.modules.loading: Module gs_pos_reservation loaded in 0.21s, 143 queries (+143 other)
+2026-12-27 22:22:13,933 1 INFO shot odoo.modules.loading: Loading module gs_receipt_design (90/104)
+2026-12-27 22:22:13,967 1 INFO shot odoo.registry: module gs_receipt_design: creating or updating database tables
+2026-12-27 22:22:14,081 1 INFO shot odoo.modules.loading: loading gs_receipt_design/security/ir.access.csv
+2026-12-27 22:22:14,113 1 INFO shot odoo.modules.loading: loading gs_receipt_design/views/receipt_templates.xml
+2026-12-27 22:22:14,133 1 INFO shot odoo.modules.loading: loading gs_receipt_design/views/receipt_design_views.xml
+2026-12-27 22:22:14,178 1 INFO shot odoo.modules.loading: loading gs_receipt_design/data/designs.xml
+2026-12-27 22:22:14,198 1 INFO shot odoo.addons.base.models.ir_module: module gs_receipt_design: no translation for language ar_001
+2026-12-27 22:22:14,206 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:14,208 1 INFO shot odoo.modules.loading: Module gs_receipt_design loaded in 0.27s, 249 queries (+249 other)
+2026-12-27 22:22:14,208 1 INFO shot odoo.modules.loading: Loading module pos_hr_restaurant (91/104)
+2026-12-27 22:22:14,242 1 INFO shot odoo.addons.base.models.ir_module: module pos_hr_restaurant: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_hr_restaurant/i18n/ar.po for language ar_001
+2026-12-27 22:22:14,243 1 INFO shot odoo.addons.base.models.ir_module: module pos_hr_restaurant: no translation for language ar_001
+2026-12-27 22:22:14,284 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:22:14,285 1 INFO shot odoo.modules.loading: Module pos_hr_restaurant loaded in 0.08s, 19 queries (+19 other)
+2026-12-27 22:22:14,285 1 INFO shot odoo.modules.loading: Loading module pos_mrp (92/104)
+2026-12-27 22:22:14,309 1 INFO shot odoo.registry: module pos_mrp: creating or updating database tables
+2026-12-27 22:22:14,392 1 INFO shot odoo.modules.loading: loading pos_mrp/security/ir.access.csv
+2026-12-27 22:22:14,432 1 INFO shot odoo.addons.base.models.ir_module: module pos_mrp: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_mrp/i18n/ar.po for language ar_001
+2026-12-27 22:22:14,442 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:14,444 1 INFO shot odoo.modules.loading: Module pos_mrp loaded in 0.16s, 145 queries (+145 other)
+2026-12-27 22:22:14,444 1 INFO shot odoo.modules.loading: Loading module pos_restaurant_loyalty (93/104)
+2026-12-27 22:22:14,479 1 INFO shot odoo.addons.base.models.ir_module: module pos_restaurant_loyalty: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_restaurant_loyalty/i18n/ar.po for language ar_001
+2026-12-27 22:22:14,480 1 INFO shot odoo.addons.base.models.ir_module: module pos_restaurant_loyalty: no translation for language ar_001
+2026-12-27 22:22:14,521 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:22:14,523 1 INFO shot odoo.modules.loading: Module pos_restaurant_loyalty loaded in 0.08s, 19 queries (+19 other)
+2026-12-27 22:22:14,523 1 INFO shot odoo.modules.loading: Loading module pos_self_order (94/104)
+2026-12-27 22:22:14,630 1 INFO shot odoo.registry: module pos_self_order: creating or updating database tables
+2026-12-27 22:22:14,687 1 INFO shot odoo.fields: Prepare computation of pos.preset.delivery_from_address in 3 records
+2026-12-27 22:22:14,844 1 WARNING shot odoo.addons.base.models.ir_model: Two fields (gs_currency_id, currency_id) of hr.employee() have the same label: Currency. [Modules: gs_payroll and hr]
+2026-12-27 22:22:15,117 1 INFO shot odoo.modules.loading: loading pos_self_order/data/mail_template_data.xml
+2026-12-27 22:22:15,130 1 INFO shot odoo.modules.loading: loading pos_self_order/data/preset_data.xml
+2026-12-27 22:22:15,209 1 INFO shot odoo.modules.loading: loading pos_self_order/views/pos_self_order.index.xml
+2026-12-27 22:22:15,216 1 INFO shot odoo.modules.loading: loading pos_self_order/views/qr_code.xml
+2026-12-27 22:22:15,227 1 INFO shot odoo.modules.loading: loading pos_self_order/views/pos_category_views.xml
+2026-12-27 22:22:15,264 1 INFO shot odoo.modules.loading: loading pos_self_order/views/pos_config_view.xml
+2026-12-27 22:22:15,280 1 INFO shot odoo.modules.loading: loading pos_self_order/views/custom_link_views.xml
+2026-12-27 22:22:15,285 1 INFO shot odoo.modules.loading: loading pos_self_order/views/pos_restaurant_views.xml
+2026-12-27 22:22:15,292 1 INFO shot odoo.modules.loading: loading pos_self_order/views/product_views.xml
+2026-12-27 22:22:15,336 1 INFO shot odoo.modules.loading: loading pos_self_order/views/pos_preset_view.xml
+2026-12-27 22:22:15,352 1 INFO shot odoo.modules.loading: loading pos_self_order/data/init_access.xml
+2026-12-27 22:22:15,353 1 INFO shot odoo.modules.loading: loading pos_self_order/views/res_config_settings_views.xml
+2026-12-27 22:22:15,391 1 INFO shot odoo.modules.loading: loading pos_self_order/views/point_of_sale_dashboard.xml
+2026-12-27 22:22:15,411 1 INFO shot odoo.modules.loading: loading pos_self_order/receipt/pos_order_receipt.xml
+2026-12-27 22:22:15,419 1 INFO shot odoo.modules.loading: loading pos_self_order/receipt/pos_order_change_receipt.xml
+2026-12-27 22:22:15,427 1 INFO shot odoo.modules.loading: loading pos_self_order/receipt/dynamic_qr_receipt.xml
+2026-12-27 22:22:15,431 1 INFO shot odoo.modules.loading: loading pos_self_order/security/ir.access.csv
+2026-12-27 22:22:15,503 1 INFO shot odoo.addons.base.models.ir_module: module pos_self_order: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_self_order/i18n/ar.po for language ar_001
+2026-12-27 22:22:15,552 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:15,555 1 INFO shot odoo.modules.loading: Module pos_self_order loaded in 1.03s, 1371 queries (+1371 other)
+2026-12-27 22:22:15,555 1 INFO shot odoo.modules.loading: Loading module spreadsheet_dashboard_pos_hr (95/104)
+2026-12-27 22:22:15,586 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard_pos_hr/data/dashboards.xml
+2026-12-27 22:22:15,640 1 INFO shot odoo.addons.base.models.ir_module: module spreadsheet_dashboard_pos_hr: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_pos_hr/i18n/ar.po for language ar_001
+2026-12-27 22:22:15,651 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:22:15,652 1 INFO shot odoo.modules.loading: Module spreadsheet_dashboard_pos_hr loaded in 0.10s, 37 queries (+37 other)
+2026-12-27 22:22:15,652 1 INFO shot odoo.modules.loading: Loading module spreadsheet_dashboard_pos_restaurant (96/104)
+2026-12-27 22:22:15,679 1 INFO shot odoo.modules.loading: loading spreadsheet_dashboard_pos_restaurant/data/dashboards.xml
+2026-12-27 22:22:15,730 1 INFO shot odoo.addons.base.models.ir_module: module spreadsheet_dashboard_pos_restaurant: loading translation file /usr/lib/python3/dist-packages/odoo/addons/spreadsheet_dashboard_pos_restaurant/i18n/ar.po for language ar_001
+2026-12-27 22:22:15,741 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+2026-12-27 22:22:15,743 1 INFO shot odoo.modules.loading: Module spreadsheet_dashboard_pos_restaurant loaded in 0.09s, 36 queries (+36 other)
+2026-12-27 22:22:15,743 1 INFO shot odoo.modules.loading: Loading module gs_access_payroll (97/104)
+2026-12-27 22:22:15,764 1 INFO shot odoo.registry: module gs_access_payroll: creating or updating database tables
+2026-12-27 22:22:15,833 1 INFO shot odoo.modules.loading: loading gs_access_payroll/data/gs_payroll_permissions.xml
+2026-12-27 22:22:15,936 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1565, 1564]
+2026-12-27 22:22:15,940 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [905, 904]
+2026-12-27 22:22:16,032 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1678, 1677, 1676]
+2026-12-27 22:22:16,034 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [991, 990, 992]
+2026-12-27 22:22:16,125 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1681, 1680, 1679]
+2026-12-27 22:22:16,127 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [994, 993, 995]
+2026-12-27 22:22:16,221 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1684, 1683, 1682]
+2026-12-27 22:22:16,223 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [997, 996, 998]
+2026-12-27 22:22:16,313 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1687, 1686, 1685]
+2026-12-27 22:22:16,316 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1000, 999, 1001]
+2026-12-27 22:22:16,407 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1691, 1690, 1689, 1688]
+2026-12-27 22:22:16,410 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1003, 1002, 1004, 1005]
+2026-12-27 22:22:16,500 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1695, 1694, 1693, 1692]
+2026-12-27 22:22:16,503 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1007, 1006, 1008, 1009]
+2026-12-27 22:22:16,593 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1567, 1566]
+2026-12-27 22:22:16,596 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [907, 906]
+2026-12-27 22:22:16,684 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1702, 1701, 1700]
+2026-12-27 22:22:16,687 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1015, 1014, 1016]
+2026-12-27 22:22:16,776 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1705, 1704, 1703]
+2026-12-27 22:22:16,778 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1018, 1017, 1019]
+2026-12-27 22:22:16,867 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1708, 1707, 1706]
+2026-12-27 22:22:16,870 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1021, 1020, 1022]
+2026-12-27 22:22:16,960 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1711, 1710, 1709]
+2026-12-27 22:22:16,963 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1024, 1023, 1025]
+2026-12-27 22:22:17,058 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1714, 1713, 1712]
+2026-12-27 22:22:17,060 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1027, 1026, 1028]
+2026-12-27 22:22:17,150 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1717, 1716, 1715]
+2026-12-27 22:22:17,153 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1030, 1029, 1031]
+2026-12-27 22:22:17,242 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1720, 1719, 1718]
+2026-12-27 22:22:17,245 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1033, 1032, 1034]
+2026-12-27 22:22:17,336 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1724, 1723, 1722, 1721]
+2026-12-27 22:22:17,339 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1036, 1035, 1037, 1038]
+2026-12-27 22:22:17,433 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1728, 1727, 1726, 1725]
+2026-12-27 22:22:17,435 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1040, 1039, 1041, 1042]
+2026-12-27 22:22:17,527 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1732, 1731, 1730, 1729]
+2026-12-27 22:22:17,530 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1044, 1043, 1045, 1046]
+2026-12-27 22:22:17,621 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1736, 1735, 1734, 1733]
+2026-12-27 22:22:17,624 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1048, 1047, 1049, 1050]
+2026-12-27 22:22:17,715 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1740, 1739, 1738, 1737]
+2026-12-27 22:22:17,718 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1052, 1051, 1053, 1054]
+2026-12-27 22:22:17,832 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1536, 1535, 1534, 1533, 1532, 1531, 1530, 1529, 1528, 1527, 1526, 1525, 1524, 1523]
+2026-12-27 22:22:17,835 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [865, 876, 875, 874, 866, 863, 864, 869, 870, 873, 868, 871, 872, 867]
+2026-12-27 22:22:17,951 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1759, 1758, 1757, 1756, 1755, 1754, 1753, 1752, 1751, 1750, 1749, 1748, 1747, 1746, 1745]
+2026-12-27 22:22:17,954 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1061, 1073, 1071, 1070, 1062, 1059, 1060, 1065, 1066, 1069, 1064, 1072, 1067, 1068, 1063]
+2026-12-27 22:22:18,071 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1774, 1773, 1772, 1771, 1770, 1769, 1768, 1767, 1766, 1765, 1764, 1763, 1762, 1761, 1760]
+2026-12-27 22:22:18,074 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1076, 1088, 1086, 1085, 1077, 1074, 1075, 1080, 1081, 1084, 1079, 1087, 1082, 1083, 1078]
+2026-12-27 22:22:18,193 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1789, 1788, 1787, 1786, 1785, 1784, 1783, 1782, 1781, 1780, 1779, 1778, 1777, 1776, 1775]
+2026-12-27 22:22:18,195 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1091, 1103, 1101, 1100, 1092, 1089, 1090, 1095, 1096, 1099, 1094, 1102, 1097, 1098, 1093]
+2026-12-27 22:22:18,313 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1804, 1803, 1802, 1801, 1800, 1799, 1798, 1797, 1796, 1795, 1794, 1793, 1792, 1791, 1790]
+2026-12-27 22:22:18,316 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1106, 1118, 1116, 1115, 1107, 1104, 1105, 1110, 1111, 1114, 1109, 1117, 1112, 1113, 1108]
+2026-12-27 22:22:18,432 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1819, 1818, 1817, 1816, 1815, 1814, 1813, 1812, 1811, 1810, 1809, 1808, 1807, 1806, 1805]
+2026-12-27 22:22:18,435 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1121, 1133, 1131, 1130, 1122, 1119, 1120, 1125, 1126, 1129, 1124, 1132, 1127, 1128, 1123]
+2026-12-27 22:22:18,552 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1834, 1833, 1832, 1831, 1830, 1829, 1828, 1827, 1826, 1825, 1824, 1823, 1822, 1821, 1820]
+2026-12-27 22:22:18,554 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1136, 1148, 1146, 1145, 1137, 1134, 1135, 1140, 1141, 1144, 1139, 1147, 1142, 1143, 1138]
+2026-12-27 22:22:18,674 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1849, 1848, 1847, 1846, 1845, 1844, 1843, 1842, 1841, 1840, 1839, 1838, 1837, 1836, 1835]
+2026-12-27 22:22:18,677 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1151, 1163, 1161, 1160, 1152, 1149, 1150, 1155, 1156, 1159, 1154, 1162, 1157, 1158, 1153]
+2026-12-27 22:22:18,795 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1865, 1864, 1863, 1862, 1861, 1860, 1859, 1858, 1857, 1856, 1855, 1854, 1853, 1852, 1851, 1850]
+2026-12-27 22:22:18,797 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1166, 1179, 1176, 1175, 1167, 1164, 1165, 1170, 1171, 1174, 1169, 1177, 1172, 1173, 1168, 1178]
+2026-12-27 22:22:18,915 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1881, 1880, 1879, 1878, 1877, 1876, 1875, 1874, 1873, 1872, 1871, 1870, 1869, 1868, 1867, 1866]
+2026-12-27 22:22:18,917 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1182, 1195, 1192, 1191, 1183, 1180, 1181, 1186, 1187, 1190, 1185, 1193, 1188, 1189, 1184, 1194]
+2026-12-27 22:22:19,036 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1897, 1896, 1895, 1894, 1893, 1892, 1891, 1890, 1889, 1888, 1887, 1886, 1885, 1884, 1883, 1882]
+2026-12-27 22:22:19,038 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1198, 1211, 1208, 1207, 1199, 1196, 1197, 1202, 1203, 1206, 1201, 1209, 1204, 1205, 1200, 1210]
+2026-12-27 22:22:19,157 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1913, 1912, 1911, 1910, 1909, 1908, 1907, 1906, 1905, 1904, 1903, 1902, 1901, 1900, 1899, 1898]
+2026-12-27 22:22:19,160 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1214, 1227, 1224, 1223, 1215, 1212, 1213, 1218, 1219, 1222, 1217, 1225, 1220, 1221, 1216, 1226]
+2026-12-27 22:22:19,278 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1929, 1928, 1927, 1926, 1925, 1924, 1923, 1922, 1921, 1920, 1919, 1918, 1917, 1916, 1915, 1914]
+2026-12-27 22:22:19,281 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1230, 1243, 1240, 1239, 1231, 1228, 1229, 1234, 1235, 1238, 1233, 1241, 1236, 1237, 1232, 1242]
+2026-12-27 22:22:19,396 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1581, 1580, 1579, 1578, 1577, 1576, 1575, 1574, 1573, 1572, 1571, 1570, 1569, 1568]
+2026-12-27 22:22:19,398 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [910, 921, 920, 919, 911, 908, 909, 914, 915, 918, 913, 916, 917, 912]
+2026-12-27 22:22:19,507 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1960, 1959, 1958, 1957, 1956, 1955, 1954, 1953, 1952, 1951, 1950, 1949, 1948, 1947, 1946]
+2026-12-27 22:22:19,510 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1262, 1274, 1272, 1271, 1263, 1260, 1261, 1266, 1267, 1270, 1265, 1273, 1268, 1269, 1264]
+2026-12-27 22:22:19,618 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1975, 1974, 1973, 1972, 1971, 1970, 1969, 1968, 1967, 1966, 1965, 1964, 1963, 1962, 1961]
+2026-12-27 22:22:19,620 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1277, 1289, 1287, 1286, 1278, 1275, 1276, 1281, 1282, 1285, 1280, 1288, 1283, 1284, 1279]
+2026-12-27 22:22:19,728 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [1990, 1989, 1988, 1987, 1986, 1985, 1984, 1983, 1982, 1981, 1980, 1979, 1978, 1977, 1976]
+2026-12-27 22:22:19,731 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1292, 1304, 1302, 1301, 1293, 1290, 1291, 1296, 1297, 1300, 1295, 1303, 1298, 1299, 1294]
+2026-12-27 22:22:19,841 1 INFO shot odoo.models.unlink: User #1 deleted mail.message records with IDs: [2006, 2005, 2004, 2003, 2002, 2001, 2000, 1999, 1998, 1997, 1996, 1995, 1994, 1993, 1992, 1991]
+2026-12-27 22:22:19,844 1 INFO shot odoo.models.unlink: User #1 deleted ir.access records with IDs: [1307, 1320, 1317, 1316, 1308, 1305, 1306, 1311, 1312, 1315, 1310, 1318, 1313, 1314, 1309, 1319]
+2026-12-27 22:22:19,895 1 INFO shot odoo.addons.base.models.ir_module: module gs_access_payroll: no translation for language ar_001
+2026-12-27 22:22:19,902 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:19,904 1 INFO shot odoo.modules.loading: Module gs_access_payroll loaded in 4.16s, 4882 queries (+4882 other)
+2026-12-27 22:22:19,904 1 INFO shot odoo.modules.loading: Loading module gs_pos_delivery_api (98/104)
+2026-12-27 22:22:19,932 1 INFO shot odoo.registry: module gs_pos_delivery_api: creating or updating database tables
+2026-12-27 22:22:20,033 1 INFO shot odoo.modules.loading: loading gs_pos_delivery_api/security/ir.access.csv
+2026-12-27 22:22:20,060 1 INFO shot odoo.modules.loading: loading gs_pos_delivery_api/views/delivery_views.xml
+2026-12-27 22:22:20,095 1 WARNING shot odoo.addons.base.models.ir_ui_view: An alert (class alert-*) must have an alert, alertdialog or status role or an alert-link class. Please use alert and alertdialog only for what expects to stop any activity to be read immediately.
+View error context:
+{'file': '/mnt/extra-addons/gs_pos_delivery_api/views/delivery_views.xml',
+ 'line': 7,
+ 'name': 'gs.delivery.settings.form',
+ 'view': ir.ui.view(1694,),
+ 'view.model': 'gs.delivery.settings',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': ''}
+2026-12-27 22:22:20,122 1 INFO shot odoo.addons.base.models.ir_module: module gs_pos_delivery_api: no translation for language ar_001
+2026-12-27 22:22:20,130 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:20,132 1 INFO shot odoo.modules.loading: Module gs_pos_delivery_api loaded in 0.23s, 169 queries (+169 other)
+2026-12-27 22:22:20,132 1 INFO shot odoo.modules.loading: Loading module gs_pos_recipes (99/104)
+2026-12-27 22:22:20,167 1 INFO shot odoo.registry: module gs_pos_recipes: creating or updating database tables
+2026-12-27 22:22:20,254 1 INFO shot odoo.modules.loading: loading gs_pos_recipes/views/recipe_views.xml
+2026-12-27 22:22:20,331 1 INFO shot odoo.addons.base.models.ir_module: module gs_pos_recipes: no translation for language ar_001
+2026-12-27 22:22:20,339 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:20,342 1 INFO shot odoo.modules.loading: Module gs_pos_recipes loaded in 0.21s, 179 queries (+179 other)
+2026-12-27 22:22:20,342 1 INFO shot odoo.modules.loading: Loading module gs_waiter (100/104)
+2026-12-27 22:22:20,376 1 INFO shot odoo.registry: module gs_waiter: creating or updating database tables
+2026-12-27 22:22:20,478 1 INFO shot odoo.modules.loading: loading gs_waiter/security/ir.access.csv
+2026-12-27 22:22:20,504 1 INFO shot odoo.modules.loading: loading gs_waiter/views/waiter_views.xml
+2026-12-27 22:22:20,563 1 INFO shot odoo.addons.base.models.ir_module: module gs_waiter: no translation for language ar_001
+2026-12-27 22:22:20,571 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:20,573 1 INFO shot odoo.modules.loading: Module gs_waiter loaded in 0.23s, 178 queries (+178 other)
+2026-12-27 22:22:20,573 1 INFO shot odoo.modules.loading: Loading module pos_online_payment_self_order (101/104)
+2026-12-27 22:22:20,609 1 INFO shot odoo.registry: module pos_online_payment_self_order: creating or updating database tables
+2026-12-27 22:22:20,727 1 INFO shot odoo.modules.loading: loading pos_online_payment_self_order/views/res_config_settings_views.xml
+2026-12-27 22:22:20,800 1 INFO shot odoo.addons.base.models.ir_module: module pos_online_payment_self_order: loading translation file /usr/lib/python3/dist-packages/odoo/addons/pos_online_payment_self_order/i18n/ar.po for language ar_001
+2026-12-27 22:22:20,817 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:20,818 1 INFO shot odoo.modules.loading: Module pos_online_payment_self_order loaded in 0.25s, 182 queries (+182 other)
+2026-12-27 22:22:20,818 1 INFO shot odoo.modules.loading: Loading module gs_access_pos (102/104)
+2026-12-27 22:22:20,872 1 INFO shot odoo.registry: module gs_access_pos: creating or updating database tables
+2026-12-27 22:22:20,906 1 WARNING shot odoo.addons.base.models.ir_model: Two fields (gs_currency_id, currency_id) of hr.employee() have the same label: Currency. [Modules: gs_payroll and hr]
+2026-12-27 22:22:21,057 1 INFO shot odoo.modules.loading: loading gs_access_pos/security/gs_access_pos_groups.xml
+2026-12-27 22:22:21,246 1 INFO shot odoo.modules.loading: loading gs_access_pos/security/ir.access.csv
+2026-12-27 22:22:21,284 1 INFO shot odoo.modules.loading: loading gs_access_pos/views/gs_access_pos_views.xml
+2026-12-27 22:22:21,356 1 INFO shot odoo.addons.base.models.ir_module: module gs_access_pos: no translation for language ar_001
+2026-12-27 22:22:21,364 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:21,367 1 INFO shot odoo.modules.loading: Module gs_access_pos loaded in 0.55s, 521 queries (+521 other)
+2026-12-27 22:22:21,367 1 INFO shot odoo.modules.loading: Loading module gs_promotions (103/104)
+2026-12-27 22:22:21,392 1 INFO shot odoo.registry: module gs_promotions: creating or updating database tables
+2026-12-27 22:22:21,481 1 INFO shot odoo.modules.loading: loading gs_promotions/views/promotion_views.xml
+2026-12-27 22:22:21,532 1 INFO shot odoo.addons.base.models.ir_module: module gs_promotions: no translation for language ar_001
+2026-12-27 22:22:21,539 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:21,541 1 INFO shot odoo.modules.loading: Module gs_promotions loaded in 0.17s, 126 queries (+126 other)
+2026-12-27 22:22:21,541 1 INFO shot odoo.modules.loading: Loading module gs_restaurant (104/104)
+2026-12-27 22:22:21,571 1 INFO shot odoo.modules.loading: loading gs_restaurant/data/menu_access.xml
+2026-12-27 22:22:21,621 1 INFO shot odoo.addons.base.models.ir_module: module gs_restaurant: no translation for language ar_001
+2026-12-27 22:22:22,310 1 INFO shot odoo.addons.gs_restaurant.hooks: GOLDEN ERP: chart generic_coa, bank journals [('Bank', False)]
+2026-12-27 22:22:26,435 1 INFO shot odoo.addons.gs_restaurant.hooks: GOLDEN ERP: company currency YER
+2026-12-27 22:22:26,436 1 INFO shot odoo.addons.gs_restaurant.hooks: GOLDEN ERP restaurant ready: config 1, base YER, cash in YER, SAR, USD
+2026-12-27 22:22:26,615 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'groups', 'stable', 'templates']
+2026-12-27 22:22:26,620 1 INFO shot odoo.modules.loading: Module gs_restaurant loaded in 5.08s, 5750 queries (+5750 other)
+2026-12-27 22:22:26,620 1 INFO shot odoo.modules.loading: 104 modules loaded in 64.86s, 81792 queries (+81793 extra)
+2026-12-27 22:22:27,446 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:27,448 1 INFO shot odoo.registry: verifying fields for every extended model
+2026-12-27 22:22:27,914 1 INFO shot odoo.modules.loading: Modules loaded.
+2026-12-27 22:22:27,972 1 WARNING shot py.warnings: /usr/lib/python3/dist-packages/passlib/handlers/argon2.py:715: DeprecationWarning: Accessing argon2.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for argon2-cffi's packaging metadata.
+  File "/usr/bin/odoo", line 6, in <module>
+    odoo.cli.main()
+  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 139, in main
+    command().run(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 125, in run
+    main(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 116, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1617, in start
+    rc = server.run(preload, stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 590, in run
+    rc = preload_registries(preload)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1528, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 67, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 239, in new
+    contextvars.Context().run(
+  File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 594, in load_modules
+    model._register_hook()
+  File "/mnt/extra-addons/gs_access/models/gs_security.py", line 61, in _register_hook
+    if not argon2_available():
+  File "/mnt/extra-addons/gs_access/models/gs_security.py", line 29, in argon2_available
+    return bool(argon2.has_backend())
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2109, in has_backend
+    cls.set_backend(name, dryrun=True)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2162, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2187, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2310, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2223, in _set_backend
+    ok = loader(**kwds)
+  File "/usr/lib/python3/dist-packages/passlib/handlers/argon2.py", line 715, in _load_backend_mixin
+    _argon2_cffi.__version__, max_version)
+
+2026-12-27 22:22:27,985 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2026-12-27 22:22:27,987 1 INFO shot odoo.registry: Registry loaded in 67.076s
+2026-12-27 22:22:27,988 1 INFO shot odoo.service.server.ThreadedServer: Initiating shutdown
+2026-12-27 22:22:27,988 1 INFO shot odoo.service.server.ThreadedServer: Hit CTRL-C again or send a second signal to force the shutdown.
+2026-12-27 22:22:27,988 1 INFO shot odoo.addons.bus.websocket: Disconnecting 0 websockets
+2026-12-27 22:22:28,088 1 INFO shot odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections 

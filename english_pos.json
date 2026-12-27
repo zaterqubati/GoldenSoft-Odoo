@@ -1,0 +1,25 @@
+{
+ "في تطبيق نادل GOLDEN ERP على الجوال اكتب:": [
+  "a1_device_pairing_code"
+ ],
+ "http://172.18.0.3:8069": [
+  "a1_device_pairing_code"
+ ],
+ "F2 إضافة · F4 تعديل · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي": [
+  "a1_device_pairing_code",
+  "g2_offer_form"
+ ],
+ "رقم الصنف ثم Enter (3*12)": [
+  "w5_menu",
+  "w6_items"
+ ],
+ "ERP": [
+  "h1_home",
+  "h2_home_open",
+  "h3_home_fav",
+  "h5_search"
+ ],
+ "Dec 27": [
+  "h4_opened"
+ ]
+}

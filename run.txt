@@ -1,0 +1,40 @@
+shot a1_device_pairing_code
+ok   pairing with the manager's code (status 200)
+ok   the same code does not work twice
+ok   the phone opens the register without a password
+shot w1_after_start
+shot w2_pin_screen
+shot w3_pin_typed
+ok   the waiter is in, the floor plan shows
+shot w4_floor
+shot w5_menu
+shot w6_items
+shot w6b_review
+shot w7_sent
+ok   the order reached the kitchen screen (1 ticket)
+shot k1_kitchen_received
+shot k2_kitchen_ready
+ok   the waiter's phone shows 'ready for serving'
+shot w8_ready_alert
+ORDER [{'id': 1, 'name': '/', 'employee_id': [4, 'نادل'], 'table_id': [2, 'الصالة الرئيسية, 1'], 'amount_total': 13230}]
+ok   the order is in the waiter's name
+shot w8_offer
+ok   the offer of this hour applied ([{'id': 4, 'reward_id': [2, 'خصم الساعة - 10% في طلبك'], 'price_subtotal_incl': -1470}])
+ok   the evening offer did not apply now
+shot h1_home
+shot h2_home_open
+shot h3_home_fav
+shot h4_opened
+ok   a branch of the tree opened its real screen (نقاط البيع)
+ok   favourite and recent are listed
+shot h5_search
+ok   the search finds screens
+shot g1_offers
+shot g2_offer_form
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.woff2' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.woff' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+error: Access to font at 'https://fonts.odoocdn.com/fonts/noto/NotoSansArabic-RegIta.ttf' from origin 'http://localhost:8069' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+error: Failed to load resource: net::ERR_FAILED
+DONE 12 ok, 0 failed: []
