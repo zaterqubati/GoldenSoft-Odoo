@@ -93,8 +93,8 @@ class TestGsReceiptDesign(GsReceiptCase):
         self.assertIn("gs_receipt_design.receipt", keys)
 
     def test_waiter_name_is_kept(self):
-        waiter = self.env["hr.employee"].create({"name": "نادل الصالة"})
-        cashier = self.env["hr.employee"].create({"name": "كاشير المساء"})
+        waiter = self.env["hr.employee"].sudo().create({"name": "نادل الصالة"})
+        cashier = self.env["hr.employee"].sudo().create({"name": "كاشير المساء"})
         order = self._order(employee_id=waiter.id)
         self.assertEqual(order.gs_waiter_name, "نادل الصالة")
         order.write({"employee_id": cashier.id, "gs_waiter_name": False})

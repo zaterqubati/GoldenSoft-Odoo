@@ -158,6 +158,8 @@ TERMS = [
     (r"^(?!.*Bank).*\bPartners?\b", ACCOUNTS + STOCK, [
         ("الشركاء", "العملاء والموردين"), ("الوكلاء", "العملاء والموردين"), ("الشريك", "العميل/المورد"),
     ]),
+    # hints speak of "the system"; the copyright line and Odoo's own paid services keep the name
+    (r"(?s)^(?!.*(Copyright|S\.A|Enterprise|Studio|IAP|In-App|odoo\.com|Odoo\.sh)).*\bOdoo\b", None, [("أودو", "النظام")]),
     # attendance
     (r"[Kk]iosk", ("hr_attendance",), [("الكشك", "جهاز الحضور")]),
     # spelling and wording fixes wherever they appear

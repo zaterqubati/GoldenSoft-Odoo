@@ -4477,3 +4477,483 @@ msgstr "توصيل"
 msgctxt "point_of_sale"
 msgid "Dine in"
 msgstr "محلي"
+
+msgctxt "analytic"
+msgid "Analytic Item"
+msgstr "الحركة التحليلية"
+
+msgctxt "analytic"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "analytic"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "hr"
+msgid "Approvers"
+msgstr "المعتمِدون"
+
+msgctxt "hr"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "hr"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "hr"
+msgid "Job Position"
+msgstr "المسمى الوظيفي"
+
+msgctxt "hr"
+msgid "Mobile Phone"
+msgstr "الجوال"
+
+msgctxt "hr"
+msgid "Org Chart"
+msgstr "الهيكل الإداري"
+
+msgctxt "hr"
+msgid "Organization Chart"
+msgstr "الهيكل الإداري"
+
+msgctxt "hr"
+msgid "Sundays"
+msgstr "الأحد"
+
+msgctxt "phone_validation"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "phone_validation"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "mrp"
+msgid "By-Products"
+msgstr "الأصناف الناتجة الإضافية"
+
+msgctxt "mrp"
+msgid "By-products"
+msgstr "الأصناف الناتجة الإضافية"
+
+msgctxt "mrp"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "mrp"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "mrp"
+msgid "Replenish"
+msgstr "إعادة الطلب"
+
+msgctxt "mrp"
+msgid "Replenish on Order (MTO)"
+msgstr "توفير الصنف عند الطلب"
+
+msgctxt "mrp"
+msgid "Replenishments"
+msgstr "إعادة الطلب"
+
+msgctxt "mrp"
+msgid "Subcontracting"
+msgstr "التصنيع لدى الغير"
+
+msgctxt "spreadsheet_dashboard"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "spreadsheet_dashboard"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "stock_account"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "stock_account"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "account_payment"
+msgid "Amount Due"
+msgstr "المتبقي للسداد"
+
+msgctxt "account_payment"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "account_payment"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "account_payment"
+msgid "Invoice Online Payment"
+msgstr "سداد الفاتورة إلكترونياً"
+
+msgctxt "resource"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "resource"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "account"
+msgid "Activate to create sale receipt"
+msgstr "فعّلها لإصدار فاتورة بيع"
+
+msgctxt "account"
+msgid "Amount Due"
+msgstr "المتبقي للسداد"
+
+msgctxt "account"
+msgid "Created By"
+msgstr "أنشأه"
+
+msgctxt "account"
+msgid "Created On"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "account"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "account"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "account"
+msgid "Default Incoterm"
+msgstr "شروط التسليم الافتراضية"
+
+msgctxt "account"
+msgid "Default incoterm"
+msgstr "شروط التسليم الافتراضية"
+
+msgctxt "account"
+msgid "Domestic country of your accounting"
+msgstr "الدولة التي تتبعها محاسبتك"
+
+msgctxt "account"
+msgid "Financial Account"
+msgstr "الحساب"
+
+msgctxt "account"
+msgid "Fiscal Country"
+msgstr "دولة التسجيل الضريبي"
+
+msgctxt "account"
+msgid "Fiscal Localization"
+msgstr "الإعدادات الضريبية للدولة"
+
+msgctxt "account"
+msgid "Invoice Online Payment"
+msgstr "سداد الفاتورة إلكترونياً"
+
+msgctxt "account"
+msgid "Main currency of your company"
+msgstr "العملة التي تمسك بها حسابات الشركة"
+
+msgctxt "account"
+msgid "Restrictive Audit Trail"
+msgstr "سجل تدقيق لا يُعدَّل"
+
+msgctxt "account"
+msgid "Sale Receipt"
+msgstr "فاتورة البيع"
+
+msgctxt "account"
+msgid "Stock Variation"
+msgstr "فروقات المخزون"
+
+msgctxt "loyalty"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "loyalty"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "pos_restaurant"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "pos_restaurant"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "pos_restaurant"
+msgid "Design floors and assign orders to tables"
+msgstr "رسم الصالات وتوزيع الطلبات على الطاولات"
+
+msgctxt "payment"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "payment"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "base_setup"
+msgid "Geolocation"
+msgstr "تحديد الموقع الجغرافي"
+
+msgctxt "base_setup"
+msgid "Partner Autocomplete"
+msgstr "إكمال بيانات العميل تلقائياً"
+
+msgctxt "hr_skills"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "hr_skills"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "hr_skills"
+msgid "Job Position"
+msgstr "المسمى الوظيفي"
+
+msgctxt "hr_attendance"
+msgid "Attendance"
+msgstr "الحضور"
+
+msgctxt "hr_attendance"
+msgid "Attendances from Backend"
+msgstr "تسجيل الحضور من النظام"
+
+msgctxt "hr_attendance"
+msgid "Barcode / RFID"
+msgstr "الباركود / RFID"
+
+msgctxt "hr_attendance"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "hr_attendance"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "hr_attendance"
+msgid "RFID/Badge Number"
+msgstr "رقم بطاقة الموظف"
+
+msgctxt "point_of_sale"
+msgid "Allow cashiers to set a discount per line"
+msgstr "السماح للكاشير بخصم على كل صنف"
+
+msgctxt "point_of_sale"
+msgid "Barcode Nomenclature"
+msgstr "نظام ترقيم الباركود"
+
+msgctxt "point_of_sale"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "point_of_sale"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "point_of_sale"
+msgid "Default Journals"
+msgstr "دفاتر اليومية الافتراضية"
+
+msgctxt "point_of_sale"
+msgid "Edited"
+msgstr "تم التعديل"
+
+msgctxt "point_of_sale"
+msgid "Fallback Nomenclature"
+msgstr "المسمى البديل"
+
+msgctxt "point_of_sale"
+msgid "Flexible Taxes"
+msgstr "ضرائب حسب نوع الطلب"
+
+msgctxt "point_of_sale"
+msgid "Is Kiosk Mode"
+msgstr "شاشة طلب ذاتي"
+
+msgctxt "point_of_sale"
+msgid "Is a Bar/Restaurant"
+msgstr "مطعم أو مقهى"
+
+msgctxt "point_of_sale"
+msgid "Mobile"
+msgstr "الجوال"
+
+msgctxt "point_of_sale"
+msgid "Replenishment"
+msgstr "إعادة الطلب"
+
+msgctxt "point_of_sale"
+msgid "Set Maximum Difference"
+msgstr "أقصى فرق مسموح عند الإغلاق"
+
+msgctxt "point_of_sale"
+msgid "Take out / Delivery / Members"
+msgstr "سفري / توصيل / أعضاء"
+
+msgctxt "point_of_sale"
+msgid "Tax-Excluded Price"
+msgstr "السعر غير شامل الضريبة"
+
+msgctxt "point_of_sale"
+msgid "Tax-Included Price"
+msgstr "السعر شامل الضريبة"
+
+msgctxt "point_of_sale"
+msgid "Upsell & Cross-Sell"
+msgstr "اقتراح أصناف إضافية"
+
+msgctxt "point_of_sale"
+msgid "Use barcodes to scan products, customer cards, etc."
+msgstr "قراءة الأصناف وبطاقات العملاء بقارئ الباركود."
+
+msgctxt "mrp_account"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "mrp_account"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "sale_loyalty"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "sale_loyalty"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "uom"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "uom"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "hr_work_entry"
+msgid "Attendance"
+msgstr "الحضور"
+
+msgctxt "hr_work_entry"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "hr_work_entry"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "product"
+msgid "Barcodes"
+msgstr "الباركود"
+
+msgctxt "product"
+msgid "Combo Item"
+msgstr "صنف الوجبة المجمّعة"
+
+msgctxt "product"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "product"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "product"
+msgid "On Hand"
+msgstr "الرصيد الحالي"
+
+msgctxt "product"
+msgid "Outgoing"
+msgstr "الصادر"
+
+msgctxt "product"
+msgid "Quantity On Hand"
+msgstr "الرصيد الحالي"
+
+msgctxt "product"
+msgid "Track Inventory"
+msgstr "متابعة المخزون"
+
+msgctxt "product"
+msgid "Upsell & Cross-Sell"
+msgstr "اقتراح أصناف إضافية"
+
+msgctxt "barcodes"
+msgid "Barcode Nomenclature"
+msgstr "نظام ترقيم الباركود"
+
+msgctxt "barcodes"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "barcodes"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "stock"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "stock"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "stock"
+msgid "Force Removal Strategy"
+msgstr "طريقة الصرف (FIFO وغيرها)"
+
+msgctxt "stock"
+msgid "Multi-Step Routes"
+msgstr "مسارات المخزون بعدة خطوات"
+
+msgctxt "stock"
+msgid "Outgoing"
+msgstr "الصادر"
+
+msgctxt "stock"
+msgid "Replenish"
+msgstr "إعادة الطلب"
+
+msgctxt "stock"
+msgid "Replenish on Order (MTO)"
+msgstr "توفير الصنف عند الطلب"
+
+msgctxt "stock"
+msgid "Replenishments"
+msgstr "إعادة الطلب"
+
+msgctxt "stock"
+msgid "Track Inventory"
+msgstr "متابعة المخزون"
+
+msgctxt "base"
+msgid "Created by"
+msgstr "أنشأه"
+
+msgctxt "base"
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+msgctxt "base"
+msgid "Currency Subunit"
+msgstr "جزء العملة (فلس، سنت)"
+
+msgctxt "base"
+msgid "Job Position"
+msgstr "المسمى الوظيفي"
+
+msgctxt "base"
+msgid "Mobile"
+msgstr "الجوال"
+
+msgctxt "base"
+msgid "Supply Chain"
+msgstr "مسار التوريد"

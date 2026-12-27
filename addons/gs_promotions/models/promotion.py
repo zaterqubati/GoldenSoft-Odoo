@@ -68,24 +68,36 @@ class PosOrder(models.Model):
     _inherit = "pos.order"
 
     def _gs_local_time(self, when=None):
-        tz = self.env.user.tz or self.company_id.partner_id.tz or self.env.company.partner_id.tz or "Asia/Aden"
+        # the restaurant's clock, not the one of whoever signed in: a user left on another country's
+        # time had the offers of the hour refused when the customer paid
+        company = self.company_id or self.env.company
+        tz = self._gs_country_tz(company) or company.sudo().partner_id.tz or self.env.user.tz or "Asia/Aden"
         when = when or self.date_order or fields.Datetime.now()
         return pytz.utc.localize(when).astimezone(pytz.timezone(tz)).replace(tzinfo=None)
+
+    @api.model
+    def _gs_country_tz(self, company):
+        """The country's time zone when it has only one (Yemen: Asia/Aden)."""
+        zones = pytz.country_timezones.get((company.country_id.code or "").upper(), [])
+        return zones[0] if len(zones) == 1 else False
 
     def _is_program_pricelist_valid(self, program):
         return super()._is_program_pricelist_valid(program) and program._gs_valid_at(self._gs_local_time())
 
     def _gs_check_register(self, order, existing):
         super()._gs_check_register(order, existing)
-        self._gs_check_reward_hours(order)
+        self._gs_check_reward_hours(order, existing)
 
-    def _gs_check_reward_hours(self, order):
-        """A reward line of an offer outside its days and hours is refused."""
+    def _gs_check_reward_hours(self, order, existing=None):
+        """A reward line of an offer outside its days and hours is refused. An offer already on the
+        saved order stays: the guest ordered in its hours and may pay after them."""
         reward_ids = set()
         for cmd in order.get("lines") or []:
             if isinstance(cmd, (list, tuple)) and len(cmd) > 2 and isinstance(cmd[2], dict):
                 if cmd[0] == 0 and cmd[2].get("is_reward_line") and cmd[2].get("reward_id"):
                     reward_ids.add(cmd[2]["reward_id"])
+        if existing:
+            reward_ids -= set(existing.lines.reward_id.ids)
         if not reward_ids:
             return
         when = fields.Datetime.to_datetime(order.get("date_order")) if order.get("date_order") else None
