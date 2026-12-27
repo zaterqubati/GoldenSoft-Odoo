@@ -1,0 +1,1 @@
+feature/receipt-design-wording 8bf01a44c8ee684625e34ba67acaf170116aee24 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/170
