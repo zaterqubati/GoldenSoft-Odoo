@@ -6,7 +6,7 @@ Each term: the English word that must be in the original text, the Odoo modules 
 Arabic prefixes kept (و، ف، ب، ل، ك، ال، لل، بال) and endings kept (ها، ه، ك، ي، نا ...).
 
 Approved by the owner: Product = الصنف everywhere, Product Category = مجموعة الأصناف,
-Bill of Materials = الوصفة, Manufacturing Order = أمر التحضير, Floor = الدور,
+Bill of Materials = الوصفة, Manufacturing Order = أمر التحضير, Manufacturing = الإنتاج, Floor = الدور,
 Session = جلسة الكاشير (the cashier's shift: opening the till to closing it).
 """
 import re
@@ -39,15 +39,20 @@ TERMS = [
         ("المنتجات", "الأصناف"), ("منتجات", "أصناف"), ("المنتج", "الصنف"), ("منتج", "صنف"),
     ]),
     # الوصفة (Bill of Materials)
-    (r"Bills? of Materials?|\bBoMs?\b|\bBOMs?\b", None, [
-        ("قوائم المواد", "الوصفات"), ("قائمة المواد", "الوصفة"), ("قوائم مواد", "وصفات"), ("قائمة مواد", "وصفة"),
+    (r"Bills? of [Mm]aterials?|\bBoMs?\b|\bBOMs?\b", None, [
+        ("قوائم المواد", "الوصفات"), ("فواتير المواد", "الوصفات"), ("قائمة المواد", "الوصفة"), ("قوائم مواد", "وصفات"), ("قائمة مواد", "وصفة"),
     ]),
     # أمر التحضير (Manufacturing Order)
-    (r"Manufacturing Orders?|\bMOs?\b", None, [
+    (r"Manufacturing Orders?|[Pp]roduction Orders?|\bMOs?\b", None, [
         ("أوامر التصنيع", "أوامر التحضير"), ("أمر التصنيع", "أمر التحضير"),
         ("أوامر تصنيع", "أوامر تحضير"), ("أمر تصنيع", "أمر تحضير"),
         ("أوامر الإنتاج", "أوامر التحضير"), ("أمر الإنتاج", "أمر التحضير"),
     ]),
+    # الإنتاج (Manufacturing): the kitchen produces, it does not manufacture
+    (r"[Mm]anufactur|\b[Pp]roduc(e|ed|tion)\b", None, [
+        ("التصنيع", "الإنتاج"), ("تصنيع", "إنتاج"),
+    ]),
+    (r"\bManufactured\b", None, [("مصنع", "منتَج")]),
     # الدور (restaurant Floor)
     (r"[Ff]loors?", RESTAURANT, [
         ("الطوابق", "الأدوار"), ("طوابق", "أدوار"), ("الطابق", "الدور"), ("طابق", "دور"),
