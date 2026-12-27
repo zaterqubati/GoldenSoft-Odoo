@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="perm_purchase_order_view" model="gs.permission">
+        <field name="code">purchase.order.view</field>
+        <field name="name">أوامر الشراء: عرض</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">view</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">2000</field>
+    </record>
+    <record id="perm_purchase_order_create" model="gs.permission">
+        <field name="code">purchase.order.create</field>
+        <field name="name">أوامر الشراء: إنشاء</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">create</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">2010</field>
+    </record>
+    <record id="perm_purchase_order_update" model="gs.permission">
+        <field name="code">purchase.order.update</field>
+        <field name="name">أوامر الشراء: تعديل</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">update</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">2020</field>
+    </record>
+    <record id="perm_purchase_order_delete" model="gs.permission">
+        <field name="code">purchase.order.delete</field>
+        <field name="name">أوامر الشراء: حذف</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">delete</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">2030</field>
+    </record>
+    <record id="perm_purchase_order_approve" model="gs.permission">
+        <field name="code">purchase.order.approve</field>
+        <field name="name">أوامر الشراء: اعتماد</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">approve</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">2040</field>
+    </record>
+    <record id="perm_purchase_order_cancel" model="gs.permission">
+        <field name="code">purchase.order.cancel</field>
+        <field name="name">أوامر الشراء: إلغاء</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">cancel</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">2050</field>
+    </record>
+    <record id="perm_purchase_order_print" model="gs.permission">
+        <field name="code">purchase.order.print</field>
+        <field name="name">أوامر الشراء: طباعة</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">print</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">2060</field>
+    </record>
+    <record id="perm_purchase_order_export" model="gs.permission">
+        <field name="code">purchase.order.export</field>
+        <field name="name">أوامر الشراء: تصدير</field>
+        <field name="unit">المشتريات</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">export</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">2070</field>
+    </record>
+</odoo>

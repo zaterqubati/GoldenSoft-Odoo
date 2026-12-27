@@ -5029,3 +5029,89 @@ msgstr "وجبة مجمّعة"
 msgctxt "uom"
 msgid "Units"
 msgstr "حبة"
+
+# ---- purchases: the words of the desktop accounting systems ----
+
+msgctxt "purchase"
+msgid "Purchase"
+msgstr "المشتريات"
+
+msgctxt "purchase"
+msgid "Vendors"
+msgstr "الموردون"
+
+msgctxt "purchase"
+msgid "Vendor"
+msgstr "المورد"
+
+msgctxt "purchase"
+msgid "Requests for Quotation"
+msgstr "طلبات الشراء"
+
+msgctxt "purchase"
+msgid "Request for Quotation"
+msgstr "طلب شراء"
+
+msgctxt "purchase"
+msgid "RFQ"
+msgstr "طلب شراء"
+
+msgctxt "purchase"
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+
+msgctxt "purchase"
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+msgctxt "purchase"
+msgid "Confirm Order"
+msgstr "اعتماد أمر الشراء"
+
+msgctxt "purchase"
+msgid "Buyer"
+msgstr "مسؤول الشراء"
+
+msgctxt "purchase"
+msgid "Reporting"
+msgstr "التقارير"
+
+msgctxt "purchase"
+msgid "Purchase Analysis"
+msgstr "تحليل المشتريات"
+
+msgctxt "purchase"
+msgid "Vendor Bills"
+msgstr "فواتير المشتريات"
+
+msgctxt "purchase"
+msgid "Vendor Bill"
+msgstr "فاتورة مشتريات"
+
+msgctxt "purchase"
+msgid "Vendor Pricelists"
+msgstr "أسعار الموردين"
+
+msgctxt "purchase"
+msgid "Expected Arrival"
+msgstr "موعد الوصول المتوقع"
+
+msgctxt "purchase_requisition"
+msgid "Purchase Agreements"
+msgstr "اتفاقيات الشراء"
+
+msgctxt "purchase_requisition"
+msgid "Compare Product Lines"
+msgstr "مقارنة عروض الموردين"
+
+msgctxt "purchase_requisition"
+msgid "Alternatives"
+msgstr "عروض بديلة"
+
+msgctxt "account"
+msgid "Vendor Bills"
+msgstr "فواتير المشتريات"
+
+msgctxt "account"
+msgid "Refunds"
+msgstr "المردودات"
