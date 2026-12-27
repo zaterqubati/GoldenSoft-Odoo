@@ -14,6 +14,7 @@ import { onMounted, onWillUnmount } from "@odoo/owl";
 export const GS_KEYS = {
     save: (ev) => ev.key === "F10" || ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === "s"),
     create: (ev) => ev.key === "F2",
+    edit: (ev) => ev.key === "F4",
     search: (ev) => ev.key === "F8",
     remove: (ev) => (ev.ctrlKey || ev.metaKey) && ev.key === "Delete",
     print: (ev) => (ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === "p",
@@ -22,6 +23,15 @@ export const GS_KEYS = {
 const SKIP_ENTER = ".o_field_x2many_list, .o_list_renderer, .o_field_html, .o-autocomplete--dropdown-menu, .o_datetime_picker, .note-editable, .odoo-editor-editable";
 
 patch(FormController.prototype, {
+    // a saved record opens locked, as in the desktop systems: the user presses تعديل (F4) to change it
+    get modelParams() {
+        const params = super.modelParams;
+        if (!this.env.inDialog && params.config.resId && params.config.mode === "edit") {
+            params.config.mode = "readonly";
+        }
+        return params;
+    },
+
     setup() {
         super.setup(...arguments);
         this.gsBar = !this.env.inDialog;
@@ -51,7 +61,18 @@ patch(FormController.prototype, {
         if (root.isNew) {
             return _t("Adding");
         }
-        return this.canEdit ? _t("Editing") : _t("Viewing");
+        return root.isInEdition ? _t("Editing") : _t("Viewing");
+    },
+    get gsEditing() {
+        return this.model.root.isNew || this.model.root.isInEdition;
+    },
+    // the screen's name (العملاء, فاتورة مبيعات...), as on the desktop systems' title strip
+    get gsTitle() {
+        const crumbs = this.env.config.breadcrumbs || [];
+        if (crumbs.length > 1 && crumbs[0].name) {
+            return crumbs[0].name;
+        }
+        return (this.env.config.getDisplayName && this.env.config.getDisplayName()) || "";
     },
     get gsCanDelete() {
         return Boolean(this.archInfo.activeActions.delete) && !this.model.root.isNew;
@@ -67,13 +88,39 @@ patch(FormController.prototype, {
     // ---- the buttons
     async gsNew() {
         await this.create();
+        if (!this.model.root.isInEdition) {
+            await this.model.root.switchMode("edit");
+        }
+        this.gsFocusFirst();
+    },
+    async gsEdit() {
+        if (!this.canEdit || this.model.root.isNew || this.model.root.isInEdition) {
+            return;
+        }
+        await this.model.root.switchMode("edit");
         this.gsFocusFirst();
     },
     async gsSave() {
-        return this.saveButtonClicked();
+        const saved = await this.saveButtonClicked();
+        if (saved !== false && !this.model.root.isNew && this.model.root.isInEdition) {
+            await this.model.root.switchMode("readonly");
+        }
+        return saved;
     },
     async gsUndo() {
-        return this.discard();
+        await this.discard();
+        if (!this.model.root.isNew && this.model.root.isInEdition) {
+            await this.model.root.switchMode("readonly");
+        }
+    },
+    async gsView() {
+        const entries = this.env.config.viewSwitcherEntries || [];
+        const target = entries.find((v) => v.type === "list") || entries.find((v) => v.type === "kanban");
+        if (target) {
+            await this.actionService.switchView(target.type);
+        } else {
+            this.env.config.historyBack();
+        }
     },
     async gsDelete() {
         if (this.gsCanDelete) {
@@ -96,11 +143,16 @@ patch(FormController.prototype, {
             return;
         }
         const resIds = root.resIds;
-        const offset = resIds.indexOf(root.resId) + step;
-        if (offset < 0 || offset >= resIds.length) {
+        const here = resIds.indexOf(root.resId);
+        // step: -1 / +1 one record, "first" / "last" the ends
+        const offset = step === "first" ? 0 : step === "last" ? resIds.length - 1 : here + step;
+        if (offset < 0 || offset >= resIds.length || offset === here) {
             return;
         }
         await this.onPagerUpdate({ offset, resIds });
+        if (!this.model.root.isNew && this.model.root.isInEdition) {
+            await this.model.root.switchMode("readonly");
+        }
     },
     async gsPrint(item) {
         const items = this.gsPrintItems;
@@ -143,6 +195,8 @@ patch(FormController.prototype, {
         let action = null;
         if (GS_KEYS.save(ev)) {
             action = () => this.gsSave();
+        } else if (GS_KEYS.edit(ev) && this.canEdit) {
+            action = () => this.gsEdit();
         } else if (GS_KEYS.create(ev) && this.canCreate) {
             action = () => this.gsNew();
         } else if (GS_KEYS.search(ev) && this.gsCanSearch) {
