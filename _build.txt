@@ -1,0 +1,1 @@
+ci/full-audit 399ed95b99d1ce67005009caf72780bc5143b902 https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/182
