@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the whole purchase cycle in one place: receiving, the vendor's invoice, returns and payments -->
+    <menuitem id="menu_gs_purchase_receipts" name="استلام البضاعة" parent="purchase.menu_procurement_management"
+              action="stock.action_picking_tree_incoming" groups="stock.group_stock_user" sequence="8"/>
+
+    <menuitem id="menu_gs_purchase_money" name="الفواتير والمدفوعات" parent="purchase.menu_purchase_root" sequence="3"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_gs_purchase_bills" name="فواتير المشتريات" parent="menu_gs_purchase_money"
+              action="account.action_move_in_invoice_type" sequence="10"/>
+    <menuitem id="menu_gs_purchase_refunds" name="مردود المشتريات" parent="menu_gs_purchase_money"
+              action="account.action_move_in_refund_type" sequence="20"/>
+    <menuitem id="menu_gs_purchase_payments" name="سندات الدفع للموردين" parent="menu_gs_purchase_money"
+              action="account.action_account_payments_payable" sequence="30"/>
+</odoo>
