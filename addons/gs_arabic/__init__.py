@@ -33,7 +33,7 @@ if not getattr(_CT, "_gs_arabic", False):
             for row in reader:
                 if (row.get("lang") or lang or "").startswith("ar"):
                     fixed = glossary.fix(row.get("src"), row.get("value") or "", row.get("module"), "ar")
-                    if row.get("name") == "ir.ui.menu,name":
+                    if row.get("name") in ("ir.ui.menu,name", "ir.model.fields.selection,name"):
                         fixed = glossary.MENUS.get(f"{row.get('module')}.{row.get('imd_name')}", fixed)
                     if fixed != (row.get("value") or ""):
                         row = dict(row, value=fixed)

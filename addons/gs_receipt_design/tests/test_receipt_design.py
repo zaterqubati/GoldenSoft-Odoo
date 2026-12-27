@@ -69,6 +69,14 @@ class TestGsReceiptDesign(GsReceiptCase):
         self.assertNotIn("Paid", html)
         self.assertIn("Total due", html)
 
+    def test_frame_and_placeholder_logo(self):
+        order = self._order()
+        self.assertRegex(str(order.order_receipt_generate_html()), r'class="framed"')
+        self.assertRegex(str(self.design.preview), r'class="framed"')
+        company = self.pos_config.company_id
+        company.sudo().logo = False
+        self.assertFalse(order.order_receipt_generate_data()["gs"]["logo"])
+
     def test_gift_receipt_has_no_prices(self):
         html = str(self._order().order_receipt_generate_html(basic_receipt=True))
         self.assertIn("gs-r", html)

@@ -4993,3 +4993,35 @@ msgstr "القيد اليومي حركتان أو أكثر، مجموع المد
 msgctxt "account"
 msgid "Payments are used to register liquidity movements. You can process those payments by your own means or by using installed facilities."
 msgstr "سجّل هنا ما تقبضه من العملاء وما تصرفه للموردين."
+
+msgctxt "account"
+msgid "Post"
+msgstr "ترحيل"
+
+msgctxt "account"
+msgid "Payment Type"
+msgstr "نوع السند"
+
+msgctxt "account"
+msgid "Draft Payment"
+msgstr "مسودة سند"
+
+msgctxt "account"
+msgid "Tax Grids"
+msgstr "وسوم الضريبة"
+
+msgctxt "point_of_sale"
+msgid "Full Receipt"
+msgstr "الفاتورة كاملة"
+
+msgctxt "point_of_sale"
+msgid "Simplified Receipt"
+msgstr "فاتورة مختصرة (الإجمالي فقط)"
+
+msgctxt "point_of_sale"
+msgid "Send Receipt"
+msgstr "إرسال الفاتورة"
+
+msgctxt "product"
+msgid "Combo"
+msgstr "وجبة مجمّعة"

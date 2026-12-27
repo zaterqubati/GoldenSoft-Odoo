@@ -32,7 +32,7 @@
                 #pos-receipt .gs-r .framed .sep { border-top: 2px dashed #000000; }
                 #pos-receipt .gs-r .framed .big { border: 2px solid #000000; }
             </style>
-            <div t-att-class="{'framed': gs['show']['borders']}">
+            <div t-att-class="gs['frame']">
                 <div class="c" t-if="gs['show']['logo'] and gs['logo']"><img t-att-src="gs['logo']" t-att-style="gs['logo_style']"/></div>
                 <div class="c name" t-if="gs['show']['company']" t-out="gs['company']"/>
                 <div class="c small" t-if="gs['show']['phone'] and gs['address']" t-out="gs['address']"/>
@@ -80,7 +80,7 @@
                         <tr t-foreach="gs['lines']" t-as="line">
                             <td class="item">
                                 <span t-if="line['child']">- </span>
-                                <span t-att-class="{'b': not line['child']}" t-out="line['name']"/>
+                                <span t-att-class="line['weight']" t-out="line['name']"/>
                                 <div class="small" t-if="gs['show']['note'] and line['note']" t-out="line['note']"/>
                             </td>
                             <td class="small" t-if="gs['show']['unit']" t-out="line['unit']"/>

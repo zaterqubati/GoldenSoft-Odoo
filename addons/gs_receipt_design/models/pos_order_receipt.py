@@ -50,6 +50,7 @@ class PosOrderReceipt(models.AbstractModel):
                 "qty": int(qty) if float(qty).is_integer() else qty,
                 "price": money(amount / qty) if qty else money(0), "amount": money(amount),
                 "note": line.customer_note or "", "child": bool(line.combo_parent_id),
+                "weight": "" if line.combo_parent_id else "b",
             })
         total = sign * self.amount_total
         paid = sign * sum(self.payment_ids.filtered(lambda p: not p.is_change).mapped("amount"))
@@ -67,7 +68,7 @@ class PosOrderReceipt(models.AbstractModel):
         return {
             **settings,
             "basic": bool(basic), "draft": self.state == "draft",
-            "logo": data["image"]["logo"], "company": self.company_id.name,
+            "logo": data["image"]["logo"] if self.config_id._gs_has_logo() else False, "company": self.company_id.name,
             "address": self.config_id.receipt_address or "", "phone": self.config_id.phone or "",
             "vat": self.company_id.vat or "",
             "header": self.config_id.receipt_header or "", "footer": self.config_id.receipt_footer or "",

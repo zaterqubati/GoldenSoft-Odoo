@@ -107,6 +107,8 @@ class GsReceiptDesign(models.Model):
             "dir": "ltr" if self.language == "en" else "rtl",
             "font": f"font-size: {scale:.2f}em;",
             "logo_style": f"width: {self.logo_size}%;",
+            # plain strings: the server and the register read a class written as a dictionary differently
+            "frame": "framed" if self.show_borders else "plain",
             "top_text": self.top_text or "",
             "price_note": self.price_note or "",
             "footer_text": self.footer_text or "",
@@ -133,7 +135,7 @@ class GsReceiptDesign(models.Model):
         return {
             **self._gs_settings(),
             "basic": False, "draft": False,
-            "logo": image_data_uri(config.logo) if config.logo else (image_data_uri(company.logo) if company.logo else False),
+            "logo": image_data_uri(config.logo) if config.logo and config._gs_has_logo() else False,
             "company": company.name, "address": config.receipt_address or "", "phone": config.phone or "",
             "vat": company.vat or "", "header": config.receipt_header or "", "footer": config.receipt_footer or "",
             "type": self._gs_labels()["dine_in"], "payment": "Cash" if english else "نقدي",
@@ -143,9 +145,9 @@ class GsReceiptDesign(models.Model):
             "note": "Extra bread" if english else "زيادة خبز",
             "lines": [
                 {"name": "Lamb mandi" if english else "مندي لحم", "unit": "Quarter" if english else "ربع", "qty": 2,
-                 "price": money(6500), "amount": money(13000), "note": "", "child": False},
+                 "price": money(6500), "amount": money(13000), "note": "", "child": False, "weight": "b"},
                 {"name": "Mango juice" if english else "عصير مانجو", "unit": "Glass" if english else "كأس", "qty": 1,
-                 "price": money(1200), "amount": money(1200), "note": "No sugar" if english else "بدون سكر", "child": False},
+                 "price": money(1200), "amount": money(1200), "note": "No sugar" if english else "بدون سكر", "child": False, "weight": "b"},
             ],
             "taxes": [{"name": "Tourism fee 3%" if english else "رسوم سياحة 3%", "amount": money(396.12)}],
             "gross": money(14200), "count": 3, "discount": money(600), "has_discount": True, "final": money(13600),
