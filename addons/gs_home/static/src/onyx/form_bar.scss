@@ -1,4 +1,28 @@
 // GOLDEN ERP entry screens: a fixed toolbar and a status line, like the desktop accounting systems
+// the screen's name on a strip with its close button, as in the desktop systems
+.gs-onyx-head {
+    flex: 0 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 2px 44px;
+    background: linear-gradient(180deg, #24406B, #1E3357);
+    color: #F0CD62;
+    .gs-onyx-title { font-size: 1.1rem; font-weight: 700; }
+    .gs-onyx-close {
+        position: absolute;
+        inset-inline-end: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px; height: 26px;
+        border: 0; border-radius: 4px;
+        background: transparent; color: #fff;
+        font-size: 1.5rem; line-height: 1;
+        &:hover { background: #A0473B; }
+    }
+}
 .gs-onyx-bar {
     flex: 0 0 auto;
     display: flex;
@@ -29,6 +53,18 @@
         &.gs-onyx-danger svg { fill: #A0473B; }
     }
     .gs-onyx-sep { width: 1px; margin: 4px 4px; background: #D9CBA3; }
+    // the buttons in framed groups: moving, entering, finding
+    .gs-onyx-group {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 2px 4px;
+        margin-inline-end: 6px;
+        border: 1px dashed #C5B27E;
+        border-radius: 8px;
+        background: #F6F3EC;
+    }
+    .gs-onyx-add svg { fill: #3E7D4A; }
     .gs-onyx-print { position: relative; display: inline-flex; }
     .gs-onyx-menu {
         position: absolute;
