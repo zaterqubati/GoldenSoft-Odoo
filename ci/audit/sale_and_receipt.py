@@ -22,6 +22,9 @@ def run(b):
     frame = page.frame_locator(".gs-receipt-preview iframe")
     frame.locator(".gs-r").wait_for(timeout=30000); shot(page, "q2_design_form", 2)
     before = frame.locator(".gs-r").inner_text()
+    # a saved record opens locked, as in the desktop systems: تعديل first
+    edit = page.locator('.gs-onyx-btn[data-gs="edit"]')
+    if edit.count() and edit.is_enabled(): edit.click(); time.sleep(1.5)
     page.locator(".o_field_widget[name=show_note] input").first.click(); time.sleep(3)
     after = frame.locator(".gs-r").inner_text()
     ok("زيادة خبز" in before and "زيادة خبز" not in after, "the preview changes with a tick, before saving")
