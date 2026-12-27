@@ -42,7 +42,8 @@ class TestGsAccess(TransactionCase):
     # -------------------------------------------------------------- data
     def test_twelve_template_roles(self):
         roles = self.env["gs.role"].search([("is_template", "=", True)])
-        self.assertEqual(sorted(roles.mapped("code")), sorted(ROLE_CODES))
+        # the twelve of gs_access; modules added later bring their own (purchases: مسؤول المشتريات)
+        self.assertTrue(set(ROLE_CODES) <= set(roles.mapped("code")), sorted(set(ROLE_CODES) - set(roles.mapped("code"))))
         for role in roles:
             self.assertTrue(role.group_id, role.code)
             self.assertTrue(role.permission_line_ids, role.code)
