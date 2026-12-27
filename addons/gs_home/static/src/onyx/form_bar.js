@@ -66,7 +66,12 @@ patch(FormController.prototype, {
     get gsEditing() {
         return this.model.root.isNew || this.model.root.isInEdition;
     },
+    // the screen's name (العملاء, فاتورة مبيعات...), as on the desktop systems' title strip
     get gsTitle() {
+        const crumbs = this.env.config.breadcrumbs || [];
+        if (crumbs.length > 1 && crumbs[0].name) {
+            return crumbs[0].name;
+        }
         return (this.env.config.getDisplayName && this.env.config.getDisplayName()) || "";
     },
     get gsCanDelete() {
