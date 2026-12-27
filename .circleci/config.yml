@@ -72,10 +72,10 @@ jobs:
             mkdir -p out && chmod 777 out
             D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo20-gs odoo"
             A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
-            $D $A -i base --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -2
-            $D shell $A --no-http < ci/waiter/setup_company.py 2>&1 | tail -5 | tee s1.log; grep -q SETUP1 s1.log
-            $D $A -i gs_restaurant --without-demo=all --stop-after-init 2>&1 | grep -E "ERROR|CRITICAL" -A15 | head -40 || true
-            $D shell $A --no-http < ci/waiter/setup_waiter.py 2>&1 | tail -6 | tee s2.log; grep -q SETUPW s2.log
+            $D $A -i base --without-demo=all --load-language=ar_001 --stop-after-init 2>&1 | tail -40 > out/install_base.txt; tail -2 out/install_base.txt
+            $D shell $A --no-http < ci/waiter/setup_company.py 2>&1 | tail -60 > s1.log; cp s1.log out/setup_company.txt; tail -5 s1.log; grep -q SETUP1 s1.log
+            $D $A -i gs_restaurant --without-demo=all --stop-after-init > out/install_gs.txt 2>&1 || true; grep -E "ERROR|CRITICAL" -A15 out/install_gs.txt | head -40 || true
+            $D shell $A --no-http < ci/waiter/setup_waiter.py 2>&1 | tail -12 | tee s2.log; cp s2.log out/setup_waiter.txt; grep -q SETUPW s2.log
             docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
             for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
       - run:
@@ -84,11 +84,32 @@ jobs:
             pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
             python3 ci/waiter/shoot_waiter.py 2>&1 | tee out/run.txt
       - run:
+          name: The cashier's sale and the printed receipt
+          when: always
+          command: python3 ci/audit/sale_and_receipt.py 2>&1 | tee out/sale.txt
+      - run:
+          name: Records, views, tabs and reports
+          when: always
+          no_output_timeout: 30m
+          command: python3 ci/audit/deep_check.py 2>&1 | tee out/deep.txt
+      - run:
+          name: Every screen of the menu opens
+          when: always
+          command: python3 ci/waiter/check_all_screens.py 2>&1 | tee out/screens.txt
+      - run:
+          name: Entry screens toolbar (Onyx style)
+          when: always
+          command: python3 ci/waiter/check_forms.py 2>&1 | tee out/forms.txt
+      - run:
+          name: Security check (each role, straight to the server, and open entry points)
+          when: always
+          command: python3 ci/waiter/security_check.py 2>&1 | tee out/security.txt
+      - run:
           name: Publish screenshots to GitHub
           when: always
           command: |
             docker logs odoo 2>&1 | grep -E "ERROR|Traceback" -A8 | tail -80 > out/odoo-errors.txt || true
-            ci/circle/report.sh out shots/waiter-e2e
+            ci/circle/report.sh out shots/full-audit
 
   waiter-apk:
     executor: linux
@@ -182,6 +203,7 @@ jobs:
           name: Install silently like on a customer PC
           no_output_timeout: 40m
           command: |
+            New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-install.txt | Out-Null
             sc.exe create PostgreSQL_For_Odoo binPath= "C:\OldOdoo\PostgreSQL\bin\pg_ctl.exe runservice -N PostgreSQL_For_Odoo -D C:\OldOdoo\PostgreSQL\data" DisplayName= "PostgreSQL_For_Odoo - PostgreSQL Server 9.5" start= auto
             New-Item -ItemType Directory -Force "C:\Program Files\Odoo 20.0.29991231\server" | Out-Null
             $k = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
@@ -208,6 +230,7 @@ jobs:
           name: Sign in with the chosen password, then update
           no_output_timeout: 40m
           command: |
+            New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-signin.txt | Out-Null
             $root = Get-Content C:\root.txt
             $py = "$root\python\python.exe"; $bin = "$root\server\odoo-bin"; $conf = "$root\server\odoo.conf"
             Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$root\server"
@@ -215,6 +238,33 @@ jobs:
             $body = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = "Check-Pass-2026" } } | ConvertTo-Json
             $l = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body
             "LOGIN uid $($l.result.uid)"; if (-not $l.result.uid) { throw "sign-in refused" }
+            # the database manager (backup, delete, restore every database) must be closed on a customer PC
+            New-Item -ItemType Directory -Force C:\report | Out-Null
+            $dmCode = 0; $dmText = ""
+            try {
+              $resp = Invoke-WebRequest http://localhost:8069/web/database/manager -UseBasicParsing -TimeoutSec 30
+              $dmCode = [int]$resp.StatusCode; $dmText = "$($resp.Content)"
+            } catch {
+              if ($_.Exception.Response) { $dmCode = [int]$_.Exception.Response.StatusCode }
+            }
+            "DATABASE MANAGER $dmCode" | Tee-Object -FilePath C:\report\security.txt -Append
+            $dmText | Set-Content C:\report\database-manager.html
+            # open = the page offers its forms (create/backup/drop need the master password field)
+            if ($dmCode -ne 404) { throw "the database manager page answers ($dmCode)" }
+            $wrong = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = "admin" } } | ConvertTo-Json
+            $w = $null
+            try { $w = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $wrong } catch { }
+            if ($w -and $w.result -and $w.result.uid) { throw "the default password admin/admin works" }
+            "DEFAULT PASSWORD REFUSED" | Tee-Object -FilePath C:\report\security.txt -Append
+            # files with passwords: not readable by an ordinary user of the PC
+            $conf = Get-ChildItem "C:\Program Files\Odoo*\server\odoo.conf" | Select-Object -First 1
+            foreach ($f in @($conf.FullName, "C:\GoldenSoft\معلومات الدخول.txt")) {
+              $acl = (Get-Acl $f).Access | Where-Object { $_.IdentityReference -match "Users|Everyone|Authenticated" }
+              "ACL $f : $(($acl | ForEach-Object { $_.IdentityReference }) -join ', ')" | Tee-Object -FilePath C:\report\security.txt -Append
+              if ($acl) { throw "$f is readable by every user of the PC" }
+            }
+            if ((Select-String -Path $conf.FullName -Pattern "^db_password\s*=\s*openpgpwd" -Quiet)) { throw "the database still has the shared default password" }
+            "FILES AND DATABASE PASSWORD OK" | Tee-Object -FilePath C:\report\security.txt -Append
             Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
             if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
             # the update package (without Odoo) over the installed system
@@ -250,7 +300,7 @@ workflows:
             branches: { ignore: [/^shots\/.*/, /^ci-logs\/.*/] }
       - waiter-e2e:
           filters:
-            branches: { only: [ci/waiter-shot] }
+            branches: { only: [ci/full-audit] }
   # files for customers are built only when asked for: push to build/setup or build/waiter
   builds:
     jobs:
