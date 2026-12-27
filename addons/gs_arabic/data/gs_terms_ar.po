@@ -3724,3 +3724,85 @@ msgstr "التقاط صورة عند تسجيل الحضور بكاميرا ال
 msgctxt "hr_attendance"
 msgid "When enabled, attendance records must be validated by an officer before they count toward work entries and time rules."
 msgstr "عند التفعيل يجب أن يعتمد مسؤول سجلات الحضور قبل احتسابها."
+
+# ---- GOLDEN ERP entry screens (toolbar and status line) ----
+
+msgctxt "gs_home"
+msgid "New"
+msgstr "جديد"
+
+msgctxt "gs_home"
+msgid "Save"
+msgstr "حفظ"
+
+msgctxt "gs_home"
+msgid "Undo"
+msgstr "تراجع"
+
+msgctxt "gs_home"
+msgid "Delete"
+msgstr "حذف"
+
+msgctxt "gs_home"
+msgid "Search"
+msgstr "بحث"
+
+msgctxt "gs_home"
+msgid "Print"
+msgstr "طباعة"
+
+msgctxt "gs_home"
+msgid "Previous"
+msgstr "السابق"
+
+msgctxt "gs_home"
+msgid "Next"
+msgstr "التالي"
+
+msgctxt "gs_home"
+msgid "Exit"
+msgstr "خروج"
+
+msgctxt "gs_home"
+msgid "New record"
+msgstr "سجل جديد"
+
+msgctxt "gs_home"
+msgid "Record"
+msgstr "السجل"
+
+msgctxt "gs_home"
+msgid "of"
+msgstr "من"
+
+msgctxt "gs_home"
+msgid "Mode:"
+msgstr "الوضع:"
+
+msgctxt "gs_home"
+msgid "User:"
+msgstr "المستخدم:"
+
+msgctxt "gs_home"
+msgid "not saved"
+msgstr "غير محفوظ"
+
+msgctxt "gs_home"
+msgid "Adding"
+msgstr "إضافة"
+
+msgctxt "gs_home"
+msgid "Editing"
+msgstr "تعديل"
+
+msgctxt "gs_home"
+msgid "Viewing"
+msgstr "عرض"
+
+msgctxt "gs_home"
+msgid "This screen has no print form."
+msgstr "لا يوجد نموذج طباعة لهذه الشاشة."
+
+msgctxt "gs_home"
+msgid "F2 New · F10 Save · F8 Search · Ctrl+Delete Delete · Enter next field"
+msgstr "F2 جديد · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي"

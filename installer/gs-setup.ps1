@@ -227,6 +227,40 @@ try {
     Step "2/5 GOLDEN ERP modules"
     $svc = Odoo-Service
     if ($svc -and $svc.Status -ne "Stopped") { Stop-Service $svc.Name -Force; Start-Sleep 3 }
+
+    # lighter: no log line for every page and picture the browser asks for, one background job
+    # thread instead of two (the restaurant needs no more), and for GOLDEN ERP's own database
+    # server settings that suit Odoo (more memory for cache, no JIT, which slows Odoo's queries).
+    Conf-Set "log_handler" ":INFO,werkzeug:WARNING"
+    Conf-Set "max_cron_threads" "1"
+    $ownData = "$GS\pgdata"
+    if ((Conf-Get "db_port") -eq "5433" -and (Test-Path "$ownData\PG_VERSION") -and (Get-Service $ownSvc -ErrorAction SilentlyContinue)) {
+        try {
+            $ramMb = [int]((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1MB)
+            $shared = [Math]::Max(128, [Math]::Min(1024, [int]($ramMb / 8)))
+            $cache = [Math]::Max(512, [int]($ramMb / 2))
+            $tuning = "# GOLDEN ERP: written by the installer, read from postgresql.conf`r`n" +
+                "shared_buffers = $($shared)MB`r`neffective_cache_size = $($cache)MB`r`n" +
+                "work_mem = 16MB`r`nmaintenance_work_mem = 128MB`r`nrandom_page_cost = 1.1`r`n" +
+                "jit = off`r`nmax_connections = 100`r`n"
+            $tfile = "$ownData\gs_tuning.conf"
+            $old = if (Test-Path $tfile) { [IO.File]::ReadAllText($tfile) } else { "" }
+            if ($old -ne $tuning) {
+                [IO.File]::WriteAllText($tfile, $tuning)
+                if (-not (Select-String -Path "$ownData\postgresql.conf" -Pattern "gs_tuning.conf" -Quiet)) {
+                    Add-Content "$ownData\postgresql.conf" "`ninclude_if_exists = 'gs_tuning.conf'`n"
+                }
+                Restart-Service $ownSvc -Force
+                if (-not (Pg-Answers "5433" 10)) {
+                    # never leave the database down for a speed setting: take it out again
+                    Remove-Item $tfile -Force
+                    Restart-Service $ownSvc -Force
+                    Write-Host "[!] database settings left as they were"
+                } else { Write-Host "Database server settings: shared_buffers $($shared)MB, cache $($cache)MB, jit off" }
+            }
+        } catch { Write-Host "[!] database settings not changed: $($_.Exception.Message)" }
+    }
+
     $addons = Join-Path $root "server\odoo\addons"
     $modules = Get-ChildItem (Join-Path $Here "addons") -Directory -Filter "gs_*"
     foreach ($m in $modules) {
