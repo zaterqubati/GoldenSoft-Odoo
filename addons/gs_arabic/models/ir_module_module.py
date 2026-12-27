@@ -41,5 +41,15 @@ class IrModuleModule(models.Model):
             mods = self.search([("state", "in", ("installed", "to upgrade")), ("name", "not like", "gs\\_%")])
             _logger.info("gs_arabic: reloading Arabic wording of %s modules", len(mods))
             mods._update_translations(langs, overwrite=True)
+        self._gs_name_records(langs)
         params.set_str(_PARAM, words)
         return True
+
+    @api.model
+    def _gs_name_records(self, langs):
+        """Records Odoo creates in English when it is installed, with no Arabic file of their own."""
+        if "stock.picking.type" in self.env:
+            for kind in self.env["stock.picking.type"].sudo().with_context(active_test=False, lang="en_US").search(
+                    [("name", "=", "PoS Orders")]):
+                for lang in langs:
+                    kind.with_context(lang=lang).name = "مبيعات الكاشير"

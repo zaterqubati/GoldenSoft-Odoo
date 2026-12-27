@@ -266,6 +266,7 @@ def post_init_hook(env):
     env.company.gs_payroll_setup_accounts()
     from odoo.addons.gs_accounting import apply_arabic_names
     apply_arabic_names(env)
+    env["ir.module.module"]._gs_name_records([c for c, _n in env["res.lang"].get_installed() if c.startswith("ar")])
     if cash and cash.journal_id.default_account_id:
         for lang in ["en_US"] + [code for code, _n in env["res.lang"].get_installed() if code != "en_US"]:
             cash.journal_id.default_account_id.with_context(lang=lang).name = "صندوق المطعم"

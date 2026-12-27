@@ -48,6 +48,7 @@ patch(GeneratePrinterData.prototype, {
                 amount: money(amount),
                 note: line.customer_note || "",
                 child: Boolean(line.combo_parent_id),
+                weight: line.combo_parent_id ? "" : "b",
             });
         }
         const total = sign * order.priceIncl;
@@ -66,7 +67,7 @@ patch(GeneratePrinterData.prototype, {
             ...design,
             basic: Boolean(this.basicReceipt),
             draft: order.state === "draft",
-            logo: data.image.logo,
+            logo: design.has_logo ? data.image.logo : false,
             company: this.company.name,
             address: this.config.receipt_address || "",
             phone: this.config.phone || "",
