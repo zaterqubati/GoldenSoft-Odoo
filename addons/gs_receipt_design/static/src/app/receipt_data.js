@@ -78,7 +78,8 @@ patch(GeneratePrinterData.prototype, {
             payment: [...new Set(real.map((p) => p.payment_method_id?.name).filter(Boolean))].join("، "),
             number: order.pos_reference || order.name || "",
             queue: order.tracking_number || "",
-            date: extra.formated_date_order,
+            // every other number on the receipt is written 0-9
+            date: (extra.formated_date_order || "").replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660),
             floor: table?.floor_id?.name || "",
             table: table ? String(table.table_number) : "",
             guests: order.customer_count || 0,
