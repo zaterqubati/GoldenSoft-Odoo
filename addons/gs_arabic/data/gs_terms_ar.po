@@ -3237,7 +3237,7 @@ msgstr "الخلفية"
 
 msgctxt "pos_restaurant"
 msgid "Bar"
-msgstr "البار"
+msgstr "مقهى"
 
 msgctxt "pos_restaurant"
 msgid "Bold"
@@ -4957,3 +4957,39 @@ msgstr "الجوال"
 msgctxt "base"
 msgid "Supply Chain"
 msgstr "مسار التوريد"
+
+msgctxt "account"
+msgid "State"
+msgstr "الحالة"
+
+msgctxt "account"
+msgid "Number"
+msgstr "الرقم"
+
+msgctxt "account"
+msgid "Cash Bar"
+msgstr "صندوق المقهى"
+
+msgctxt "point_of_sale"
+msgid "Bar"
+msgstr "مقهى"
+
+msgctxt "stock"
+msgid "Reference"
+msgstr "رقم السند"
+
+msgctxt "account"
+msgid "Create a journal entry"
+msgstr "أضف قيداً يومياً"
+
+msgctxt "account"
+msgid "Register a payment"
+msgstr "أضف سنداً"
+
+msgctxt "account"
+msgid "A journal entry consists of several journal items, each of\n                which is either a debit or a credit transaction."
+msgstr "القيد اليومي حركتان أو أكثر، مجموع المدين فيها يساوي مجموع الدائن."
+
+msgctxt "account"
+msgid "Payments are used to register liquidity movements. You can process those payments by your own means or by using installed facilities."
+msgstr "سجّل هنا ما تقبضه من العملاء وما تصرفه للموردين."
