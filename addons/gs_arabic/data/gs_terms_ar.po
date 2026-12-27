@@ -5025,3 +5025,7 @@ msgstr "إرسال الفاتورة"
 msgctxt "product"
 msgid "Combo"
 msgstr "وجبة مجمّعة"
+
+msgctxt "uom"
+msgid "Units"
+msgstr "حبة"

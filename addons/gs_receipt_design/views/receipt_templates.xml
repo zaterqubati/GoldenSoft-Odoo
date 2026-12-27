@@ -134,7 +134,7 @@
                     <img t-att-src="coupon['barcode_base64']" style="width: 70%;"/>
                     <div dir="ltr" t-out="coupon['code']"/>
                 </div>
-                <div class="c gap" t-if="gs['qr']"><img t-att-src="gs['qr']" style="width: 35%;"/><div class="small" dir="ltr" t-out="gs['qr_code']"/></div>
+                <div class="c gap" t-if="gs['show']['qr'] and gs['qr']"><img t-att-src="gs['qr']" style="width: 35%;"/><div class="small" dir="ltr" t-out="gs['qr_code']"/></div>
                 <div class="c pre gap" t-if="gs['footer_text']" t-out="gs['footer_text']"/>
                 <div class="c pre gap" t-if="gs['footer']" t-out="gs['footer']"/>
             </div>

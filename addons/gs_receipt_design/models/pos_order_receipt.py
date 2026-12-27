@@ -2,6 +2,9 @@
 from odoo import models
 from odoo.tools.misc import formatLang
 
+# every other number on the receipt is written 0-9
+LATIN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
 
 class PosOrderReceipt(models.AbstractModel):
     _inherit = "pos.order.receipt"
@@ -75,7 +78,7 @@ class PosOrderReceipt(models.AbstractModel):
             "type": self.preset_id.name or (labels["dine_in"] if table else labels["takeaway"]),
             "payment": "، ".join(dict.fromkeys(real.payment_method_id.mapped("name"))),
             "number": self.pos_reference or self.name or "", "queue": self.tracking_number or "",
-            "date": extra["formated_date_order"],
+            "date": extra["formated_date_order"].translate(LATIN_DIGITS),
             "floor": table.floor_id.name or "", "table": str(table.table_number) if table else "",
             "guests": self.customer_count or 0,
             "note": self.general_customer_note or "",

@@ -42,7 +42,7 @@ LABELS = {
 SCALE = {"small": 0.8, "normal": 0.95, "large": 1.1}
 SHOW = ("logo", "company", "phone", "vat", "type", "payment", "number", "number_bottom", "queue", "date", "table",
         "guests", "note", "unit", "price", "taxes", "count", "discount", "service", "paid", "waiter", "cashier",
-        "customer", "zero", "borders")
+        "customer", "qr", "zero", "borders")
 
 
 class GsReceiptDesign(models.Model):
@@ -88,6 +88,8 @@ class GsReceiptDesign(models.Model):
     show_waiter = fields.Boolean("اسم النادل", default=True)
     show_cashier = fields.Boolean("اسم الكاشير", default=True)
     show_customer = fields.Boolean("اسم العميل وهاتفه", default=True)
+    show_qr = fields.Boolean("رمز QR لطلب الفاتورة عبر الموقع", default=False,
+                             help="يحتاج أن يكون النظام متاحاً للعميل عبر الإنترنت.")
     show_zero = fields.Boolean("إظهار البنود الصفرية (خصم 0، خدمات 0)", default=True)
     show_borders = fields.Boolean("إطارات وخطوط", default=True)
 

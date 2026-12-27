@@ -70,6 +70,7 @@
                                     <field name="show_waiter"/>
                                     <field name="show_cashier"/>
                                     <field name="show_customer"/>
+                                    <field name="show_qr"/>
                                 </group>
                                 <group string="النصوص">
                                     <field name="price_note"/>

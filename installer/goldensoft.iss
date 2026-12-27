@@ -26,8 +26,8 @@ OutputBaseFilename=GoldenSoft-Update
 #else
 OutputBaseFilename=GoldenSoft-Setup
 #endif
-SetupIconFile=goldensoft.ico
-UninstallDisplayIcon={app}\goldensoft.ico
+SetupIconFile=golden-erp.ico
+UninstallDisplayIcon={app}\golden-erp.ico
 UninstallDisplayName=GOLDEN ERP
 WizardStyle=modern
 WizardImageFile=wizard-large.bmp,wizard-large-2x.bmp
@@ -47,7 +47,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Files]
 Source: "payload\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
-Source: "goldensoft.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "golden-erp.ico"; DestDir: "{app}"; Flags: ignoreversion
 ; not in the user's Temp folder: programs that run from there are what security software removes first
 #ifndef UpdateOnly
 Source: "odoo_20.exe"; DestDir: "C:\GoldenSoft\setup"; Flags: deleteafterinstall ignoreversion nocompression; Check: not OdooInstalled
@@ -61,12 +61,14 @@ Type: files; Name: "{group}\Golden Soft.url"
 Type: files; Name: "{group}\Golden Soft.lnk"
 
 [Icons]
-Name: "{commondesktop}\GOLDEN ERP"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
-Name: "{group}\GOLDEN ERP"; Filename: "http://localhost:8069"; IconFilename: "{app}\goldensoft.ico"
+Name: "{commondesktop}\GOLDEN ERP"; Filename: "http://localhost:8069"; IconFilename: "{app}\golden-erp.ico"
+Name: "{group}\GOLDEN ERP"; Filename: "http://localhost:8069"; IconFilename: "{app}\golden-erp.ico"
 Name: "{group}\طريقة التثبيت والاستخدام"; Filename: "{app}\docs\طريقة التثبيت.html"
 Name: "{group}\سجل التثبيت"; Filename: "C:\GoldenSoft\logs"
 
 [Run]
+; Windows keeps old shortcut pictures in a cache: ask it to read them again
+Filename: "{sys}\ie4uinit.exe"; Parameters: "-show"; Flags: runhidden nowait skipifdoesntexist
 Filename: "notepad.exe"; Parameters: """C:\GoldenSoft\معلومات الدخول.txt"""; Description: "عرض معلومات الدخول وكلمة السر الرئيسية (احفظها)"; Flags: postinstall runascurrentuser nowait skipifsilent; Check: SetupSucceeded
 Filename: "http://localhost:8069"; Description: "فتح GOLDEN ERP"; Flags: postinstall shellexec nowait skipifsilent; Check: SetupSucceeded
 
