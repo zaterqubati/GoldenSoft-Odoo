@@ -1,0 +1,1 @@
+feature/mc-style 94db5b6dc4b1f530a6c9054cbf2c27a83356ba2a https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/183
