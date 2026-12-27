@@ -12,7 +12,7 @@ def login(page):
     page.goto(base + "/web/login"); page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
     page.click("button[type=submit]"); page.wait_for_selector(".o_main_navbar", timeout=60000)
 def run(b):
-    page = b.new_context(viewport={"width": 1400, "height": 950}, locale="ar", timezone_id="Asia/Aden").new_page()
+    page = b.new_context(viewport={"width": 1600, "height": 950}, locale="ar", timezone_id="Asia/Aden").new_page()
     page.on("console", lambda m: logs.append(f"{m.type}: {m.text}")); page.on("pageerror", lambda e: logs.append(f"PAGEERROR: {e}"))
     login(page)
     # ---- the design screen
@@ -47,7 +47,7 @@ def run(b):
     html = page.evaluate("""async () => { const pos = odoo.__WOWL_DEBUG__?.root?.env?.services?.pos; return document.querySelector('#receipt-iframe-container iframe')?.srcdoc || ''; }""")
     if "gs-r" not in html:
         b1 = page.locator("button:has-text('طباعة'), .print button, button.print").first
-        if b1.count(): b1.click(); time.sleep(4)
+        if b1.count() and b1.is_enabled(): b1.click(); time.sleep(4)
         html = page.evaluate("() => document.querySelector('#receipt-iframe-container iframe')?.srcdoc || ''")
     ok("gs-r" in html, "the register printed the designed receipt")
     if html:
@@ -56,6 +56,8 @@ def run(b):
         r.screenshot(path="out/q8_receipt.png", full_page=True); text = r.inner_text("body")
         print("RECEIPT\n" + text, flush=True)
         for word in ["كاشير", "نادل", "طاولة رقم", "الصافي", "المبلغ المدفوع", "نص مندي لحم"]: ok(word in text, f"on the receipt: {word}")
+    dlg = page.locator(".modal-dialog")
+    ok(not (dlg.count() and dlg.first.is_visible()), "no message stopped the payment " + (dlg.first.inner_text()[:150] if dlg.count() else ""))
     # the same order from the server
     page.goto(base + "/odoo")
 with sync_playwright() as pw:

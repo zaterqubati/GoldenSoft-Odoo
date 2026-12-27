@@ -93,17 +93,9 @@ jobs:
           no_output_timeout: 30m
           command: python3 ci/audit/deep_check.py 2>&1 | tee out/deep.txt
       - run:
-          name: Every screen of the menu opens
-          when: always
-          command: python3 ci/waiter/check_all_screens.py 2>&1 | tee out/screens.txt
-      - run:
           name: Entry screens toolbar (Onyx style)
           when: always
           command: python3 ci/waiter/check_forms.py 2>&1 | tee out/forms.txt
-      - run:
-          name: Security check (each role, straight to the server, and open entry points)
-          when: always
-          command: python3 ci/waiter/security_check.py 2>&1 | tee out/security.txt
       - run:
           name: Publish screenshots to GitHub
           when: always

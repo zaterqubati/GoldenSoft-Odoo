@@ -13,7 +13,7 @@ def walk(menus, mid, path, out):
     for c in m.get("children") or []: walk(menus, c, here, out)
     if not m.get("children") and m.get("actionID"): out.append((" / ".join(here), m["actionID"], m.get("xmlid") or ""))
 with sync_playwright() as pw:
-    b = pw.chromium.launch(); page = b.new_context(viewport={"width": 1400, "height": 900}, locale="ar", timezone_id="Asia/Aden").new_page()
+    b = pw.chromium.launch(); page = b.new_context(viewport={"width": 1440, "height": 900}, locale="ar", timezone_id="Asia/Aden").new_page()
     errors = []; page.on("pageerror", lambda e: errors.append("script: " + str(e)[:200]))
     page.on("response", lambda r: errors.append(f"server {r.status}: {r.url[:120]}") if r.status >= 500 else None)
     def login():
@@ -39,12 +39,15 @@ with sync_playwright() as pw:
                 except Exception: pass
             page.goto(url); time.sleep(1.3)
             row = page.locator(".o_data_row .o_data_cell:not(.o_list_record_selector), .o_kanban_record:not(.o_kanban_ghost)").first
-            if row.count() and row.is_visible(): row.click(timeout=4000); what = "record"
+            if row.count() and row.is_visible() and not page.locator(".o_view_sample_data, .o_view_nocontent").count(): row.click(timeout=4000); what = "record"
             else:
                 new = page.locator(".o_list_button_add, .o-kanban-button-new").first
                 if not (new.count() and new.is_visible()): continue
                 new.click(timeout=4000); what = "new"
             time.sleep(1.6); note(path, what); n += 1
+            if page.locator(".o_form_view .gs-onyx-bar").count():
+                wide = page.evaluate("() => { const c = document.querySelector('.o_form_view .o_content')?.getBoundingClientRect(); return c ? c.width / innerWidth : 1 }")
+                if wide < 0.9: errors.append(f"the form takes only {wide:.0%} of the screen"); note(path, "layout")
             if page.locator(".o_form_view").count(): page.screenshot(path=f"out/s{i:03d}f.jpg", type="jpeg", quality=45)
             for tab in page.locator(".o_notebook .nav-link").all()[:6]:
                 try: tab.click(timeout=2000); time.sleep(0.4); note(path, "tab")
