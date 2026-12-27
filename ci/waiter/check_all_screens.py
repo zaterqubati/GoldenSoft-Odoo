@@ -96,7 +96,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     report = {}
     # what each one must and must not see in the tree (top systems)
-    FLOOR = ["الحسابات", "الفوترة", "الرواتب", "الموظفون", "الصلاحيات", "الإعدادات", "التطبيقات", "التصنيع"]
+    FLOOR = ["الحسابات", "الفوترة", "الرواتب", "الموظفون", "الصلاحيات", "الإعدادات", "التطبيقات", "الإنتاج"]
     ADMIN = ["الإعدادات", "التطبيقات"]
     rules = {
         "cashier": {"must": ["نقطة البيع"], "never": FLOOR},
