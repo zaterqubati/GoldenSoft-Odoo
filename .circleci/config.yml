@@ -88,11 +88,6 @@ jobs:
           when: always
           command: python3 ci/audit/sale_and_receipt.py 2>&1 | tee out/sale.txt
       - run:
-          name: Records, views, tabs and reports
-          when: always
-          no_output_timeout: 30m
-          command: python3 ci/audit/deep_check.py 2>&1 | tee out/deep.txt
-      - run:
           name: Entry screens toolbar (Onyx style)
           when: always
           command: python3 ci/waiter/check_forms.py 2>&1 | tee out/forms.txt

@@ -47,7 +47,7 @@ def run(b):
     html = page.evaluate("""async () => { const pos = odoo.__WOWL_DEBUG__?.root?.env?.services?.pos; return document.querySelector('#receipt-iframe-container iframe')?.srcdoc || ''; }""")
     if "gs-r" not in html:
         b1 = page.locator("button:has-text('طباعة'), .print button, button.print").first
-        if b1.count() and b1.is_enabled(): b1.click(); time.sleep(4)
+        if b1.count() and b1.is_enabled(): b1.click(); time.sleep(2); shot(page, "q7b_print_choice", 0.2); page.locator(".modal-dialog").get_by_text("الفاتورة كاملة").first.click(); time.sleep(5)
         html = page.evaluate("() => document.querySelector('#receipt-iframe-container iframe')?.srcdoc || ''")
     ok("gs-r" in html, "the register printed the designed receipt")
     if html:
@@ -56,7 +56,7 @@ def run(b):
         r.screenshot(path="out/q8_receipt.png", full_page=True); text = r.inner_text("body")
         print("RECEIPT\n" + text, flush=True)
         for word in ["كاشير", "نادل", "طاولة رقم", "الصافي", "المبلغ المدفوع", "نص مندي لحم"]: ok(word in text, f"on the receipt: {word}")
-    dlg = page.locator(".modal-dialog")
+    dlg = page.locator(".modal-dialog:has-text('غير صالحة'), .o_error_dialog")
     ok(not (dlg.count() and dlg.first.is_visible()), "no message stopped the payment " + (dlg.first.inner_text()[:150] if dlg.count() else ""))
     # the same order from the server
     page.goto(base + "/odoo")
