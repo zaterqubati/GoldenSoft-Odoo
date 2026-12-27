@@ -6,7 +6,7 @@ import logging
 
 from odoo.tools import translate
 
-from . import glossary
+from . import glossary, models
 
 _logger = logging.getLogger(__name__)
 _CT = translate.CodeTranslations
@@ -33,6 +33,8 @@ if not getattr(_CT, "_gs_arabic", False):
             for row in reader:
                 if (row.get("lang") or lang or "").startswith("ar"):
                     fixed = glossary.fix(row.get("src"), row.get("value") or "", row.get("module"), "ar")
+                    if row.get("name") in ("ir.ui.menu,name", "ir.model.fields.selection,name"):
+                        fixed = glossary.MENUS.get(f"{row.get('module')}.{row.get('imd_name')}", fixed)
                     if fixed != (row.get("value") or ""):
                         row = dict(row, value=fixed)
                 yield row
@@ -45,11 +47,4 @@ if not getattr(_CT, "_gs_arabic", False):
 
 
 def post_init_hook(env):
-    """Reload Odoo's Arabic names of menus, fields and views with the glossary
-    (the same thing as Settings > Languages > Update)."""
-    langs = [code for code, _name in env["res.lang"].get_installed() if code.startswith("ar")]
-    if not langs:
-        return
-    mods = env["ir.module.module"].search([("state", "=", "installed"), ("name", "not like", "gs\\_%")])
-    _logger.info("gs_arabic: reloading Arabic wording of %s modules", len(mods))
-    mods._update_translations(langs, overwrite=True)
+    env["ir.module.module"]._gs_reload_arabic(force=True)

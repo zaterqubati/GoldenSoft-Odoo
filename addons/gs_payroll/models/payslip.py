@@ -19,7 +19,7 @@ class GsPayslipRun(models.Model):
     _description = "Payroll run"
     _order = "date_from desc, id desc"
 
-    name = fields.Char("المسير", required=True)
+    name = fields.Char("كشف الرواتب", required=True)
     company_id = fields.Many2one("res.company", required=True, default=lambda s: s.env.company)
     currency_id = fields.Many2one(related="company_id.currency_id")
     date_from = fields.Date("من", required=True, default=lambda s: _month_start(fields.Date.context_today(s)))
@@ -74,7 +74,7 @@ class GsPayslipRun(models.Model):
         """Pays the net salaries: Dr salaries payable / Cr cash or bank."""
         for run in self:
             if run.state != "posted":
-                raise UserError("رحّل المسير أولاً.")
+                raise UserError("رحّل كشف الرواتب أولاً.")
             journal = run.payment_journal_id
             if not journal or not journal.default_account_id:
                 raise UserError("اختر الصندوق أو البنك الذي تُصرف منه الرواتب.")
@@ -109,7 +109,7 @@ class GsPayslip(models.Model):
     _order = "date_from desc, employee_id"
 
     name = fields.Char(compute="_compute_name", store=True)
-    run_id = fields.Many2one("gs.payslip.run", "المسير", ondelete="cascade", index=True)
+    run_id = fields.Many2one("gs.payslip.run", "كشف الرواتب", ondelete="cascade", index=True)
     employee_id = fields.Many2one("hr.employee", "الموظف", required=True, index=True)
     company_id = fields.Many2one("res.company", required=True, default=lambda s: s.env.company)
     currency_id = fields.Many2one(related="company_id.currency_id")

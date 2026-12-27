@@ -29,9 +29,9 @@
               action="action_gs_cash_balances" sequence="60"/>
 
     <menuitem id="menu_gs_acc_config" name="الإعدادات" parent="menu_gs_accounting_root" sequence="30"/>
-    <menuitem id="menu_gs_acc_chart" name="شجرة الحسابات" parent="menu_gs_acc_config"
+    <menuitem id="menu_gs_acc_chart" name="دليل الحسابات" parent="menu_gs_acc_config"
               action="account.action_account_form" sequence="10"/>
-    <menuitem id="menu_gs_acc_journals" name="اليوميات" parent="menu_gs_acc_config"
+    <menuitem id="menu_gs_acc_journals" name="دفاتر اليومية" parent="menu_gs_acc_config"
               action="account.action_account_journal_form" sequence="20"/>
     <menuitem id="menu_gs_acc_currencies" name="العملات وأسعار الصرف" parent="menu_gs_acc_config"
               action="base.action_currency_form" sequence="30"/>

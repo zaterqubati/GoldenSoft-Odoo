@@ -3,10 +3,12 @@
 
     <!-- the bar on top and the status line at the bottom of every form that is not in a dialog -->
     <t t-name="gs_home.FormView" t-inherit="web.FormView" t-inherit-mode="extension">
-        <xpath expr="//div[hasclass('o_form_view_container')]" position="before">
+        <!-- inside the container: on screens of 1400 px and more Odoo lays the form view out in a row,
+             and a bar placed beside the container took half of the screen -->
+        <xpath expr="//div[hasclass('o_form_view_container')]/Layout" position="before">
             <t t-if="this.gsBar" t-call="gs_home.OnyxBar"/>
         </xpath>
-        <xpath expr="//div[hasclass('o_form_view_container')]" position="after">
+        <xpath expr="//div[hasclass('o_form_view_container')]/Layout" position="after">
             <t t-if="this.gsBar" t-call="gs_home.OnyxStatus"/>
         </xpath>
     </t>

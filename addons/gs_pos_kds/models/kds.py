@@ -20,7 +20,7 @@ class GsKitchenStation(models.Model):
     _description = "Kitchen station"
     _order = "sequence, id"
 
-    name = fields.Char(string="المحطة", required=True)
+    name = fields.Char(string="قسم التحضير", required=True)
     sequence = fields.Integer(default=10)
     pos_category_ids = fields.Many2many("pos.category", string="أقسام المنيو",
                                         help="Empty = every dish.")

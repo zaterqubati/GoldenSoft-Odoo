@@ -21,7 +21,7 @@ SCREENS = [
     ("product", "product.template", "الأصناف", "المطاعم", CRUD + ["export"]),
     ("account", "account.move", "القيود والفواتير", "الحسابات", CRUD + ["approve", "cancel", "print", "export", "reopen"]),
     ("account", "account.payment", "سندات القبض والصرف", "الحسابات", CRUD + ["approve", "cancel", "print", "export", "reopen"]),
-    ("account", "account.account", "شجرة الحسابات", "الحسابات", ["view", "create", "update", "export"]),
+    ("account", "account.account", "دليل الحسابات", "الحسابات", ["view", "create", "update", "export"]),
     ("account", "account.journal", "اليوميات", "الحسابات", ["view", "create", "update"]),
     ("hr", "hr.employee", "الموظفون", "الموارد البشرية", ["view", "create", "update", "export"]),
     ("hr", "hr.department", "الأقسام", "الموارد البشرية", ["view", "create", "update"]),

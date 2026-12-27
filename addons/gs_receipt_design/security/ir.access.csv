@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_receipt_design_user,gs.receipt.design.user,gs.receipt.design,point_of_sale.group_pos_user,r,
+access_gs_receipt_design_manager,gs.receipt.design.manager,gs.receipt.design,point_of_sale.group_pos_manager,crud,

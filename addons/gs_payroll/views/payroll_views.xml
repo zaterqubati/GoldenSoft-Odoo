@@ -98,7 +98,7 @@
         <field name="name">gs.payslip.run.list</field>
         <field name="model">gs.payslip.run</field>
         <field name="arch" type="xml">
-            <list string="مسيرات الرواتب">
+            <list string="كشوف الرواتب الشهرية">
                 <field name="currency_id" column_invisible="1"/>
                 <field name="name"/>
                 <field name="date_from"/>
@@ -113,10 +113,10 @@
         <field name="name">gs.payslip.run.form</field>
         <field name="model">gs.payslip.run</field>
         <field name="arch" type="xml">
-            <form string="مسير الرواتب">
+            <form string="كشف الرواتب الشهري">
                 <header>
                     <button name="action_generate" type="object" string="إنشاء القسائم" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_confirm" type="object" string="اعتماد المسير" class="btn-primary" invisible="state != 'draft' or not slip_ids"/>
+                    <button name="action_confirm" type="object" string="اعتماد الكشف" class="btn-primary" invisible="state != 'draft' or not slip_ids"/>
                     <button name="action_post" type="object" string="ترحيل القيود" class="btn-primary" invisible="state != 'confirmed'"/>
                     <button name="action_pay" type="object" string="صرف الرواتب" class="btn-primary" invisible="state != 'posted'"/>
                     <button name="action_print" type="object" string="طباعة القسائم" invisible="not slip_ids"/>
@@ -165,7 +165,7 @@
         </field>
     </record>
     <record id="action_gs_payslip_run" model="ir.actions.act_window">
-        <field name="name">مسيرات الرواتب</field>
+        <field name="name">كشوف الرواتب الشهرية</field>
         <field name="res_model">gs.payslip.run</field>
         <field name="view_mode">list,form</field>
     </record>

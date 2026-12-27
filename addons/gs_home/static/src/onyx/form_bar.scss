@@ -1,5 +1,6 @@
 // GOLDEN ERP entry screens: a fixed toolbar and a status line, like the desktop accounting systems
 .gs-onyx-bar {
+    flex: 0 0 auto;
     display: flex;
     align-items: stretch;
     flex-wrap: wrap;

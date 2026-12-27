@@ -66,6 +66,16 @@ class TestGsPromotions(TransactionCase):
         with self.assertRaises(UserError):
             Order._gs_check_reward_hours(order("2026-12-24 16:30:00"))   # Thursday 19:30
 
+    def test_restaurant_clock_not_the_users(self):
+        """Paying as a user left on another country's time: the offer of the hour still counts."""
+        company = self.env.company
+        company.partner_id.tz = False
+        company.country_id = self.env.ref("base.ye")
+        self.env.user.tz = "America/New_York"
+        order = {"date_order": "2026-12-24 13:00:00",      # Thursday 16:00 in Aden, 08:00 in New York
+                 "lines": [Command.create({"is_reward_line": True, "reward_id": self.program.reward_ids.id})]}
+        self.env["pos.order"]._gs_check_reward_hours(order)
+
     def test_offers_only_managers_edit(self):
         from odoo.exceptions import AccessError
         cashier = self.env["res.users"].create({

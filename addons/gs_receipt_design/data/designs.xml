@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="design_restaurant" model="gs.receipt.design">
+        <field name="name">فاتورة المطعم</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="design_compact" model="gs.receipt.design">
+        <field name="name">فاتورة مختصرة 58 مم</field>
+        <field name="sequence">2</field>
+        <field name="paper">58</field>
+        <field name="show_unit" eval="False"/>
+        <field name="show_price" eval="False"/>
+        <field name="show_number_bottom" eval="False"/>
+        <field name="show_queue" eval="True"/>
+        <field name="show_zero" eval="False"/>
+    </record>
+</odoo>
