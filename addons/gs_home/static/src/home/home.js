@@ -3,6 +3,7 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
+import { rememberScreen } from "../ribbon/ribbon";
 
 const RECENT_KEY = "gs_home_recent";
 const HIDDEN = new Set(["gs_home.menu_gs_home"]);
@@ -130,6 +131,8 @@ export class GsHome extends Component {
             return;
         }
         this.remember(node);
+        const app = node.appID && this.menu.getMenu(node.appID);
+        rememberScreen(node, app && app.name);
         await this.menu.selectMenu(node);
     }
 
