@@ -92,6 +92,10 @@ jobs:
           when: always
           command: python3 ci/waiter/check_forms.py 2>&1 | tee out/forms.txt
       - run:
+          name: Purchases screens
+          when: always
+          command: python3 ci/waiter/check_purchase.py 2>&1 | tee out/purchase.txt
+      - run:
           name: Security check (each role, straight to the server, and open entry points)
           when: always
           command: python3 ci/waiter/security_check.py 2>&1 | tee out/security.txt
