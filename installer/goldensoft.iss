@@ -20,7 +20,12 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=Output
+#ifdef UpdateOnly
+; the update for a PC that already has GOLDEN ERP: the same files without Odoo's own installer
+OutputBaseFilename=GoldenSoft-Update
+#else
 OutputBaseFilename=GoldenSoft-Setup
+#endif
 SetupIconFile=goldensoft.ico
 UninstallDisplayIcon={app}\goldensoft.ico
 UninstallDisplayName=GOLDEN ERP
@@ -44,7 +49,9 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Source: "payload\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "goldensoft.ico"; DestDir: "{app}"; Flags: ignoreversion
 ; not in the user's Temp folder: programs that run from there are what security software removes first
+#ifndef UpdateOnly
 Source: "odoo_20.exe"; DestDir: "C:\GoldenSoft\setup"; Flags: deleteafterinstall ignoreversion nocompression; Check: not OdooInstalled
+#endif
 
 [InstallDelete]
 ; the shortcuts of the old name (Golden Soft), replaced by the GOLDEN ERP ones below
@@ -89,6 +96,22 @@ begin
     end;
   end;
 end;
+
+function GsInstalled: Boolean;
+begin
+  Result := FileExists(ExpandConstant('{commonpf64}\GoldenSoft\gs-setup.ps1')) and
+    FileExists('C:\GoldenSoft\معلومات الدخول.txt') and OdooInstalled;
+end;
+
+#ifdef UpdateOnly
+function InitializeSetup: Boolean;
+begin
+  Result := GsInstalled;
+  if not Result then
+    SuppressibleMsgBox('هذا ملف تحديث فقط، ولا يوجد GOLDEN ERP مثبَّت على هذا الجهاز.' + Chr(13) + Chr(10) +
+      'للتثبيت الأول استخدم ملف GoldenSoft-Setup.exe.', mbError, MB_OK, IDOK);
+end;
+#endif
 
 function SetupSucceeded: Boolean;
 begin
@@ -182,6 +205,9 @@ begin
   // Odoo's installer; when something on the PC removed it after it was unpacked, unpack it again
   Result := 'C:\GoldenSoft\setup\odoo_20.exe';
   if OdooInstalled or FileExists(Result) then Exit;
+#ifdef UpdateOnly
+  Exit;
+#endif
   Log('odoo_20.exe is gone from C:\GoldenSoft\setup, unpacking it again');
   try
     ExtractTemporaryFile('odoo_20.exe');
