@@ -7,7 +7,7 @@ def amount_in_words(currency, amount, lang):
     if not currency:
         return ""
     env = currency.env
-    if not lang or not env["res.lang"]._lang_get(lang):
+    if not lang or not env["res.lang"].sudo().search_count([("code", "=", lang), ("active", "=", True)]):
         lang = env.user.lang or "en_US"
     words = currency.with_context(lang=lang).amount_to_text(abs(amount or 0))
     return f"{words} فقط لا غير" if words else ""
