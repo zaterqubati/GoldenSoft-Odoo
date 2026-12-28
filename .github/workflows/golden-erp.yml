@@ -116,8 +116,13 @@ jobs:
         A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
         K=$(echo 'from odoo.addons.gs_license.models.gs_license import get_param; print("KEY=" + (get_param(env, "gs_license.key") or ""))' | $D shell $A --no-http 2>/dev/null | grep '^KEY=' | cut -c5-)
         echo 'from odoo.addons.gs_license.models.gs_license import set_param; set_param(env, "gs_license.key", ""); env.cr.commit()' | $D shell $A --no-http >/dev/null 2>&1
+        # the running server keeps settings in memory: restart it to read the change
+        docker restart odoo >/dev/null; for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
+        set +e
         python3 ci/waiter/check_license.py 2>&1 | tee out/license.txt; rc=${PIPESTATUS[0]}
+        set -e
         echo "from odoo.addons.gs_license.models.gs_license import set_param; set_param(env, 'gs_license.key', '$K'); env.cr.commit()" | $D shell $A --no-http >/dev/null 2>&1
+        docker restart odoo >/dev/null
         exit $rc
       if: always()
     - name: Publish screenshots to GitHub
