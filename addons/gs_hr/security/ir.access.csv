@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_hr_qualification_user,gs.hr.qualification.user,gs.hr.qualification,hr.group_hr_user,crud,
+access_gs_hr_document_user,gs.hr.document.user,gs.hr.document,hr.group_hr_user,crud,
+access_gs_hr_permission_user,gs.hr.permission.user,gs.hr.permission,hr.group_hr_user,cru,
+access_gs_hr_permission_manager,gs.hr.permission.manager,gs.hr.permission,hr.group_hr_manager,crud,
+access_gs_hr_custody_user,gs.hr.custody.user,gs.hr.custody,hr.group_hr_user,cru,
+access_gs_hr_custody_manager,gs.hr.custody.manager,gs.hr.custody,hr.group_hr_manager,crud,
+access_gs_hr_violation_type_user,gs.hr.violation.type.user,gs.hr.violation.type,hr.group_hr_user,r,
+access_gs_hr_violation_type_manager,gs.hr.violation.type.manager,gs.hr.violation.type,hr.group_hr_manager,crud,
+access_gs_hr_violation_user,gs.hr.violation.user,gs.hr.violation,hr.group_hr_user,cru,
+access_gs_hr_violation_manager,gs.hr.violation.manager,gs.hr.violation,hr.group_hr_manager,crud,
