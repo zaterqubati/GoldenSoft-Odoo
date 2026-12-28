@@ -12,6 +12,7 @@
         "data/gs_purchase_permissions.xml",
         "data/gs_purchase_role.xml",
         "views/menus.xml",
+        "views/purchase_order_views.xml",
         "data/gs_purchase_rights.xml",
     ],
     "post_init_hook": "post_init_hook",
