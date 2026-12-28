@@ -1,0 +1,33 @@
+// the license screen shown instead of the system
+body.gs-unlicensed {
+    .o_main_navbar .o_menu_sections, .o_main_navbar .o_navbar_apps_menu, .gs-ribbon { display: none !important; }
+}
+.gs-gate {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #F6F3EC;
+    overflow: auto;
+    .gs-gate-card {
+        width: 100%;
+        max-width: 620px;
+        padding: 28px;
+        border: 1px solid #D9CBA3;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+        text-align: start;
+        h2 { color: #1E3357; font-weight: 700; margin: 8px 0 12px; }
+    }
+    .gs-gate-logo { width: 64px; height: 70px; }
+    .gs-gate-msg { color: #5A5F68; }
+    .gs-gate-field { margin: 14px 0 6px; > span { display: block; font-size: 0.85rem; color: #8A7446; margin-bottom: 4px; } }
+    .gs-gate-code { padding: 8px 10px; margin-bottom: 6px; background: #F6F3EC; border: 1px dashed #C5B27E; border-radius: 6px; font-family: monospace; word-break: break-all; user-select: all; }
+    .gs-gate-meta { font-size: 0.8rem; color: #8A8F98; margin-bottom: 14px; }
+    .gs-gate-key { min-height: 90px; margin-bottom: 10px; font-family: monospace; }
+    .gs-gate-error { margin-top: 10px; padding: 8px 10px; background: #FBEAE7; color: #A0473B; border-radius: 6px; white-space: pre-line; }
+    .gs-gate-ok { margin-top: 12px; padding: 10px; background: #E9F3EA; color: #2F6B3A; border-radius: 6px; }
+    .gs-gate-contact { margin-top: 16px; font-size: 0.85rem; color: #5A5F68; }
+}

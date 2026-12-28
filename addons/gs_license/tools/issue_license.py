@@ -19,6 +19,7 @@ def main():
     ap.add_argument("--db-uuid", required=True)
     ap.add_argument("--expires", required=True, help="YYYY-MM-DD")
     ap.add_argument("--terminals", type=int, default=1)
+    ap.add_argument("--company", default="", help="the key works only for this company name")
     a = ap.parse_args()
     datetime.date.fromisoformat(a.expires)
     pem = os.environ.get("GS_LICENSE_PRIVATE_KEY", "").encode()
@@ -27,6 +28,8 @@ def main():
     key = serialization.load_pem_private_key(pem, password=None)
     payload = {"customer": a.customer, "db_uuid": a.db_uuid.strip(), "expires": a.expires,
                "terminals": a.terminals, "issued": datetime.date.today().isoformat()}
+    if a.company:
+        payload["company"] = a.company
     body = "GS1." + b64e(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
     print(body + "." + b64e(key.sign(body.encode())))
 

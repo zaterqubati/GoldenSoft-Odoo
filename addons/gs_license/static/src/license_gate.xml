@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="gs_license.WebClient" t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//ActionContainer" position="attributes">
+            <attribute name="t-if">!this.gsGate</attribute>
+        </xpath>
+        <xpath expr="//ActionContainer" position="after">
+            <GsLicenseGate t-if="this.gsGate" status="this.gsGate"/>
+        </xpath>
+    </t>
+
+    <t t-name="gs_license.Gate">
+        <div class="gs-gate o_action_manager" dir="rtl">
+            <div class="gs-gate-card">
+                <img src="/gs_home/static/src/brand/mark.svg" alt="" class="gs-gate-logo" onerror="this.style.display='none'"/>
+                <h2>GOLDEN ERP غير مفعّل</h2>
+                <p class="gs-gate-msg" t-out="this.status.message"/>
+                <t t-if="this.state.done">
+                    <div class="gs-gate-ok">تم التفعيل: <b t-out="this.state.done.customer"/> — صالح حتى <b t-out="this.state.done.expires"/></div>
+                </t>
+                <t t-else="">
+                    <div class="gs-gate-field">
+                        <span>رمز الطلب (أرسله لنا لنصدر لك المفتاح)</span>
+                        <div class="gs-gate-code" dir="ltr" t-out="this.status.request_code"/>
+                        <button type="button" class="btn btn-secondary btn-sm" t-on-click="() => this.copy()">
+                            <t t-if="this.state.copied">تم النسخ</t><t t-else="">نسخ الرمز</t>
+                        </button>
+                    </div>
+                    <div class="gs-gate-meta">الشركة: <b t-out="this.status.company"/> · رقم القاعدة: <span dir="ltr" t-out="this.status.db_uuid"/></div>
+                    <t t-if="this.status.is_admin">
+                        <textarea class="form-control gs-gate-key" dir="ltr" placeholder="GS1...." t-model="this.state.key"/>
+                        <button type="button" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.activate()">تفعيل المفتاح</button>
+                    </t>
+                    <p t-else="" class="gs-gate-msg">تفعيل الترخيص لمدير النظام. اطلب منه الدخول وإدخال المفتاح.</p>
+                    <div t-if="this.state.error" class="gs-gate-error" t-out="this.state.error"/>
+                    <div class="gs-gate-contact">للتفعيل تواصل مع: <b t-out="this.status.contact"/></div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>
