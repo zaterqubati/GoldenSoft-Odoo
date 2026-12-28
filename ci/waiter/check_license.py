@@ -21,7 +21,12 @@ with sync_playwright() as pw:
     page.goto(base + "/web/login")
     page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
     page.click("button[type=submit]")
-    page.wait_for_selector(".o_main_navbar, .gs-gate", timeout=60000); time.sleep(3)
+    try:
+        page.wait_for_selector(".o_main_navbar, .gs-gate", timeout=60000)
+    except Exception:
+        print("nothing shown after sign-in; errors:", errors[:6]); print(page.content()[:1500])
+        page.screenshot(path="out/l0_blank.png")
+    time.sleep(3)
     r = page.request.post(base + "/web/dataset/call_kw/gs.license/gs_web_status", data={"jsonrpc": "2.0", "method": "call", "params": {
         "model": "gs.license", "method": "gs_web_status", "args": [], "kwargs": {}}})
     print("server status:", r.text()[:300])
