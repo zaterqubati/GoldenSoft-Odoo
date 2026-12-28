@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gs_hr_qualification_user,qualification user,model_gs_hr_qualification,hr.group_hr_user,1,1,1,1
+access_gs_hr_document_user,document user,model_gs_hr_document,hr.group_hr_user,1,1,1,1
+access_gs_hr_permission_user,permission user,model_gs_hr_permission,hr.group_hr_user,1,1,1,0
+access_gs_hr_permission_manager,permission manager,model_gs_hr_permission,hr.group_hr_manager,1,1,1,1
+access_gs_hr_custody_user,custody user,model_gs_hr_custody,hr.group_hr_user,1,1,1,0
+access_gs_hr_custody_manager,custody manager,model_gs_hr_custody,hr.group_hr_manager,1,1,1,1
+access_gs_hr_violation_type_user,violation type user,model_gs_hr_violation_type,hr.group_hr_user,1,0,0,0
+access_gs_hr_violation_type_manager,violation type manager,model_gs_hr_violation_type,hr.group_hr_manager,1,1,1,1
+access_gs_hr_violation_user,violation user,model_gs_hr_violation,hr.group_hr_user,1,1,1,0
+access_gs_hr_violation_manager,violation manager,model_gs_hr_violation,hr.group_hr_manager,1,1,1,1

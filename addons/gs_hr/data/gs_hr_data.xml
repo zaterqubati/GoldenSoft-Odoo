@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+    <record id="seq_employee" model="ir.sequence">
+        <field name="name">أرقام الموظفين</field>
+        <field name="code">gs.hr.employee</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_permission" model="ir.sequence">
+        <field name="name">أرقام الأذونات</field>
+        <field name="code">gs.hr.permission</field>
+        <field name="prefix">إذن/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_violation" model="ir.sequence">
+        <field name="name">أرقام المخالفات</field>
+        <field name="code">gs.hr.violation</field>
+        <field name="prefix">مخالفة/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="violation_type_custody" model="gs.hr.violation.type">
+        <field name="name">الإهمال في العهدة أو فقدها</field>
+        <field name="sequence">10</field>
+        <field name="penalty_kind">amount</field>
+        <field name="penalty_value">0</field>
+    </record>
+    <record id="violation_type_late" model="gs.hr.violation.type">
+        <field name="name">التأخر عن الدوام دون إذن</field>
+        <field name="sequence">20</field>
+        <field name="penalty_kind">warning</field>
+        <field name="penalty_value">0</field>
+    </record>
+    <record id="violation_type_absent" model="gs.hr.violation.type">
+        <field name="name">الغياب دون إذن</field>
+        <field name="sequence">30</field>
+        <field name="penalty_kind">days</field>
+        <field name="penalty_value">1</field>
+    </record>
+    <record id="violation_type_orders" model="gs.hr.violation.type">
+        <field name="name">مخالفة تعليمات العمل</field>
+        <field name="sequence">40</field>
+        <field name="penalty_kind">warning</field>
+        <field name="penalty_value">0</field>
+    </record>
+    <record id="violation_type_conduct" model="gs.hr.violation.type">
+        <field name="name">سوء السلوك مع الزملاء أو العملاء</field>
+        <field name="sequence">50</field>
+        <field name="penalty_kind">days</field>
+        <field name="penalty_value">1</field>
+    </record>
+    <record id="violation_type_hygiene" model="gs.hr.violation.type">
+        <field name="name">مخالفة النظافة وسلامة الغذاء</field>
+        <field name="sequence">60</field>
+        <field name="penalty_kind">amount</field>
+        <field name="penalty_value">0</field>
+    </record>
+    <record id="leave_gs_annual" model="hr.work.entry.type">
+        <field name="name">إجازة سنوية</field>
+        <field name="code">GS_ANNUAL</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="1.0"/>
+        <field name="requires_allocation" eval="True"/>
+        <field name="unpaid" eval="False"/>
+        <field name="support_document" eval="False"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">1</field>
+        <field name="color">1</field>
+    </record>
+    <record id="leave_gs_sick" model="hr.work.entry.type">
+        <field name="name">إجازة مرضية</field>
+        <field name="code">GS_SICK</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="1.0"/>
+        <field name="requires_allocation" eval="False"/>
+        <field name="unpaid" eval="False"/>
+        <field name="support_document" eval="True"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">2</field>
+        <field name="color">2</field>
+    </record>
+    <record id="leave_gs_emergency" model="hr.work.entry.type">
+        <field name="name">إجازة طارئة</field>
+        <field name="code">GS_EMERGENCY</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="1.0"/>
+        <field name="requires_allocation" eval="False"/>
+        <field name="unpaid" eval="False"/>
+        <field name="support_document" eval="False"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">3</field>
+        <field name="color">3</field>
+    </record>
+    <record id="leave_gs_unpaid" model="hr.work.entry.type">
+        <field name="name">إجازة بدون راتب</field>
+        <field name="code">GS_UNPAID</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="0.0"/>
+        <field name="requires_allocation" eval="False"/>
+        <field name="unpaid" eval="True"/>
+        <field name="support_document" eval="False"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">4</field>
+        <field name="color">4</field>
+    </record>
+    <record id="leave_gs_maternity" model="hr.work.entry.type">
+        <field name="name">إجازة أمومة</field>
+        <field name="code">GS_MATERNITY</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="1.0"/>
+        <field name="requires_allocation" eval="False"/>
+        <field name="unpaid" eval="False"/>
+        <field name="support_document" eval="True"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">5</field>
+        <field name="color">5</field>
+    </record>
+    <record id="leave_gs_hajj" model="hr.work.entry.type">
+        <field name="name">إجازة حج</field>
+        <field name="code">GS_HAJJ</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="1.0"/>
+        <field name="requires_allocation" eval="False"/>
+        <field name="unpaid" eval="False"/>
+        <field name="support_document" eval="False"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">6</field>
+        <field name="color">6</field>
+    </record>
+    <record id="leave_gs_marriage" model="hr.work.entry.type">
+        <field name="name">إجازة زواج</field>
+        <field name="code">GS_MARRIAGE</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="1.0"/>
+        <field name="requires_allocation" eval="False"/>
+        <field name="unpaid" eval="False"/>
+        <field name="support_document" eval="False"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">7</field>
+        <field name="color">7</field>
+    </record>
+    <record id="leave_gs_bereavement" model="hr.work.entry.type">
+        <field name="name">إجازة وفاة قريب</field>
+        <field name="code">GS_BEREAVEMENT</field>
+        <field name="count_as">absence</field>
+        <field name="amount_rate" eval="1.0"/>
+        <field name="requires_allocation" eval="False"/>
+        <field name="unpaid" eval="False"/>
+        <field name="support_document" eval="False"/>
+        <field name="leave_validation_type">hr</field>
+        <field name="allocation_validation_type">hr</field>
+        <field name="request_unit">day</field>
+        <field name="unit_of_measure">day</field>
+        <field name="time_off_selectable" eval="True"/>
+        <field name="sequence">8</field>
+        <field name="color">8</field>
+    </record>
+    <record id="cron_documents_reminder" model="ir.cron">
+        <field name="name">GOLDEN ERP: تنبيه الوثائق قبل انتهائها</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="code">model._gs_documents_reminder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</data>
+</odoo>

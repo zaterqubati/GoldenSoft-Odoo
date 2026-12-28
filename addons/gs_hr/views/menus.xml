@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- شؤون الموظفين: what HR records day to day besides the employee file and time off -->
+    <menuitem id="menu_gs_hr_affairs" name="شؤون الموظفين" parent="hr.menu_hr_root" sequence="15" groups="hr.group_hr_user"/>
+    <menuitem id="menu_gs_hr_permission" name="الأذونات" parent="menu_gs_hr_affairs" action="action_permission" sequence="10"/>
+    <menuitem id="menu_gs_hr_custody" name="العهد" parent="menu_gs_hr_affairs" action="action_custody" sequence="20"/>
+    <menuitem id="menu_gs_hr_violation" name="المخالفات والجزاءات" parent="menu_gs_hr_affairs" action="action_violation" sequence="30"/>
+    <menuitem id="menu_gs_hr_document" name="وثائق الموظفين" parent="menu_gs_hr_affairs" action="action_document" sequence="40"/>
+    <menuitem id="menu_gs_hr_violation_type" name="لائحة المخالفات" parent="hr.menu_human_resources_configuration"
+              action="action_violation_type" sequence="40" groups="hr.group_hr_manager"/>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the employee file as in the desktop HR systems -->
+    <record id="view_employee_form_gs" model="ir.ui.view">
+        <field name="name">hr.employee.form.gs</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//h1[hasclass('o_employee_form_header_info')]" position="before">
+                <div class="d-flex gap-3 text-muted small mb-1" groups="hr.group_hr_user">
+                    <span>رقم الموظف: <field name="gs_code" class="fw-bold" readonly="1"/></span>
+                    <span>الحالة: <field name="gs_status" class="fw-bold"/></span>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="gs_job" string="البيانات الوظيفية" groups="hr.group_hr_user">
+                    <group>
+                        <group string="الاسم الرباعي">
+                            <field name="gs_name_first"/>
+                            <field name="gs_name_second"/>
+                            <field name="gs_name_third"/>
+                            <field name="gs_name_family"/>
+                        </group>
+                        <group string="التعيين">
+                            <field name="gs_hire_date"/>
+                            <field name="gs_probation_end"/>
+                            <field name="gs_confirm_date"/>
+                            <field name="gs_grade"/>
+                            <field name="gs_fingerprint_id"/>
+                        </group>
+                        <group string="الضامن">
+                            <field name="gs_guarantor"/>
+                            <field name="gs_guarantor_phone"/>
+                        </group>
+                    </group>
+                </page>
+                <page name="gs_qualifications" string="المؤهلات والخبرات" groups="hr.group_hr_user">
+                    <field name="gs_qualification_ids">
+                        <list editable="bottom">
+                            <field name="kind"/>
+                            <field name="name"/>
+                            <field name="specialty"/>
+                            <field name="institution"/>
+                            <field name="grade"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="gs_documents" string="الوثائق" groups="hr.group_hr_user">
+                    <field name="gs_document_ids">
+                        <list editable="bottom" decoration-danger="alert == 'expired'" decoration-warning="alert == 'soon'">
+                            <field name="doc_type"/>
+                            <field name="number"/>
+                            <field name="issuer"/>
+                            <field name="date_issue"/>
+                            <field name="date_expiry"/>
+                            <field name="days_left" invisible="alert == 'none'"/>
+                            <field name="alert" widget="badge" decoration-danger="alert == 'expired'" decoration-warning="alert == 'soon'" decoration-success="alert == 'ok'"/>
+                            <field name="file" filename="file_name" widget="binary"/>
+                            <field name="file_name" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="gs_custody" string="العهد والمخالفات" groups="hr.group_hr_user">
+                    <field name="gs_custody_ids" readonly="1">
+                        <list decoration-muted="state != 'held'">
+                            <field name="name"/>
+                            <field name="quantity"/>
+                            <field name="value"/>
+                            <field name="date_delivered"/>
+                            <field name="date_returned"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                    <field name="gs_violation_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="type_id"/>
+                            <field name="penalty_kind"/>
+                            <field name="amount"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_list_gs" model="ir.ui.view">
+        <field name="name">hr.employee.list.gs</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="gs_code" optional="show" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_search_gs" model="ir.ui.view">
+        <field name="name">hr.employee.search.gs</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="gs_code" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
