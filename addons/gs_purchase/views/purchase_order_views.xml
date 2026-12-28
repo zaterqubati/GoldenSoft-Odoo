@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the heading of the order: Odoo's Arabic file leaves it in English -->
+    <record id="purchase_order_form_gs" model="ir.ui.view">
+        <field name="name">purchase.order.form.gs</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]/span[1]" position="replace">
+                <span class="o_form_label" invisible="state not in ('draft', 'sent')">طلب شراء</span>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]/span[2]" position="replace">
+                <span class="o_form_label" invisible="state in ('draft', 'sent')">أمر شراء</span>
+            </xpath>
+        </field>
+    </record>
+</odoo>
