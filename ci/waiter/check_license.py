@@ -40,6 +40,9 @@ with sync_playwright() as pw:
     r = page.request.post(base + "/web/dataset/call_kw/res.partner/create", data={"jsonrpc": "2.0", "method": "call", "params": {
         "model": "res.partner", "method": "create", "args": [{"name": "x"}], "kwargs": {}}})
     ok("غير مفعّل" in r.text() or "ترخيص" in r.text(), "the server refuses changes")
+    r = page.request.post(base + "/web/dataset/call_kw/gs.license/gs_web_status", data={"jsonrpc": "2.0", "method": "call", "params": {
+        "model": "res.partner", "method": "create", "args": [{"name": "y"}], "kwargs": {}}})
+    ok("ترخيص" in r.text(), "a disguised address does not get past it")
     b.close()
 print(f"LICENSE {'ok' if not bad else 'BAD ' + str(len(bad))}", flush=True)
 sys.exit(1 if bad else 0)
