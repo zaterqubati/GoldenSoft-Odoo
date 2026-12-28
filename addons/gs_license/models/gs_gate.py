@@ -35,13 +35,25 @@ class IrHttp(models.AbstractModel):
             pass   # outside a request
 
     @classmethod
+    def _gs_call_target(cls, path):
+        """(model, method) of a web client call. The web client puts them in the address
+        (/web/dataset/call_kw/<model>/<method>); the JSON body is read only when it does not."""
+        parts = path.split("/")
+        if len(parts) >= 6 and parts[4] and parts[5]:
+            return parts[4], parts[5]
+        try:
+            params = (request.get_json_data() or {}).get("params") or {}
+        except Exception:
+            params = {}
+        return params.get("model") or "", params.get("method") or ""
+
+    @classmethod
     def _gs_license_gate(cls):
         if not request or not request.env.uid or request.env.user._is_public():
             return
         path = request.httprequest.path
         if path.startswith(CALL_PATHS):
-            params = request.params or {}
-            model, method = params.get("model") or "", params.get("method") or ""
+            model, method = cls._gs_call_target(path)
             if model.startswith(OPEN_MODELS) or method in READ_METHODS:
                 return
         elif not path.startswith(BLOCKED_PATHS):
