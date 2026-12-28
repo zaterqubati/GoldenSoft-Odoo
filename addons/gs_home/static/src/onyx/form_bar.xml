@@ -9,6 +9,7 @@
             <t t-if="this.gsBar" t-call="gs_home.OnyxBar"/>
         </xpath>
         <xpath expr="//div[hasclass('o_form_view_container')]/Layout" position="after">
+            <t t-if="this.gsBar and this.gsSide.open" t-call="gs_home.OnyxSide"/>
             <t t-if="this.gsBar" t-call="gs_home.OnyxStatus"/>
         </xpath>
     </t>
@@ -42,9 +43,22 @@
                         </t>
                     </div>
                 </span>
+                <button type="button" class="gs-onyx-btn" data-gs="list" t-att-class="{ 'gs-on': this.gsSide.open }" t-on-click="() => this.gsToggleSide()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zm2 2v12h4V6zm6 0v2h8V6zm0 4v2h8v-2zm0 4v2h8v-2z"/></svg><span>List</span></button>
                 <button t-if="this.gsCanSearch" type="button" class="gs-onyx-btn" data-gs="view" t-on-click="() => this.gsView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h16v2H4z"/></svg><span>View</span></button>
             </div>
         </div>
+    </t>
+
+    <t t-name="gs_home.OnyxSide">
+        <aside class="gs-side d-print-none">
+            <input type="search" class="gs-side-search" placeholder="Search by name or number" t-on-input="(ev) => this.gsSideSearch(ev)"/>
+            <div class="gs-side-rows">
+                <t t-foreach="this.gsSideRows" t-as="row" t-key="row.id">
+                    <button type="button" class="gs-side-row" t-att-class="{ active: row.id === this.gsRecord.resId }" t-on-click="() => this.gsOpenRow(row)" t-out="row.name"/>
+                </t>
+                <div t-if="!this.gsSideRows.length" class="gs-side-empty">No records</div>
+            </div>
+        </aside>
     </t>
 
     <t t-name="gs_home.OnyxStatus">

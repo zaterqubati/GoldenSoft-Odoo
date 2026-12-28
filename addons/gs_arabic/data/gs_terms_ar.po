@@ -5149,3 +5149,17 @@ msgstr "الرئيسية"
 msgctxt "gs_home"
 msgid "F2 Add · F4 Edit · F10 Save · F8 Search · Ctrl+Delete Delete · Enter next field"
 msgstr "F2 إضافة · F4 تعديل · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي"
+
+# ---- the records list beside the form ----
+
+msgctxt "gs_home"
+msgid "List"
+msgstr "القائمة"
+
+msgctxt "gs_home"
+msgid "Search by name or number"
+msgstr "بحث بالاسم أو الرقم"
+
+msgctxt "gs_home"
+msgid "No records"
+msgstr "لا توجد سجلات"

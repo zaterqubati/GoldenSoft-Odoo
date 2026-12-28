@@ -107,3 +107,80 @@ div:has(> .gs-onyx-bar) .o_control_panel .o_form_button_create { display: none; 
 .o_action_manager:has(.gs-onyx-status) { padding-bottom: 26px; }
 // the onboarding guide's pointer sat on the toolbar's first button
 .o_tour_pointer { display: none !important; }
+
+// the coloured totals at the bottom of invoices and orders
+.gs-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 6px;
+    margin-top: 16px;
+    padding: 8px;
+    border: 1px solid #D9CBA3;
+    border-radius: 8px;
+    background: #F6F3EC;
+    .gs-total {
+        display: flex;
+        flex-direction: column;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: #fff;
+        border: 1px solid #E6DCC4;
+        > span { font-size: 0.75rem; color: #5A5F68; }
+        .o_field_widget { font-size: 1.05rem; font-weight: 700; color: #1E3357; }
+    }
+    .gs-total-main {
+        background: #1E3357;
+        border-color: #1E3357;
+        > span { color: #CDBB8A; }
+        .o_field_widget, .o_field_widget span { color: #F0CD62; }
+    }
+    .gs-total-words {
+        grid-column: 1 / -1;
+        background: #EFE8D8;
+        .o_field_widget { font-weight: 600; color: #8A7446; }
+    }
+}
+
+// the records of the screen beside the form (on the left in Arabic, as in the desktop systems)
+.o_form_view_container:has(> .gs-side) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    > * { grid-column: 1 / -1; }
+    > .o_content { grid-column: 1; grid-row: 4; min-height: 0; overflow: auto; }
+    > .gs-side { grid-column: 2; grid-row: 4; }
+}
+.gs-side {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-inline-start: 1px solid #D9CBA3;
+    background: #F6F3EC;
+    .gs-side-search {
+        margin: 6px;
+        padding: 4px 8px;
+        border: 1px solid #D9CBA3;
+        border-radius: 5px;
+        background: #fff;
+    }
+    .gs-side-rows { flex: 1 1 auto; overflow-y: auto; padding-bottom: 30px; }
+    .gs-side-row {
+        display: block;
+        width: 100%;
+        padding: 4px 10px;
+        border: 0;
+        border-bottom: 1px solid #EFE8D8;
+        background: none;
+        text-align: start;
+        font-size: 0.85rem;
+        color: #23272E;
+        &:hover { background: #EFE8D8; }
+        &.active { background: #1E3357; color: #F0CD62; font-weight: 600; }
+    }
+    .gs-side-empty { padding: 10px; color: #8A8F98; font-size: 0.8rem; }
+}
+.gs-onyx-bar .gs-onyx-btn.gs-on { background: #EFE8D8; border-color: #C5B27E; }
+@media (max-width: 991.98px) {
+    .o_form_view_container:has(> .gs-side) { display: flex; }
+    .gs-side { display: none; }
+}
