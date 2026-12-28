@@ -9,7 +9,7 @@
     "license": "OPL-1",
     "depends": ["hr", "hr_holidays", "gs_payroll", "gs_access", "gs_home"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/gs_hr_data.xml",
         "data/gs_hr_permissions.xml",
         "views/gs_hr_views.xml",
