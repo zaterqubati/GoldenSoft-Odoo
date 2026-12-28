@@ -12,6 +12,9 @@ export class GsLicenseGate extends Component {
         this.orm = useService("orm");
         this.state = proxy({ key: "", error: "", done: null, busy: false, copied: false });
     }
+    setKey(ev) {
+        this.state.key = ev.target.value;
+    }
     get status() {
         return this.props.status;
     }
