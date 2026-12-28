@@ -5029,3 +5029,137 @@ msgstr "وجبة مجمّعة"
 msgctxt "uom"
 msgid "Units"
 msgstr "حبة"
+
+# ---- purchases: the words of the desktop accounting systems ----
+
+msgctxt "purchase"
+msgid "Purchase"
+msgstr "المشتريات"
+
+msgctxt "purchase"
+msgid "Vendors"
+msgstr "الموردون"
+
+msgctxt "purchase"
+msgid "Vendor"
+msgstr "المورد"
+
+msgctxt "purchase"
+msgid "Requests for Quotation"
+msgstr "طلبات الشراء"
+
+msgctxt "purchase"
+msgid "Request for Quotation"
+msgstr "طلب شراء"
+
+msgctxt "purchase"
+msgid "RFQ"
+msgstr "طلب شراء"
+
+msgctxt "purchase"
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+
+msgctxt "purchase"
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+msgctxt "purchase"
+msgid "Confirm Order"
+msgstr "اعتماد أمر الشراء"
+
+msgctxt "purchase"
+msgid "Buyer"
+msgstr "مسؤول الشراء"
+
+msgctxt "purchase"
+msgid "Reporting"
+msgstr "التقارير"
+
+msgctxt "purchase"
+msgid "Purchase Analysis"
+msgstr "تحليل المشتريات"
+
+msgctxt "purchase"
+msgid "Vendor Bills"
+msgstr "فواتير المشتريات"
+
+msgctxt "purchase"
+msgid "Vendor Bill"
+msgstr "فاتورة مشتريات"
+
+msgctxt "purchase"
+msgid "Vendor Pricelists"
+msgstr "أسعار الموردين"
+
+msgctxt "purchase"
+msgid "Expected Arrival"
+msgstr "موعد الوصول المتوقع"
+
+msgctxt "purchase_requisition"
+msgid "Purchase Agreements"
+msgstr "اتفاقيات الشراء"
+
+msgctxt "purchase_requisition"
+msgid "Compare Product Lines"
+msgstr "مقارنة عروض الموردين"
+
+msgctxt "purchase_requisition"
+msgid "Alternatives"
+msgstr "عروض بديلة"
+
+msgctxt "account"
+msgid "Vendor Bills"
+msgstr "فواتير المشتريات"
+
+msgctxt "account"
+msgid "Refunds"
+msgstr "المردودات"
+
+# ---- entry screens in the desktop style: more buttons, the ribbon ----
+
+msgctxt "gs_home"
+msgid "Add"
+msgstr "إضافة"
+
+msgctxt "gs_home"
+msgid "Edit"
+msgstr "تعديل"
+
+msgctxt "gs_home"
+msgid "First"
+msgstr "الأول"
+
+msgctxt "gs_home"
+msgid "Last"
+msgstr "الأخير"
+
+msgctxt "gs_home"
+msgid "View"
+msgstr "عرض"
+
+msgctxt "gs_home"
+msgid "Close"
+msgstr "إغلاق"
+
+msgctxt "gs_home"
+msgid "Main screen"
+msgstr "الرئيسية"
+
+msgctxt "gs_home"
+msgid "F2 Add · F4 Edit · F10 Save · F8 Search · Ctrl+Delete Delete · Enter next field"
+msgstr "F2 إضافة · F4 تعديل · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي"
+
+# ---- the records list beside the form ----
+
+msgctxt "gs_home"
+msgid "List"
+msgstr "القائمة"
+
+msgctxt "gs_home"
+msgid "Search by name or number"
+msgstr "بحث بالاسم أو الرقم"
+
+msgctxt "gs_home"
+msgid "No records"
+msgstr "لا توجد سجلات"

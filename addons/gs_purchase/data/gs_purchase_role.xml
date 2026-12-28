@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="role_purchaser" model="gs.role">
+        <field name="name">مسؤول المشتريات</field>
+        <field name="code">purchaser</field>
+        <field name="sequence">65</field>
+        <field name="description">الموردون وطلبات الشراء وعروض الأسعار وأوامر الشراء ومتابعة الاستلام. لا يعتمد أمر الشراء، يعتمده المدير.</field>
+        <field name="default_scope">branch</field>
+        <field name="is_template" eval="True"/>
+        <field name="implied_group_ids" eval="[Command.set([ref('base.group_user'), ref('purchase.group_purchase_user'), ref('stock.group_stock_user')])]"/>
+        <field name="permission_line_ids" eval="[Command.clear(), Command.create({'permission_id': ref('perm_purchase_order_view')}), Command.create({'permission_id': ref('perm_purchase_order_create')}), Command.create({'permission_id': ref('perm_purchase_order_update')}), Command.create({'permission_id': ref('perm_purchase_order_print')}), Command.create({'permission_id': ref('perm_purchase_order_export')}), Command.create({'permission_id': ref('gs_access.perm_res_partner_view')}), Command.create({'permission_id': ref('gs_access.perm_res_partner_create')}), Command.create({'permission_id': ref('gs_access.perm_res_partner_update')}), Command.create({'permission_id': ref('gs_access.perm_stock_picking_view')}), Command.create({'permission_id': ref('gs_access.perm_product_template_view')})]"/>
+    </record>
+</odoo>

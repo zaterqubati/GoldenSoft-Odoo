@@ -27,7 +27,7 @@ class TestGsLicense(TransactionCase):
         patcher = patch.object(GsLicense, "_public_key", lambda _self: self.private.public_key())
         patcher.start()
         self.addCleanup(patcher.stop)
-        self.lic = self.env["gs.license"]
+        self.lic = self.env["gs.license"].with_context(gs_license_real=True)
         set_param(self.env, "gs_license.key", False)
         self.today = fields.Date.today()
 
@@ -37,18 +37,30 @@ class TestGsLicense(TransactionCase):
         body = "GS1." + b64e(json.dumps(payload).encode())
         return body + "." + b64e(self.private.sign(body.encode()))
 
-    def test_trial(self):
-        set_param(self.env, "gs_license.trial_start", str(self.today))
-        self.assertEqual(self.lic._check()["state"], "trial")
-        set_param(self.env, "gs_license.trial_start", str(self.today - timedelta(days=30)))
+    def test_no_free_trial(self):
+        """Without a key nothing works, from the first day."""
+        self.assertEqual(self.lic._status()["state"], "unlicensed")
+        self.assertFalse(self.lic._is_usable())
         with self.assertRaises(UserError):
             self.lic._check("فتح الكاشير")
+        status = self.lic.gs_web_status()
+        self.assertFalse(status["ok"])
+        self.assertTrue(status["request_code"].startswith("GSREQ1."))
 
-    def test_trial_cannot_be_extended_by_editing_the_parameter(self):
-        old = self.today - timedelta(days=40)
-        with patch.object(GsLicense, "_db_created", lambda _self: old):
-            set_param(self.env, "gs_license.trial_start", str(self.today + timedelta(days=365)))
-            self.assertEqual(self.lic._status()["state"], "trial_over")
+    def test_key_opens_the_system(self):
+        self.lic.gs_web_activate(self._key())
+        self.assertTrue(self.lic._is_usable())
+        self.assertEqual(self.lic.gs_web_status(), {"ok": True})
+
+    def test_only_admin_activates(self):
+        user = self.env["res.users"].create({"name": "كاشير", "login": "gs_lic_cashier",
+                                             "group_ids": [(6, 0, [self.env.ref("base.group_user").id])]})
+        with self.assertRaises(UserError):
+            self.lic.with_user(user).gs_web_activate(self._key())
+
+    def test_other_modules_run_in_tests(self):
+        """Odoo's test runner may use the other modules without a key; real use may not."""
+        self.assertTrue(self.env["gs.license"]._is_usable())
 
     def test_db_created_is_real(self):
         self.assertLessEqual(self.lic._db_created(), self.today)
@@ -102,8 +114,8 @@ class TestGsLicense(TransactionCase):
             self.lic._check()
 
     def test_wizard(self):
-        wiz = self.env["gs.license.wizard"].create({"key": self._key()})
+        wiz = self.env["gs.license.wizard"].with_context(gs_license_real=True).create({"key": self._key()})
         wiz.action_apply()
-        wiz = self.env["gs.license.wizard"].create({})
+        wiz = self.env["gs.license.wizard"].with_context(gs_license_real=True).create({})
         self.assertEqual(wiz.state, "ساري")
         self.assertEqual(wiz.terminals, 2)
