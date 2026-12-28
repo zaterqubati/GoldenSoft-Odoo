@@ -78,7 +78,7 @@ class TestGsPurchase(TransactionCase):
         self.assertEqual(len(manager.permission_line_ids.filtered(lambda l: l.permission_id == approve)), 1, "no duplicates")
 
     def test_totals_boxes(self):
-        po = self.env["purchase.order"].with_context(lang="ar_001").create({
+        po = self.env["purchase.order"].create({
             "partner_id": self.vendor.id,
             "order_line": [(0, 0, {"product_id": self.tomato.id, "product_qty": 4, "price_unit": 250, "discount": 10})],
         })
