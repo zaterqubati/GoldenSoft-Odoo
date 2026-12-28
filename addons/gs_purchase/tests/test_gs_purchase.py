@@ -76,3 +76,13 @@ class TestGsPurchase(TransactionCase):
         # the rights come back after gs_access rewrites its roles
         self.env["gs.role"]._gs_purchase_rights()
         self.assertEqual(len(manager.permission_line_ids.filtered(lambda l: l.permission_id == approve)), 1, "no duplicates")
+
+    def test_totals_boxes(self):
+        po = self.env["purchase.order"].with_context(lang="ar_001").create({
+            "partner_id": self.vendor.id,
+            "order_line": [(0, 0, {"product_id": self.tomato.id, "product_qty": 4, "price_unit": 250, "discount": 10})],
+        })
+        self.assertEqual(po.gs_total_qty, 4)
+        self.assertAlmostEqual(po.gs_total_discount, 100)
+        if po.gs_amount_words:   # empty only when the words library is missing
+            self.assertTrue(po.gs_amount_words.endswith("فقط لا غير"), po.gs_amount_words)
