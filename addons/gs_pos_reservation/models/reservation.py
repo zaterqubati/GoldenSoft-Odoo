@@ -74,7 +74,7 @@ class GsTableReservation(models.Model):
     @api.model
     def gs_pos_upcoming(self, config_id, hours_ahead=3):
         """{table_id: {"time", "name", "guests", "now"}} for reservations happening now or soon."""
-        if not self.env["gs.license"]._status()["state"] in ("valid", "grace", "trial"):
+        if not self.env["gs.license"]._is_usable():
             return {}
         config = self.env["pos.config"].browse(config_id).exists()
         now = fields.Datetime.now()
