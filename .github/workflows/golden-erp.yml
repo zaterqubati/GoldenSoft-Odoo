@@ -218,8 +218,9 @@ jobs:
         New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-signin.txt | Out-Null
         $root = Get-Content C:\root.txt
         $py = "$root\python\python.exe"; $bin = "$root\server\odoo-bin"; $conf = "$root\server\odoo.conf"
-        Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$root\server"
+        Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$root\server" -RedirectStandardError C:\odoo-stderr.txt -RedirectStandardOutput C:\odoo-stdout.txt
         for ($i = 0; $i -lt 60; $i++) { try { $null = Invoke-WebRequest http://localhost:8069/web/login -UseBasicParsing -TimeoutSec 15; break } catch { Start-Sleep 5 } }
+        if (-not (Test-NetConnection localhost -Port 8069 -InformationLevel Quiet)) { "ODOO DID NOT START"; Get-Content C:\odoo-stderr.txt -Tail 40 -ErrorAction SilentlyContinue; Get-Content C:\odoo-stdout.txt -Tail 20 -ErrorAction SilentlyContinue; whoami; whoami /groups | Select-String "High Mandatory|Administrators" }
         $body = @{ jsonrpc = "2.0"; method = "call"; params = @{ db = "restaurant"; login = "admin"; password = "Check-Pass-2026" } } | ConvertTo-Json
         $l = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body
         "LOGIN uid $($l.result.uid)"; if (-not $l.result.uid) { throw "sign-in refused" }
@@ -271,7 +272,7 @@ jobs:
       run: |
         New-Item -ItemType Directory -Force C:\report | Out-Null
         Copy-Item C:\GoldenSoft\logs\* C:\report\ -ErrorAction SilentlyContinue
-        Copy-Item C:\inno.log, C:\inno-update.log, C:\odoo-run.log C:\report\ -ErrorAction SilentlyContinue
+        Copy-Item C:\inno.log, C:\inno-update.log, C:\odoo-run.log, C:\odoo-stderr.txt, C:\odoo-stdout.txt C:\report\ -ErrorAction SilentlyContinue
         Get-CimInstance Win32_Service | Where-Object { $_.Name -match "postgres|odoo" } | Format-Table Name, State, StartName -AutoSize | Out-String -Width 300 | Set-Content C:\report\services.txt
         $b = "ci-logs/setup-" + ($env:CIRCLE_BRANCH -replace "/", "-")
         & "C:\Program Files\Git\bin\bash.exe" ci/circle/report.sh /c/report $b
