@@ -15,10 +15,19 @@ def ok(cond, what):
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     page = b.new_context(viewport={"width": 1280, "height": 800}, locale="ar").new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.on("console", lambda m: errors.append("console: " + m.text[:300]) if m.type == "error" else None)
     page.goto(base + "/web/login")
     page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
     page.click("button[type=submit]")
-    page.wait_for_selector(".gs-gate", timeout=60000); time.sleep(1)
+    page.wait_for_selector(".o_main_navbar, .gs-gate", timeout=60000); time.sleep(3)
+    r = page.request.post(base + "/web/dataset/call_kw/gs.license/gs_web_status", data={"jsonrpc": "2.0", "method": "call", "params": {
+        "model": "gs.license", "method": "gs_web_status", "args": [], "kwargs": {}}})
+    print("server status:", r.text()[:300])
+    page.screenshot(path="out/l0_after_login.png")
+    if not page.locator(".gs-gate").count():
+        print("page errors:", errors[:5])
     text = page.locator(".gs-gate").inner_text()
     ok("غير مفعّل" in text and "GSREQ1." in text, "license screen with the request code")
     ok(page.locator(".gs-gate textarea").count() == 1, "the administrator can paste a key")
