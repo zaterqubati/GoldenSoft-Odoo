@@ -1,0 +1,1 @@
+feature/gs-hr 99cb6dcde1940570e3cac73adb77edda311d80c9 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52329784464
