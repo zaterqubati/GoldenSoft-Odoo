@@ -6,7 +6,10 @@ def amount_in_words(currency, amount, lang):
     «ألف وخمسمائة ريال فقط لا غير». Empty when the words library is missing."""
     if not currency:
         return ""
-    words = currency.with_context(lang=lang or "ar_001").amount_to_text(abs(amount or 0))
+    env = currency.env
+    if not lang or not env["res.lang"]._lang_get(lang):
+        lang = env.user.lang or "en_US"
+    words = currency.with_context(lang=lang).amount_to_text(abs(amount or 0))
     return f"{words} فقط لا غير" if words else ""
 
 
