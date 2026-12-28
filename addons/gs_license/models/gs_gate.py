@@ -36,16 +36,18 @@ class IrHttp(models.AbstractModel):
 
     @classmethod
     def _gs_call_target(cls, path):
-        """(model, method) of a web client call. The web client puts them in the address
-        (/web/dataset/call_kw/<model>/<method>); the JSON body is read only when it does not."""
-        parts = path.split("/")
-        if len(parts) >= 6 and parts[4] and parts[5]:
-            return parts[4], parts[5]
+        """(model, method) of a web client call, from the JSON body Odoo will run (the address
+        /web/dataset/call_kw/<model>/<method> is only a label and could say something else)."""
         try:
             params = (request.get_json_data() or {}).get("params") or {}
         except Exception:
             params = {}
-        return params.get("model") or "", params.get("method") or ""
+        model, method = params.get("model") or "", params.get("method") or ""
+        if not model:
+            parts = path.split("/")
+            if len(parts) >= 6:
+                model, method = parts[4], parts[5]
+        return model, method
 
     @classmethod
     def _gs_license_gate(cls):
