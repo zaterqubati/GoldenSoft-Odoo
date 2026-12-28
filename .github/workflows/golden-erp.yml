@@ -222,6 +222,8 @@ jobs:
       run: |
         New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-signin.txt | Out-Null
         $root = Get-Content C:\root.txt
+        # GitHub's Windows machine sets PGUSER=postgres (its own PostgreSQL); a customer PC has none
+        foreach ($k in "PGUSER", "PGPASSWORD", "PGHOST", "PGPORT", "PGDATABASE") { Remove-Item "env:$k" -ErrorAction SilentlyContinue }
         $py = "$root\python\python.exe"; $bin = "$root\server\odoo-bin"; $conf = "$root\server\odoo.conf"
         Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$root\server" -RedirectStandardError C:\odoo-stderr.txt -RedirectStandardOutput C:\odoo-stdout.txt
         for ($i = 0; $i -lt 60; $i++) { try { $null = Invoke-WebRequest http://localhost:8069/web/login -UseBasicParsing -TimeoutSec 15; break } catch { Start-Sleep 5 } }
