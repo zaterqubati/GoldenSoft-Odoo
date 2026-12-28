@@ -18,8 +18,13 @@ from odoo.exceptions import UserError
 PUBLIC_KEY_B64 = "9fb8raz0IPW/2usNKAZMRjylPlYsUYzOxQyRvuQpzmw="
 PREFIX = "GS1"
 REQUEST_PREFIX = "GSREQ1"
-TRIAL_DAYS = 14
-GRACE_DAYS = 7
+GRACE_DAYS = 7           # after a paid key ends; there is no free trial
+
+
+def _in_tests():
+    """True while Odoo's own test runner is running tests (never in normal use)."""
+    from odoo.modules import module
+    return bool(getattr(module, "current_test", None))
 
 
 def get_param(env, key, default=None):
@@ -103,7 +108,7 @@ class GsLicense(models.AbstractModel):
     # -------------------------------------------------------------- status
     @api.model
     def _status(self):
-        """state: valid, grace, trial, expired, trial_over, invalid, other_db"""
+        """state: valid, grace, unlicensed, expired, invalid, other_db, other_company"""
         today = fields.Date.context_today(self)
         key = get_param(self.env, "gs_license.key")
         if key:
@@ -126,22 +131,36 @@ class GsLicense(models.AbstractModel):
                 return {"state": "grace", **info,
                         "message": f"انتهى الترخيص في {expires}. يتوقف النظام بعد {GRACE_DAYS} أيام من الانتهاء."}
             return {"state": "expired", **info, "message": f"انتهى الترخيص في {expires}."}
-        # the trial starts when the database was created; editing the parameter cannot move it later
-        start = self._db_created()
-        stored = get_param(self.env, "gs_license.trial_start")
-        if stored:
-            start = min(start, fields.Date.to_date(stored))
-        end = start + timedelta(days=TRIAL_DAYS)
-        if today <= end:
-            return {"state": "trial", "expires": end, "days_left": (end - today).days, "terminals": 1,
-                    "message": f"يعمل النظام حتى {end} بانتظار التفعيل."}
-        return {"state": "trial_over", "expires": end, "message": f"انتهت مهلة التفعيل في {end}. أدخل مفتاح الترخيص."}
+        # no key: GOLDEN ERP does not work, only its license screen
+        return {"state": "unlicensed", "message": "النظام غير مفعّل. أدخل مفتاح الترخيص."}
+
+    @api.model
+    def _is_usable(self):
+        if _in_tests() and not self.env.context.get("gs_license_real"):
+            return True
+        return self._status()["state"] in ("valid", "grace")
+
+    @api.model
+    def _gs_contact(self):
+        return get_param(self.env, "gs_license.contact", "GOLDEN ERP")
+
+    @api.model
+    def gs_web_status(self):
+        """For the web client: may this database be used, and what to show when not."""
+        if self._is_usable():
+            return {"ok": True}
+        status = self._status()
+        return {"ok": False, "message": status.get("message", ""), "request_code": self._request_code(),
+                "contact": self._gs_contact(), "is_admin": self.env.user.has_group("base.group_system"),
+                "db_uuid": self._db_uuid(), "company": self._company_name()}
 
     @api.model
     def _check(self, feature="", terminals_in_use=0):
         """Raises when the GOLDEN ERP modules may not be used now."""
+        if _in_tests() and not self.env.context.get("gs_license_real"):
+            return {"state": "valid", "terminals": 0}
         status = self._status()
-        if status["state"] not in ("valid", "grace", "trial"):
+        if status["state"] not in ("valid", "grace"):
             contact = get_param(self.env, "gs_license.contact", "GOLDEN ERP")
             raise UserError(f"{status.get('message', '')}\nلا يمكن {feature or 'المتابعة'} بدون ترخيص ساري.\n"
                             f"رمز الطلب: {self._request_code()}\nللتجديد تواصل مع: {contact}")
@@ -150,6 +169,16 @@ class GsLicense(models.AbstractModel):
             raise UserError(f"الترخيص يسمح بـ {allowed} كاشير، وعدد الكاشيرات المستخدمة {terminals_in_use}.\n"
                             "أوقف أحد الكاشيرات أو اطلب ترخيصاً لعدد أكبر.")
         return status
+
+    @api.model
+    def gs_web_activate(self, key):
+        """The license screen shown instead of the system: only a system administrator may enter a key."""
+        if not self.env.user.has_group("base.group_system"):
+            raise UserError("تفعيل الترخيص لمدير النظام فقط. اطلب منه إدخال المفتاح.")
+        if not (key or "").strip():
+            raise UserError("الصق مفتاح الترخيص أولاً.")
+        payload = self._set_key(key)
+        return {"customer": payload.get("customer"), "expires": payload.get("expires")}
 
     @api.model
     def _set_key(self, key):
@@ -181,8 +210,8 @@ class GsLicenseWizard(models.TransientModel):
     terminals = fields.Integer(string="عدد الكاشيرات", readonly=True, compute="_compute_info")
     message = fields.Char(string="ملاحظة", readonly=True, compute="_compute_info")
 
-    STATES = {"valid": "ساري", "grace": "منتهي (فترة سماح)", "trial": "بانتظار التفعيل", "expired": "منتهي",
-              "trial_over": "انتهت مهلة التفعيل", "invalid": "غير صالح", "other_db": "لقاعدة أخرى",
+    STATES = {"valid": "ساري", "grace": "منتهي (فترة سماح)", "unlicensed": "غير مفعّل", "expired": "منتهي",
+              "invalid": "غير صالح", "other_db": "لقاعدة أخرى",
               "other_company": "لشركة أخرى"}
 
     def _compute_info(self):
