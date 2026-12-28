@@ -2,11 +2,11 @@
 import { patch } from "@web/core/utils/patch";
 import { useService } from "@web/core/utils/hooks";
 import { WebClient } from "@web/webclient/webclient";
-import { Component, onWillStart, proxy } from "@odoo/owl";
+import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
 
 export class GsLicenseGate extends Component {
     static template = "gs_license.Gate";
-    static props = ["status"];
+    props = useProps({ status: t.object() });
 
     setup() {
         this.orm = useService("orm");
