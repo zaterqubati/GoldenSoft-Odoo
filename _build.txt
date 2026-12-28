@@ -1,0 +1,1 @@
+feature/license-required 69e0b883d4490a78b4af9f0bd6ad6c6ea20ec9da https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52236613799
