@@ -1,0 +1,1 @@
+feature/gs-purchase 667dfb059db1eeb651c97ab0f1601f35c3ba723c https://circleci.com/gh/zaterqubati/GoldenSoft-Odoo/199
