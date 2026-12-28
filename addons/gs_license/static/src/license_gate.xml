@@ -29,7 +29,7 @@
                     </div>
                     <div class="gs-gate-meta">الشركة: <b t-out="this.status.company"/> · رقم القاعدة: <span dir="ltr" t-out="this.status.db_uuid"/></div>
                     <t t-if="this.status.is_admin">
-                        <textarea class="form-control gs-gate-key" dir="ltr" placeholder="GS1...." t-model="this.state.key"/>
+                        <textarea class="form-control gs-gate-key" dir="ltr" placeholder="GS1...." t-on-input="(ev) => this.state.key = ev.target.value"/>
                         <button type="button" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.activate()">تفعيل المفتاح</button>
                     </t>
                     <p t-else="" class="gs-gate-msg">تفعيل الترخيص لمدير النظام. اطلب منه الدخول وإدخال المفتاح.</p>
