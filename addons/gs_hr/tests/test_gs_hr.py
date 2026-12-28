@@ -87,7 +87,7 @@ class TestGsHr(TransactionCase):
         Leave = self.env["hr.leave"].with_context(leave_skip_state_check=True, mail_create_nolog=True)
         type_field = "work_entry_type_id" if "work_entry_type_id" in Leave._fields else "holiday_status_id"
         leave = Leave.create({"employee_id": self.emp.id, type_field: unpaid.id,
-                              "request_date_from": date(2097, 2, 2), "request_date_to": date(2097, 2, 3)})
+                              "request_date_from": date(2097, 2, 4), "request_date_to": date(2097, 2, 5)})
         leave.sudo().write({"state": "validate"})
         slip = self.env["gs.payslip"].create({"employee_id": self.emp.id, "date_from": date(2097, 2, 1), "date_to": date(2097, 2, 28)})
         self.assertGreater(slip.absence_days, 0, "unpaid time off is deducted")
