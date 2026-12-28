@@ -1,6 +1,13 @@
 from odoo import api, fields, models
 
 
+# currency names in Arabic when Odoo's are left in English (Rial, Dollar...)
+AR_UNITS = {
+    "YER": ("ريال", "فلس"), "SAR": ("ريال", "هللة"), "USD": ("دولار", "سنت"), "EUR": ("يورو", "سنت"),
+    "AED": ("درهم", "فلس"), "OMR": ("ريال", "بيسة"), "KWD": ("دينار", "فلس"), "EGP": ("جنيه", "قرش"),
+}
+
+
 def amount_in_words(currency, amount, lang):
     """The amount written out in Arabic, as at the bottom of the desktop systems' invoices:
     «ألف وخمسمائة ريال فقط لا غير». Empty when the words library is missing."""
@@ -10,6 +17,13 @@ def amount_in_words(currency, amount, lang):
     if not lang or not env["res.lang"].sudo().search_count([("code", "=", lang), ("active", "=", True)]):
         lang = env.user.lang or "en_US"
     words = currency.with_context(lang=lang).amount_to_text(abs(amount or 0))
+    if words and lang.startswith("ar") and currency.name in AR_UNITS:
+        unit, sub = AR_UNITS[currency.name]
+        if currency.currency_unit_label:
+            words = words.replace(currency.currency_unit_label, unit)
+        if currency.currency_subunit_label:
+            words = words.replace(currency.currency_subunit_label, sub)
+        words = words.replace(" and ", " و")
     return f"{words} فقط لا غير" if words else ""
 
 
