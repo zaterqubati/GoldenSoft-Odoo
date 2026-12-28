@@ -106,6 +106,9 @@ jobs:
       if: always()
     - name: Purchases screens
       run: python3 ci/waiter/check_purchase.py 2>&1 | tee out/purchase.txt
+    - name: Human resources screens
+      if: always()
+      run: python3 ci/waiter/check_hr.py 2>&1 | tee out/hr.txt
       if: always()
     - name: Security check (each role, straight to the server, and open entry points)
       run: python3 ci/waiter/security_check.py 2>&1 | tee out/security.txt
