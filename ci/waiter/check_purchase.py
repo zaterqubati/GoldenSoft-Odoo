@@ -39,6 +39,9 @@ with sync_playwright() as pw:
     page.goto(base + "/odoo/action-purchase.purchase_rfq/new", timeout=60000)
     page.wait_for_selector(".gs-onyx-bar", timeout=30000); time.sleep(1.5)
     ok("إضافة" in page.locator(".gs-onyx-bar").inner_text(), "purchase order screen has the button panel")
+    totals = page.locator(".gs-totals")
+    ok(totals.count() == 1 and "الإجمالي النهائي" in totals.inner_text() and "المبلغ كتابةً" in totals.inner_text(),
+       "coloured totals: " + (" ".join(totals.inner_text().split()) if totals.count() else "none"))
     page.screenshot(path="out/p2_order.png")
     ok(not errors, "no script errors " + "; ".join(errors))
     b.close()

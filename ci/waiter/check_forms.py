@@ -54,6 +54,14 @@ with sync_playwright() as pw:
     ok(editable > 0, f"fields can be typed in after تعديل ({editable})")
     page.locator('.gs-onyx-btn[data-gs="undo"]').click(); time.sleep(1)
     ok("عرض" in page.locator(".gs-onyx-status").inner_text(), "تراجع locks it again")
+    # the records list beside the form: the saved record is in it and highlighted
+    side = page.locator(".gs-side")
+    ok(side.count() == 1, "records list beside the form")
+    if side.count():
+        ok(page.locator(".gs-side-row.active", has_text="عميل تجربة الشريط").count() == 1, "the open record is highlighted in the list")
+        page.fill(".gs-side-search", "عميل"); time.sleep(1.5)
+        ok(page.locator(".gs-side-row").count() >= 1, f"search in the list: {page.locator('.gs-side-row').count()} found")
+        page.screenshot(path="out/f5_side.png")
     # F2 new record
     page.keyboard.press("F2"); time.sleep(1.5)
     ok("سجل جديد" in page.locator(".gs-onyx-status").inner_text(), "F2 opened a new record")
