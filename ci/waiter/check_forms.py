@@ -72,16 +72,11 @@ with sync_playwright() as pw:
     # the systems across the top: a tab per system, its screens under it, the opened screens in a row
     tabs = page.locator(".gs-ribbon-tab").count()
     ok(tabs >= 4, f"ribbon tabs: {tabs}")
-    page.locator(".gs-ribbon-tab", has_text="المبيعات").first.click() if page.locator(".gs-ribbon-tab", has_text="المبيعات").count() else page.locator(".gs-ribbon-tab").nth(2).click()
+    page.locator(".gs-ribbon-tab", has_text="الحسابات").first.click()
     time.sleep(0.5)
-    tool = page.locator(".gs-ribbon-tools > .gs-ribbon-tool").first
-    if tool.count():
-        name = tool.inner_text().strip()
-        tool.click(); time.sleep(2.5)
-    else:
-        page.locator(".gs-ribbon-drop > .gs-ribbon-tool").first.click(); time.sleep(0.5)
-        item = page.locator(".gs-ribbon-menu button").first
-        name = item.inner_text().strip(); item.click(); time.sleep(2.5)
+    tool = page.locator(".gs-ribbon-tools .gs-ribbon-tool").first
+    name = " ".join(tool.inner_text().split())
+    tool.click(); time.sleep(2.5)
     ok(page.locator(".gs-ribbon-screen", has_text=name).count() == 1, f"opened screen in the row: {name}")
     page.screenshot(path="out/f4_ribbon.png")
     ok(page.locator(".o_main_navbar .o_menu_sections:visible").count() == 0, "old top-bar menus hidden")

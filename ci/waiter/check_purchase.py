@@ -25,12 +25,13 @@ with sync_playwright() as pw:
     tab.first.click(); time.sleep(0.8)
     tools = " ".join(page.locator(".gs-ribbon-tools").inner_text().split())
     print("tools:", tools)
-    # open every group of the tab and collect the screens' names
+    # open every section tab of the system and collect the screens' names
     names = []
-    for i in range(page.locator(".gs-ribbon-drop > .gs-ribbon-tool").count()):
-        page.locator(".gs-ribbon-drop > .gs-ribbon-tool").nth(i).click(); time.sleep(0.3)
-        names += [" ".join(t.split()) for t in page.locator(".gs-ribbon-menu button").all_inner_texts()]
-        page.keyboard.press("Escape"); page.mouse.click(5, 790); time.sleep(0.2)
+    for i in range(page.locator(".gs-ribbon-section").count()):
+        page.locator(".gs-ribbon-section").nth(i).click() if "gs-ribbon-direct" not in (page.locator(".gs-ribbon-section").nth(i).get_attribute("class") or "") else None
+        time.sleep(0.3)
+        names += [" ".join(t.split()) for t in page.locator(".gs-ribbon-tools .gs-ribbon-tool").all_inner_texts()]
+    names += [" ".join(t.split()) for t in page.locator(".gs-ribbon-direct").all_inner_texts()]
     print("screens:", names)
     allnames = tools + " " + " ".join(names)
     for want in ["طلبات الشراء", "أوامر الشراء", "استلام البضاعة", "الموردون", "فواتير المشتريات", "مردود المشتريات", "سندات الدفع للموردين"]:
