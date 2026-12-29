@@ -5236,3 +5236,12 @@ msgstr "النوع"
 
 msgid "Active"
 msgstr "نشط"
+
+msgid "System Notifications"
+msgstr "إشعارات النظام"
+
+msgid "User-defined Dashboard Filters"
+msgstr "عوامل تصفية لوحات المتابعة"
+
+msgid "UTMs"
+msgstr "تتبع الحملات"
