@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- generated from REPORTS in models/gs_report.py -->
+    <record id="view_gs_report_form" model="ir.ui.view">
+        <field name="name">gs.report.form</field>
+        <field name="model">gs.report</field>
+        <field name="arch" type="xml">
+            <form string="التقارير" class="gs-report-form">
+                <sheet>
+                    <h2><field name="title" readonly="1"/></h2>
+                    <field name="show_filter" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="report_type" readonly="context.get('default_report_type')"/>
+                            <field name="account_id" invisible="',account_id,' not in show_filter" required="report_type == 'ledger'"/>
+                            <field name="account_kind" invisible="',account_kind,' not in show_filter"/>
+                            <field name="warehouse_id" invisible="',warehouse_id,' not in show_filter"/>
+                            <field name="categ_id" invisible="',categ_id,' not in show_filter"/>
+                            <field name="product_id" invisible="',product_id,' not in show_filter" required="report_type == 'product_card'"/>
+                            <field name="pos_config_id" invisible="',pos_config_id,' not in show_filter"/>
+                        </group>
+                        <group>
+                            <field name="partner_id" invisible="',partner_id,' not in show_filter"/>
+                            <field name="department_id" invisible="',department_id,' not in show_filter"/>
+                            <field name="date_from" invisible="',date_from,' not in show_filter"/>
+                            <field name="date_to" invisible="',date_to,' not in show_filter"/>
+                            <field name="posted_only" invisible="',posted_only,' not in show_filter"/>
+                            <field name="hide_zero" invisible="',hide_zero,' not in show_filter"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_compute" type="object" string="عرض" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_print" type="object" string="طباعة" data-hotkey="p"/>
+                    <button special="cancel" string="إغلاق" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_line_list_ledger" model="ir.ui.view">
+        <field name="name">gs.report.line.list.ledger</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="كشف حساب تفصيلي" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="date" string="التاريخ"/>
+                <field name="ref" string="رقم القيد"/>
+                <field name="name" string="البيان"/>
+                <field name="partner_name" string="الجهة"/>
+                <field name="amt1" string="مدين" widget="monetary"/>
+                <field name="amt2" string="دائن" widget="monetary"/>
+                <field name="amt3" string="الرصيد"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_aging" model="ir.ui.view">
+        <field name="name">gs.report.line.list.aging</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="أعمار الديون" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name" string="العميل / المورد"/>
+                <field name="amt1" string="حتى 30 يوماً" widget="monetary"/>
+                <field name="amt2" string="31 - 60" widget="monetary"/>
+                <field name="amt3" string="61 - 90" widget="monetary"/>
+                <field name="amt4" string="أكثر من 90" widget="monetary"/>
+                <field name="amt5" string="الإجمالي" widget="monetary"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_stock_balance" model="ir.ui.view">
+        <field name="name">gs.report.line.list.stock_balance</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="أرصدة الأصناف في المخازن" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code" string="رقم الصنف"/>
+                <field name="name" string="اسم الصنف"/>
+                <field name="group_name" string="المجموعة"/>
+                <field name="uom" string="الوحدة"/>
+                <field name="qty" string="الكمية"/>
+                <field name="price" string="متوسط التكلفة"/>
+                <field name="amt1" string="القيمة" widget="monetary"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_product_card" model="ir.ui.view">
+        <field name="name">gs.report.line.list.product_card</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="حركة صنف" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="date" string="التاريخ"/>
+                <field name="ref" string="المستند"/>
+                <field name="name" string="الحركة"/>
+                <field name="qty_in" string="وارد"/>
+                <field name="qty_out" string="صادر"/>
+                <field name="qty" string="الرصيد"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_sales_product" model="ir.ui.view">
+        <field name="name">gs.report.line.list.sales_product</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="المبيعات حسب الصنف" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code" string="رقم الصنف"/>
+                <field name="name" string="اسم الصنف"/>
+                <field name="group_name" string="المجموعة"/>
+                <field name="qty" string="الكمية"/>
+                <field name="amt1" string="المبيعات بدون ضريبة" widget="monetary"/>
+                <field name="amt2" string="المبيعات مع الضريبة" widget="monetary"/>
+                <field name="amt3" string="التكلفة" widget="monetary"/>
+                <field name="amt4" string="الربح" widget="monetary"/>
+                <field name="percent" string="نسبة الربح %"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_sales_daily" model="ir.ui.view">
+        <field name="name">gs.report.line.list.sales_daily</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="المبيعات اليومية" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="date" string="اليوم"/>
+                <field name="count" string="عدد الطلبات"/>
+                <field name="amt1" string="بدون ضريبة" widget="monetary"/>
+                <field name="amt2" string="الضريبة" widget="monetary"/>
+                <field name="amt3" string="الإجمالي" widget="monetary"/>
+                <field name="amt4" string="متوسط الطلب"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_sales_cashier" model="ir.ui.view">
+        <field name="name">gs.report.line.list.sales_cashier</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="المبيعات حسب الكاشير ونقطة البيع" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name" string="الكاشير"/>
+                <field name="group_name" string="نقطة البيع"/>
+                <field name="count" string="عدد الطلبات"/>
+                <field name="amt3" string="الإجمالي" widget="monetary"/>
+                <field name="amt4" string="متوسط الطلب"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_sales_payment" model="ir.ui.view">
+        <field name="name">gs.report.line.list.sales_payment</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="المقبوضات حسب طريقة الدفع" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name" string="طريقة الدفع"/>
+                <field name="count" string="عدد العمليات"/>
+                <field name="amt1" string="المبلغ" widget="monetary"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_purchase_product" model="ir.ui.view">
+        <field name="name">gs.report.line.list.purchase_product</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="المشتريات حسب الصنف" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code" string="رقم الصنف"/>
+                <field name="name" string="اسم الصنف"/>
+                <field name="qty" string="الكمية المطلوبة"/>
+                <field name="qty_in" string="الكمية المستلمة"/>
+                <field name="price" string="متوسط السعر"/>
+                <field name="amt1" string="القيمة بدون ضريبة" widget="monetary"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_purchase_supplier" model="ir.ui.view">
+        <field name="name">gs.report.line.list.purchase_supplier</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="المشتريات حسب المورد" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name" string="المورد"/>
+                <field name="count" string="عدد الأوامر"/>
+                <field name="amt1" string="بدون ضريبة" widget="monetary"/>
+                <field name="amt2" string="الإجمالي" widget="monetary"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_payroll" model="ir.ui.view">
+        <field name="name">gs.report.line.list.payroll</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="كشف الرواتب" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code" string="الرقم"/>
+                <field name="name" string="الموظف"/>
+                <field name="group_name" string="القسم"/>
+                <field name="amt1" string="الأساسي" widget="monetary"/>
+                <field name="amt2" string="البدلات والإضافي والمكافآت" widget="monetary"/>
+                <field name="amt3" string="إجمالي الاستحقاق" widget="monetary"/>
+                <field name="amt4" string="الاستقطاعات" widget="monetary"/>
+                <field name="amt5" string="الصافي" widget="monetary"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_line_list_hr_summary" model="ir.ui.view">
+        <field name="name">gs.report.line.list.hr_summary</field>
+        <field name="model">gs.report.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="ملخص شؤون الموظفين" create="0" delete="0" edit="0" decoration-bf="line_type != 'row'"
+                  decoration-info="line_type == 'subtotal'" decoration-primary="line_type == 'total'">
+                <header>
+                    <button name="action_gs_print" type="object" string="طباعة" class="btn-primary" display="always"/>
+                </header>
+                <field name="line_type" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="code" string="الرقم"/>
+                <field name="name" string="الموظف"/>
+                <field name="group_name" string="القسم"/>
+                <field name="qty" string="أيام الإجازات"/>
+                <field name="qty_in" string="ساعات الأذونات"/>
+                <field name="count" string="المخالفات"/>
+                <field name="amt1" string="الجزاءات" widget="monetary"/>
+                <field name="amt2" string="العهد لديه" widget="monetary"/>
+                <button name="action_open" type="object" icon="fa-external-link" title="فتح المستند" invisible="not res_id"/>
+                <field name="res_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_report_ledger" model="ir.actions.act_window">
+        <field name="name">كشف حساب تفصيلي</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'ledger'}</field>
+    </record>
+    <menuitem id="menu_gs_report_ledger" name="كشف حساب تفصيلي" parent="gs_accounting.menu_gs_acc_reports" action="action_gs_report_ledger"
+              sequence="15" groups="account.group_account_readonly"/>
+    <record id="action_gs_report_aging" model="ir.actions.act_window">
+        <field name="name">أعمار الديون</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'aging'}</field>
+    </record>
+    <menuitem id="menu_gs_report_aging" name="أعمار الديون" parent="gs_accounting.menu_gs_acc_reports" action="action_gs_report_aging"
+              sequence="70" groups="account.group_account_readonly"/>
+    <record id="action_gs_report_stock_balance" model="ir.actions.act_window">
+        <field name="name">أرصدة الأصناف في المخازن</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'stock_balance'}</field>
+    </record>
+    <menuitem id="menu_gs_report_stock_balance" name="أرصدة الأصناف في المخازن" parent="stock.menu_warehouse_report" action="action_gs_report_stock_balance"
+              sequence="1" groups="stock.group_stock_user"/>
+    <record id="action_gs_report_product_card" model="ir.actions.act_window">
+        <field name="name">حركة صنف</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'product_card'}</field>
+    </record>
+    <menuitem id="menu_gs_report_product_card" name="حركة صنف" parent="stock.menu_warehouse_report" action="action_gs_report_product_card"
+              sequence="2" groups="stock.group_stock_user"/>
+    <record id="action_gs_report_sales_product" model="ir.actions.act_window">
+        <field name="name">المبيعات حسب الصنف</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'sales_product'}</field>
+    </record>
+    <menuitem id="menu_gs_report_sales_product" name="المبيعات حسب الصنف" parent="point_of_sale.menu_point_rep" action="action_gs_report_sales_product"
+              sequence="1" groups="point_of_sale.group_pos_manager"/>
+    <record id="action_gs_report_sales_daily" model="ir.actions.act_window">
+        <field name="name">المبيعات اليومية</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'sales_daily'}</field>
+    </record>
+    <menuitem id="menu_gs_report_sales_daily" name="المبيعات اليومية" parent="point_of_sale.menu_point_rep" action="action_gs_report_sales_daily"
+              sequence="2" groups="point_of_sale.group_pos_manager"/>
+    <record id="action_gs_report_sales_cashier" model="ir.actions.act_window">
+        <field name="name">المبيعات حسب الكاشير ونقطة البيع</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'sales_cashier'}</field>
+    </record>
+    <menuitem id="menu_gs_report_sales_cashier" name="المبيعات حسب الكاشير ونقطة البيع" parent="point_of_sale.menu_point_rep" action="action_gs_report_sales_cashier"
+              sequence="3" groups="point_of_sale.group_pos_manager"/>
+    <record id="action_gs_report_sales_payment" model="ir.actions.act_window">
+        <field name="name">المقبوضات حسب طريقة الدفع</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'sales_payment'}</field>
+    </record>
+    <menuitem id="menu_gs_report_sales_payment" name="المقبوضات حسب طريقة الدفع" parent="point_of_sale.menu_point_rep" action="action_gs_report_sales_payment"
+              sequence="4" groups="point_of_sale.group_pos_manager"/>
+    <record id="action_gs_report_purchase_product" model="ir.actions.act_window">
+        <field name="name">المشتريات حسب الصنف</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'purchase_product'}</field>
+    </record>
+    <menuitem id="menu_gs_report_purchase_product" name="المشتريات حسب الصنف" parent="purchase.purchase_report_main" action="action_gs_report_purchase_product"
+              sequence="1" groups="purchase.group_purchase_user"/>
+    <record id="action_gs_report_purchase_supplier" model="ir.actions.act_window">
+        <field name="name">المشتريات حسب المورد</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'purchase_supplier'}</field>
+    </record>
+    <menuitem id="menu_gs_report_purchase_supplier" name="المشتريات حسب المورد" parent="purchase.purchase_report_main" action="action_gs_report_purchase_supplier"
+              sequence="2" groups="purchase.group_purchase_user"/>
+    <record id="action_gs_report_payroll" model="ir.actions.act_window">
+        <field name="name">كشف الرواتب</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'payroll'}</field>
+    </record>
+    <menuitem id="menu_gs_report_payroll" name="كشف الرواتب" parent="hr.hr_menu_hr_reports" action="action_gs_report_payroll"
+              sequence="1" groups="hr.group_hr_user"/>
+    <record id="action_gs_report_hr_summary" model="ir.actions.act_window">
+        <field name="name">ملخص شؤون الموظفين</field>
+        <field name="res_model">gs.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_report_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'hr_summary'}</field>
+    </record>
+    <menuitem id="menu_gs_report_hr_summary" name="ملخص شؤون الموظفين" parent="hr.hr_menu_hr_reports" action="action_gs_report_hr_summary"
+              sequence="2" groups="hr.group_hr_user"/>
+</odoo>
