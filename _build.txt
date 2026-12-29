@@ -1,0 +1,1 @@
+feature/gs-default-printer e3aec0e954277df3dfe4e97cc0287f40c4778b04 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52439291129
