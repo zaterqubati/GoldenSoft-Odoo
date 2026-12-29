@@ -226,6 +226,8 @@ jobs:
         # GitHub's Windows machine sets PGUSER=postgres (its own PostgreSQL); a customer PC has none
         foreach ($k in "PGUSER", "PGPASSWORD", "PGHOST", "PGPORT", "PGDATABASE") { Remove-Item "env:$k" -ErrorAction SilentlyContinue }
         $py = "$root\python\python.exe"; $bin = "$root\server\odoo-bin"; $conf = "$root\server\odoo.conf"
+        # as the Odoo service runs on a customer PC (server/setup-server.ps1 gives it these)
+        $env:ODOO_HTTP_SOCKET_TIMEOUT = "20"; $env:ODOO_MAX_HTTP_THREADS = "48"
         Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$root\server" -RedirectStandardError C:\odoo-stderr.txt -RedirectStandardOutput C:\odoo-stdout.txt
         for ($i = 0; $i -lt 60; $i++) { try { $null = Invoke-WebRequest http://localhost:8069/web/login -UseBasicParsing -TimeoutSec 15; break } catch { Start-Sleep 5 } }
         if (-not (Test-NetConnection localhost -Port 8069 -InformationLevel Quiet)) { "ODOO DID NOT START"; Get-Content C:\odoo-stderr.txt -Tail 40 -ErrorAction SilentlyContinue; Get-Content C:\odoo-stdout.txt -Tail 20 -ErrorAction SilentlyContinue; whoami; whoami /groups | Select-String "High Mandatory|Administrators" }
