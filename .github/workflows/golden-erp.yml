@@ -113,6 +113,9 @@ jobs:
     - name: Human resources screens
       run: python3 ci/waiter/check_hr.py 2>&1 | tee out/hr.txt
       if: always()
+    - name: Reports of every system
+      run: python3 ci/waiter/check_reports.py 2>&1 | tee out/reports.txt
+      if: always()
     - name: Main systems, printers, settings, printing
       run: python3 ci/waiter/check_systems.py 2>&1 | tee out/systems.txt
       if: always()
