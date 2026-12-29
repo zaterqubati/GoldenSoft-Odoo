@@ -5163,3 +5163,76 @@ msgstr "بحث بالاسم أو الرقم"
 msgctxt "gs_home"
 msgid "No records"
 msgstr "لا توجد سجلات"
+
+# ---- texts Odoo 20 leaves in English on GOLDEN ERP screens (found by the screen check)
+msgid "Days Off"
+msgstr "أيام الإجازة"
+
+msgid "Requests"
+msgstr "الطلبات"
+
+msgid "Company Holidays"
+msgstr "العطلات الرسمية"
+
+msgid "Automatic Rules"
+msgstr "القواعد التلقائية"
+
+msgid "Calendars"
+msgstr "التقاويم"
+
+msgid "My Calendars"
+msgstr "تقاويمي"
+
+msgid "Owner"
+msgstr "المالك"
+
+msgid "Shared with"
+msgstr "مشترك مع"
+
+msgid "+ Add guests"
+msgstr "+ إضافة مدعوين"
+
+msgid "+ Add a calendar"
+msgstr "+ إضافة تقويم"
+
+msgid "Event Tag"
+msgstr "وسم الموعد"
+
+msgid "Time Type"
+msgstr "نوع الوقت"
+
+msgid "Number Of Days"
+msgstr "عدد الأيام"
+
+msgid "New Request"
+msgstr "طلب جديد"
+
+msgid "Load Public Holidays"
+msgstr "تحميل العطلات الرسمية"
+
+msgid "Time Off Per Employee Analysis"
+msgstr "تحليل الإجازات حسب الموظف"
+
+msgid "Active Employees"
+msgstr "الموظفون على رأس العمل"
+
+msgid "Forecasted"
+msgstr "المتوقع"
+
+msgid "Server action execution"
+msgstr "تنفيذ الإجراء"
+
+msgid "Don't ask me again for this action"
+msgstr "لا تسألني مرة أخرى عن هذا الإجراء"
+
+msgid "Purchase Alternative"
+msgstr "بدائل الشراء"
+
+msgid "Skills Management"
+msgstr "إدارة المهارات"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Active"
+msgstr "نشط"
