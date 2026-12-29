@@ -39,19 +39,25 @@ with sync_playwright() as pw:
             page.screenshot(path=f"out/r_{key}.png")
         except Exception as e:  # noqa: BLE001
             ok(False, f"{key}: {str(e)[:200]}")
-    # print the daily sales from its list
-    page.goto(base + "/odoo/action-gs_reports.action_gs_report_sales_daily", timeout=60000)
-    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1)
-    pdf = None
-    try:
-        with page.expect_download(timeout=90000) as dl:
-            page.locator("button[name=action_print]").click()
-        pdf = open(dl.value.path(), "rb").read()
-    except Exception as e:  # noqa: BLE001
-        print("print error:", e)
-    ok(pdf is not None and pdf[:5] == b"%PDF-", f"report prints a PDF ({len(pdf) if pdf else 0} bytes)")
-    if pdf:
-        open("out/r_sales_daily.pdf", "wb").write(pdf)
+    # print: from the filter screen, and from the list of rows
+    for where in ("filters", "list"):
+        page.goto(base + "/odoo/action-gs_reports.action_gs_report_sales_daily", timeout=60000)
+        page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1)
+        if where == "list":
+            page.locator("button[name=action_compute]").click()
+            page.wait_for_selector(".o_list_view", timeout=60000); time.sleep(1.5)
+        pdf = None
+        try:
+            with page.expect_download(timeout=90000) as dl:
+                page.locator("button[name=action_print]" if where == "filters" else "button[name=action_gs_print]").first.click()
+            pdf = open(dl.value.path(), "rb").read()
+        except Exception as e:  # noqa: BLE001
+            print("print error:", str(e)[:120])
+            page.screenshot(path=f"out/r_print_{where}.png")
+            print("on screen:", " ".join(page.locator(".o_notification, .modal").all_inner_texts())[:400])
+        ok(pdf is not None and pdf[:5] == b"%PDF-", f"report prints a PDF from the {where} ({len(pdf) if pdf else 0} bytes)")
+        if pdf:
+            open(f"out/r_sales_daily_{where}.pdf", "wb").write(pdf)
     ok(not errors, "no script errors " + "; ".join(errors))
     b.close()
 print(f"REPORTS {'ok' if not bad else 'BAD ' + str(len(bad))}", flush=True)
