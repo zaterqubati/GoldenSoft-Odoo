@@ -54,3 +54,10 @@ class TestArabicTerms(TransactionCase):
         self.assertTrue(lang)
         menu = self.env.ref("base.menu_administration").with_context(lang="ar_001")
         self.assertTrue(menu.name)
+
+    def test_english_left_by_odoo(self):
+        for src, ar in [("Days Off", "أيام الإجازة"), ("Company Holidays", "العطلات الرسمية"), ("Requests", "الطلبات"),
+                        ("Calendars", "التقاويم"), ("Automatic Rules", "القواعد التلقائية")]:
+            self.assertEqual(glossary.fix(src, "", "hr_holidays", "ar_001"), ar)
+        # a module's own wording still comes first
+        self.assertEqual(glossary.fix("Automatic Rules", "", "hr_attendance", "ar_001"), "قواعد الاحتساب التلقائي")

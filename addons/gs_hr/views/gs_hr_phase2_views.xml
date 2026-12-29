@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================================================== end of service -->
+    <record id="view_settlement_list" model="ir.ui.view">
+        <field name="name">gs.hr.settlement.list</field>
+        <field name="model">gs.hr.settlement</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="last_day"/>
+                <field name="reason"/>
+                <field name="service_text" optional="show"/>
+                <field name="total_due" sum="الإجمالي" optional="show"/>
+                <field name="total_deduction" sum="الإجمالي" optional="show"/>
+                <field name="net" sum="الإجمالي"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state in ('posted', 'paid')" decoration-info="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_settlement_form" model="ir.ui.view">
+        <field name="name">gs.hr.settlement.form</field>
+        <field name="model">gs.hr.settlement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_recompute" type="object" string="إعادة الحساب من ملف الموظف" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="اعتماد" class="btn-primary" invisible="state != 'draft'" groups="hr.group_hr_user"/>
+                    <button name="action_post" type="object" string="ترحيل القيد" class="btn-primary" invisible="state != 'approved'" groups="hr.group_hr_manager"/>
+                    <button name="action_pay" type="object" string="صرف الصافي" class="btn-primary" invisible="state != 'posted'" groups="hr.group_hr_manager"/>
+                    <button name="action_print" type="object" string="طباعة المخالصة" invisible="state == 'cancel'"/>
+                    <button name="action_draft" type="object" string="إرجاع إلى مسودة" invisible="state not in ('approved', 'cancel')" groups="hr.group_hr_manager"/>
+                    <button name="action_cancel" type="object" string="إلغاء" invisible="state not in ('draft', 'approved')" groups="hr.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,posted,paid"/>
+                </header>
+                <sheet>
+                    <h2><field name="name" readonly="1"/></h2>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group string="الموظف">
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="department_id"/>
+                            <field name="job_title"/>
+                            <field name="hire_date" readonly="state != 'draft'"/>
+                            <field name="last_day" readonly="state != 'draft'"/>
+                            <field name="service_text"/>
+                        </group>
+                        <group string="انتهاء الخدمة">
+                            <field name="reason" readonly="state != 'draft'"/>
+                            <field name="notice_given" readonly="state != 'draft'" invisible="reason in ('death', 'dismissal', 'contract_end', 'retirement')"/>
+                            <field name="notice_days" readonly="state != 'draft'" invisible="notice_given or reason not in ('resignation', 'termination', 'arbitrary')"/>
+                            <field name="wage_base" readonly="state != 'draft'"/>
+                            <field name="monthly_wage" readonly="state != 'draft'"/>
+                            <field name="daily_wage" readonly="state != 'draft'"/>
+                            <field name="insured" readonly="state != 'draft'"/>
+                            <field name="grant_gratuity" readonly="state != 'draft'" invisible="not insured"/>
+                            <field name="gratuity_rate" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="المستحقات">
+                            <field name="gratuity" readonly="state != 'draft'"/>
+                            <label for="leave_pay"/>
+                            <div class="o_row">
+                                <field name="leave_days" readonly="state != 'draft'" class="oe_inline"/> يوم =
+                                <field name="leave_pay" readonly="state != 'draft'" class="oe_inline"/>
+                            </div>
+                            <label for="salary_pay"/>
+                            <div class="o_row">
+                                <field name="salary_days" readonly="state != 'draft'" class="oe_inline"/> يوم =
+                                <field name="salary_pay" readonly="state != 'draft'" class="oe_inline"/>
+                            </div>
+                            <field name="notice_pay" readonly="state != 'draft'" invisible="reason not in ('termination', 'arbitrary')"/>
+                            <field name="compensation" readonly="state != 'draft'" invisible="reason != 'arbitrary'"/>
+                            <field name="other_due" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="الخصومات">
+                            <field name="advance_due" readonly="state != 'draft'"/>
+                            <field name="custody_due" readonly="state != 'draft'"/>
+                            <field name="penalty_due" readonly="state != 'draft'"/>
+                            <field name="notice_deduction" readonly="state != 'draft'" invisible="reason != 'resignation'"/>
+                            <field name="other_deduction" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <div class="gs-totals">
+                        <div class="gs-total"><span>إجمالي المستحقات</span><field name="total_due"/></div>
+                        <div class="gs-total"><span>إجمالي الخصومات</span><field name="total_deduction"/></div>
+                        <div class="gs-total gs-total-main"><span>الصافي المستحق</span><field name="net"/></div>
+                    </div>
+                    <div class="text-muted mb-2"><field name="net_words"/></div>
+                    <group>
+                        <group>
+                            <field name="payment_journal_id" invisible="state not in ('posted', 'paid')" readonly="state == 'paid'"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="payment_move_id" invisible="not payment_move_id"/>
+                        </group>
+                        <group>
+                            <field name="approved_by" invisible="not approved_by"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="ملاحظات" readonly="state not in ('draft', 'approved')"/>
+                    <p class="text-muted small mt-2">
+                        حسب قانون العمل اليمني رقم 5 لسنة 1995: مكافأة نهاية الخدمة أجر شهر على الأقل عن كل سنة خدمة على آخر أجر لغير المشترك في التأمينات (المادة 120)،
+                        ومدة الإنذار 30 يوماً للأجر الشهري (المادة 38)، وتعويض الفصل التعسفي لا يزيد على أجر ستة أشهر (المادة 39). للمنشأة أن تعطي أكثر.
+                    </p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_settlement_search" model="ir.ui.view">
+        <field name="name">gs.hr.settlement.search</field>
+        <field name="model">gs.hr.settlement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="name"/>
+                <filter name="draft" string="مسودة" domain="[('state', '=', 'draft')]"/>
+                <filter name="unpaid" string="لم تُصرف" domain="[('state', 'in', ('approved', 'posted'))]"/>
+                <group>
+                    <filter name="by_reason" string="السبب" context="{'group_by': 'reason'}"/>
+                    <filter name="by_dept" string="القسم" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_settlement" model="ir.actions.act_window">
+        <field name="name">نهاية الخدمة والمخالصة</field>
+        <field name="res_model">gs.hr.settlement</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أنشئ مخالصة لموظف انتهت خدمته</p>
+            <p>يحسب النظام مكافأة نهاية الخدمة وبدل الإجازة وأجر الأيام الأخيرة والإنذار، ويخصم السلف والعهد والجزاءات.</p>
+        </field>
+    </record>
+
+    <!-- ======================================================== training -->
+    <record id="view_training_list" model="ir.ui.view">
+        <field name="name">gs.hr.training.list</field>
+        <field name="model">gs.hr.training</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="trainer" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="hours" sum="الإجمالي" optional="show"/>
+                <field name="trainee_count"/>
+                <field name="passed_count" optional="show"/>
+                <field name="cost" sum="الإجمالي" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'running'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_training_form" model="ir.ui.view">
+        <field name="name">gs.hr.training.form</field>
+        <field name="model">gs.hr.training</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="بدء الدورة" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_done" type="object" string="إنهاء الدورة" class="btn-primary" invisible="state != 'running'"/>
+                    <button name="action_cancel" type="object" string="إلغاء" invisible="state in ('done', 'cancel')"/>
+                    <button name="action_plan" type="object" string="إرجاع إلى مخططة" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,running,done"/>
+                </header>
+                <sheet>
+                    <h2><field name="name" placeholder="اسم الدورة"/></h2>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="trainer"/>
+                            <field name="place"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="hours"/>
+                            <field name="cost"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="المتدربون" name="trainees">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="attendance"/>
+                                    <field name="score"/>
+                                    <field name="result"/>
+                                    <field name="certificate" filename="certificate_name" widget="binary"/>
+                                    <field name="certificate_name" column_invisible="1"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="محاور الدورة" name="topics">
+                            <field name="topics"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_training" model="ir.actions.act_window">
+        <field name="name">الدورات التدريبية</field>
+        <field name="res_model">gs.hr.training</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ======================================================== appraisal -->
+    <record id="view_appraisal_list" model="ir.ui.view">
+        <field name="name">gs.hr.appraisal.list</field>
+        <field name="model">gs.hr.appraisal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="date"/>
+                <field name="period_from" optional="show"/>
+                <field name="period_to" optional="show"/>
+                <field name="evaluator_id" optional="show"/>
+                <field name="total"/>
+                <field name="grade"/>
+                <field name="recommendation" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_appraisal_form" model="ir.ui.view">
+        <field name="name">gs.hr.appraisal.form</field>
+        <field name="model">gs.hr.appraisal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="اعتماد التقييم" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="إرجاع إلى مسودة" invisible="state != 'done'" groups="hr.group_hr_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h2><field name="name" readonly="1"/></h2>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="department_id"/>
+                            <field name="evaluator_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <label for="period_from" string="فترة التقييم"/>
+                            <div class="o_row">
+                                <field name="period_from" readonly="state != 'draft'"/> -
+                                <field name="period_to" readonly="state != 'draft'"/>
+                            </div>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state != 'draft'">
+                        <list editable="bottom">
+                            <field name="criterion_id"/>
+                            <field name="weight" sum="الإجمالي"/>
+                            <field name="score"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                    <div class="gs-totals">
+                        <div class="gs-total gs-total-main"><span>النتيجة %</span><field name="total"/></div>
+                        <div class="gs-total"><span>التقدير</span><field name="grade"/></div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="strengths" readonly="state != 'draft'"/>
+                            <field name="improvements" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="recommendation" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_appraisal" model="ir.actions.act_window">
+        <field name="name">تقييم الأداء</field>
+        <field name="res_model">gs.hr.appraisal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_appraisal_criterion_list" model="ir.ui.view">
+        <field name="name">gs.hr.appraisal.criterion.list</field>
+        <field name="model">gs.hr.appraisal.criterion</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="weight" sum="الإجمالي"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_appraisal_criterion" model="ir.actions.act_window">
+        <field name="name">بنود تقييم الأداء</field>
+        <field name="res_model">gs.hr.appraisal.criterion</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

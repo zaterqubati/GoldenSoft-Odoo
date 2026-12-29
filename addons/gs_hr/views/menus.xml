@@ -6,6 +6,13 @@
     <menuitem id="menu_gs_hr_custody" name="العهد" parent="menu_gs_hr_affairs" action="action_custody" sequence="20"/>
     <menuitem id="menu_gs_hr_violation" name="المخالفات والجزاءات" parent="menu_gs_hr_affairs" action="action_violation" sequence="30"/>
     <menuitem id="menu_gs_hr_document" name="وثائق الموظفين" parent="menu_gs_hr_affairs" action="action_document" sequence="40"/>
+    <menuitem id="menu_gs_hr_settlement" name="نهاية الخدمة والمخالصة" parent="menu_gs_hr_affairs" action="action_settlement" sequence="50"/>
+    <!-- التدريب والتقييم -->
+    <menuitem id="menu_gs_hr_development" name="التدريب والتقييم" parent="hr.menu_hr_root" sequence="16" groups="hr.group_hr_user"/>
+    <menuitem id="menu_gs_hr_training" name="الدورات التدريبية" parent="menu_gs_hr_development" action="action_training" sequence="10"/>
+    <menuitem id="menu_gs_hr_appraisal" name="تقييم الأداء" parent="menu_gs_hr_development" action="action_appraisal" sequence="20"/>
+    <menuitem id="menu_gs_hr_appraisal_criterion" name="بنود تقييم الأداء" parent="hr.menu_human_resources_configuration"
+              action="action_appraisal_criterion" sequence="45" groups="hr.group_hr_manager"/>
     <menuitem id="menu_gs_hr_violation_type" name="لائحة المخالفات" parent="hr.menu_human_resources_configuration"
               action="action_violation_type" sequence="40" groups="hr.group_hr_manager"/>
 </odoo>

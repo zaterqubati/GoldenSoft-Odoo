@@ -84,6 +84,39 @@
                         </list>
                     </field>
                 </page>
+                <page name="gs_training" string="التدريب والتقييم" groups="hr.group_hr_user">
+                    <field name="gs_training_line_ids" readonly="1">
+                        <list>
+                            <field name="training_id"/>
+                            <field name="date_from"/>
+                            <field name="attendance"/>
+                            <field name="score"/>
+                            <field name="result" widget="badge"/>
+                        </list>
+                    </field>
+                    <field name="gs_appraisal_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="period_from"/>
+                            <field name="period_to"/>
+                            <field name="total"/>
+                            <field name="grade"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="gs_settlement" string="نهاية الخدمة" groups="hr.group_hr_user" invisible="not gs_settlement_ids">
+                    <field name="gs_settlement_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="last_day"/>
+                            <field name="reason"/>
+                            <field name="net" sum="الإجمالي"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
             </xpath>
         </field>
     </record>
