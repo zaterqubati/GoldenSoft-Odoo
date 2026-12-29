@@ -2,6 +2,7 @@ from datetime import date
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
+from odoo.tools import mute_logger
 
 
 @tagged("post_install", "-at_install", "gs")
@@ -102,7 +103,7 @@ class TestGsHrPhase2(TransactionCase):
         t.action_done()
         self.assertEqual((t.state, t.passed_count), ("done", 1))
         self.assertIn(t, self.emp.gs_training_line_ids.training_id)
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception), mute_logger("odoo.sql_db"):
             with self.env.cr.savepoint():
                 self.env["gs.hr.training.line"].create({"training_id": t.id, "employee_id": self.emp.id})
 
