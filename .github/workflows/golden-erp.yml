@@ -219,6 +219,7 @@ jobs:
         "BACKUP OK"
       shell: pwsh
     - name: Sign in with the chosen password, then update
+      timeout-minutes: 30
       run: |
         New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-signin.txt | Out-Null
         $root = Get-Content C:\root.txt
@@ -258,22 +259,27 @@ jobs:
         }
         if ((Select-String -Path $conf.FullName -Pattern "^db_password\s*=\s*openpgpwd" -Quiet)) { throw "the database still has the shared default password" }
         "FILES AND DATABASE PASSWORD OK" | Tee-Object -FilePath C:\report\security.txt -Append
-        # printing: the PDF engine and a real report, while the server runs
+        # printing, as a user prints: the CI license, then a real PDF report through the server
         "bin_path in odoo.conf: $((Select-String -Path $conf.FullName -Pattern '^\s*bin_path').Line)" | Tee-Object -FilePath C:\report\print.txt -Append
-        $wk = Get-ChildItem "$root\thirdparty" -Recurse -Filter "wkhtmltopdf.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-        "wkhtmltopdf.exe: $($wk.FullName)" | Tee-Object -FilePath C:\report\print.txt -Append
-        $ps = @(
-          'R = env["ir.actions.report"]',
-          'print("ENGINE", R._get_pdf_engine(), R.get_pdf_engine_state(R._get_pdf_engine()))',
-          'print("BASEURL", env["ir.config_parameter"].sudo().get_str("web.base.url"), env["ir.config_parameter"].sudo().get_str("report.url"))',
-          'm = env["ir.module.module"].search([("name", "=", "base")])',
-          'pdf, kind = R._render_qweb_pdf("base.ir_module_reference_print", m.ids)',
-          'print("PDF", kind, len(pdf), pdf[:5])'
-        ) -join "`n"
-        $out = $ps | & $py $bin shell -c $conf.FullName -d restaurant --no-http --log-level=warn 2>&1 | ForEach-Object { "$_" }
-        $out | Select-Object -Last 25 | Tee-Object -FilePath C:\report\print.txt -Append
+        $lic = (Get-Content ci/waiter/setup_license.py -Raw -ErrorAction SilentlyContinue)
+        if (-not $lic) { $lic = 'import os' + "`n" + 'from odoo.addons.gs_license.models.gs_license import set_param' + "`n" + 'set_param(env, "database.uuid", "golden-erp-ci-0b6e4c1a")' + "`n" + 'k = os.environ.get("GS_CI_LICENSE", "").strip()' + "`n" + 'k and env["gs.license"]._set_key(k)' + "`n" + 'env.cr.commit()' + "`n" + 'print("SETUPL", env["gs.license"].with_context(gs_license_real=True)._status()["state"])' }
+        $sl = $lic | & $py $bin shell -c $conf.FullName -d restaurant --no-http --log-level=warn 2>&1 | ForEach-Object { "$_" } | Select-String "SETUPL"
+        "license: $sl" | Tee-Object -FilePath C:\report\print.txt -Append
         $global:LASTEXITCODE = 0
-        if (-not ($out -match "PDF pdf \d+ b.%PDF")) { "PRINT FAILED" | Tee-Object -FilePath C:\report\print.txt -Append; throw "a PDF report could not be made on Windows" } else { "PRINT OK" | Tee-Object -FilePath C:\report\print.txt -Append }
+        $ws = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+        $null = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body -WebSession $ws
+        $q = @{ jsonrpc = "2.0"; method = "call"; params = @{ model = "ir.module.module"; method = "search"; args = @(,@(,@("name", "=", "base"))); kwargs = @{} } } | ConvertTo-Json -Depth 8
+        $mid = (Invoke-RestMethod http://localhost:8069/web/dataset/call_kw -Method Post -ContentType "application/json" -Body $q -WebSession $ws).result[0]
+        $pdfOk = $false
+        try {
+          $r = Invoke-WebRequest "http://localhost:8069/report/pdf/base.report_irmodulereference/$mid" -WebSession $ws -UseBasicParsing -TimeoutSec 240
+          $bytes = $r.RawContentStream.ToArray()
+          "report: HTTP $($r.StatusCode) $($r.Headers['Content-Type']) $($bytes.Length) bytes" | Tee-Object -FilePath C:\report\print.txt -Append
+          $pdfOk = $bytes.Length -gt 1000 -and [Text.Encoding]::ASCII.GetString($bytes, 0, 5) -eq "%PDF-"
+          if ($pdfOk) { [IO.File]::WriteAllBytes("C:\report\module-reference.pdf", $bytes) }
+        } catch { "report error: $($_.Exception.Message)" | Tee-Object -FilePath C:\report\print.txt -Append }
+        Get-Content C:\odoo-run.log -Tail 400 -ErrorAction SilentlyContinue | Select-String -Pattern "wkhtml|report|pdf" | Select-Object -Last 15 | ForEach-Object { "$_" } | Tee-Object -FilePath C:\report\print.txt -Append
+        if (-not $pdfOk) { "PRINT FAILED" | Tee-Object -FilePath C:\report\print.txt -Append; throw "a PDF report could not be made on Windows" } else { "PRINT OK" | Tee-Object -FilePath C:\report\print.txt -Append }
         Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
         if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
         # the update package (without Odoo) over the installed system
