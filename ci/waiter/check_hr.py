@@ -36,6 +36,21 @@ with sync_playwright() as pw:
     page.goto(base + "/odoo/action-gs_hr.action_violation/new", timeout=60000); time.sleep(2)
     page.screenshot(path="out/h2_violation.png")
     ok(page.locator(".o_statusbar_status").count() == 1, "violation form with its approval steps")
+    # phase 2: end of service, training, appraisal
+    for action, title in [("gs_hr.action_settlement", "نهاية الخدمة والمخالصة"), ("gs_hr.action_training", "الدورات التدريبية"),
+                          ("gs_hr.action_appraisal", "تقييم الأداء")]:
+        page.goto(base + f"/odoo/action-{action}", timeout=60000); time.sleep(2)
+        ok(page.locator(".o_list_view, .o_view_nocontent").count() > 0, f"screen {title}")
+    page.goto(base + "/odoo/action-gs_hr.action_settlement/new", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1.5)
+    form = page.locator(".o_form_view").inner_text()
+    for t in ["مكافأة نهاية الخدمة", "بدل الإجازة غير المستخدمة", "السلف المتبقية", "الصافي المستحق", "المادة 120"]:
+        ok(t in form, f"settlement shows {t}")
+    page.screenshot(path="out/h3_settlement.png")
+    page.goto(base + "/odoo/action-gs_hr.action_appraisal/new", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1.5)
+    ok(page.locator(".o_field_one2many[name=line_ids] .o_data_row").count() >= 6, "appraisal opens with the ready criteria")
+    page.screenshot(path="out/h4_appraisal.png")
     ok(not errors, "no script errors " + "; ".join(errors))
     b.close()
 print(f"HR {'ok' if not bad else 'BAD ' + str(len(bad))}", flush=True)
