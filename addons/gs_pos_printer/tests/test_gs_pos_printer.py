@@ -127,3 +127,14 @@ class TestGsPosPrinter(TransactionCase):
         self.assertEqual(action.res_model, "pos.printer")
         self.assertTrue(self.env.ref("gs_pos_printer.menu_gs_printers").active)
         self.assertFalse(self.env.ref("point_of_sale.menu_pos_printers").active, "one printers screen only")
+
+    def test_follow_windows_default(self):
+        p = self.env["pos.printer"].create({"name": "الفواتير", "printer_type": "gs_windows",
+                                            "gs_windows_default": True, "use_type": "receipt"})
+        self.assertFalse(p.gs_windows_name, "no name needed: it follows Windows")
+        self.assertIn("الافتراضية في ويندوز", p.gs_address)
+        if p._gs_win32() is None:
+            res = p.gs_print_image(self._png(100, 50))
+            self.assertFalse(res["result"])
+            self.assertIn("ويندوز", res["error"])
+            self.assertFalse(p._gs_probe()[0])

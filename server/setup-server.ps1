@@ -72,10 +72,16 @@ if ($svc) {
     foreach ($o in @("PGUSER", "db_user"), @("PGPASSWORD", "db_password"), @("PGHOST", "db_host"), @("PGPORT", "db_port"), @("PGDATABASE", "db_name")) {
         if ([Environment]::GetEnvironmentVariable($o[0], "Machine") -and (Get-Opt $o[1])) { $pgVars += "$($o[0])=$(Get-Opt $o[1])" }
     }
+    # printing: wkhtmltopdf opens its connections ahead and may leave one idle for a few seconds
+    # while a report's styles are first built; Odoo closes an idle connection after 2 s, and
+    # wkhtmltopdf then waits forever (the print never comes). Give it time, and enough threads
+    # for the browsers, the waiters' phones and the printing at once.
+    $httpVars = @("ODOO_HTTP_SOCKET_TIMEOUT=20", "ODOO_MAX_HTTP_THREADS=48")
     $svcKey = "HKLM:\SYSTEM\CurrentControlSet\Services\$($svc.Name)\Parameters"
-    if ($pgVars -and (Test-Path $svcKey)) {
-        New-ItemProperty $svcKey -Name AppEnvironmentExtra -PropertyType MultiString -Value $pgVars -Force | Out-Null
-        Say "PostgreSQL variables of another program found; the service uses odoo.conf instead."
+    if (Test-Path $svcKey) {
+        New-ItemProperty $svcKey -Name AppEnvironmentExtra -PropertyType MultiString -Value @($pgVars + $httpVars) -Force | Out-Null
+        if ($pgVars) { Say "PostgreSQL variables of another program found; the service uses odoo.conf instead." }
+        Say "Service settings for printing reports: $($httpVars -join ', ')"
     }
     sc.exe failure $svc.Name reset= 86400 actions= restart/60000/restart/60000/restart/60000 | Out-Null
     if (-not $NoServiceRestart) { Restart-Service $svc.Name -Force }

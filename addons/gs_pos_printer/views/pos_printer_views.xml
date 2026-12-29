@@ -16,11 +16,13 @@
             </xpath>
             <xpath expr="//field[@name='printer_ip']" position="after">
                 <field name="gs_port" invisible="printer_type != 'gs_escpos'" options="{'format': false}"/>
-                <label for="gs_windows_name" invisible="printer_type != 'gs_windows'"/>
-                <div class="o_row" invisible="printer_type != 'gs_windows'">
-                    <field name="gs_windows_name" required="printer_type == 'gs_windows'" placeholder="مثال: XP-80C"/>
-                    <button name="action_gs_use_default" type="object" string="الطابعة الافتراضية" class="btn-link" icon="fa-star"/>
+                <field name="gs_windows_default" invisible="printer_type != 'gs_windows'"/>
+                <label for="gs_windows_name" invisible="printer_type != 'gs_windows' or gs_windows_default"/>
+                <div class="o_row" invisible="printer_type != 'gs_windows' or gs_windows_default">
+                    <field name="gs_windows_name" required="printer_type == 'gs_windows' and not gs_windows_default" placeholder="مثال: XP-80C"/>
+                    <button name="action_gs_use_default" type="object" string="أخذ اسم الافتراضية الآن" class="btn-link" icon="fa-star"/>
                 </div>
+                <field name="gs_address" invisible="printer_type != 'gs_windows' or not gs_windows_default" string="تطبع الآن على"/>
             </xpath>
             <xpath expr="//field[@name='use_lna']" position="attributes">
                 <attribute name="invisible">printer_type in ('gs_escpos', 'gs_windows')</attribute>
