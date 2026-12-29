@@ -1,11 +1,13 @@
 /**
  * GOLDEN ERP - the systems as tabs across the top (like the desktop accounting systems):
- * a tab per system, under it the system's screens as buttons, and a row with the screens opened.
+ * a tab per system, under it the system's sections as tabs, under them the section's screens
+ * as buttons (no drop-down lists), and a row with the screens opened.
  */
 import { patch } from "@web/core/utils/patch";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { WebClient } from "@web/webclient/webclient";
-import { Component, onMounted, onWillUnmount, proxy } from "@odoo/owl";
+import { Component, proxy } from "@odoo/owl";
+import { groupApps, systemSections } from "./systems";
 
 const SCREENS_KEY = "gs_open_screens";
 const HIDDEN = new Set(["gs_home.menu_gs_home"]);
@@ -47,32 +49,74 @@ export class GsRibbon extends Component {
         this.menu = useService("menu");
         this.action = useService("action");
         this.screens = openScreens;
-        this.state = proxy({ app: null, open: null });
+        this.state = proxy({ app: null, section: {} });
         useBus(this.env.bus, "MENUS:APP-CHANGED", () => {
             this.state.app = null;
         });
-        const close = (ev) => {
-            if (this.state.open && !ev.target.closest(".gs-ribbon-drop")) {
-                this.state.open = null;
-            }
-        };
-        onMounted(() => window.addEventListener("click", close, true));
-        onWillUnmount(() => window.removeEventListener("click", close, true));
     }
 
     get apps() {
         return this.menu.getApps().filter((app) => !HIDDEN.has(app.xmlid));
     }
+    // the main systems (الحسابات، المخازن، إدارة المطاعم، الموارد البشرية ...), each with its apps
+    get systems() {
+        return groupApps(this.apps);
+    }
+    get activeSystem() {
+        const systems = this.systems;
+        if (this.state.app) {
+            const chosen = systems.find((s) => s.key === this.state.app);
+            if (chosen) {
+                return chosen;
+            }
+        }
+        const current = this.menu.getCurrentApp();
+        return (current && systems.find((s) => s.apps.some((a) => a.id === current.id))) || systems[0];
+    }
+    // kept for the main screen and older callers: the app on display
     get activeApp() {
-        const id = this.state.app || (this.menu.getCurrentApp() && this.menu.getCurrentApp().id);
-        return this.apps.find((a) => a.id === id) || this.apps[0];
+        const sys = this.activeSystem;
+        return sys && sys.apps[0];
     }
-    get sections() {
-        const app = this.activeApp;
-        return app ? this.menu.getMenuAsTree(app.id).childrenTree : [];
+    get layout() {
+        const sys = this.activeSystem;
+        return sys ? systemSections(sys, (id) => this.menu.getMenuAsTree(id)) : { tabs: [], direct: [] };
     }
-    // the screens under a section, with the sub-groups' names as headers
-    leaves(section) {
+    get groups() {
+        return this.layout.tabs;
+    }
+    get direct() {
+        return this.layout.direct;
+    }
+    get activeSection() {
+        const sys = this.activeSystem;
+        const groups = this.groups;
+        if (!sys || !groups.length) {
+            return null;
+        }
+        const chosen = this.state.section[sys.key];
+        if (chosen) {
+            const found = groups.find((g) => g.id === chosen);
+            if (found) {
+                return found;
+            }
+        }
+        // the tab of the screen on display
+        const current = openScreens.current;
+        if (current) {
+            const has = (node) => node.id === current || (node.childrenTree || []).some(has);
+            const found = groups.find((g) => g.parts.some((p) => has(p.section)));
+            if (found) {
+                return found;
+            }
+        }
+        return groups[0];
+    }
+    showSection(sec) {
+        this.state.section = { ...this.state.section, [this.activeSystem.key]: sec.id };
+    }
+    // the screens of a tab, with the apps' and sub-groups' names as headers
+    leaves(tab) {
         const rows = [];
         const walk = (node, depth) => {
             for (const child of node.childrenTree || []) {
@@ -84,20 +128,20 @@ export class GsRibbon extends Component {
                 }
             }
         };
-        walk(section, 0);
+        for (const part of tab.parts) {
+            if (tab.showApps) {
+                rows.push({ id: `app-${part.app.id}-${part.section.id}`, name: part.app.name, header: true, depth: 0 });
+            }
+            walk(part.section, tab.showApps ? 1 : 0);
+        }
         return rows;
     }
 
-    showApp(app) {
-        this.state.app = app.id;
-        this.state.open = null;
-    }
-    toggle(id) {
-        this.state.open = this.state.open === id ? null : id;
+    showApp(sys) {
+        this.state.app = sys.key;
     }
     async open(menu) {
-        this.state.open = null;
-        rememberScreen(menu, this.activeApp && this.activeApp.name);
+        rememberScreen(menu, this.activeSystem && this.activeSystem.name);
         await this.menu.selectMenu(menu);
     }
     async openScreen(screen) {
@@ -118,7 +162,6 @@ export class GsRibbon extends Component {
         }
     }
     goHome() {
-        this.state.open = null;
         openScreens.current = null;
         return this.action.doAction("gs_home.action_gs_home", { clearBreadcrumbs: true });
     }

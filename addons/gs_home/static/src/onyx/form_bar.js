@@ -43,7 +43,8 @@ patch(FormController.prototype, {
 
     setup() {
         super.setup(...arguments);
-        this.gsBar = !this.env.inDialog;
+        // not on the settings screens: they have their own حفظ / تراجع
+        this.gsBar = !this.env.inDialog && this.props.resModel !== "res.config.settings";
         this.gsPrintOpen = false;
         this.gsUserName = user.name;
         if (!this.gsBar) {

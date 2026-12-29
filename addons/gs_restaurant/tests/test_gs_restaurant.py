@@ -170,3 +170,25 @@ class TestGsRestaurant(TransactionCase):
         self.assertEqual(Res.gs_pos_upcoming(self.config.id, hours_ahead=6)[str(table.id)]["name"], "بعده")
         r2.action_no_show()
         self.assertNotIn(str(table.id), Res.gs_pos_upcoming(self.config.id, hours_ahead=6))
+
+
+@tagged("post_install", "-at_install", "gs")
+class TestGsSystemSettings(TransactionCase):
+
+    def test_settings_screen(self):
+        action = self.env.ref("gs_restaurant.action_gs_system_settings")
+        view = self.env.ref("gs_restaurant.view_gs_system_settings")
+        self.assertEqual(action.view_id, view)
+        arch = self.env["res.config.settings"].get_view(view.id, "form")["arch"]
+        for tab in ["الإعدادات العامة", "إعدادات الحسابات", "إعدادات المخازن", "إعدادات المشتريات",
+                    "إعدادات نقاط البيع", "إعدادات الموارد البشرية", "خيارات الطباعة"]:
+            self.assertIn(tab, arch)
+
+    def test_settings_save(self):
+        company = self.env.company
+        s = self.env["res.config.settings"].create({"gs_month_days": 26, "display_invoice_amount_total_words": True})
+        s.execute()
+        self.assertEqual(company.gs_month_days, 26)
+        self.assertTrue(company.display_invoice_amount_total_words)
+        self.assertTrue(self.env["res.config.settings"].create({}).gs_pdf_state)
+        self.assertEqual(s.action_gs_printers()["res_model"], "pos.printer")

@@ -39,7 +39,7 @@ export class GsNetworkPrinter extends BasePrinter {
 
 patch(PosTicketPrinterPlugin.prototype, {
     async createPrinterInstance(printer) {
-        if (printer.printer_type === "gs_escpos") {
+        if (printer.printer_type === "gs_escpos" || printer.printer_type === "gs_windows") {
             return new GsNetworkPrinter({ printer, data: this.data });
         }
         return super.createPrinterInstance(...arguments);

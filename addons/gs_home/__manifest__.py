@@ -2,7 +2,7 @@
     "name": "GOLDEN ERP - Main screen",
     "summary": "A main screen like classic Arabic ERPs: the systems as a tree on the side, each branch "
                "opening its real screen, favourites and recently opened screens",
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.4.0",
     "category": "Hidden",
     "author": "GOLDEN ERP",
     "license": "OPL-1",

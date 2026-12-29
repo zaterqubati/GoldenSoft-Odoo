@@ -1,7 +1,7 @@
 {
     "name": "GOLDEN ERP - Network Kitchen Printers",
-    "summary": "Print kitchen and receipt tickets on any ESC/POS network printer (port 9100), Arabic included",
-    "version": "20.0.1.0.0",
+    "summary": "Printers screen: kitchen and receipt printers on the network or installed in Windows, status check, test ticket, Arabic included",
+    "version": "20.0.1.1.0",
     "category": "Sales/Point of Sale",
     "author": "GOLDEN ERP",
     "license": "OPL-1",
