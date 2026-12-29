@@ -60,7 +60,19 @@ export function systemSections(group, getTree) {
             direct.push(tree);
             continue;
         }
+        // in a system of several apps, an app's own screens become a tab named after the app
+        const loose = children.filter((c) => !(c.childrenTree && c.childrenTree.length) && c.actionID);
+        if (multi && loose.length) {
+            const name = (app.name || "").trim();
+            if (!tabs.has(name)) {
+                tabs.set(name, { id: `gs-tab-${group.key}-${name}`, name, parts: [] });
+            }
+            tabs.get(name).parts.push({ app, section: { id: `loose-${app.id}`, name, childrenTree: loose } });
+        }
         for (const sec of children) {
+            if (multi && loose.includes(sec)) {
+                continue;
+            }
             if (sec.childrenTree && sec.childrenTree.length) {
                 const name = (sec.name || "").trim();
                 if (!tabs.has(name)) {
