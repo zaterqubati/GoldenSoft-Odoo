@@ -15,7 +15,7 @@
                 <attribute name="required">printer_type in ('epson_epos', 'gs_escpos')</attribute>
             </xpath>
             <xpath expr="//field[@name='printer_ip']" position="after">
-                <field name="gs_port" invisible="printer_type != 'gs_escpos'"/>
+                <field name="gs_port" invisible="printer_type != 'gs_escpos'" options="{'format': false}"/>
                 <label for="gs_windows_name" invisible="printer_type != 'gs_windows'"/>
                 <div class="o_row" invisible="printer_type != 'gs_windows'">
                     <field name="gs_windows_name" required="printer_type == 'gs_windows'" placeholder="مثال: XP-80C"/>
@@ -97,7 +97,7 @@
         <field name="view_mode">list,form</field>
         <field name="view_id" ref="view_pos_printer_list_gs"/>
         <field name="search_view_id" ref="view_pos_printer_search_gs"/>
-        <field name="context">{'default_printer_type': 'gs_escpos'}</field>
+        <field name="context">{'default_printer_type': 'gs_escpos', 'default_name': 'طابعة المطبخ'}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">أضف طابعة</p>
             <p>طابعات المطبخ والفواتير: طابعة شبكة بعنوان IP، أو طابعة مثبّتة في ويندوز على جهاز الخادم (USB أو مشاركة).

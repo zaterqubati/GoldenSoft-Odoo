@@ -271,14 +271,15 @@ jobs:
         $ps = @(
           'R = env["ir.actions.report"]',
           'print("ENGINE", R._get_pdf_engine(), R.get_pdf_engine_state(R._get_pdf_engine()))',
-          'print("BASEURL", env["ir.config_parameter"].sudo().get_param("web.base.url"), env["ir.config_parameter"].sudo().get_param("report.url"))',
+          'print("BASEURL", env["ir.config_parameter"].sudo().get_str("web.base.url"), env["ir.config_parameter"].sudo().get_str("report.url"))',
           'm = env["ir.module.module"].search([("name", "=", "base")])',
           'pdf, kind = R._render_qweb_pdf("base.ir_module_reference_print", m.ids)',
           'print("PDF", kind, len(pdf), pdf[:5])'
         ) -join "`n"
         $out = $ps | & $py $bin shell -c $conf.FullName -d restaurant --no-http --log-level=warn 2>&1 | ForEach-Object { "$_" }
         $out | Select-Object -Last 25 | Tee-Object -FilePath C:\report\print.txt -Append
-        if (-not ($out -match "PDF pdf \d+ b'%PDF")) { "PRINT FAILED" | Tee-Object -FilePath C:\report\print.txt -Append } else { "PRINT OK" | Tee-Object -FilePath C:\report\print.txt -Append }
+        $global:LASTEXITCODE = 0
+        if (-not ($out -match "PDF pdf \d+ b.%PDF")) { "PRINT FAILED" | Tee-Object -FilePath C:\report\print.txt -Append; throw "a PDF report could not be made on Windows" } else { "PRINT OK" | Tee-Object -FilePath C:\report\print.txt -Append }
         Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
         if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
         # the update package (without Odoo) over the installed system
