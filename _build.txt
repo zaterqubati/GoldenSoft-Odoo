@@ -1,0 +1,1 @@
+feature/gs-print-screens 4e437648e29a910764a028a1f3cf1f7002ae38c4 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52433094928
