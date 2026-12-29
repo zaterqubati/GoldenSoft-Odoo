@@ -34,6 +34,10 @@ class PosPrinter(models.Model):
     gs_port = fields.Integer(string="منفذ الطابعة", default=9100)
     gs_windows_name = fields.Char(string="اسم الطابعة في ويندوز",
                                   help="الاسم كما يظهر في إعدادات الطابعات في ويندوز على جهاز الخادم.")
+    gs_windows_default = fields.Boolean(
+        string="الطابعة الافتراضية في ويندوز",
+        help="تطبع دائماً على الطابعة التي يحددها المستخدم «افتراضية» في لوحة تحكم الطابعات في ويندوز "
+             "على جهاز الخادم؛ إذا غيّرها هناك تتبعها هذه الطابعة دون تعديل هنا.")
     gs_windows_list = fields.Text(string="الطابعات المثبّتة على الخادم", compute="_compute_gs_windows_list")
     gs_config_ids = fields.Many2many("pos.config", "pos_config_printer_rel", "printer_id", "config_id",
                                      string="نقاط البيع (طلبات المطبخ)")
@@ -79,10 +83,24 @@ class PosPrinter(models.Model):
         for rec in self:
             rec.gs_windows_list = text
 
-    @api.depends("printer_type", "printer_ip", "gs_port", "gs_windows_name")
+    @api.model
+    def gs_windows_default_name(self):
+        return next((n for n, d in self.gs_windows_printers() if d), "")
+
+    def _gs_windows_target(self):
+        """The Windows printer this record prints on now."""
+        self.ensure_one()
+        if self.gs_windows_default:
+            return self.gs_windows_default_name()
+        return (self.gs_windows_name or "").strip()
+
+    @api.depends("printer_type", "printer_ip", "gs_port", "gs_windows_name", "gs_windows_default")
     def _compute_gs_address(self):
         for rec in self:
-            if rec.printer_type == "gs_windows":
+            if rec.printer_type == "gs_windows" and rec.gs_windows_default:
+                now = rec.gs_windows_default_name()
+                rec.gs_address = f"الافتراضية في ويندوز ({now})" if now else "الافتراضية في ويندوز"
+            elif rec.printer_type == "gs_windows":
                 rec.gs_address = rec.gs_windows_name or ""
             elif rec.printer_type == "gs_escpos":
                 rec.gs_address = f"{rec.printer_ip or ''}:{rec.gs_port or 9100}"
@@ -90,7 +108,7 @@ class PosPrinter(models.Model):
                 rec.gs_address = rec.printer_ip or ""
 
     def action_gs_use_default(self):
-        default = next((n for n, d in self.gs_windows_printers() if d), False)
+        default = self.gs_windows_default_name()
         if not default:
             raise ValidationError("لا توجد طابعة افتراضية في ويندوز على جهاز الخادم.")
         self.write({"printer_type": "gs_windows", "gs_windows_name": default})
@@ -120,14 +138,14 @@ class PosPrinter(models.Model):
         if epson:
             return super(PosPrinter, epson)._onchange_printer_ip()
 
-    @api.constrains("printer_type", "printer_ip", "gs_port", "gs_windows_name")
+    @api.constrains("printer_type", "printer_ip", "gs_port", "gs_windows_name", "gs_windows_default")
     def _gs_check_ip(self):
         for rec in self.filtered(lambda p: p.printer_type == "gs_escpos"):
             if not rec.printer_ip:
                 raise ValidationError("أدخل عنوان IP للطابعة.")
             if not 0 < rec.gs_port < 65536:
                 raise ValidationError("رقم المنفذ غير صحيح.")
-        for rec in self.filtered(lambda p: p.printer_type == "gs_windows"):
+        for rec in self.filtered(lambda p: p.printer_type == "gs_windows" and not p.gs_windows_default):
             if not (rec.gs_windows_name or "").strip():
                 raise ValidationError("اختر اسم الطابعة كما هو في ويندوز.")
 
@@ -171,7 +189,9 @@ class PosPrinter(models.Model):
         w = self._gs_win32()
         if not w:
             raise OSError("طابعات ويندوز تعمل فقط عندما يكون الخادم على ويندوز.")
-        name = self.gs_windows_name.strip()
+        name = self._gs_windows_target()
+        if not name:
+            raise OSError("لا توجد طابعة افتراضية في ويندوز: حدّدها من لوحة تحكم الطابعات.")
         try:
             handle = w.OpenPrinter(name)
         except Exception as e:  # noqa: BLE001 - pywintypes.error
@@ -198,10 +218,13 @@ class PosPrinter(models.Model):
             if not w:
                 return False, "الخادم ليس على ويندوز."
             names = [n for n, _d in self.gs_windows_printers()]
-            if self.gs_windows_name not in names:
+            target = self._gs_windows_target()
+            if not target:
+                return False, "لا توجد طابعة افتراضية في ويندوز: حدّدها من لوحة تحكم الطابعات."
+            if target not in names:
                 return False, "الطابعة غير موجودة في ويندوز."
             try:
-                handle = w.OpenPrinter(self.gs_windows_name)
+                handle = w.OpenPrinter(target)
                 try:
                     info = w.GetPrinter(handle, 2)
                 finally:
@@ -212,7 +235,7 @@ class PosPrinter(models.Model):
             offline = 0x80 | 0x400 | 0x2 | 0x8 | 0x10   # offline, not available, error, paper jam, paper out
             if status & offline:
                 return False, f"ويندوز يبلغ أن الطابعة متوقفة (رمز {status})."
-            return True, "جاهزة"
+            return True, f"جاهزة ({target})" if self.gs_windows_default else "جاهزة"
         if not self.printer_ip:
             return False, "لا يوجد عنوان IP."
         port = (self.gs_port or 9100) if self.printer_type == "gs_escpos" else 80

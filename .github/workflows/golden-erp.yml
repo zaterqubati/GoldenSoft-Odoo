@@ -281,6 +281,21 @@ jobs:
           if ($pdfOk) { [IO.File]::WriteAllBytes("C:\report\module-reference.pdf", $bytes) }
         } catch { "report error: $($_.Exception.Message)" | Tee-Object -FilePath C:\report\print.txt -Append }
         Get-Content C:\odoo-run.log -Tail 400 -ErrorAction SilentlyContinue | Select-String -Pattern "wkhtml|report|pdf" | Select-Object -Last 15 | ForEach-Object { "$_" } | Tee-Object -FilePath C:\report\print.txt -Append
+        # Windows printers: the list, the default one, and a printer that follows it (no ticket printed)
+        try { (New-Object -ComObject WScript.Network).SetDefaultPrinter("Microsoft Print to PDF") } catch { "no default printer set: $($_.Exception.Message)" }
+        $wp = @(
+          'P = env["pos.printer"]',
+          'print("WINLIST", P.gs_windows_printers())',
+          'p = P.create({"name": "ci", "printer_type": "gs_windows", "gs_windows_default": True, "use_type": "receipt"})',
+          'print("WINADDR", ascii(p.gs_address))',
+          'print("WINPROBE", ascii(p._gs_probe()))',
+          'env.cr.rollback()'
+        ) -join "`n"
+        $wo = $wp | & $py $bin shell -c $conf.FullName -d restaurant --no-http --log-level=warn 2>&1 | ForEach-Object { "$_" } | Select-String "^WIN"
+        $wo | ForEach-Object { "$_" } | Tee-Object -FilePath C:\report\print.txt -Append
+        $global:LASTEXITCODE = 0
+        if (-not ($wo -match "^WINLIST \[\(")) { throw "the Windows printers could not be read" }
+        if (-not ($wo -match "^WINPROBE \(True")) { throw "the printer that follows the Windows default is not ready" }
         if (-not $pdfOk) { "PRINT FAILED" | Tee-Object -FilePath C:\report\print.txt -Append; throw "a PDF report could not be made on Windows" } else { "PRINT OK" | Tee-Object -FilePath C:\report\print.txt -Append }
         Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
         if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
