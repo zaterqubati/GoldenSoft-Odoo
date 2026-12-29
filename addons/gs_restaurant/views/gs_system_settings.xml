@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- إعدادات النظام: one screen, a tab per system, check boxes (like the desktop systems) -->
+    <record id="view_gs_system_settings" model="ir.ui.view">
+        <field name="name">gs.system.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="إعدادات النظام" class="gs-system-settings">
+                <header>
+                    <button name="execute" type="object" string="حفظ الإعدادات" class="btn-primary" data-hotkey="s"/>
+                    <button string="تراجع" special="cancel" data-hotkey="x"/>
+                </header>
+                <field name="company_id" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <sheet>
+                    <notebook>
+                        <page string="الإعدادات العامة" name="general">
+                            <group>
+                                <group>
+                                    <field name="group_uom" string="استخدام وحدات القياس المتعددة (كرتون، حبة، كيلو)"/>
+                                    <field name="group_product_variant" string="استخدام متغيرات الأصناف (الحجم، اللون)"/>
+                                    <field name="group_product_pricelist" string="استخدام قوائم الأسعار"/>
+                                    <field name="group_multi_currency" string="التعامل بأكثر من عملة"/>
+                                </group>
+                                <group>
+                                    <field name="group_show_uom_price" string="إظهار سعر الوحدة الأساسية"/>
+                                    <field name="currency_id" string="عملة الشركة" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="إعدادات الحسابات" name="accounts">
+                            <group>
+                                <group>
+                                    <field name="group_analytic_accounting" string="استخدام مراكز التكلفة"/>
+                                    <field name="group_cash_rounding" string="تقريب إجمالي الفاتورة"/>
+                                    <field name="display_invoice_amount_total_words" string="إظهار المبلغ كتابةً في الفاتورة"/>
+                                    <field name="account_use_credit_limit" string="استخدام حد الائتمان للعملاء"/>
+                                    <field name="account_default_credit_limit" string="حد الائتمان الافتراضي" invisible="not account_use_credit_limit"/>
+                                    <field name="autopost_bills" string="ترحيل فواتير الموردين تلقائياً"/>
+                                </group>
+                                <group>
+                                    <field name="sale_tax_id" string="ضريبة المبيعات الافتراضية"/>
+                                    <field name="purchase_tax_id" string="ضريبة المشتريات الافتراضية"/>
+                                    <field name="account_price_include" string="الأسعار"/>
+                                    <field name="tax_calculation_rounding_method" string="تقريب الضريبة"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="إعدادات المخازن" name="stock">
+                            <group>
+                                <group>
+                                    <field name="group_stock_multi_locations" string="استخدام مواقع التخزين (الرفوف)"/>
+                                    <field name="group_stock_production_lot" string="استخدام الدفعات وتواريخ الإنتهاء"/>
+                                    <field name="group_stock_tracking_lot" string="استخدام الطرود"/>
+                                    <field name="group_warning_stock" string="تحذيرات المخزون على الأصناف"/>
+                                    <field name="group_stock_adv_location" string="الاستلام والتسليم على عدة مراحل"/>
+                                </group>
+                                <group>
+                                    <field name="picking_policy" string="سياسة الصرف"/>
+                                    <label for="annual_inventory_day" string="موعد الجرد السنوي"/>
+                                    <div class="o_row">
+                                        <field name="annual_inventory_day"/>
+                                        <field name="annual_inventory_month"/>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="إعدادات المشتريات" name="purchase">
+                            <group>
+                                <group>
+                                    <field name="po_order_approval" string="اعتماد أوامر الشراء"/>
+                                    <field name="po_double_validation_amount" string="الاعتماد للأوامر التي تتجاوز" invisible="not po_order_approval"/>
+                                    <field name="lock_confirmed_po" string="قفل أمر الشراء بعد التأكيد"/>
+                                </group>
+                                <group>
+                                    <field name="group_warning_purchase" string="تحذيرات الشراء على الموردين والأصناف"/>
+                                    <field name="group_send_reminder" string="تذكير المورد بموعد الاستلام"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="إعدادات نقاط البيع" name="pos">
+                            <group>
+                                <group>
+                                    <field name="pos_config_id" string="نقطة البيع" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                            </group>
+                            <group invisible="not pos_config_id">
+                                <group>
+                                    <field name="pos_iface_print_auto" string="طباعة الفاتورة تلقائياً بعد الدفع"/>
+                                    <field name="pos_iface_printbill" string="طباعة الحساب قبل الدفع"/>
+                                    <field name="pos_basic_receipt" string="فاتورة مختصرة بدون أسعار للعميل"/>
+                                    <field name="pos_manual_discount" string="السماح بالخصم اليدوي"/>
+                                    <field name="pos_restrict_price_control" string="تغيير السعر للمدير فقط"/>
+                                    <field name="pos_cash_control" string="جرد النقدية عند فتح وإغلاق الوردية"/>
+                                </group>
+                                <group>
+                                    <field name="pos_default_screen" string="الشاشة الافتراضية"/>
+                                    <field name="pos_show_product_images" string="إظهار صور الأصناف"/>
+                                    <field name="pos_show_category_images" string="إظهار صور المجموعات"/>
+                                    <field name="pos_iface_big_scrollbars" string="أشرطة تمرير كبيرة (شاشات اللمس)"/>
+                                    <field name="pos_limit_categories" string="قصر المجموعات المعروضة"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="إعدادات الموارد البشرية" name="hr">
+                            <group>
+                                <group>
+                                    <field name="gs_month_days" string="أيام الشهر لحساب أجر اليوم"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="خيارات الطباعة" name="printing">
+                            <group>
+                                <group>
+                                    <field name="gs_pdf_state"/>
+                                    <field name="external_report_layout_id" string="شكل ترويسة التقارير" readonly="1"/>
+                                </group>
+                                <group>
+                                    <button name="action_gs_printers" type="object" string="إدارة الطابعات (المطبخ والفواتير)" class="btn-secondary" icon="fa-print"/>
+                                    <button name="edit_external_header" type="object" string="تعديل الترويسة" class="btn-link" icon="fa-pencil"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gs_system_settings" model="ir.actions.act_window">
+        <field name="name">إعدادات النظام</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gs_system_settings"/>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_gs_system_settings" name="إعدادات النظام" parent="base.menu_administration"
+              action="action_gs_system_settings" sequence="0" groups="base.group_system"/>
+</odoo>

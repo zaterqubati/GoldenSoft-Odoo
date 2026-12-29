@@ -11,29 +11,30 @@
         <div class="gs-ribbon d-print-none">
             <div class="gs-ribbon-tabs" role="tablist">
                 <button type="button" class="gs-ribbon-tab gs-ribbon-home" t-on-click="() => this.goHome()">Main screen</button>
-                <t t-foreach="this.apps" t-as="app" t-key="app.id">
-                    <button type="button" role="tab" class="gs-ribbon-tab" t-att-class="{ active: this.activeApp and app.id === this.activeApp.id }"
-                            t-att-data-menu="app.xmlid" t-on-click="() => this.showApp(app)" t-out="app.name"/>
+                <t t-foreach="this.systems" t-as="sys" t-key="sys.key">
+                    <button type="button" role="tab" class="gs-ribbon-tab" t-att-class="{ active: this.activeSystem and sys.key === this.activeSystem.key }"
+                            t-att-data-system="sys.key" t-on-click="() => this.showApp(sys)" t-out="sys.name"/>
+                </t>
+            </div>
+            <div class="gs-ribbon-sections" role="tablist">
+                <t t-foreach="this.groups" t-as="sec" t-key="sec.id">
+                    <button type="button" role="tab" class="gs-ribbon-section" t-att-class="{ active: this.activeSection and sec.id === this.activeSection.id }"
+                            t-on-click="() => this.showSection(sec)" t-out="sec.name"/>
+                </t>
+                <t t-foreach="this.direct" t-as="sec" t-key="sec.id">
+                    <button type="button" class="gs-ribbon-section gs-ribbon-direct" t-on-click="() => this.open(sec)" t-out="sec.name"/>
                 </t>
             </div>
             <div class="gs-ribbon-tools">
-                <t t-foreach="this.sections" t-as="sec" t-key="sec.id">
-                    <span t-if="sec.childrenTree and sec.childrenTree.length" class="gs-ribbon-drop">
-                        <button type="button" class="gs-ribbon-tool" t-att-class="{ open: this.state.open === sec.id }" t-on-click="() => this.toggle(sec.id)">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>
-                            <span t-out="sec.name"/><i class="gs-ribbon-caret">▾</i>
+                <t t-if="this.activeSection">
+                    <t t-foreach="this.leaves(this.activeSection)" t-as="row" t-key="row.id">
+                        <span t-if="row.header" class="gs-ribbon-head" t-out="row.name"/>
+                        <button t-else="" type="button" class="gs-ribbon-tool" t-att-data-menu="row.menu.xmlid"
+                                t-att-class="{ active: this.screens.current === row.menu.id }" t-on-click="() => this.open(row.menu)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h8v2H8zm0 4h8v2H8z"/></svg>
+                            <span t-out="row.name"/>
                         </button>
-                        <div t-if="this.state.open === sec.id" class="gs-ribbon-menu">
-                            <t t-foreach="this.leaves(sec)" t-as="row" t-key="row.id">
-                                <div t-if="row.header" class="gs-ribbon-menu-head" t-att-style="'padding-inline-start:' + (8 + row.depth * 14) + 'px'" t-out="row.name"/>
-                                <button t-else="" type="button" t-att-style="'padding-inline-start:' + (12 + row.depth * 14) + 'px'" t-on-click="() => this.open(row.menu)" t-out="row.name"/>
-                            </t>
-                        </div>
-                    </span>
-                    <button t-elif="sec.actionID" type="button" class="gs-ribbon-tool" t-on-click="() => this.open(sec)">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h8v2H8zm0 4h8v2H8z"/></svg>
-                        <span t-out="sec.name"/>
-                    </button>
+                    </t>
                 </t>
             </div>
             <div t-if="this.screens.list.length" class="gs-ribbon-screens">

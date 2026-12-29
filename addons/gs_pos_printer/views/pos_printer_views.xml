@@ -7,6 +7,8 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='printer_type']" position="attributes">
                 <attribute name="invisible">False</attribute>
+                <attribute name="widget">radio</attribute>
+                <attribute name="options">{'horizontal': False}</attribute>
             </xpath>
             <xpath expr="//field[@name='printer_ip']" position="attributes">
                 <attribute name="invisible">printer_type not in ('epson_epos', 'gs_escpos')</attribute>
@@ -14,15 +16,98 @@
             </xpath>
             <xpath expr="//field[@name='printer_ip']" position="after">
                 <field name="gs_port" invisible="printer_type != 'gs_escpos'"/>
+                <label for="gs_windows_name" invisible="printer_type != 'gs_windows'"/>
+                <div class="o_row" invisible="printer_type != 'gs_windows'">
+                    <field name="gs_windows_name" required="printer_type == 'gs_windows'" placeholder="مثال: XP-80C"/>
+                    <button name="action_gs_use_default" type="object" string="الطابعة الافتراضية" class="btn-link" icon="fa-star"/>
+                </div>
             </xpath>
             <xpath expr="//field[@name='use_lna']" position="attributes">
-                <attribute name="invisible">printer_type == 'gs_escpos'</attribute>
+                <attribute name="invisible">printer_type in ('gs_escpos', 'gs_windows')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='is_split_per_product']" position="after">
+                <field name="gs_config_ids" widget="many2many_tags" invisible="use_type != 'preparation'"/>
+                <field name="pos_config_ids" widget="many2many_tags" invisible="use_type != 'receipt'"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="inside">
+                <group string="الحالة">
+                    <field name="gs_state" widget="badge" decoration-success="gs_state == 'ok'" decoration-danger="gs_state == 'error'"/>
+                    <field name="gs_state_message" invisible="not gs_state_message"/>
+                    <field name="gs_checked_at" invisible="not gs_checked_at"/>
+                    <field name="gs_windows_list" invisible="printer_type != 'gs_windows'" nolabel="1" colspan="2" class="text-muted"/>
+                </group>
             </xpath>
             <xpath expr="//sheet" position="before">
-                <header invisible="printer_type != 'gs_escpos'">
-                    <button name="action_gs_test_print" type="object" string="فحص الطابعة" class="btn-primary"/>
+                <header invisible="printer_type not in ('gs_escpos', 'gs_windows')">
+                    <button name="action_gs_test_print" type="object" string="طباعة ورقة فحص" class="btn-primary"/>
+                    <button name="action_gs_check" type="object" string="فحص الاتصال"/>
                 </header>
             </xpath>
         </field>
+    </record>
+
+    <record id="view_pos_printer_list_gs" model="ir.ui.view">
+        <field name="name">pos.printer.list.gs</field>
+        <field name="model">pos.printer</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <list string="الطابعات" decoration-danger="gs_state == 'error'" decoration-muted="gs_state == 'unknown'">
+                <header>
+                    <button name="action_gs_check" type="object" string="فحص الطابعات المحددة"/>
+                </header>
+                <field name="name"/>
+                <field name="use_type"/>
+                <field name="printer_type"/>
+                <field name="gs_address"/>
+                <field name="paper_size"/>
+                <field name="product_categories_ids" widget="many2many_tags" optional="show"/>
+                <field name="gs_config_ids" widget="many2many_tags" optional="show"/>
+                <field name="gs_state" widget="badge" decoration-success="gs_state == 'ok'" decoration-danger="gs_state == 'error'"/>
+                <field name="gs_checked_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_printer_search_gs" model="ir.ui.view">
+        <field name="name">pos.printer.search.gs</field>
+        <field name="model">pos.printer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="printer_ip"/>
+                <field name="gs_windows_name"/>
+                <filter name="kitchen" string="طابعات المطبخ" domain="[('use_type', '=', 'preparation')]"/>
+                <filter name="receipt" string="طابعات الفواتير" domain="[('use_type', '=', 'receipt')]"/>
+                <separator/>
+                <filter name="network" string="شبكة" domain="[('printer_type', 'in', ('gs_escpos', 'epson_epos'))]"/>
+                <filter name="windows" string="ويندوز" domain="[('printer_type', '=', 'gs_windows')]"/>
+                <separator/>
+                <filter name="down" string="لا تستجيب" domain="[('gs_state', '=', 'error')]"/>
+                <group>
+                    <filter name="by_use" string="الاستخدام" context="{'group_by': 'use_type'}"/>
+                    <filter name="by_type" string="النوع" context="{'group_by': 'printer_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_gs_printers" model="ir.actions.act_window">
+        <field name="name">إدارة الطابعات</field>
+        <field name="res_model">pos.printer</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_pos_printer_list_gs"/>
+        <field name="search_view_id" ref="view_pos_printer_search_gs"/>
+        <field name="context">{'default_printer_type': 'gs_escpos'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">أضف طابعة</p>
+            <p>طابعات المطبخ والفواتير: طابعة شبكة بعنوان IP، أو طابعة مثبّتة في ويندوز على جهاز الخادم (USB أو مشاركة).
+               لكل طابعة مطبخ اختر أقسام الأصناف التي تُطبع عليها ونقاط البيع التي تستخدمها.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_gs_printers" name="إدارة الطابعات" parent="point_of_sale.menu_point_config_product"
+              action="action_gs_printers" sequence="2"/>
+    <record id="point_of_sale.menu_pos_printers" model="ir.ui.menu">
+        <field name="active" eval="False"/>
     </record>
 </odoo>
