@@ -1,0 +1,1 @@
+feature/gs-ar-hr2 e5f8113c18e38dc674329eaf1ced936529e91daa https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52552775175
