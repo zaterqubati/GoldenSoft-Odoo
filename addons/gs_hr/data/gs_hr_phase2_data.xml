@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_gs_hr_settlement" model="ir.sequence">
+        <field name="name">مخالصة نهاية الخدمة</field>
+        <field name="code">gs.hr.settlement</field>
+        <field name="prefix">مخالصة/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_gs_hr_appraisal" model="ir.sequence">
+        <field name="name">تقييم الأداء</field>
+        <field name="code">gs.hr.appraisal</field>
+        <field name="prefix">تقييم/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="criterion_attendance" model="gs.hr.appraisal.criterion"><field name="name">الالتزام بالدوام والمواعيد</field><field name="sequence">10</field><field name="weight">20</field></record>
+    <record id="criterion_quality" model="gs.hr.appraisal.criterion"><field name="name">جودة العمل وإتقانه</field><field name="sequence">20</field><field name="weight">25</field></record>
+    <record id="criterion_speed" model="gs.hr.appraisal.criterion"><field name="name">سرعة الإنجاز</field><field name="sequence">30</field><field name="weight">15</field></record>
+    <record id="criterion_hygiene" model="gs.hr.appraisal.criterion"><field name="name">النظافة والمظهر الشخصي</field><field name="sequence">40</field><field name="weight">15</field></record>
+    <record id="criterion_conduct" model="gs.hr.appraisal.criterion"><field name="name">التعامل مع الزملاء والعملاء</field><field name="sequence">50</field><field name="weight">15</field></record>
+    <record id="criterion_orders" model="gs.hr.appraisal.criterion"><field name="name">الالتزام بالتعليمات</field><field name="sequence">60</field><field name="weight">10</field></record>
+</odoo>

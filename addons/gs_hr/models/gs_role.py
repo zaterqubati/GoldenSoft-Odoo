@@ -9,7 +9,7 @@ RIGHTS = {
     "branch_manager": ([], ["view", "approve", "print"]),
     "auditor": ([], ["view", "print", "export"]),
 }
-MODELS = ("gs_hr_permission", "gs_hr_custody", "gs_hr_violation")
+MODELS = ("gs_hr_permission", "gs_hr_custody", "gs_hr_violation", "gs_hr_settlement", "gs_hr_training", "gs_hr_appraisal")
 
 
 class GsRole(models.Model):

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_settlement" model="ir.actions.report">
+        <field name="name">المخالصة النهائية</field>
+        <field name="model">gs.hr.settlement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gs_hr.report_settlement</field>
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_gs_hr_settlement"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="mon" t-value="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                    <div class="page" dir="rtl" style="text-align: right;">
+                        <h3 class="text-center">مخالصة نهائية - <t t-out="o.name"/></h3>
+                        <table class="table table-sm mb-3">
+                            <tr><td>الموظف</td><td><b t-out="o.employee_id.name"/></td>
+                                <td>الرقم الوظيفي</td><td t-out="o.employee_id.gs_code or ''"/></tr>
+                            <tr><td>الوظيفة</td><td t-out="o.job_title or ''"/>
+                                <td>القسم</td><td t-out="o.department_id.name or ''"/></tr>
+                            <tr><td>تاريخ التعيين</td><td t-out="o.hire_date"/>
+                                <td>آخر يوم عمل</td><td t-out="o.last_day"/></tr>
+                            <tr><td>مدة الخدمة</td><td t-out="o.service_text"/>
+                                <td>سبب انتهاء الخدمة</td><td t-out="dict(o._fields['reason'].selection).get(o.reason)"/></tr>
+                            <tr><td>الأجر الشهري</td><td t-out="o.monthly_wage" t-options="mon"/>
+                                <td>أجر اليوم</td><td t-out="o.daily_wage" t-options="mon"/></tr>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+                                <table class="table table-sm">
+                                    <thead><tr><th colspan="2">المستحقات</th></tr></thead>
+                                    <tr><td>مكافأة نهاية الخدمة</td><td class="text-end" t-out="o.gratuity" t-options="mon"/></tr>
+                                    <tr><td>بدل الإجازة (<t t-out="o.leave_days"/> يوم)</td><td class="text-end" t-out="o.leave_pay" t-options="mon"/></tr>
+                                    <tr><td>أجر الأيام الأخيرة (<t t-out="o.salary_days"/> يوم)</td><td class="text-end" t-out="o.salary_pay" t-options="mon"/></tr>
+                                    <tr t-if="o.notice_pay"><td>بدل الإنذار</td><td class="text-end" t-out="o.notice_pay" t-options="mon"/></tr>
+                                    <tr t-if="o.compensation"><td>تعويض الفصل التعسفي</td><td class="text-end" t-out="o.compensation" t-options="mon"/></tr>
+                                    <tr t-if="o.other_due"><td>مستحقات أخرى</td><td class="text-end" t-out="o.other_due" t-options="mon"/></tr>
+                                    <tr><th>الإجمالي</th><th class="text-end" t-out="o.total_due" t-options="mon"/></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm">
+                                    <thead><tr><th colspan="2">الخصومات</th></tr></thead>
+                                    <tr><td>السلف المتبقية</td><td class="text-end" t-out="o.advance_due" t-options="mon"/></tr>
+                                    <tr><td>العهد غير المسلّمة</td><td class="text-end" t-out="o.custody_due" t-options="mon"/></tr>
+                                    <tr><td>الجزاءات</td><td class="text-end" t-out="o.penalty_due" t-options="mon"/></tr>
+                                    <tr t-if="o.notice_deduction"><td>خصم مدة الإنذار</td><td class="text-end" t-out="o.notice_deduction" t-options="mon"/></tr>
+                                    <tr t-if="o.other_deduction"><td>خصومات أخرى</td><td class="text-end" t-out="o.other_deduction" t-options="mon"/></tr>
+                                    <tr><th>الإجمالي</th><th class="text-end" t-out="o.total_deduction" t-options="mon"/></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4>الصافي المستحق: <t t-out="o.net" t-options="mon"/></h4>
+                        <p t-if="o.net_words" t-out="o.net_words"/>
+                        <p class="mt-4">أقر أنا الموظف المذكور أعلاه بأنني استلمت كامل مستحقاتي لدى المنشأة حتى تاريخ آخر يوم عمل،
+                            ولا يحق لي المطالبة بأي حقوق أخرى بعد هذه المخالصة.</p>
+                        <table class="table table-borderless mt-5">
+                            <tr>
+                                <td class="text-center">الموظف<br/><br/>.....................</td>
+                                <td class="text-center">الموارد البشرية<br/><br/>.....................</td>
+                                <td class="text-center">المدير المالي<br/><br/>.....................</td>
+                                <td class="text-center">المدير العام<br/><br/>.....................</td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
