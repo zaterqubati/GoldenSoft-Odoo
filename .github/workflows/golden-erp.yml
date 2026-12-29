@@ -107,6 +107,9 @@ jobs:
     - name: Purchases screens
       run: python3 ci/waiter/check_purchase.py 2>&1 | tee out/purchase.txt
       if: always()
+    - name: What is still in English
+      run: python3 ci/waiter/list_english.py 2>&1 | tee out/english.txt
+      if: always()
     - name: Human resources screens
       run: python3 ci/waiter/check_hr.py 2>&1 | tee out/hr.txt
       if: always()
