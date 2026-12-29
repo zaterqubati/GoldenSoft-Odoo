@@ -219,12 +219,15 @@ jobs:
         "BACKUP OK"
       shell: pwsh
     - name: Sign in with the chosen password, then update
+      timeout-minutes: 30
       run: |
         New-Item -ItemType Directory -Force C:\report | Out-Null; Start-Transcript C:\report\step-signin.txt | Out-Null
         $root = Get-Content C:\root.txt
         # GitHub's Windows machine sets PGUSER=postgres (its own PostgreSQL); a customer PC has none
         foreach ($k in "PGUSER", "PGPASSWORD", "PGHOST", "PGPORT", "PGDATABASE") { Remove-Item "env:$k" -ErrorAction SilentlyContinue }
         $py = "$root\python\python.exe"; $bin = "$root\server\odoo-bin"; $conf = "$root\server\odoo.conf"
+        # as the Odoo service runs on a customer PC (server/setup-server.ps1 gives it these)
+        $env:ODOO_HTTP_SOCKET_TIMEOUT = "20"; $env:ODOO_MAX_HTTP_THREADS = "48"
         Start-Process -FilePath $py -ArgumentList @("`"$bin`"", "-c", "`"$conf`"", "--logfile=C:\odoo-run.log") -WorkingDirectory "$root\server" -RedirectStandardError C:\odoo-stderr.txt -RedirectStandardOutput C:\odoo-stdout.txt
         for ($i = 0; $i -lt 60; $i++) { try { $null = Invoke-WebRequest http://localhost:8069/web/login -UseBasicParsing -TimeoutSec 15; break } catch { Start-Sleep 5 } }
         if (-not (Test-NetConnection localhost -Port 8069 -InformationLevel Quiet)) { "ODOO DID NOT START"; Get-Content C:\odoo-stderr.txt -Tail 40 -ErrorAction SilentlyContinue; Get-Content C:\odoo-stdout.txt -Tail 20 -ErrorAction SilentlyContinue; whoami; whoami /groups | Select-String "High Mandatory|Administrators" }
@@ -258,6 +261,27 @@ jobs:
         }
         if ((Select-String -Path $conf.FullName -Pattern "^db_password\s*=\s*openpgpwd" -Quiet)) { throw "the database still has the shared default password" }
         "FILES AND DATABASE PASSWORD OK" | Tee-Object -FilePath C:\report\security.txt -Append
+        # printing, as a user prints: the CI license, then a real PDF report through the server
+        "bin_path in odoo.conf: $((Select-String -Path $conf.FullName -Pattern '^\s*bin_path').Line)" | Tee-Object -FilePath C:\report\print.txt -Append
+        $lic = (Get-Content ci/waiter/setup_license.py -Raw -ErrorAction SilentlyContinue)
+        if (-not $lic) { $lic = 'import os' + "`n" + 'from odoo.addons.gs_license.models.gs_license import set_param' + "`n" + 'set_param(env, "database.uuid", "golden-erp-ci-0b6e4c1a")' + "`n" + 'k = os.environ.get("GS_CI_LICENSE", "").strip()' + "`n" + 'k and env["gs.license"]._set_key(k)' + "`n" + 'env.cr.commit()' + "`n" + 'print("SETUPL", env["gs.license"].with_context(gs_license_real=True)._status()["state"])' }
+        $sl = $lic | & $py $bin shell -c $conf.FullName -d restaurant --no-http --log-level=warn 2>&1 | ForEach-Object { "$_" } | Select-String "SETUPL"
+        "license: $sl" | Tee-Object -FilePath C:\report\print.txt -Append
+        $global:LASTEXITCODE = 0
+        $ws = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+        $null = Invoke-RestMethod http://localhost:8069/web/session/authenticate -Method Post -ContentType "application/json" -Body $body -WebSession $ws
+        $q = @{ jsonrpc = "2.0"; method = "call"; params = @{ model = "ir.module.module"; method = "search"; args = @(,@(,@("name", "=", "base"))); kwargs = @{} } } | ConvertTo-Json -Depth 8
+        $mid = (Invoke-RestMethod http://localhost:8069/web/dataset/call_kw -Method Post -ContentType "application/json" -Body $q -WebSession $ws).result[0]
+        $pdfOk = $false
+        try {
+          $r = Invoke-WebRequest "http://localhost:8069/report/pdf/base.report_irmodulereference/$mid" -WebSession $ws -UseBasicParsing -TimeoutSec 240
+          $bytes = $r.RawContentStream.ToArray()
+          "report: HTTP $($r.StatusCode) $($r.Headers['Content-Type']) $($bytes.Length) bytes" | Tee-Object -FilePath C:\report\print.txt -Append
+          $pdfOk = $bytes.Length -gt 1000 -and [Text.Encoding]::ASCII.GetString($bytes, 0, 5) -eq "%PDF-"
+          if ($pdfOk) { [IO.File]::WriteAllBytes("C:\report\module-reference.pdf", $bytes) }
+        } catch { "report error: $($_.Exception.Message)" | Tee-Object -FilePath C:\report\print.txt -Append }
+        Get-Content C:\odoo-run.log -Tail 400 -ErrorAction SilentlyContinue | Select-String -Pattern "wkhtml|report|pdf" | Select-Object -Last 15 | ForEach-Object { "$_" } | Tee-Object -FilePath C:\report\print.txt -Append
+        if (-not $pdfOk) { "PRINT FAILED" | Tee-Object -FilePath C:\report\print.txt -Append; throw "a PDF report could not be made on Windows" } else { "PRINT OK" | Tee-Object -FilePath C:\report\print.txt -Append }
         Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force
         if ((Get-Service GoldenSoft-PostgreSQL).Status -ne "Running") { Start-Service GoldenSoft-PostgreSQL }
         # the update package (without Odoo) over the installed system

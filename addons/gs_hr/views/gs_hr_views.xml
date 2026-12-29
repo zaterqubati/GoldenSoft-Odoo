@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- permissions to come late or leave -->
+    <record id="view_permission_list" model="ir.ui.view">
+        <field name="name">gs.hr.permission.list</field>
+        <field name="model">gs.hr.permission</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'refused'" decoration-info="state == 'submitted'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="kind"/>
+                <field name="hour_from" widget="float_time"/>
+                <field name="hour_to" widget="float_time"/>
+                <field name="hours" widget="float_time" sum="الإجمالي"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-info="state == 'submitted'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_permission_form" model="ir.ui.view">
+        <field name="name">gs.hr.permission.form</field>
+        <field name="model">gs.hr.permission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="إرسال للاعتماد" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="اعتماد" class="btn-primary" invisible="state not in ('draft', 'submitted')" groups="hr.group_hr_user"/>
+                    <button name="action_refuse" type="object" string="رفض" invisible="state not in ('draft', 'submitted')" groups="hr.group_hr_user"/>
+                    <button name="action_draft" type="object" string="إرجاع إلى مسودة" invisible="state not in ('approved', 'refused')" groups="hr.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <h2><field name="name" readonly="1"/></h2>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="department_id"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="kind" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="hour_from" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="hour_to" widget="float_time" readonly="state != 'draft'"/>
+                            <field name="hours" widget="float_time"/>
+                            <field name="approved_by" invisible="not approved_by"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="سبب الإذن"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_permission_search" model="ir.ui.view">
+        <field name="name">gs.hr.permission.search</field>
+        <field name="model">gs.hr.permission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="name"/>
+                <filter name="waiting" string="بانتظار الاعتماد" domain="[('state', '=', 'submitted')]"/>
+                <filter name="this_month" string="هذا الشهر" domain="[('date', '>=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <group><filter name="by_employee" string="الموظف" context="{'group_by': 'employee_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_permission" model="ir.actions.act_window">
+        <field name="name">الأذونات</field>
+        <field name="res_model">gs.hr.permission</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- custody -->
+    <record id="view_custody_list" model="ir.ui.view">
+        <field name="name">gs.hr.custody.list</field>
+        <field name="model">gs.hr.custody</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'returned'" decoration-danger="state == 'lost'">
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="serial" optional="show"/>
+                <field name="quantity"/>
+                <field name="value" sum="الإجمالي"/>
+                <field name="date_delivered"/>
+                <field name="date_returned" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'held'" decoration-danger="state == 'lost'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_custody_form" model="ir.ui.view">
+        <field name="name">gs.hr.custody.form</field>
+        <field name="model">gs.hr.custody</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_return" type="object" string="استلام العهدة" class="btn-primary" invisible="state != 'held'"/>
+                    <button name="action_lost" type="object" string="مفقودة أو تالفة" invisible="state != 'held'" confirm="ستُسجَّل مخالفة بقيمة العهدة للخصم من الراتب بعد اعتمادها. متابعة؟"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h2><field name="name" placeholder="مثال: جوال، مفتاح المخزن، زي العمل"/></h2>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="product_id"/>
+                            <field name="serial"/>
+                        </group>
+                        <group>
+                            <field name="quantity"/>
+                            <field name="value"/>
+                            <field name="date_delivered"/>
+                            <field name="date_returned" invisible="not date_returned"/>
+                            <field name="violation_id" invisible="not violation_id"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="ملاحظات"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_custody_search" model="ir.ui.view">
+        <field name="name">gs.hr.custody.search</field>
+        <field name="model">gs.hr.custody</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="name"/>
+                <filter name="held" string="لدى الموظفين" domain="[('state', '=', 'held')]"/>
+                <group><filter name="by_employee" string="الموظف" context="{'group_by': 'employee_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_custody" model="ir.actions.act_window">
+        <field name="name">العهد</field>
+        <field name="res_model">gs.hr.custody</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_held': 1}</field>
+    </record>
+
+    <!-- violations and penalties -->
+    <record id="view_violation_list" model="ir.ui.view">
+        <field name="name">gs.hr.violation.list</field>
+        <field name="model">gs.hr.violation</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'refused'" decoration-info="state == 'submitted'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="type_id"/>
+                <field name="penalty_kind"/>
+                <field name="penalty_value"/>
+                <field name="amount" sum="الإجمالي"/>
+                <field name="state" widget="badge" decoration-success="state in ('approved', 'applied')" decoration-info="state == 'submitted'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_violation_form" model="ir.ui.view">
+        <field name="name">gs.hr.violation.form</field>
+        <field name="model">gs.hr.violation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="إرسال للاعتماد" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="اعتماد" class="btn-primary" invisible="state not in ('draft', 'submitted')" groups="hr.group_hr_user"/>
+                    <button name="action_refuse" type="object" string="رفض" invisible="state not in ('draft', 'submitted')" groups="hr.group_hr_user"/>
+                    <button name="action_draft" type="object" string="إرجاع إلى مسودة" invisible="state not in ('approved', 'refused')" groups="hr.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,applied"/>
+                </header>
+                <sheet>
+                    <h2><field name="name" readonly="1"/></h2>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="type_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="penalty_kind" readonly="state != 'draft'"/>
+                            <field name="penalty_value" readonly="state != 'draft'" invisible="penalty_kind == 'warning'"/>
+                            <field name="amount" invisible="penalty_kind == 'warning'"/>
+                            <field name="payslip_id" invisible="not payslip_id"/>
+                            <field name="approved_by" invisible="not approved_by"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="وصف المخالفة"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_violation_search" model="ir.ui.view">
+        <field name="name">gs.hr.violation.search</field>
+        <field name="model">gs.hr.violation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="name"/>
+                <filter name="waiting" string="بانتظار الاعتماد" domain="[('state', '=', 'submitted')]"/>
+                <filter name="to_deduct" string="معتمدة لم تُخصم" domain="[('state', '=', 'approved')]"/>
+                <group><filter name="by_employee" string="الموظف" context="{'group_by': 'employee_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_violation" model="ir.actions.act_window">
+        <field name="name">المخالفات والجزاءات</field>
+        <field name="res_model">gs.hr.violation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_violation_type_list" model="ir.ui.view">
+        <field name="name">gs.hr.violation.type.list</field>
+        <field name="model">gs.hr.violation.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="penalty_kind"/>
+                <field name="penalty_value"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_violation_type" model="ir.actions.act_window">
+        <field name="name">لائحة المخالفات</field>
+        <field name="res_model">gs.hr.violation.type</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- documents of all employees, the ones ending first on top -->
+    <record id="view_document_list" model="ir.ui.view">
+        <field name="name">gs.hr.document.list</field>
+        <field name="model">gs.hr.document</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="alert == 'expired'" decoration-warning="alert == 'soon'">
+                <field name="employee_id"/>
+                <field name="doc_type"/>
+                <field name="number"/>
+                <field name="date_expiry"/>
+                <field name="days_left"/>
+                <field name="alert" widget="badge" decoration-danger="alert == 'expired'" decoration-warning="alert == 'soon'" decoration-success="alert == 'ok'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_document_search" model="ir.ui.view">
+        <field name="name">gs.hr.document.search</field>
+        <field name="model">gs.hr.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="attention" string="منتهية أو تنتهي خلال 30 يوماً" domain="[('alert', 'in', ['expired', 'soon'])]"/>
+                <group><filter name="by_type" string="نوع الوثيقة" context="{'group_by': 'doc_type'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_document" model="ir.actions.act_window">
+        <field name="name">وثائق الموظفين</field>
+        <field name="res_model">gs.hr.document</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_attention': 1}</field>
+    </record>
+</odoo>

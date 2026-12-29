@@ -4,6 +4,7 @@ import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { rememberScreen } from "../ribbon/ribbon";
+import { groupApps } from "../ribbon/systems";
 
 const RECENT_KEY = "gs_home_recent";
 const HIDDEN = new Set(["gs_home.menu_gs_home"]);
@@ -66,8 +67,18 @@ export class GsHome extends Component {
 
     // ---------------------------------------------------------------- tree
     get systems() {
-        const root = this.menu.getMenuAsTree("root");
-        return root.childrenTree.filter((m) => !HIDDEN.has(m.xmlid));
+        // the main systems (الحسابات، إدارة المطاعم، الموارد البشرية ...), each holding its apps
+        if (!this._systems) {
+            const root = this.menu.getMenuAsTree("root");
+            const apps = root.childrenTree.filter((m) => !HIDDEN.has(m.xmlid));
+            this._systems = groupApps(apps).map((g) => {
+                if (g.apps.length === 1) {
+                    return { ...g.apps[0], name: g.name };
+                }
+                return { id: g.id, name: g.name, xmlid: "", actionID: false, childrenTree: g.apps };
+            });
+        }
+        return this._systems;
     }
 
     /** every menu that opens a screen, with its path ("المبيعات / الفواتير") */

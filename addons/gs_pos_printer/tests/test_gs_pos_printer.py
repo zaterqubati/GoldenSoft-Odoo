@@ -75,3 +75,55 @@ class TestGsPosPrinter(TransactionCase):
 
     def test_loaded_in_pos(self):
         self.assertIn("gs_port", self.env["pos.printer"]._load_pos_data_fields(self.env["pos.config"]))
+
+    def test_check_status(self):
+        fake = FakePrinter()
+        up = self.env["pos.printer"].create({
+            "name": "المطبخ", "printer_type": "gs_escpos", "printer_ip": "127.0.0.1", "gs_port": fake.port})
+        sock = socket.socket()
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+        sock.close()
+        down = self.env["pos.printer"].create({
+            "name": "الشواية", "printer_type": "gs_escpos", "printer_ip": "127.0.0.1", "gs_port": port})
+        self.assertEqual(up.gs_state, "unknown")
+        res = (up | down).action_gs_check()
+        fake.close()
+        self.assertEqual((up.gs_state, down.gs_state), ("ok", "error"))
+        self.assertTrue(up.gs_checked_at)
+        self.assertIn("الشواية", res["params"]["message"])
+        self.assertEqual(up.gs_address, f"127.0.0.1:{fake.port}")
+
+    def test_windows_printer(self):
+        with self.assertRaises(ValidationError):
+            self.env["pos.printer"].create({"name": "x", "printer_type": "gs_windows"})
+        p = self.env["pos.printer"].create({"name": "فواتير", "printer_type": "gs_windows",
+                                            "gs_windows_name": "XP-80C", "use_type": "receipt"})
+        self.assertEqual(p.gs_address, "XP-80C")
+        self.assertTrue(p.gs_windows_list)
+        if p._gs_win32() is None:
+            # this server is not Windows: a clear message, never a crash
+            self.assertEqual(p.gs_windows_printers(), [])
+            res = p.gs_print_image(self._png(100, 50))
+            self.assertFalse(res["result"])
+            self.assertIn("ويندوز", res["error"])
+            ok, msg = p._gs_probe()
+            self.assertFalse(ok)
+            with self.assertRaises(ValidationError):
+                p.action_gs_use_default()
+
+    def test_kitchen_printer_for_a_register(self):
+        config = self.env["pos.config"].create({"name": "صالة الاختبار"})
+        self.assertFalse(config.use_order_printer)
+        cat = self.env["pos.category"].create({"name": "مشويات"})
+        p = self.env["pos.printer"].create({
+            "name": "الشواية", "printer_type": "gs_escpos", "printer_ip": "10.0.0.50", "use_type": "preparation",
+            "product_categories_ids": [(6, 0, cat.ids)], "gs_config_ids": [(6, 0, config.ids)]})
+        self.assertIn(p, config.preparation_printer_ids)
+        self.assertTrue(config.use_order_printer, "choosing the register turns on its kitchen printing")
+
+    def test_printers_screen(self):
+        action = self.env.ref("gs_pos_printer.action_gs_printers")
+        self.assertEqual(action.res_model, "pos.printer")
+        self.assertTrue(self.env.ref("gs_pos_printer.menu_gs_printers").active)
+        self.assertFalse(self.env.ref("point_of_sale.menu_pos_printers").active, "one printers screen only")

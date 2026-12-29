@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="perm_gs_hr_permission_view" model="gs.permission">
+        <field name="code">gs.hr.permission.view</field>
+        <field name="name">الأذونات: عرض</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_permission"/>
+        <field name="operation">view</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3010</field>
+    </record>
+    <record id="perm_gs_hr_permission_create" model="gs.permission">
+        <field name="code">gs.hr.permission.create</field>
+        <field name="name">الأذونات: إنشاء</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_permission"/>
+        <field name="operation">create</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3020</field>
+    </record>
+    <record id="perm_gs_hr_permission_update" model="gs.permission">
+        <field name="code">gs.hr.permission.update</field>
+        <field name="name">الأذونات: تعديل</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_permission"/>
+        <field name="operation">update</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3030</field>
+    </record>
+    <record id="perm_gs_hr_permission_delete" model="gs.permission">
+        <field name="code">gs.hr.permission.delete</field>
+        <field name="name">الأذونات: حذف</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_permission"/>
+        <field name="operation">delete</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">3040</field>
+    </record>
+    <record id="perm_gs_hr_permission_approve" model="gs.permission">
+        <field name="code">gs.hr.permission.approve</field>
+        <field name="name">الأذونات: اعتماد</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_permission"/>
+        <field name="operation">approve</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">3050</field>
+    </record>
+    <record id="perm_gs_hr_permission_print" model="gs.permission">
+        <field name="code">gs.hr.permission.print</field>
+        <field name="name">الأذونات: طباعة</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_permission"/>
+        <field name="operation">print</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3060</field>
+    </record>
+    <record id="perm_gs_hr_permission_export" model="gs.permission">
+        <field name="code">gs.hr.permission.export</field>
+        <field name="name">الأذونات: تصدير</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_permission"/>
+        <field name="operation">export</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3070</field>
+    </record>
+    <record id="perm_gs_hr_custody_view" model="gs.permission">
+        <field name="code">gs.hr.custody.view</field>
+        <field name="name">العهد: عرض</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_custody"/>
+        <field name="operation">view</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3080</field>
+    </record>
+    <record id="perm_gs_hr_custody_create" model="gs.permission">
+        <field name="code">gs.hr.custody.create</field>
+        <field name="name">العهد: إنشاء</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_custody"/>
+        <field name="operation">create</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3090</field>
+    </record>
+    <record id="perm_gs_hr_custody_update" model="gs.permission">
+        <field name="code">gs.hr.custody.update</field>
+        <field name="name">العهد: تعديل</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_custody"/>
+        <field name="operation">update</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3100</field>
+    </record>
+    <record id="perm_gs_hr_custody_delete" model="gs.permission">
+        <field name="code">gs.hr.custody.delete</field>
+        <field name="name">العهد: حذف</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_custody"/>
+        <field name="operation">delete</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">3110</field>
+    </record>
+    <record id="perm_gs_hr_custody_approve" model="gs.permission">
+        <field name="code">gs.hr.custody.approve</field>
+        <field name="name">العهد: اعتماد</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_custody"/>
+        <field name="operation">approve</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">3120</field>
+    </record>
+    <record id="perm_gs_hr_custody_print" model="gs.permission">
+        <field name="code">gs.hr.custody.print</field>
+        <field name="name">العهد: طباعة</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_custody"/>
+        <field name="operation">print</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3130</field>
+    </record>
+    <record id="perm_gs_hr_custody_export" model="gs.permission">
+        <field name="code">gs.hr.custody.export</field>
+        <field name="name">العهد: تصدير</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_custody"/>
+        <field name="operation">export</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3140</field>
+    </record>
+    <record id="perm_gs_hr_violation_view" model="gs.permission">
+        <field name="code">gs.hr.violation.view</field>
+        <field name="name">المخالفات والجزاءات: عرض</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_violation"/>
+        <field name="operation">view</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3150</field>
+    </record>
+    <record id="perm_gs_hr_violation_create" model="gs.permission">
+        <field name="code">gs.hr.violation.create</field>
+        <field name="name">المخالفات والجزاءات: إنشاء</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_violation"/>
+        <field name="operation">create</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3160</field>
+    </record>
+    <record id="perm_gs_hr_violation_update" model="gs.permission">
+        <field name="code">gs.hr.violation.update</field>
+        <field name="name">المخالفات والجزاءات: تعديل</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_violation"/>
+        <field name="operation">update</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3170</field>
+    </record>
+    <record id="perm_gs_hr_violation_delete" model="gs.permission">
+        <field name="code">gs.hr.violation.delete</field>
+        <field name="name">المخالفات والجزاءات: حذف</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_violation"/>
+        <field name="operation">delete</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">3180</field>
+    </record>
+    <record id="perm_gs_hr_violation_approve" model="gs.permission">
+        <field name="code">gs.hr.violation.approve</field>
+        <field name="name">المخالفات والجزاءات: اعتماد</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_violation"/>
+        <field name="operation">approve</field>
+        <field name="is_sensitive" eval="True"/>
+        <field name="sequence">3190</field>
+    </record>
+    <record id="perm_gs_hr_violation_print" model="gs.permission">
+        <field name="code">gs.hr.violation.print</field>
+        <field name="name">المخالفات والجزاءات: طباعة</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_violation"/>
+        <field name="operation">print</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3200</field>
+    </record>
+    <record id="perm_gs_hr_violation_export" model="gs.permission">
+        <field name="code">gs.hr.violation.export</field>
+        <field name="name">المخالفات والجزاءات: تصدير</field>
+        <field name="unit">الموارد البشرية</field>
+        <field name="model_id" ref="model_gs_hr_violation"/>
+        <field name="operation">export</field>
+        <field name="is_sensitive" eval="False"/>
+        <field name="sequence">3210</field>
+    </record>
+</odoo>
