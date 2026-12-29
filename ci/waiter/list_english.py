@@ -13,7 +13,9 @@ def call(url, params):
     return json.loads(op.open(req, timeout=120).read())
 
 
-call("/web/session/authenticate", {"db": "restaurant", "login": "admin", "password": "admin"})
+import os
+r = call("/web/session/authenticate", {"db": "shot", "login": "admin", "password": "admin"})
+print("login:", "error" not in r)
 ctx = {"lang": "ar_001"}
 latin = re.compile(r"[A-Za-z]{2,}")
 
