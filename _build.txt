@@ -1,0 +1,1 @@
+feature/gs-pos-fix e9fe50c2a6d787f41b47a30187299dfd249f8648 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52669329381
