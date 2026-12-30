@@ -29,22 +29,22 @@ def shot(page, name, wait=1.0):
     page.screenshot(path=f"out/c_{name}.png", animations="disabled", full_page=True)
 
 
-def sign_in(page):
+def sign_in(page, pin="2222", who="كاشير"):
     pin_done = False
     for step in range(12):
         if page.locator(".o_fp_table, .product-screen, article.product").count():
             return True
         pin_box = page.locator("input[placeholder*='رقمك'], .login-overlay input, .login-screen input").first
         if not pin_done and pin_box.count() and pin_box.is_visible():
-            pin_box.fill("2222"); pin_box.press("Enter"); pin_done = True; time.sleep(3); continue
+            pin_box.fill(pin); pin_box.press("Enter"); pin_done = True; time.sleep(3); continue
         modal = page.locator(".modal-dialog").last
         if modal.count() and modal.is_visible():
             text = modal.inner_text()
             print("MODAL", step, text[:100].replace("\n", " / "), flush=True)
-            if "كاشير" in text and not pin_done and page.get_by_text("كاشير", exact=True).count():
-                modal.get_by_text("كاشير", exact=True).first.click(); time.sleep(1.2); continue
+            if who in text and not pin_done and page.get_by_text(who, exact=True).count():
+                modal.get_by_text(who, exact=True).first.click(); time.sleep(1.2); continue
             if not pin_done:
-                for ch in "2222":
+                for ch in pin:
                     btn = page.locator(".modal-dialog").last.get_by_role("button", name=ch, exact=True)
                     btn.first.click() if btn.count() else page.keyboard.type(ch)
                     time.sleep(0.2)
@@ -227,15 +227,13 @@ with sync_playwright() as pw:
         ok(bool(dlg), "cash in / out opens")
         page.keyboard.press("Escape"); time.sleep(1)
         items = burger()
-    page.keyboard.press("Escape"); time.sleep(0.8)
-    # the manager takes over (Odoo lets only the manager close the register and print the day's report)
-    page.locator(".lock-screen").first.click(); time.sleep(2)
-    pin = page.locator("input[placeholder*='رقمك'], .login-overlay input, .login-screen input").first
-    pin.fill("1111"); pin.press("Enter"); time.sleep(3)
     for _ in range(3):
-        m = page.locator(".modal-dialog .btn-primary")
-        if m.count() and m.first.is_visible():
-            m.first.click(); time.sleep(1.5)
+        if page.locator(".modal-dialog .btn-close").count():
+            page.locator(".modal-dialog .btn-close").first.click(); time.sleep(0.8)
+    # the manager takes over (Odoo lets only the manager close the register and print the day's report)
+    page.locator(".lock-screen").first.click(); time.sleep(2.5)
+    shot(page, "11b_locked")
+    ok(sign_in(page, "1111", "مدير المطعم"), "the manager signs in with his PIN")
     items = burger()
     print("MANAGER MENU:", " | ".join(items), flush=True)
     rep = [i for i in items if "تقرير" in i or "المبيعات" in i or "Sales" in i]
