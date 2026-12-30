@@ -227,6 +227,24 @@ with sync_playwright() as pw:
         ok(bool(dlg), "cash in / out opens")
         page.keyboard.press("Escape"); time.sleep(1)
         items = burger()
+    page.keyboard.press("Escape"); time.sleep(0.8)
+    # the manager takes over (Odoo lets only the manager close the register and print the day's report)
+    page.locator(".lock-screen").first.click(); time.sleep(2)
+    pin = page.locator("input[placeholder*='رقمك'], .login-overlay input, .login-screen input").first
+    pin.fill("1111"); pin.press("Enter"); time.sleep(3)
+    for _ in range(3):
+        m = page.locator(".modal-dialog .btn-primary")
+        if m.count() and m.first.is_visible():
+            m.first.click(); time.sleep(1.5)
+    items = burger()
+    print("MANAGER MENU:", " | ".join(items), flush=True)
+    rep = [i for i in items if "تقرير" in i or "المبيعات" in i or "Sales" in i]
+    ok(bool(rep), "the manager has the day's sales report")
+    if rep:
+        r3 = len(printed(9101))
+        page.locator(".o_pos_burger_menu_buttons button", has_text=rep[0]).first.click(); time.sleep(6)
+        ok(len(printed(9101)) > r3, "the day's sales report prints on the receipt printer")
+        items = burger()
     # close the register: count the cash and close
     close = [i for i in items if "إغلاق" in i or "Close" in i]
     ok(bool(close), "close register in the menu")
