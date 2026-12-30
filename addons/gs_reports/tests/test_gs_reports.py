@@ -108,3 +108,15 @@ class TestGsReports(TransactionCase):
         row = self.rows(rep).filtered(lambda l: l.name == "موظف التقرير")
         self.assertEqual(row.amt1, 100000)
         self.assertAlmostEqual(row.amt5, slip.net)
+
+    def test_first_print_has_a_layout(self):
+        """The first print of an administrator is a print, not the layout window."""
+        self.assertTrue(self.company.external_report_layout_id)
+        other = self.env["res.company"].create({"name": "فرع الفحص"})
+        self.assertEqual(other.external_report_layout_id, self.env.ref("web.external_layout_standard"))
+        self.company.external_report_layout_id = False
+        self.env["res.company"]._gs_default_layout()
+        self.assertTrue(self.company.external_report_layout_id)
+        rep = self.env["gs.report"].create({"report_type": "sales_daily"})
+        action = rep.action_print()
+        self.assertEqual(action["type"], "ir.actions.report", "no layout window before printing")
