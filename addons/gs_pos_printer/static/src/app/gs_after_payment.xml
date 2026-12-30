@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- with no payment line the big button pays the whole amount with the first method: say so -->
+    <t t-name="gs_pos_printer.PaymentScreenValidate" t-inherit="point_of_sale.PaymentScreenValidate" t-inherit-mode="extension">
+        <xpath expr="//t[@t-else='']/span" position="replace">
+            <span>دفع كامل المبلغ <t t-out="this.pos.configFastPaymentMethod[0].name"/></span>
+        </xpath>
+    </t>
+</templates>

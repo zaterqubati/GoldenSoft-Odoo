@@ -138,3 +138,16 @@ class TestGsPosPrinter(TransactionCase):
             self.assertFalse(res["result"])
             self.assertIn("ويندوز", res["error"])
             self.assertFalse(p._gs_probe()[0])
+
+    def test_receipt_printer_prints_after_payment(self):
+        config = self.env["pos.config"].create({"name": "كاشير الفحص"})
+        self.assertFalse(config.iface_print_auto)
+        p = self.env["pos.printer"].create({"name": "فواتير الكاشير", "printer_type": "gs_escpos",
+                                            "printer_ip": "10.0.0.60", "use_type": "receipt",
+                                            "pos_config_ids": [(6, 0, config.ids)]})
+        self.assertIn(p, config.receipt_printer_ids)
+        self.assertTrue(config.iface_print_auto, "a receipt printer for a register prints each receipt")
+        self.assertEqual(p.paper_size, "80")
+
+    def test_windows_user_default_off_windows(self):
+        self.assertEqual(self.env["pos.printer"]._gs_user_default_printer(["XP-80C"]), "")

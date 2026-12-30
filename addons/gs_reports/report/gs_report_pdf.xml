@@ -12,9 +12,9 @@
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
                     <t t-set="cols" t-value="o.gs_columns()"/>
-                    <t t-set="mon" t-value="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
                     <div class="page" dir="rtl" style="text-align: right; font-size: 11px;">
                         <h4 class="text-center" t-out="o.title"/>
+                        <p class="text-center text-muted">المبالغ بـ <t t-out="{'YER': 'الريال اليمني', 'SAR': 'الريال السعودي', 'USD': 'الدولار الأمريكي'}.get(o.currency_id.name, o.currency_id.name)"/></p>
                         <table class="table table-sm table-bordered">
                             <thead style="background: #EFE8D8;">
                                 <tr>
@@ -27,7 +27,7 @@
                                         <t t-set="v" t-value="l[c[0]]"/>
                                         <td t-if="c[2] == 'char'" t-out="v or ''"/>
                                         <td t-elif="c[2] == 'date'" t-out="v or ''"/>
-                                        <td t-elif="c[2] == 'money'" class="text-end" t-out="v" t-options="mon"/>
+                                        <td t-elif="c[2] == 'money'" class="text-end" t-out="'{:,.2f}'.format(v)"/>
                                         <td t-elif="c[2] == 'int'" class="text-end" t-out="v"/>
                                         <td t-elif="c[2] == 'pct'" class="text-end" t-out="'%.1f' % v"/>
                                         <td t-else="" class="text-end" t-out="'{:,.2f}'.format(v)"/>

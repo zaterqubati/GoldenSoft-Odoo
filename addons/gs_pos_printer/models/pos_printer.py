@@ -68,13 +68,55 @@ class PosPrinter(models.Model):
         w = self._gs_win32()
         if not w:
             return []
-        try:
-            default = w.GetDefaultPrinter()
-        except Exception:  # noqa: BLE001 - no default printer set
-            default = ""
         flags = w.PRINTER_ENUM_LOCAL | w.PRINTER_ENUM_CONNECTIONS
         names = sorted({p[2] for p in w.EnumPrinters(flags)})
+        default = self._gs_user_default_printer(names)
+        if not default:
+            try:
+                default = w.GetDefaultPrinter()
+            except Exception:  # noqa: BLE001 - no default printer set
+                default = ""
         return [(n, n == default) for n in names]
+
+    @staticmethod
+    def _gs_user_default_printer(names):
+        """The default printer of the person signed in to Windows.
+
+        GOLDEN ERP runs as a Windows service (the SYSTEM account), and the default printer is a
+        setting of each Windows user: the service's own «default» is not the one the cashier
+        chose in the printers control panel. It is read from the signed-in users' settings, and
+        kept only if the service can print on it (a printer installed on this PC).
+        """
+        try:
+            import winreg
+        except ImportError:
+            return ""
+        found = []
+        try:
+            with winreg.OpenKey(winreg.HKEY_USERS, "") as users:
+                i = 0
+                while True:
+                    try:
+                        sid = winreg.EnumKey(users, i)
+                    except OSError:
+                        break
+                    i += 1
+                    if not sid.startswith("S-1-5-21-") or sid.endswith("_Classes"):
+                        continue
+                    try:
+                        with winreg.OpenKey(users, sid + r"\Software\Microsoft\Windows NT\CurrentVersion\Windows") as k:
+                            device, _t = winreg.QueryValueEx(k, "Device")
+                    except OSError:
+                        continue
+                    name = (device or "").split(",")[0].strip()
+                    if name:
+                        found.append(name)
+        except OSError:
+            return ""
+        for name in found:
+            if name in names:
+                return name
+        return ""
 
     def _compute_gs_windows_list(self):
         printers = self.gs_windows_printers()
@@ -121,15 +163,19 @@ class PosPrinter(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        if "gs_config_ids" in vals:
+        if "gs_config_ids" in vals or "pos_config_ids" in vals or "use_type" in vals:
             self._gs_enable_order_printer()
         return res
 
     def _gs_enable_order_printer(self):
-        """A kitchen printer chosen for a register turns on the register's kitchen printing."""
+        """A kitchen printer chosen for a register turns on the register's kitchen printing; a
+        receipt printer chosen for a register prints each receipt after the payment."""
         configs = self.filtered(lambda p: p.use_type == "preparation").gs_config_ids.filtered(lambda c: not c.use_order_printer)
         if configs:
             configs.sudo().write({"use_order_printer": True})
+        receipt = self.filtered(lambda p: p.use_type == "receipt").pos_config_ids.filtered(lambda c: not c.iface_print_auto)
+        if receipt:
+            receipt.sudo().write({"iface_print_auto": True})
 
     @api.onchange("printer_ip")
     def _onchange_printer_ip(self):
@@ -195,7 +241,8 @@ class PosPrinter(models.Model):
         try:
             handle = w.OpenPrinter(name)
         except Exception as e:  # noqa: BLE001 - pywintypes.error
-            raise OSError(f"الطابعة غير موجودة في ويندوز: {name}") from e
+            raise OSError(f"الطابعة غير موجودة في ويندوز على جهاز الخادم: {name}. إن كانت مشاركة من جهاز آخر "
+                          "فثبّتها على جهاز الخادم نفسه، أو أضفها طابعة شبكة بعنوانها.") from e
         try:
             w.StartDocPrinter(handle, 1, ("GOLDEN ERP", None, "RAW"))
             try:

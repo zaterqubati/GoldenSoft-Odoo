@@ -4,7 +4,7 @@
                "guarantor, qualifications, documents with expiry), Yemeni time-off types, permissions to leave "
                "or come late, custody, violations and penalties that go into the monthly payroll; end of service "
                "and final settlement per the Yemeni Labour Code, training courses, performance appraisal",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Human Resources",
     "author": "GOLDEN ERP",
     "license": "OPL-1",
