@@ -96,7 +96,7 @@ with sync_playwright() as pw:
     shot(page, "2_floor")
 
     # ---- order 1: table, dishes, kitchen, cash with change
-    order_dishes(page, 0, ["نص مندي لحم", "عصير مانجو"])
+    order_dishes(page, 4, ["نص مندي لحم", "عصير مانجو"])
     shot(page, "3_dishes")
     k0 = len(printed(9100))
     send = page.locator(".submit-order")
@@ -111,7 +111,7 @@ with sync_playwright() as pw:
     if not page.locator(".pay-order-button").count():
         tables = page.locator(".o_fp_table")
         if tables.count():
-            tables.nth(0).click(); time.sleep(2)
+            tables.nth(4).click(); time.sleep(2)
     page.locator(".pay-order-button").first.click()
     page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
     shot(page, "5_payment")
@@ -179,7 +179,7 @@ with sync_playwright() as pw:
     shot(page, "8_next")
 
     # ---- order 2: one press pays in full, the receipt again
-    order_dishes(page, 1, ["سلطة خضراء"])
+    order_dishes(page, 5, ["سلطة خضراء"])
     page.locator(".pay-order-button").first.click()
     page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
     r1 = len(printed(9101))
