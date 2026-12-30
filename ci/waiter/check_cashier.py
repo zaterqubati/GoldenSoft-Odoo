@@ -156,12 +156,15 @@ with sync_playwright() as pw:
     shot(page, "6_amount")
     print("PAYMENT LINES:", lines, "STATUS:", status, flush=True)
     ok("50,000" in lines + status, f"the amount given shows: {lines[:120]}")
-    ok("36,300" in status, f"the change shows: {status[:160]}")
+    ok("36,300" in status and "-36,300" not in status, f"the change shows without a minus: {status[:160]}")
     r0 = len(printed(9101))
     page.locator(".validation-button").first.click(force=True)
     page.wait_for_selector(".feedback-screen", timeout=60000)
     time.sleep(5)
     ok(page.locator(".feedback-screen").count() == 1, "the paid screen stays after 5 seconds (change can be read)")
+    paid = " ".join(page.locator(".feedback-screen").inner_text().split())
+    print("PAID SCREEN:", paid[:300], flush=True)
+    ok("الباقي للعميل" in paid and "36,300" in paid, "the paid screen shows the change to give back")
     shot(page, "7_paid")
     for _ in range(10):
         if len(printed(9101)) > r0:
