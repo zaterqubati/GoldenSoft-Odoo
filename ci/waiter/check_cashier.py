@@ -26,7 +26,7 @@ def printed(port):
 
 def shot(page, name, wait=1.0):
     time.sleep(wait)
-    page.screenshot(path=f"out/c_{name}.png", animations="disabled")
+    page.screenshot(path=f"out/c_{name}.png", animations="disabled", full_page=True)
 
 
 def sign_in(page):
@@ -117,10 +117,38 @@ with sync_playwright() as pw:
     vb = page.locator(".validation-button").first.inner_text()
     ok("دفع كامل المبلغ" in vb, f"the big button says it pays the whole amount: {' '.join(vb.split())}")
     page.locator(".paymentmethod", has_text="نقدي").first.click(); time.sleep(1)
-    # replace the proposed amount with 50000 given by the customer (keyboard, as a cashier types)
-    for _ in range(10):
-        page.keyboard.press("Backspace"); time.sleep(0.08)
-    page.keyboard.type("50000", delay=120)
+    # replace the proposed amount with 50000 given by the customer, on the screen's keypad
+    dbg = """() => {
+        const pos = odoo.__WOWL_DEBUG__.root.env.services.pos;
+        const o = pos.getOrder();
+        const sel = o.getSelectedPaymentline && o.getSelectedPaymentline();
+        const nb = pos.env.services.number_buffer || pos.numberBuffer;
+        return JSON.stringify({lines: o.payment_ids.map(l => [l.payment_method_id.name, l.amount, l.currency_id && l.currency_id.name]),
+                               selected: sel ? sel.amount : null, buffer: nb ? nb.get() : 'n/a',
+                               keys: [...document.querySelectorAll('.payment-screen .numpad-button')].map(b => b.getAttribute('value')).join(' ')});
+    }"""
+    try:
+        print("PAY STATE 1:", page.evaluate(dbg), flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("PAY STATE err", str(e)[:200], flush=True)
+    keypad = page.locator(".payment-screen .numpad-button")
+    def key(v):
+        k = page.locator(f".payment-screen .numpad-button[value='{v}']")
+        if k.count():
+            k.first.click(); time.sleep(0.2)
+            return True
+        print("NO KEY", v, flush=True)
+        return False
+    for _ in range(7):
+        key("⌫")
+    print("PAY STATE 2:", page.evaluate(dbg), flush=True)
+    for ch in "50000":
+        key(ch)
+    print("PAY STATE 3:", page.evaluate(dbg), flush=True)
+    box = page.locator(".validation-button").first.bounding_box()
+    if box:
+        print("ON TOP OF VALIDATE:", page.evaluate("([x, y]) => (document.elementFromPoint(x, y) || {}).outerHTML?.slice(0, 300)",
+                                                   [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2]), flush=True)
     time.sleep(1)
     st = page.locator(".payment-status-container, .payment-screen-status, .paymentlines-container")
     status = " | ".join(" ".join(t.split()) for t in st.all_inner_texts())
