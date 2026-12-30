@@ -32,9 +32,10 @@ def shot(page, name, wait=1.0):
 def sign_in(page, pin="2222", who="كاشير"):
     pin_done = False
     for step in range(12):
-        if page.locator(".o_fp_table, .product-screen, article.product").count():
-            return True
         pin_box = page.locator("input[placeholder*='رقمك'], .login-overlay input, .login-screen input").first
+        locked = (pin_box.count() and pin_box.is_visible()) or page.locator(".login-overlay, .login-screen").count()
+        if not locked and not page.locator(".modal-dialog").count() and page.locator(".o_fp_table, .product-screen, article.product").count():
+            return True
         if not pin_done and pin_box.count() and pin_box.is_visible():
             pin_box.fill(pin); pin_box.press("Enter"); pin_done = True; time.sleep(3); continue
         modal = page.locator(".modal-dialog").last
