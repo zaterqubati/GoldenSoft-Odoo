@@ -11,7 +11,9 @@ patch(PosStore.prototype, {
         if (!this.config.use_presets) {
             return null;
         }
-        let own = this.config.module_pos_hr ? this.cashier?.gs_pos_preset_id : null;
+        // Odoo 20 keeps the signed-in employee in the access-right plugin
+        const cashier = this.accessRight?.loggedCashier || this.accessRight?.cashier || this.cashier;
+        let own = this.config.module_pos_hr ? cashier?.gs_pos_preset_id : null;
         if (own && typeof own !== "object") {
             // the employee is read as plain data: the type comes as its id
             own = this.models["pos.preset"].get(Array.isArray(own) ? own[0] : own) || null;
