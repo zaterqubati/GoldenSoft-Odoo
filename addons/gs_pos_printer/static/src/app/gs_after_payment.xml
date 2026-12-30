@@ -6,4 +6,11 @@
             <span>دفع كامل المبلغ <t t-out="this.pos.configFastPaymentMethod[0].name"/></span>
         </xpath>
     </t>
+    <t t-name="gs_pos_printer.FeedbackScreen" t-inherit="point_of_sale.FeedbackScreen" t-inherit-mode="extension">
+        <xpath expr="//FeedbackPaymentSummary" position="after">
+            <div t-if="this.gsChange" class="gs-change fs-1 fw-bolder text-success my-2">
+                الباقي للعميل: <t t-out="this.gsChange"/>
+            </div>
+        </xpath>
+    </t>
 </templates>
