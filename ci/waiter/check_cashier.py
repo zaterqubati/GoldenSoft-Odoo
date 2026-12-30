@@ -204,6 +204,19 @@ with sync_playwright() as pw:
     page.locator(".feedback-screen .validation").first.click() if page.locator(".feedback-screen").count() else None
     time.sleep(2)
 
+    # ---- the waiter's table (first table): the cashier collects it, so the shift can close
+    tables = page.locator(".o_fp_table")
+    if tables.count():
+        tables.nth(0).click()
+        page.wait_for_selector("article.product", timeout=60000); time.sleep(1.5)
+        if not page.locator(".order-container .orderline, .orderline").count():
+            page.locator("article.product", has_text="عصير مانجو").first.click(); time.sleep(0.6)
+        page.locator(".pay-order-button").first.click()
+        page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.2)
+        page.locator(".validation-button").first.click(force=True)
+        page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(3)
+        ok(True, "the waiter's table is paid at the cashier")
+        page.locator(".feedback-screen .validation").first.click(); time.sleep(2.5)
     # ---- the orders list, cash in/out, close
     for label, what in (("الطلبات", "orders list"),):
         btn = page.locator(".pos-topheader button, .navbar button", has_text=label)
