@@ -1,0 +1,64 @@
+"""The developer panel: change a screen, see it changed, undo; receipt models; developer mode."""
+import sys, time
+from playwright.sync_api import sync_playwright
+
+base = "http://localhost:8069"
+bad = []
+
+
+def ok(cond, what):
+    print(("ok  " if cond else "BAD ") + what, flush=True)
+    if not cond:
+        bad.append(what)
+
+
+def rpc(page, model, method, args, kw=None):
+    return page.evaluate("""async ([m, f, a, k]) => { const r = await fetch('/web/dataset/call_kw', {method: 'POST',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify({jsonrpc: '2.0', method: 'call',
+        params: {model: m, method: f, args: a, kwargs: k || {}}})}); return (await r.json()); }""", [model, method, args, kw or {}])
+
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    page = b.new_context(viewport={"width": 1366, "height": 900}, locale="ar").new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)[:200]))
+    page.goto(base + "/web/login")
+    page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
+    page.click("button[type=submit]"); page.wait_for_selector(".gs-ribbon", timeout=60000)
+    page.goto(base + "/odoo/action-gs_devpanel.action_gs_dev_panel", timeout=60000)
+    page.wait_for_selector(".o_notebook", timeout=30000); time.sleep(1.5)
+    tabs = [" ".join(t.split()) for t in page.locator(".o_notebook .nav-link").all_inner_texts()]
+    ok(tabs[:3] == ["الشاشات", "الفواتير والتقارير", "وضع المطور الكامل"], f"panel tabs {tabs}")
+    page.screenshot(path="out/d1_panel.png")
+    # change the supplier (partner) screen: hide the phone, rename the e-mail
+    model = rpc(page, "ir.model", "search_read", [[["model", "=", "res.partner"]], ["id"]])["result"][0]["id"]
+    sid = rpc(page, "gs.dev.screen", "create", [{"model_id": model, "view_type": "form"}])["result"]
+    rpc(page, "gs.dev.screen", "action_load_fields", [[sid]])
+    lines = rpc(page, "gs.dev.screen.line", "search_read", [[["screen_id", "=", sid]], ["field_name"]])["result"]
+    ok(len(lines) > 10, f"screen fields read: {len(lines)}")
+    byname = {l["field_name"]: l["id"] for l in lines}
+    rpc(page, "gs.dev.screen.line", "write", [[byname["email"]], {"label": "البريد للمراسلة"}])
+    rpc(page, "gs.dev.screen.line", "write", [[byname["phone"]], {"hidden": True}])
+    page.goto(base + f"/odoo/action-gs_devpanel.action_gs_dev_screen/{sid}", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1.5)
+    page.screenshot(path="out/d2_screen.png")
+    page.locator("button[name=action_apply]").click(); time.sleep(3)
+    page.goto(base + "/odoo/action-base.action_partner_form/new", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
+    form = page.locator(".o_form_view").inner_text()
+    ok("البريد للمراسلة" in form, "the renamed field shows with its new name")
+    ok(page.locator(".o_field_widget[name=phone]").count() == 0, "the hidden field is gone")
+    page.screenshot(path="out/d3_changed.png")
+    rpc(page, "gs.dev.screen", "action_reset", [[sid]])
+    page.goto(base + "/odoo/action-base.action_partner_form/new", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
+    ok(page.locator(".o_field_widget[name=phone]").count() == 1 and "البريد للمراسلة" not in page.locator(".o_form_view").inner_text(),
+       "«استعادة الشكل الأصلي» brings the screen back")
+    # receipts: the two 80 mm models
+    names = [d["name"] for d in rpc(page, "gs.receipt.design", "search_read", [[], ["name"]])["result"]]
+    ok(any("Full" in n for n in names) and any("Short" in n for n in names), f"receipt models: {names}")
+    ok(not errors, "no script errors " + "; ".join(errors))
+    b.close()
+print(f"DEVPANEL {'ok' if not bad else 'BAD ' + str(len(bad))}", flush=True)
+sys.exit(1 if bad else 0)

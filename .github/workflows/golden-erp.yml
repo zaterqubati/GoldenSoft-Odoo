@@ -127,6 +127,9 @@ jobs:
     - name: Reports of every system
       run: python3 ci/waiter/check_reports.py 2>&1 | tee out/reports.txt
       if: always() && github.ref_name != 'ci/cashier'
+    - name: Developer panel
+      run: python3 ci/waiter/check_devpanel.py 2>&1 | tee out/devpanel.txt
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Main systems, printers, settings, printing
       run: python3 ci/waiter/check_systems.py 2>&1 | tee out/systems.txt
       if: always() && github.ref_name != 'ci/cashier'
