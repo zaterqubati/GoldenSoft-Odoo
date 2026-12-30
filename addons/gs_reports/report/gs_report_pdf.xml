@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_gs" model="ir.actions.report">
+        <field name="name">تقرير</field>
+        <field name="model">gs.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gs_reports.report_gs</field>
+        <field name="print_report_name">object.title</field>
+    </record>
+    <template id="report_gs">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="cols" t-value="o.gs_columns()"/>
+                    <div class="page" dir="rtl" style="text-align: right; font-size: 11px;">
+                        <h4 class="text-center" t-out="o.title"/>
+                        <p class="text-center text-muted">المبالغ بـ <t t-out="{'YER': 'الريال اليمني', 'SAR': 'الريال السعودي', 'USD': 'الدولار الأمريكي'}.get(o.currency_id.name, o.currency_id.name)"/></p>
+                        <table class="table table-sm table-bordered">
+                            <thead style="background: #EFE8D8;">
+                                <tr>
+                                    <th t-foreach="cols" t-as="c" t-att-class="'text-end' if c[2] not in ('char', 'date') else ''" t-out="c[1]"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="l" t-att-style="'font-weight: bold; background: #F6F3EC;' if l.line_type != 'row' else ''">
+                                    <t t-foreach="cols" t-as="c">
+                                        <t t-set="v" t-value="l[c[0]]"/>
+                                        <td t-if="c[2] == 'char'" t-out="v or ''"/>
+                                        <td t-elif="c[2] == 'date'" t-out="v or ''"/>
+                                        <td t-elif="c[2] == 'money'" class="text-end" t-out="'{:,.2f}'.format(v)"/>
+                                        <td t-elif="c[2] == 'int'" class="text-end" t-out="v"/>
+                                        <td t-elif="c[2] == 'pct'" class="text-end" t-out="'%.1f' % v"/>
+                                        <td t-else="" class="text-end" t-out="'{:,.2f}'.format(v)"/>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-muted small">طُبع بواسطة <t t-out="user.name"/> - GOLDEN ERP</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

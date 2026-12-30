@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- every company gets a document layout, so the first print is a print (runs on each update) -->
+    <function model="res.company" name="_gs_default_layout"/>
+</odoo>
