@@ -12,3 +12,12 @@ receipt = P.create({"name": "طابعة الكاشير", "printer_type": "gs_esc
 env.cr.commit()
 print(f"SETUPP kitchen={kitchen.id} receipt={receipt.id} order_printer={cfg.use_order_printer} auto_print={cfg.iface_print_auto} "
       f"receipt_printers={cfg.receipt_printer_ids.ids} prep={cfg.preparation_printer_ids.ids} config={cfg.id}")
+# sale types: the register starts dine in; the manager's own default is takeaway
+P2 = env["pos.preset"]
+dine = P2.search([("gs_kind", "=", "dine_in")], limit=1)
+take = P2.search([("gs_kind", "=", "takeaway")], limit=1)
+if dine and take:
+    cfg.write({"use_presets": True, "available_preset_ids": [(6, 0, P2.search([]).ids)], "default_preset_id": dine.id})
+    env["hr.employee"].search([("name", "=", "مدير المطعم")]).write({"gs_pos_preset_id": take.id})
+    env.cr.commit()
+print(f"SETUPT dine={dine.name} take={take.name} presets={cfg.use_presets}")

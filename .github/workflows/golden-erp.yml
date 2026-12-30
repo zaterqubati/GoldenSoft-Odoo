@@ -106,7 +106,7 @@ jobs:
         nohup python3 ci/waiter/fake_printers.py > out/fake_printers.txt 2>&1 &
         D="docker run --rm -i --network gs -e GW=$GW -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo20-gs odoo"
         A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
-        $D shell $A --no-http < ci/waiter/setup_printers.py 2>&1 | tail -5 | tee sp.log; cp sp.log out/setup_printers.txt; grep -q SETUPP sp.log
+        $D shell $A --no-http < ci/waiter/setup_printers.py 2>&1 | tail -5 | tee sp.log; cp sp.log out/setup_printers.txt; grep -q SETUPP sp.log; grep SETUPT sp.log || true
         pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
         python3 ci/waiter/check_cashier.py 2>&1 | tee out/cashier.txt
     - name: Every screen of the menu opens

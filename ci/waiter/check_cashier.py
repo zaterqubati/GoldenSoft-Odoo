@@ -248,6 +248,22 @@ with sync_playwright() as pw:
     page.locator(".lock-screen").first.click(); time.sleep(2.5)
     shot(page, "11b_locked")
     ok(sign_in(page, "1111", "مدير المطعم"), "the manager signs in with his PIN")
+    # the manager's own sale type is takeaway: after his payment the register opens a new takeaway order
+    try:
+        order_dishes(page, 6, ["عصير مانجو"])
+        page.locator(".pay-order-button").first.click()
+        page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.2)
+        page.locator(".validation-button").first.click(force=True)
+        page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(2)
+        page.locator(".feedback-screen .validation").first.click(); time.sleep(3)
+        shot(page, "11c_after_takeaway")
+        head = " ".join(page.locator(".pos-topheader, .pos").first.inner_text().split())[:300]
+        print("AFTER MANAGER PAYMENT:", head, flush=True)
+        ok(page.locator(".product-screen").count() > 0 and not page.locator(".floor-screen, .o_fp_table:visible").count(),
+           "after paying, the manager (takeaway) gets a new order, not the tables")
+        ok("سفري" in head, "the new order is a takeaway order")
+    except Exception as e:  # noqa: BLE001
+        ok(False, f"manager takeaway flow: {str(e)[:200]}")
     items = burger()
     print("MANAGER MENU:", " | ".join(items), flush=True)
     rep = [i for i in items if "تقرير" in i or "المبيعات" in i or "Sales" in i]
