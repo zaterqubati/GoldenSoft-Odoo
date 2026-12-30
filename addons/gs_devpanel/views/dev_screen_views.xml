@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gs_dev_screen_list" model="ir.ui.view">
+        <field name="name">gs.dev.screen.list</field>
+        <field name="model">gs.dev.screen</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="model"/>
+                <field name="view_type"/>
+                <field name="base_view_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'applied'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_gs_dev_screen_form" model="ir.ui.view">
+        <field name="name">gs.dev.screen.form</field>
+        <field name="model">gs.dev.screen</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_fields" type="object" string="قراءة حقول الشاشة" class="btn-primary" invisible="line_ids"/>
+                    <button name="action_load_fields" type="object" string="قراءة الحقول الجديدة" invisible="not line_ids"/>
+                    <button name="action_new_field" type="object" string="إضافة حقل جديد" invisible="not line_ids" icon="fa-plus"/>
+                    <button name="action_apply" type="object" string="تطبيق" class="btn-primary" invisible="not line_ids"/>
+                    <button name="action_reset" type="object" string="استعادة الشكل الأصلي" invisible="state != 'applied'"
+                            confirm="تعود الشاشة كما كانت (الحقول المضافة تبقى في البيانات ولا تظهر). متابعة؟"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h2><field name="name"/></h2>
+                    <group>
+                        <group>
+                            <field name="model_id" options="{'no_create': True}" readonly="line_ids"/>
+                            <field name="view_type" readonly="line_ids"/>
+                        </group>
+                        <group>
+                            <field name="model" invisible="1"/>
+                            <field name="base_view_id" options="{'no_create': True}" readonly="line_ids"/>
+                            <field name="custom_view_id" invisible="not custom_view_id" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom" create="0" decoration-muted="hidden" decoration-info="added">
+                            <field name="sequence" widget="handle"/>
+                            <field name="original_label"/>
+                            <field name="label" placeholder="اتركه فارغاً لإبقاء الاسم"/>
+                            <field name="hidden" widget="boolean_toggle"/>
+                            <field name="required" widget="boolean_toggle" column_invisible="parent.view_type == 'list'"/>
+                            <field name="readonly" widget="boolean_toggle"/>
+                            <field name="added" readonly="1" optional="hide"/>
+                            <field name="field_name" optional="hide"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="ملاحظات عن هذا التعديل"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_dev_screen" model="ir.actions.act_window">
+        <field name="name">تعديل الشاشات</field>
+        <field name="res_model">gs.dev.screen</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_gs_dev_field_wizard" model="ir.ui.view">
+        <field name="name">gs.dev.field.wizard.form</field>
+        <field name="model">gs.dev.field.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="screen_id" invisible="1"/>
+                        <field name="label"/>
+                        <field name="ttype"/>
+                        <field name="options" invisible="ttype != 'selection'" required="ttype == 'selection'" placeholder="نقدي&#10;آجل"/>
+                        <field name="relation_id" invisible="ttype != 'many2one'" required="ttype == 'many2one'" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="after_line_id" options="{'no_create': True}"/>
+                        <field name="help_text"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_add" type="object" string="إضافة" class="btn-primary"/>
+                    <button special="cancel" string="إلغاء"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

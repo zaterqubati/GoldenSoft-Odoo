@@ -96,6 +96,9 @@
                                 </group>
                                 <group>
                                     <field name="pos_default_screen" string="الشاشة الافتراضية"/>
+                                    <field name="pos_use_presets" string="أنواع البيع (محلي، سفري، توصيل)"/>
+                                    <field name="pos_default_preset_id" string="نوع البيع الافتراضي (يعود إليه بعد الدفع)" invisible="not pos_use_presets" options="{'no_create': True}"/>
+                                    <field name="pos_available_preset_ids" string="الأنواع المتاحة" widget="many2many_tags" invisible="not pos_use_presets" options="{'no_create': True}"/>
                                     <field name="pos_show_product_images" string="إظهار صور الأصناف"/>
                                     <field name="pos_show_category_images" string="إظهار صور المجموعات"/>
                                     <field name="pos_iface_big_scrollbars" string="أشرطة تمرير كبيرة (شاشات اللمس)"/>
