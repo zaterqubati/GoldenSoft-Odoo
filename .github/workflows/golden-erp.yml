@@ -309,9 +309,8 @@ jobs:
           'print("SYSLIST", ascii(P.gs_windows_printers()))'
         ) -join "`n"
         Set-Content C:\report\probe.py $probe -Encoding UTF8
-        $cmd = "Get-Content C:\report\probe.py | & '$py' '$bin' shell -c '$($conf.FullName)' -d restaurant --no-http --log-level=warn *> C:\report\sys_probe.txt"
-        Set-Content C:\report\probe.ps1 $cmd -Encoding UTF8
-        schtasks /create /tn gsprobe /ru SYSTEM /sc once /st 23:59 /f /tr "powershell -NoProfile -ExecutionPolicy Bypass -File C:\report\probe.ps1" | Out-Null
+        Set-Content C:\report\probe.cmd ('"' + $py + '" "' + $bin + '" shell -c "' + $conf.FullName + '" -d restaurant --no-http --log-level=warn < C:\report\probe.py > C:\report\sys_probe.txt 2>&1') -Encoding ASCII
+        schtasks /create /tn gsprobe /ru SYSTEM /sc once /st 23:59 /f /tr "C:\report\probe.cmd" | Out-Null
         schtasks /run /tn gsprobe | Out-Null
         for ($i = 0; $i -lt 60 -and -not ((Test-Path C:\report\sys_probe.txt) -and (Select-String -Path C:\report\sys_probe.txt -Pattern "SYSLIST" -Quiet)); $i++) { Start-Sleep 3 }
         $sp = if (Test-Path C:\report\sys_probe.txt) { Get-Content C:\report\sys_probe.txt | Select-String "^SYS" } else { @("SYS no output") }
