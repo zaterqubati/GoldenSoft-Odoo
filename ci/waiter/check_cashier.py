@@ -258,7 +258,7 @@ with sync_playwright() as pw:
         page.locator(".feedback-screen .validation").first.click(); time.sleep(3)
         shot(page, "11c_after_takeaway")
         print("CASHIER STATE:", page.evaluate("""() => { const pos = window.posmodel;
-            const c = pos.cashier; const o = pos.getOrder();
+            const c = pos.accessRight.loggedCashier; const o = pos.getOrder();
             return JSON.stringify({cashier: c && c.name, own: c ? String(c.gs_pos_preset_id?.name ?? c.gs_pos_preset_id) : 'none',
                                    use_presets: pos.config.use_presets, def: pos.config.default_preset_id?.name,
                                    def_kind: pos.config.default_preset_id?.gs_kind, patched: typeof pos.gsDefaultPreset,
