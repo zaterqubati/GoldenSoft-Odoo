@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gs_dev_panel" model="ir.ui.view">
+        <field name="name">gs.dev.panel.form</field>
+        <field name="model">gs.dev.panel</field>
+        <field name="arch" type="xml">
+            <form string="لوحة المطور" create="0" class="gs-dev-panel">
+                <sheet>
+                    <h2>لوحة المطور</h2>
+                    <p class="text-muted">لمدير النظام: تعديل الشاشات والفواتير والتقارير دون برمجة. كل تعديل يمكن التراجع عنه.</p>
+                    <notebook>
+                        <page string="الشاشات" name="screens">
+                            <group>
+                                <group>
+                                    <field name="screen_count" readonly="1"/>
+                                    <field name="field_count" readonly="1"/>
+                                </group>
+                                <group>
+                                    <button name="action_new_screen" type="object" string="تعديل شاشة جديدة" class="btn-primary" icon="fa-pencil-square-o"/>
+                                    <button name="action_screens" type="object" string="الشاشات المعدّلة" icon="fa-list"/>
+                                </group>
+                            </group>
+                            <p class="text-muted">اختر البيانات (مثل: الموظف، أمر الشراء، الصنف) ونوع الشاشة، ثم اضغط «قراءة حقول الشاشة»؛
+                                لكل حقل: إخفاء، اسم جديد، إلزامي، للقراءة فقط. «إضافة حقل جديد» يضيف حقلاً إلى البيانات والشاشة.
+                                «تطبيق» يحفظ التعديل، و«استعادة الشكل الأصلي» يلغيه.</p>
+                        </page>
+                        <page string="الفواتير والتقارير" name="design">
+                            <group>
+                                <group string="فاتورة الكاشير الحرارية">
+                                    <field name="design_count" readonly="1"/>
+                                    <button name="action_receipts" type="object" string="تصميم فواتير الكاشير (كامل ومختصر)" class="btn-primary" icon="fa-file-text-o"/>
+                                </group>
+                                <group string="الفواتير والتقارير A4">
+                                    <button name="action_document_layout" type="object" string="شكل الترويسة: الشعار، الألوان، الخط" icon="fa-paint-brush"/>
+                                    <button name="action_reports" type="object" string="التقارير المطبوعة" icon="fa-print"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="وضع المطور الكامل" name="developer">
+                            <div class="alert alert-warning" role="alert">
+                                لمن يعرف أودو: تعديل الشاشات وقوالب الطباعة بالكود. التعديل الخاطئ قد يوقف شاشة؛ يُفضّل التعديل بنسخة احتياطية.
+                            </div>
+                            <group>
+                                <group>
+                                    <button name="action_debug" type="object" string="تفعيل وضع المطور" class="btn-primary" icon="fa-bug"/>
+                                    <button name="action_debug_off" type="object" string="إيقاف وضع المطور" icon="fa-power-off"/>
+                                </group>
+                                <group>
+                                    <button name="action_views" type="object" string="الشاشات (XML)" icon="fa-code"/>
+                                    <button name="action_qweb" type="object" string="قوالب الطباعة (QWeb)" icon="fa-file-code-o"/>
+                                    <button name="action_fields" type="object" string="الحقول المضافة" icon="fa-columns"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_dev_panel" model="ir.actions.act_window">
+        <field name="name">لوحة المطور</field>
+        <field name="res_model">gs.dev.panel</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+    <menuitem id="menu_gs_dev_panel" name="لوحة المطور" parent="base.menu_administration"
+              action="action_gs_dev_panel" sequence="1" groups="base.group_system"/>
+</odoo>

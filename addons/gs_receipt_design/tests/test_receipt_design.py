@@ -108,3 +108,16 @@ class TestGsReceiptDesign(GsReceiptCase):
         order.write({"employee_id": cashier.id, "gs_waiter_name": False})
         gs = order.order_receipt_generate_data()["gs"]
         self.assertEqual((gs["waiter"], gs["cashier"]), ("نادل الصالة", "كاشير المساء"))
+
+    def test_full_and_short_models(self):
+        full = self.env.ref("gs_receipt_design.design_full_80")
+        short = self.env.ref("gs_receipt_design.design_short_80")
+        self.assertEqual((full.paper, short.paper), ("80", "80"))
+        self.assertTrue(full.show_taxes and full.show_customer and full.show_vat)
+        self.assertFalse(short.show_taxes or short.show_customer or short.show_unit)
+        self.pos_config.gs_receipt_design_id = short
+        order = self._order()
+        short_html = str(order.order_receipt_generate_html())
+        self.pos_config.gs_receipt_design_id = full
+        full_html = str(order.order_receipt_generate_html())
+        self.assertLess(len(short_html), len(full_html), "the short receipt holds less")

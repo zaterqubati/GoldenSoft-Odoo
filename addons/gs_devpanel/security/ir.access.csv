@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_dev_screen,gs.dev.screen,gs.dev.screen,base.group_system,crud,
+access_gs_dev_screen_line,gs.dev.screen.line,gs.dev.screen.line,base.group_system,crud,
+access_gs_dev_field_wizard,gs.dev.field.wizard,gs.dev.field.wizard,base.group_system,crud,
+access_gs_dev_panel,gs.dev.panel,gs.dev.panel,base.group_system,crud,

@@ -2,7 +2,7 @@
     "name": "GOLDEN ERP - Receipt design",
     "summary": "Design the thermal receipt from a screen with a live preview: 58/80 mm, text size, Arabic or English "
                "or both, and what is printed (table, note, unit, taxes, discount, service, waiter, cashier ...)",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Sales/Point of Sale",
     "author": "GOLDEN ERP",
     "license": "OPL-1",
