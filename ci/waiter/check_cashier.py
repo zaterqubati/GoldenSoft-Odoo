@@ -102,7 +102,15 @@ with sync_playwright() as pw:
     if send.count() and send.first.is_enabled():
         send.first.click(); time.sleep(5)
     ok(len(printed(9100)) > k0, f"the kitchen printer got the order ({printed(9100)[-1:] or 'nothing'})")
-    shot(page, "4_sent")
+    shot(page, "4_sent", 3)
+    body = " ".join(page.locator("body").inner_text().split())[:300]
+    print("AFTER SEND:", body, flush=True)
+    print("ERRORS SO FAR:", errors[:6], flush=True)
+    ok(bool(body.strip()), "the register still shows after sending to the kitchen")
+    if not page.locator(".pay-order-button").count():
+        tables = page.locator(".o_fp_table")
+        if tables.count():
+            tables.nth(0).click(); time.sleep(2)
     page.locator(".pay-order-button").first.click()
     page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
     shot(page, "5_payment")
