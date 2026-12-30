@@ -211,14 +211,47 @@ with sync_playwright() as pw:
             shot(page, "10_orders")
             ok(page.locator(".ticket-screen, .orders").count() > 0, f"the {what} opens")
             page.keyboard.press("Escape"); time.sleep(1)
-    menu = page.locator(".pos-topheader .fa-bars, .navbar .fa-bars, button[aria-label*='Menu'], .menu-button")
-    if menu.count():
-        menu.first.click(); time.sleep(1)
-        shot(page, "11_menu")
-        items = " | ".join(" ".join(t.split()) for t in page.locator(".dropdown-menu .dropdown-item, .o-dropdown--menu .dropdown-item").all_inner_texts())
-        print("MENU:", items, flush=True)
-        ok(bool(items), "the register menu opens")
-        page.keyboard.press("Escape")
+    def burger():
+        page.locator(".pos-rightheader button:has(i[data-icon='menu'])").first.click(); time.sleep(1.2)
+        return [" ".join(t.split()) for t in page.locator(".o_pos_burger_menu_buttons button").all_inner_texts()]
+    items = burger()
+    print("MENU:", " | ".join(items), flush=True)
+    shot(page, "11_menu")
+    ok(len(items) >= 4, f"the register menu opens ({len(items)} items)")
+    # cash in / out
+    cash = [i for i in items if "سحب" in i or "إيداع" in i or "Cash" in i]
+    if cash:
+        page.locator(".o_pos_burger_menu_buttons button", has_text=cash[0]).first.click(); time.sleep(1.5)
+        dlg = " ".join(page.locator(".modal-dialog").last.inner_text().split()) if page.locator(".modal-dialog").count() else ""
+        print("CASH IN/OUT:", dlg[:200], flush=True)
+        ok(bool(dlg), "cash in / out opens")
+        page.keyboard.press("Escape"); time.sleep(1)
+        items = burger()
+    # close the register: count the cash and close
+    close = [i for i in items if "إغلاق" in i or "Close" in i]
+    ok(bool(close), "close register in the menu")
+    if close:
+        page.locator(".o_pos_burger_menu_buttons button", has_text=close[0]).first.click(); time.sleep(3)
+        dlg = page.locator(".modal-dialog").last
+        text = " ".join(dlg.inner_text().split()) if dlg.count() else ""
+        print("CLOSING:", text[:400], flush=True)
+        shot(page, "12_closing")
+        ok("نقدي" in text or "النقد" in text, "the closing count opens")
+        exp = page.locator(".modal-dialog .gs-count-input, .modal-dialog input.form-control").all()
+        # count exactly the expected cash: use Odoo's own «expected» button when there is one
+        same = page.locator(".modal-dialog button:has(i.fa-clone), .modal-dialog .button-copy, .modal-dialog button[title*='نسخ'], .modal-dialog button[title*='Copy']")
+        if same.count():
+            same.first.click(); time.sleep(0.8)
+        confirm = page.locator(".modal-dialog .modal-footer .btn-primary").first
+        confirm.click(); time.sleep(4)
+        for _ in range(3):
+            more = page.locator(".modal-dialog .modal-footer .btn-primary")
+            if more.count() and more.first.is_visible():
+                print("AFTER CLOSE DIALOG:", " ".join(page.locator(".modal-dialog").last.inner_text().split())[:300], flush=True)
+                more.first.click(); time.sleep(4)
+        time.sleep(4)
+        print("AFTER CLOSE URL:", page.url, flush=True)
+        ok("/odoo" in page.url or "/web" in page.url or page.locator(".o_action_manager").count(), "the register closes and goes back to the back office")
     print("PRINTER 9100:", printed(9100), flush=True)
     print("PRINTER 9101:", printed(9101), flush=True)
     real = [e for e in errors if "favicon" not in e and "ResizeObserver" not in e]
