@@ -257,6 +257,10 @@ with sync_playwright() as pw:
         page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(2)
         page.locator(".feedback-screen .validation").first.click(); time.sleep(3)
         shot(page, "11c_after_takeaway")
+        print("CASHIER STATE:", page.evaluate("""() => { const pos = odoo.__WOWL_DEBUG__.root.env.services.pos;
+            const c = pos.cashier; const o = pos.getOrder();
+            return JSON.stringify({cashier: c && c.name, own: c && (c.gs_pos_preset_id?.name || c.gs_pos_preset_id || null),
+                                   order_preset: o && o.preset_id && o.preset_id.name, screen: pos.router?.state?.current}); }"""), flush=True)
         head = " ".join(page.locator(".pos-topheader, .pos").first.inner_text().split())[:300]
         print("AFTER MANAGER PAYMENT:", head, flush=True)
         ok(page.locator(".product-screen").count() > 0 and not page.locator(".floor-screen, .o_fp_table:visible").count(),
