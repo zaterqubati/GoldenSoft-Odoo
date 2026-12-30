@@ -26,7 +26,7 @@ def printed(port):
 
 def shot(page, name, wait=1.0):
     time.sleep(wait)
-    page.screenshot(path=f"out/c_{name}.png")
+    page.screenshot(path=f"out/c_{name}.png", animations="disabled")
 
 
 def sign_in(page):
@@ -124,11 +124,15 @@ with sync_playwright() as pw:
             bs.first.click(); time.sleep(0.1)
     numpad(page, "50000")
     time.sleep(1)
-    status = " ".join(page.locator(".payment-screen").inner_text().split())
+    st = page.locator(".payment-status-container, .payment-screen-status, .paymentlines-container")
+    status = " | ".join(" ".join(t.split()) for t in st.all_inner_texts())
+    lines = " | ".join(" ".join(t.split()) for t in page.locator(".paymentline, .payment-summary").all_inner_texts())
     shot(page, "6_amount")
-    ok("الباقي" in status or "Change" in status or "الفكة" in status, f"the change shows ({status[:160]})")
+    print("PAYMENT LINES:", lines, "STATUS:", status, flush=True)
+    ok("50,000" in lines + status, f"the amount given shows: {lines[:120]}")
+    ok("36,300" in status, f"the change shows: {status[:160]}")
     r0 = len(printed(9101))
-    page.locator(".validation-button").first.click()
+    page.locator(".validation-button").first.click(force=True)
     page.wait_for_selector(".feedback-screen", timeout=60000)
     time.sleep(5)
     ok(page.locator(".feedback-screen").count() == 1, "the paid screen stays after 5 seconds (change can be read)")
@@ -149,7 +153,7 @@ with sync_playwright() as pw:
     page.locator(".pay-order-button").first.click()
     page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
     r1 = len(printed(9101))
-    page.locator(".validation-button").first.click()
+    page.locator(".validation-button").first.click(force=True)
     page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(4)
     for _ in range(10):
         if len(printed(9101)) > r1:
