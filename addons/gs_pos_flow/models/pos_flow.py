@@ -39,3 +39,9 @@ class HrEmployee(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + ["gs_pos_preset_id"]
+
+
+class HrEmployeePublic(models.Model):
+    _inherit = "hr.employee.public"
+
+    gs_pos_preset_id = fields.Many2one("pos.preset", string="نوع البيع الافتراضي في الكاشير", readonly=True)
