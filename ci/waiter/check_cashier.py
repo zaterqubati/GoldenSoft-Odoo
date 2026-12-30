@@ -34,6 +34,9 @@ def sign_in(page):
     for step in range(12):
         if page.locator(".o_fp_table, .product-screen, article.product").count():
             return True
+        pin_box = page.locator("input[placeholder*='رقمك'], .login-overlay input, .login-screen input").first
+        if not pin_done and pin_box.count() and pin_box.is_visible():
+            pin_box.fill("2222"); pin_box.press("Enter"); pin_done = True; time.sleep(3); continue
         modal = page.locator(".modal-dialog").last
         if modal.count() and modal.is_visible():
             text = modal.inner_text()
@@ -49,9 +52,6 @@ def sign_in(page):
                 confirm.first.click() if confirm.count() else page.keyboard.press("Enter")
                 pin_done = True; time.sleep(2.5); continue
             modal.locator(".btn-primary").first.click(); time.sleep(2); continue
-        pin_box = page.locator(".login-screen input, input[type=password]").first
-        if not pin_done and pin_box.count() and pin_box.is_visible():
-            pin_box.fill("2222"); pin_box.press("Enter"); pin_done = True; time.sleep(3); continue
         for label in ("إلغاء قفل الكاشير", "فتح الوردية", "فتح الجلسة", "Open Register", "Unlock Register"):
             b = page.get_by_text(label)
             if b.count() and b.first.is_visible():
