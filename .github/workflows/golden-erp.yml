@@ -66,7 +66,7 @@ jobs:
       run:
         shell: bash -eo pipefail {0}
   waiter-e2e:
-    if: github.ref_name == 'ci/waiter-shot' || github.ref_name == 'ci/full-audit'
+    if: github.ref_name == 'ci/waiter-shot' || github.ref_name == 'ci/full-audit' || github.ref_name == 'ci/cashier'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -94,34 +94,44 @@ jobs:
         $D shell $A --no-http < ci/waiter/setup_waiter.py 2>&1 | tail -12 | tee s2.log; cp s2.log out/setup_waiter.txt; grep -q SETUPW s2.log
         docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
         for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
+    - name: The cashier (PIN, table, kitchen printer, cash with change, receipt printer 80 mm)
+      run: |
+        GW=$(docker network inspect gs -f '{{(index .IPAM.Config 0).Gateway}}'); echo "printers at $GW"
+        nohup python3 ci/waiter/fake_printers.py > out/fake_printers.txt 2>&1 &
+        D="docker run --rm -i --network gs -e GW=$GW -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo20-gs odoo"
+        A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
+        $D shell $A --no-http < ci/waiter/setup_printers.py 2>&1 | tail -5 | tee sp.log; cp sp.log out/setup_printers.txt; grep -q SETUPP sp.log
+        pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
+        python3 ci/waiter/check_cashier.py 2>&1 | tee out/cashier.txt
     - name: The waiter in a phone browser
+      if: always() && github.ref_name != 'ci/cashier'
       run: |
         pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
         python3 ci/waiter/shoot_waiter.py 2>&1 | tee out/run.txt
     - name: Every screen of the menu opens
       run: python3 ci/waiter/check_all_screens.py 2>&1 | tee out/screens.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Entry screens toolbar (Onyx style)
       run: python3 ci/waiter/check_forms.py 2>&1 | tee out/forms.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Purchases screens
       run: python3 ci/waiter/check_purchase.py 2>&1 | tee out/purchase.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: What is still in English
       run: python3 ci/waiter/list_english.py 2>&1 | tee out/english.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Human resources screens
       run: python3 ci/waiter/check_hr.py 2>&1 | tee out/hr.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Reports of every system
       run: python3 ci/waiter/check_reports.py 2>&1 | tee out/reports.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Main systems, printers, settings, printing
       run: python3 ci/waiter/check_systems.py 2>&1 | tee out/systems.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Security check (each role, straight to the server, and open entry points)
       run: python3 ci/waiter/security_check.py 2>&1 | tee out/security.txt
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Without a key only the license screen
       run: |
         D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo odoo20-gs odoo"
@@ -136,7 +146,7 @@ jobs:
         echo "from odoo.addons.gs_license.models.gs_license import set_param; set_param(env, 'gs_license.key', '$K'); env.cr.commit()" | $D shell $A --no-http >/dev/null 2>&1
         docker restart odoo >/dev/null
         exit $rc
-      if: always()
+      if: always() && github.ref_name != 'ci/cashier'
     - name: Publish screenshots to GitHub
       run: |
         docker logs odoo 2>&1 | grep -E "ERROR|Traceback" -A8 | tail -80 > out/odoo-errors.txt || true

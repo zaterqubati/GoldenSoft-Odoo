@@ -1,0 +1,187 @@
+"""The cashier's day in the restaurant register, as a cashier works it.
+
+Sign in with the PIN, a table, dishes, send to the kitchen (the kitchen printer gets a ticket),
+pay cash with an amount given and change, the paid screen stays, the receipt printer (80 mm)
+gets the receipt; then a second order paid in full with one press; the orders list; cash in/out;
+close the register.
+"""
+import os, sys, time
+from playwright.sync_api import sync_playwright
+
+base = "http://localhost:8069"
+bad = []
+CFG = int(open("out/ids.txt").read().split()[0]) if os.path.exists("out/ids.txt") else 0
+
+
+def ok(cond, what):
+    print(("ok  " if cond else "BAD ") + what, flush=True)
+    if not cond:
+        bad.append(what)
+
+
+def printed(port):
+    path = f"out/printer_{port}.log"
+    return open(path).read().strip().splitlines() if os.path.exists(path) else []
+
+
+def shot(page, name, wait=1.0):
+    time.sleep(wait)
+    page.screenshot(path=f"out/c_{name}.png")
+
+
+def sign_in(page):
+    pin_done = False
+    for step in range(12):
+        if page.locator(".o_fp_table, .product-screen, article.product").count():
+            return True
+        modal = page.locator(".modal-dialog").last
+        if modal.count() and modal.is_visible():
+            text = modal.inner_text()
+            print("MODAL", step, text[:100].replace("\n", " / "), flush=True)
+            if "كاشير" in text and not pin_done and page.get_by_text("كاشير", exact=True).count():
+                modal.get_by_text("كاشير", exact=True).first.click(); time.sleep(1.2); continue
+            if not pin_done:
+                for ch in "2222":
+                    btn = page.locator(".modal-dialog").last.get_by_role("button", name=ch, exact=True)
+                    btn.first.click() if btn.count() else page.keyboard.type(ch)
+                    time.sleep(0.2)
+                confirm = page.locator(".modal-dialog").last.locator(".btn-primary")
+                confirm.first.click() if confirm.count() else page.keyboard.press("Enter")
+                pin_done = True; time.sleep(2.5); continue
+            modal.locator(".btn-primary").first.click(); time.sleep(2); continue
+        pin_box = page.locator(".login-screen input, input[type=password]").first
+        if not pin_done and pin_box.count() and pin_box.is_visible():
+            pin_box.fill("2222"); pin_box.press("Enter"); pin_done = True; time.sleep(3); continue
+        for label in ("إلغاء قفل الكاشير", "فتح الوردية", "فتح الجلسة", "Open Register", "Unlock Register"):
+            b = page.get_by_text(label)
+            if b.count() and b.first.is_visible():
+                b.first.click(); time.sleep(1.5); break
+        else:
+            time.sleep(2)
+    return page.locator(".o_fp_table, .product-screen").count() > 0
+
+
+def numpad(page, digits):
+    for ch in digits:
+        b = page.locator(".numpad-button", has_text=ch)
+        exact = [i for i in range(b.count()) if b.nth(i).inner_text().strip() == ch]
+        b.nth(exact[0]).click() if exact else page.keyboard.type(ch)
+        time.sleep(0.15)
+
+
+def order_dishes(page, table_index, dishes):
+    tables = page.locator(".o_fp_table")
+    if tables.count():
+        tables.nth(table_index).click()
+    page.wait_for_selector("article.product", timeout=60000); time.sleep(1)
+    for name in dishes:
+        page.locator("article.product", has_text=name).first.click(); time.sleep(0.5)
+
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    ctx = b.new_context(viewport={"width": 1366, "height": 860}, locale="ar")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.on("console", lambda m: m.type == "error" and errors.append("console: " + m.text[:300]))
+    page.goto(base + "/web/login")
+    page.fill("input[name=login]", "admin"); page.fill("input[name=password]", "admin")
+    page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
+    page.goto(base + f"/pos/ui?config_id={CFG}" if CFG else base + "/pos/ui", timeout=120000)
+    time.sleep(6)
+    shot(page, "1_open")
+    ok(sign_in(page), "the cashier signs in with the PIN")
+    shot(page, "2_floor")
+
+    # ---- order 1: table, dishes, kitchen, cash with change
+    order_dishes(page, 0, ["نص مندي لحم", "عصير مانجو"])
+    shot(page, "3_dishes")
+    k0 = len(printed(9100))
+    send = page.locator(".submit-order")
+    if send.count() and send.first.is_enabled():
+        send.first.click(); time.sleep(5)
+    ok(len(printed(9100)) > k0, f"the kitchen printer got the order ({printed(9100)[-1:] or 'nothing'})")
+    shot(page, "4_sent")
+    page.locator(".pay-order-button").first.click()
+    page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
+    shot(page, "5_payment")
+    vb = page.locator(".validation-button").first.inner_text()
+    ok("دفع كامل المبلغ" in vb, f"the big button says it pays the whole amount: {' '.join(vb.split())}")
+    page.locator(".paymentmethod", has_text="نقدي").first.click(); time.sleep(1)
+    # replace the proposed amount with 50000 given by the customer
+    for _ in range(8):
+        bs = page.locator(".numpad-button[value='⌫']")
+        if bs.count():
+            bs.first.click(); time.sleep(0.1)
+    numpad(page, "50000")
+    time.sleep(1)
+    status = " ".join(page.locator(".payment-screen").inner_text().split())
+    shot(page, "6_amount")
+    ok("الباقي" in status or "Change" in status or "الفكة" in status, f"the change shows ({status[:160]})")
+    r0 = len(printed(9101))
+    page.locator(".validation-button").first.click()
+    page.wait_for_selector(".feedback-screen", timeout=60000)
+    time.sleep(5)
+    ok(page.locator(".feedback-screen").count() == 1, "the paid screen stays after 5 seconds (change can be read)")
+    shot(page, "7_paid")
+    for _ in range(10):
+        if len(printed(9101)) > r0:
+            break
+        time.sleep(1)
+    ok(len(printed(9101)) > r0, f"the receipt printer (80 mm) got the receipt ({printed(9101)[-1:] or 'nothing'})")
+    errs = page.locator(".modal-dialog").all_inner_texts()
+    ok(not any("فشل" in e or "failed" in e.lower() for e in errs), f"no printing error ({errs[:1]})")
+    page.locator(".feedback-screen .validation").first.click(); time.sleep(2.5)
+    ok(page.locator(".o_fp_table, .product-screen").count() > 0, "«طلب جديد» goes back to the tables")
+    shot(page, "8_next")
+
+    # ---- order 2: one press pays in full, the receipt again
+    order_dishes(page, 1, ["سلطة خضراء"])
+    page.locator(".pay-order-button").first.click()
+    page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
+    r1 = len(printed(9101))
+    page.locator(".validation-button").first.click()
+    page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(4)
+    for _ in range(10):
+        if len(printed(9101)) > r1:
+            break
+        time.sleep(1)
+    ok(len(printed(9101)) > r1, "pay in full with one press, the receipt prints")
+    # a second copy from the paid screen
+    r2 = len(printed(9101))
+    pb = page.locator(".feedback-screen .print-ticket-button").first
+    if pb.count():
+        pb.click(); time.sleep(1.5)
+        shot(page, "9_print_popup")
+        choice = page.locator(".modal-dialog .btn-primary, .modal-dialog button:has-text('الفاتورة'), .modal-dialog button:has-text('طباعة')")
+        if choice.count():
+            choice.first.click(); time.sleep(4)
+    ok(len(printed(9101)) > r2, "a second copy prints from the paid screen")
+    page.locator(".modal-dialog .btn-close, .modal-dialog .o_dialog_close").first.click() if page.locator(".modal-dialog .btn-close").count() else None
+    page.locator(".feedback-screen .validation").first.click() if page.locator(".feedback-screen").count() else None
+    time.sleep(2)
+
+    # ---- the orders list, cash in/out, close
+    for label, what in (("الطلبات", "orders list"),):
+        btn = page.locator(".pos-topheader button, .navbar button", has_text=label)
+        if btn.count():
+            btn.first.click(); time.sleep(2.5)
+            shot(page, "10_orders")
+            ok(page.locator(".ticket-screen, .orders").count() > 0, f"the {what} opens")
+            page.keyboard.press("Escape"); time.sleep(1)
+    menu = page.locator(".pos-topheader .fa-bars, .navbar .fa-bars, button[aria-label*='Menu'], .menu-button")
+    if menu.count():
+        menu.first.click(); time.sleep(1)
+        shot(page, "11_menu")
+        items = " | ".join(" ".join(t.split()) for t in page.locator(".dropdown-menu .dropdown-item, .o-dropdown--menu .dropdown-item").all_inner_texts())
+        print("MENU:", items, flush=True)
+        ok(bool(items), "the register menu opens")
+        page.keyboard.press("Escape")
+    print("PRINTER 9100:", printed(9100), flush=True)
+    print("PRINTER 9101:", printed(9101), flush=True)
+    real = [e for e in errors if "favicon" not in e and "ResizeObserver" not in e]
+    ok(not real, "no script errors " + "; ".join(real[:5]))
+    b.close()
+print(f"CASHIER {'ok' if not bad else 'BAD ' + str(len(bad))}", flush=True)
+sys.exit(1 if bad else 0)
