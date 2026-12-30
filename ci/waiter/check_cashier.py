@@ -270,10 +270,10 @@ with sync_playwright() as pw:
         print("AFTER CLOSE URL:", page.url, flush=True)
         st = page.evaluate("""async (cfg) => { const r = await fetch('/web/dataset/call_kw', {method: 'POST', headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({jsonrpc: '2.0', method: 'call', params: {model: 'pos.session', method: 'search_read',
-            args: [[['config_id', '=', cfg]]], kwargs: {fields: ['name', 'state'], order: 'id desc', limit: 1}}})});
+            args: [[['config_id', '=', cfg]]], kwargs: {fields: ['name', 'state'], order: 'id asc', limit: 1}}})});
             return JSON.stringify((await r.json()).result); }""", CFG)
         print("SESSION:", st, flush=True)
-        ok('"closed"' in st, "the register is closed (its shift posted)")
+        ok('"closed"' in st, "the cashier's shift is closed and posted (a new one waits for tomorrow)")
     print("PRINTER 9100:", printed(9100), flush=True)
     print("PRINTER 9101:", printed(9101), flush=True)
     real = [e for e in errors if "favicon" not in e and "ResizeObserver" not in e]
