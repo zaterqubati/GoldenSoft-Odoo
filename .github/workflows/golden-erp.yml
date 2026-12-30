@@ -313,8 +313,9 @@ jobs:
         Set-Content C:\report\probe.ps1 $cmd -Encoding UTF8
         schtasks /create /tn gsprobe /ru SYSTEM /sc once /st 23:59 /f /tr "powershell -NoProfile -ExecutionPolicy Bypass -File C:\report\probe.ps1" | Out-Null
         schtasks /run /tn gsprobe | Out-Null
-        for ($i = 0; $i -lt 60 -and -not (Select-String -Path C:\report\sys_probe.txt -Pattern "SYSLIST" -Quiet -ErrorAction SilentlyContinue); $i++) { Start-Sleep 3 }
-        $sp = Get-Content C:\report\sys_probe.txt -ErrorAction SilentlyContinue | Select-String "^SYS"
+        for ($i = 0; $i -lt 60 -and -not ((Test-Path C:\report\sys_probe.txt) -and (Select-String -Path C:\report\sys_probe.txt -Pattern "SYSLIST" -Quiet)); $i++) { Start-Sleep 3 }
+        $sp = if (Test-Path C:\report\sys_probe.txt) { Get-Content C:\report\sys_probe.txt | Select-String "^SYS" } else { @("SYS no output") }
+        schtasks /query /tn gsprobe /v /fo list 2>&1 | Select-String "Last Result|Status" | ForEach-Object { "$_" }
         $sp | ForEach-Object { "$_" } | Tee-Object -FilePath C:\report\print.txt -Append
         $global:LASTEXITCODE = 0
         if (-not ($sp -match "^SYSDEFAULT 'Microsoft Print to PDF'")) { throw "as a service, the default printer of the signed-in user is not found" }
