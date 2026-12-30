@@ -117,12 +117,10 @@ with sync_playwright() as pw:
     vb = page.locator(".validation-button").first.inner_text()
     ok("دفع كامل المبلغ" in vb, f"the big button says it pays the whole amount: {' '.join(vb.split())}")
     page.locator(".paymentmethod", has_text="نقدي").first.click(); time.sleep(1)
-    # replace the proposed amount with 50000 given by the customer
-    for _ in range(8):
-        bs = page.locator(".numpad-button[value='⌫']")
-        if bs.count():
-            bs.first.click(); time.sleep(0.1)
-    numpad(page, "50000")
+    # replace the proposed amount with 50000 given by the customer (keyboard, as a cashier types)
+    for _ in range(10):
+        page.keyboard.press("Backspace"); time.sleep(0.08)
+    page.keyboard.type("50000", delay=120)
     time.sleep(1)
     st = page.locator(".payment-status-container, .payment-screen-status, .paymentlines-container")
     status = " | ".join(" ".join(t.split()) for t in st.all_inner_texts())
