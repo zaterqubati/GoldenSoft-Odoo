@@ -268,7 +268,12 @@ with sync_playwright() as pw:
                 more.first.click(); time.sleep(4)
         time.sleep(4)
         print("AFTER CLOSE URL:", page.url, flush=True)
-        ok("/odoo" in page.url or "/web" in page.url or page.locator(".o_action_manager").count(), "the register closes and goes back to the back office")
+        st = page.evaluate("""async (cfg) => { const r = await fetch('/web/dataset/call_kw', {method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({jsonrpc: '2.0', method: 'call', params: {model: 'pos.session', method: 'search_read',
+            args: [[['config_id', '=', cfg]]], kwargs: {fields: ['name', 'state'], order: 'id desc', limit: 1}}})});
+            return JSON.stringify((await r.json()).result); }""", CFG)
+        print("SESSION:", st, flush=True)
+        ok('"closed"' in st, "the register is closed (its shift posted)")
     print("PRINTER 9100:", printed(9100), flush=True)
     print("PRINTER 9101:", printed(9101), flush=True)
     real = [e for e in errors if "favicon" not in e and "ResizeObserver" not in e]
