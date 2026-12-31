@@ -56,7 +56,7 @@ def sign_in(page, pin="2222", who="كاشير"):
                 confirm.first.click() if confirm.count() else page.keyboard.press("Enter")
                 pin_done = True; time.sleep(2.5); continue
             modal.locator(".btn-primary").first.click(); time.sleep(2); continue
-        for label in ("إلغاء قفل الكاشير", "فتح الوردية", "فتح الجلسة", "Open Register", "Unlock Register"):
+        for label in ("فتح الكاشير", "إلغاء قفل الكاشير", "فتح الوردية", "فتح الجلسة", "Open Register", "Unlock Register"):
             b = page.get_by_text(label)
             if b.count() and b.first.is_visible():
                 b.first.click(); time.sleep(1.5); break

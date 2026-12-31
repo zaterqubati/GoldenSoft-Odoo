@@ -35,10 +35,10 @@ ok(bank, "the register has a card / bank payment method (for mixed payment)")
 if cfg.current_session_id:
     s = cfg.current_session_id
     if s.state == "opening_control":
-        s.set_opening_control(0, "")
+        s.set_opening_control(cfg._get_opening_balance(), "")
 else:
     cfg.open_ui()
-    cfg.current_session_id.set_opening_control(0, "")
+    cfg.current_session_id.set_opening_control(cfg._get_opening_balance(), "")
 session = cfg.current_session_id
 ok(session and session.state == "opened", f"a shift opens ({session.name} {session.state})")
 env.cr.commit()
@@ -50,7 +50,7 @@ def line_vals(product, qty, discount=0.0, **extra):
     res = taxes.compute_all(price * (1 - discount / 100.0), session.currency_id, qty, product=product)
     return {"qty": qty, "product_id": product.id, "price_unit": price, "discount": discount,
             "price_subtotal": res["total_excluded"], "price_subtotal_incl": res["total_included"],
-            "tax_ids": [[6, 0, taxes.ids]], **extra}
+            "tax_ids": [[6, 0, taxes.ids]], "uuid": extra.pop("uuid", None) or str(_uuid.uuid4()), **extra}
 
 
 def send(lines, payments, uid=None, state="paid", **extra):
@@ -129,7 +129,7 @@ try:
     t4 = l4[0]["price_subtotal_incl"]
     puid = str(_uuid.uuid4())
     o4, _ = send(l4, [(cash, t4)], uid=uid, pay_uuids=[puid])
-    o4b, _ = send([line_vals(juice, 1)], [(cash, t4)], uid=uid, pay_uuids=[puid])
+    o4b, _ = send([dict(l4[0])], [(cash, t4)], uid=uid, pay_uuids=[puid])
     n = env["pos.order"].search_count([("uuid", "=", uid)])
     orders |= o4
     ok(n == 1 and o4 == o4b, f"4 the same order sent twice is recorded once ({n})")
@@ -191,8 +191,9 @@ for o in orders:
 # ---- 7: close the shift with the counted cash
 try:
     data = session.get_closing_control_data()
-    expected_cash = data.get("default_cash_details", {}).get("amount", 0)
-    print("AUDIT closing data cash", expected_cash, flush=True)
+    dc = data.get("default_cash_details", {})
+    expected_cash = dc.get("opening", 0) + dc.get("payment_amount", 0)
+    print("AUDIT closing data cash", dc, flush=True)
     session.post_closing_cash_details(expected_cash) if hasattr(session, "post_closing_cash_details") else None
     pmc = {str(p["id"]): p["amount"] for p in data.get("non_cash_payment_methods", [])}
     pmc[str(cash.id)] = expected_cash
@@ -209,19 +210,20 @@ try:
         ok(money(d) == money(c), f"7 {m.name} balances (debit {d} = credit {c})")
     ml = moves.mapped("line_ids")
     income = sum(ml.filtered(lambda l: l.account_id.account_type in ("income", "income_other")).mapped("balance"))
-    sales_excl = sum(sorders.filtered(lambda o: not o.account_move).mapped("lines").mapped("price_subtotal"))
+    notinv = sorders.filtered(lambda o: o.account_move.move_type not in ("out_invoice", "out_refund"))
+    sales_excl = sum(notinv.mapped("lines").mapped("price_subtotal"))
     ok(money(-income) == money(sales_excl), f"7 income in the entries = sales less returns before tax ({-income} = {sales_excl})")
     taxl = ml.filtered(lambda l: l.tax_line_id)
-    ok(money(-sum(taxl.mapped("balance"))) == money(sum(sorders.filtered(lambda o: not o.account_move).mapped("amount_tax"))),
+    ok(money(-sum(taxl.mapped("balance"))) == money(sum(notinv.mapped("amount_tax"))),
        f"7 tax in the entries = tax of the orders ({-sum(taxl.mapped('balance'))})")
     ok(len(session.sale_move_ids) <= 1 and len(session.refund_move_ids) <= 1, "7 one sales entry and one returns entry for the shift (no duplicate)")
     orders = sorders
     ok(all(o.state == "done" for o in orders), f"7 every order of the shift is done ({set(orders.mapped('state'))})")
-    st = session.bank_statement_id
     cash_paid = sum(sorders.mapped("payment_ids").filtered(lambda p: p.payment_method_id == cash).mapped("amount"))
-    ok(st and money(st.balance_end_real - st.balance_start) == money(cash_paid),
-       f"7 the cash box: counted - opening = cash taken ({st.balance_end_real if st else None} - {st.balance_start if st else None} = {cash_paid})")
-    ok(not session.cash_register_difference, f"7 no cash difference ({session.cash_register_difference})")
+    ok(money(session.closing_balance - session.opening_balance) == money(cash_paid),
+       f"7 the cash box: closing {session.closing_balance} - opening {session.opening_balance} = cash taken {cash_paid}")
+    corr = session.bank_statement_line_ids.filtered(lambda l: "correction" in (l.payment_ref or "").lower() or "تصحيح" in (l.payment_ref or ""))
+    ok(not corr, f"7 no cash difference entry when the count matches ({corr.mapped('payment_ref')})")
 except Exception as e:
     env.cr.rollback(); ok(False, f"7 closing the shift failed: {e}")
 
@@ -231,8 +233,8 @@ bad_moves = env["account.move"].search([("state", "=", "posted")]).filtered(
 ok(not bad_moves, f"8 every posted entry balances ({bad_moves.mapped('name')})")
 inv = env["pos.order"].search([("account_move.move_type", "in", ("out_invoice", "out_refund"))])
 ok(len(inv.mapped("account_move")) == len(inv), f"8 no customer invoice is shared by two orders ({len(inv)})")
-dup = env["account.move"].read_group([("pos_session_sales_id", "!=", False)], ["pos_session_sales_id"], ["pos_session_sales_id"])
-ok(all(g["pos_session_sales_id_count"] == 1 for g in dup), f"8 every closed shift has exactly one sales entry ({len(dup)} shifts)")
+closed = env["pos.session"].search([("state", "=", "closed")])
+ok(all(len(x.sale_move_ids) <= 1 for x in closed), f"8 every closed shift has at most one sales entry ({[(x.name, len(x.sale_move_ids)) for x in closed]})")
 
 # ---- 9: stock count (inventory) and its movement
 try:
