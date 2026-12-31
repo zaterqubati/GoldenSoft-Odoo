@@ -107,10 +107,9 @@ with sync_playwright() as pw:
     s1 = page.evaluate(state)
     ok(s1["qty"] == (s0["qty"] or 0) + 1, f"F4 adds one more {s0['name']}: {s0['qty']} -> {s1['qty']}")
     page.keyboard.press("F3"); time.sleep(1)
-    page.keyboard.press("F3"); time.sleep(1)
     s2 = page.evaluate(state)
     print("KEYS:", s0, s1, s2, flush=True)
-    ok(s2["lines"] < s1["lines"], f"F3 removes the chosen item: {s1['lines']} -> {s2['lines']} lines")
+    ok(s2["lines"] == s1["lines"] - 1, f"F3 removes the chosen item only: {s1['lines']} -> {s2['lines']} lines")
     shot(page, "3b_keys")
     order_dishes(page, 4, ["عصير مانجو"]) if s2["lines"] < s1["lines"] else None
     k0 = len(printed(9100))
