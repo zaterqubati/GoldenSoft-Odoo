@@ -81,6 +81,37 @@ class TestGsRestaurant(TransactionCase):
         self.assertAlmostEqual(rice.qty_available, before[1] - 1.0, places=3)
         self.assertAlmostEqual(water.qty_available, before[2] - 1, places=3)
 
+    def test_return_not_more_than_sold(self):
+        from odoo import fields as f
+        from odoo.exceptions import ValidationError
+        self.config.open_ui()
+        session = self.config.current_session_id
+        dish = self.env["product.product"].search([("name", "=", "نص مندي لحم")])
+        cash = self.config.payment_method_ids.filtered(lambda p: p.type == "cash")[:1]
+
+        def send(qty, refunded=None):
+            amount = dish.lst_price * qty
+            line = {"qty": qty, "product_id": dish.id, "price_unit": dish.lst_price,
+                    "price_subtotal": amount, "price_subtotal_incl": amount}
+            if refunded:
+                line["refunded_orderline_id"] = refunded.id
+            import uuid
+            res = self.env["pos.order"].sync_from_ui([{
+                "uuid": str(uuid.uuid4()), "amount_total": amount, "amount_tax": 0, "amount_paid": amount,
+                "amount_return": 0, "state": "paid", "date_order": f.Datetime.to_string(f.Datetime.now()),
+                "company_id": self.env.company.id, "session_id": session.id,
+                "lines": [Command.create(line)],
+                "payment_ids": [Command.create({"payment_method_id": cash.id, "amount": amount})]}])
+            return res
+
+        send(1)
+        sold = self.env["pos.order.line"].search([("product_id", "=", dish.id), ("qty", "=", 1),
+                                                  ("order_id.session_id", "=", session.id)], order="id desc", limit=1)
+        send(-1, sold)
+        self.assertEqual(sold.refunded_qty, 1)
+        with self.assertRaises(ValidationError):
+            send(-1, sold)
+
     def _kitchen_order(self):
         from odoo import fields as f
         self.config.open_ui()
