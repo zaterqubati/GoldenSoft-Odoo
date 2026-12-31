@@ -95,13 +95,19 @@ def model_info(mname):
             pass
     except Exception:
         pass
-    acl = []
-    for a in E["ir.model.access"].sudo().search([("model_id.model", "=", mname)]):
-        acl.append({"group": a.group_id.display_name or "الجميع", "group_xmlid": a.group_id.get_external_id().get(a.group_id.id, "") if a.group_id else "",
-                    "read": a.perm_read, "write": a.perm_write, "create": a.perm_create, "unlink": a.perm_unlink})
-    rules = [{"name": r.name, "groups": r.groups.mapped("display_name"), "domain": r.domain_force,
-              "global": r.global_ if "global_" in r._fields else not r.groups}
-             for r in E["ir.rule"].sudo().search([("model_id.model", "=", mname)])]
+    acl, rules = [], []
+    Acc = E["ir.access"].sudo() if "ir.access" in env else E["ir.model.access"].sudo()
+    for x in Acc.search([("model_id.model", "=", mname)]):
+        g = x.group_id
+        item = {"group": g.display_name or "الجميع", "group_xmlid": g.get_external_id().get(g.id, "") if g else "",
+                "read": bool(getattr(x, "for_read", getattr(x, "perm_read", False))),
+                "write": bool(getattr(x, "for_write", getattr(x, "perm_write", False))),
+                "create": bool(getattr(x, "for_create", getattr(x, "perm_create", False))),
+                "unlink": bool(getattr(x, "for_unlink", getattr(x, "perm_unlink", False))),
+                "domain": getattr(x, "domain", None) or "", "kind": getattr(x, "kind", "") or "", "name": x.name if "name" in x._fields else ""}
+        if item["domain"] and item["domain"] not in ("[]", "[(1, '=', 1)]"):
+            rules.append({"name": item["name"], "groups": [item["group"]], "domain": item["domain"], "kind": item["kind"]})
+        acl.append(item)
     autos = [{"name": a.name, "trigger": a.trigger} for a in E["base.automation"].sudo().search([("model_id.model", "=", mname)])] \
         if "base.automation" in env else []
     mrec = E["ir.model"].sudo().search([("model", "=", mname)], limit=1)
