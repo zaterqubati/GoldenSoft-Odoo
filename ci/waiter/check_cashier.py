@@ -271,6 +271,12 @@ with sync_playwright() as pw:
         ok("سفري" in head, "the new order is a takeaway order")
     except Exception as e:  # noqa: BLE001
         ok(False, f"manager takeaway flow: {str(e)[:200]}")
+    for _ in range(3):
+        if page.locator(".modal-dialog .btn-close").count():
+            page.locator(".modal-dialog .btn-close").first.click(); time.sleep(0.8)
+    tb = page.get_by_text("الطاولات", exact=True)
+    if tb.count():
+        tb.first.click(); time.sleep(2)
     items = burger()
     print("MANAGER MENU:", " | ".join(items), flush=True)
     rep = [i for i in items if "تقرير" in i or "المبيعات" in i or "Sales" in i]
