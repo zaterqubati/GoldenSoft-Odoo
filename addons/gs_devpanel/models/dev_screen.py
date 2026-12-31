@@ -104,7 +104,8 @@ class GsDevScreen(models.Model):
     def _build_arch(self):
         self.ensure_one()
         hide_attr = "column_invisible" if self.view_type == "list" else "invisible"
-        has_sheet = self.view_type == "form" and self._arch().find(".//sheet") is not None
+        root = self._arch()
+        has_sheet = self.view_type == "form" and root.find(".//sheet") is not None
         parts = []
         for line in self.line_ids.sorted("sequence"):
             name = line.field_name
@@ -128,6 +129,15 @@ class GsDevScreen(models.Model):
                 attrs.append('<attribute name="readonly">1</attribute>')
             if attrs:
                 parts.append(f'<xpath expr="//field[@name=\'{name}\']" position="attributes">{"".join(attrs)}</xpath>')
+            # a field shown with its own label element: the label follows the field
+            if root.xpath(f"//label[@for='{name}']"):
+                label_attrs = []
+                if line.hidden:
+                    label_attrs.append(f'<attribute name="{hide_attr}">1</attribute>')
+                if line.label:
+                    label_attrs.append(f'<attribute name="string">{_esc(line.label)}</attribute>')
+                if label_attrs:
+                    parts.append(f'<xpath expr="//label[@for=\'{name}\']" position="attributes">{"".join(label_attrs)}</xpath>')
         return "<data>" + "".join(parts) + "</data>" if parts else ""
 
     def action_apply(self):
