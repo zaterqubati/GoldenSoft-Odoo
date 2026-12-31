@@ -1,0 +1,1 @@
+feature/gs-pos-look 1a1ebb53cd9abc9c36626cc86b3345189354c036 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52900776466
