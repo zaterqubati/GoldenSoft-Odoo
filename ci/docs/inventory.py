@@ -268,13 +268,15 @@ mods = [{"name": m.name, "title": m.shortdesc, "summary": m.summary, "version": 
          "depends": m.dependencies_id.mapped("name"), "state": m.state}
         for m in E["ir.module.module"].sudo().search([("state", "=", "installed")])]
 groups = []
-for g in E["res.groups"].sudo().search([]):
+for g in (E["res.groups"].sudo().search([]) if True else []):
+  try:
     xid = g.get_external_id().get(g.id, "")
     if xid.startswith(("gs_", "point_of_sale", "account.", "hr", "stock.", "purchase.", "base.group_system", "base.group_user", "base.group_erp_manager")):
         groups.append({"name": g.display_name, "xmlid": xid,
-                       "implied": g.implied_ids.mapped("display_name"),
-                       "users": g.sudo().user_ids.mapped("login") if "user_ids" in g._fields else g.sudo().users.mapped("login"),
-                       "menus": len(g.menu_access) if "menu_access" in g._fields else 0})
+                       "implied": g.implied_ids.mapped("display_name") if "implied_ids" in g._fields else [],
+                       "users": (g.sudo().user_ids if "user_ids" in g._fields else g.sudo().users).mapped("login")})
+  except Exception as e:
+    print("GROUP", g.id, e)
 users = [{"login": u.login, "name": u.name, "groups": u.group_ids.mapped("display_name") if "group_ids" in u._fields else u.groups_id.mapped("display_name")}
          for u in E["res.users"].sudo().search([("share", "=", False)])]
 company = env.company
