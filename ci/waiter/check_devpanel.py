@@ -44,7 +44,9 @@ with sync_playwright() as pw:
     rpc(page, "gs.dev.screen", "action_load_fields", [[pid]])
     plines = {l["field_name"]: l["id"] for l in rpc(page, "gs.dev.screen.line", "search_read", [[["screen_id", "=", pid]], ["field_name"]])["result"]}
     rpc(page, "gs.dev.screen.line", "write", [[plines["partner_ref"]], {"label": "رقم فاتورة المورد عندنا"}])
-    rpc(page, "gs.dev.screen", "action_apply", [[pid]])
+    page.goto(base + f"/odoo/action-gs_devpanel.action_gs_dev_screen/{pid}", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1.5)
+    page.locator("button[name=action_apply]").click(); time.sleep(3)
     rpc(page, "gs.dev.screen.line", "write", [[byname["phone"]], {"hidden": True}])
     page.goto(base + f"/odoo/action-gs_devpanel.action_gs_dev_screen/{sid}", timeout=60000)
     page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1.5)
@@ -57,7 +59,11 @@ with sync_playwright() as pw:
     page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
     ok("رقم فاتورة المورد عندنا" in page.locator(".o_form_view").inner_text(), "the renamed field shows with its new name")
     page.screenshot(path="out/d3_changed.png")
-    rpc(page, "gs.dev.screen", "action_reset", [[sid, pid]])
+    for screen in (sid, pid):
+        page.goto(base + f"/odoo/action-gs_devpanel.action_gs_dev_screen/{screen}", timeout=60000)
+        page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1.5)
+        page.locator("button[name=action_reset]").click(); time.sleep(1)
+        page.locator(".modal-dialog .btn-primary").first.click(); time.sleep(3)
     page.goto(base + "/odoo/action-base.action_partner_form/new", timeout=60000)
     page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
     ok(page.locator(".o_field_widget[name=phone]").count() >= 1, "«استعادة الشكل الأصلي» brings the hidden field back")
