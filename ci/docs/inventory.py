@@ -19,7 +19,6 @@ def doc_of(model, name):
         if fn is None:
             return None
         d = inspect.getdoc(fn) or ""
-        mod = inspect.getmodule(fn)
         src = inspect.getsourcefile(fn) or ""
         return {"doc": d[:600], "file": re.sub(r".*/(odoo/addons|extra-addons)/", "", src),
                 "module": src.split("/addons/")[-1].split("/")[0] if "/addons/" in src else ""}
@@ -72,11 +71,25 @@ def model_info(mname):
             info["ondelete"] = f.ondelete
         fields[fname] = info
     cons = []
-    for meth in getattr(type(M), "_constraint_methods", []) or []:
+    try:
+        methods = list(M._constraint_methods)
+    except Exception:
+        methods = []
+    for meth in methods:
         cons.append({"name": meth.__name__, "fields": list(getattr(meth, "_constrains", []) or []) if not callable(getattr(meth, "_constrains", None)) else [],
                      "doc": (inspect.getdoc(meth) or "")[:500],
                      "file": re.sub(r".*/(odoo/addons|extra-addons)/", "", inspect.getsourcefile(meth) or "")})
-    sql = [[n, d, m if isinstance(m, str) else str(m)] for n, d, m in getattr(M, "_sql_constraints", [])]
+    sql = []
+    try:
+        for n, obj in (getattr(type(M), "_table_objects", None) or {}).items():
+            sql.append([n, str(getattr(obj, "definition", "") or getattr(obj, "_definition", "")), str(getattr(obj, "message", "") or "")])
+    except Exception:
+        pass
+    try:
+        for t in getattr(M, "_sql_constraints", []) or []:
+            sql.append([t[0], t[1], t[2] if isinstance(t[2], str) else str(t[2])])
+    except Exception:
+        pass
     try:
         for name, obj in type(M).__dict__.items():
             pass

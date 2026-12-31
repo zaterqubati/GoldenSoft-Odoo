@@ -66,7 +66,7 @@ jobs:
       run:
         shell: bash -eo pipefail {0}
   waiter-e2e:
-    if: github.ref_name == 'ci/waiter-shot' || github.ref_name == 'ci/full-audit' || github.ref_name == 'ci/cashier' || github.ref_name == 'ci/docs'
+    if: github.ref_name == 'ci/waiter-shot' || github.ref_name == 'ci/full-audit' || github.ref_name == 'ci/cashier' || github.ref_name == 'ci/docs' || github.ref_name == 'ci/docs-inv'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.ref_name == 'ci/docs' && 300 || 90 }}
     steps:
@@ -95,7 +95,7 @@ jobs:
         docker run -d --name odoo --network gs -p 8069:8069 -v odoo-data:/var/lib/odoo -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot --db-filter=^shot$
         for i in $(seq 1 60); do curl -sf localhost:8069/web/login >/dev/null && break; sleep 2; done
     - name: The waiter in a phone browser
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
       run: |
         pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
         python3 ci/waiter/shoot_waiter.py 2>&1 | tee out/run.txt
@@ -120,31 +120,31 @@ jobs:
         $D shell $A --no-http < ci/waiter/audit_server.py 2>&1 | grep -E "AUDIT|Error|Traceback|line [0-9]+" | tee out/audit.txt
     - name: Every screen of the menu opens
       run: python3 ci/waiter/check_all_screens.py 2>&1 | tee out/screens.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Entry screens toolbar (Onyx style)
       run: python3 ci/waiter/check_forms.py 2>&1 | tee out/forms.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Purchases screens
       run: python3 ci/waiter/check_purchase.py 2>&1 | tee out/purchase.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: What is still in English
       run: python3 ci/waiter/list_english.py 2>&1 | tee out/english.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Human resources screens
       run: python3 ci/waiter/check_hr.py 2>&1 | tee out/hr.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Reports of every system
       run: python3 ci/waiter/check_reports.py 2>&1 | tee out/reports.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Developer panel
       run: python3 ci/waiter/check_devpanel.py 2>&1 | tee out/devpanel.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Main systems, printers, settings, printing
       run: python3 ci/waiter/check_systems.py 2>&1 | tee out/systems.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Security check (each role, straight to the server, and open entry points)
       run: python3 ci/waiter/security_check.py 2>&1 | tee out/security.txt
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Without a key only the license screen
       run: |
         D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo odoo20-gs odoo"
@@ -159,14 +159,15 @@ jobs:
         echo "from odoo.addons.gs_license.models.gs_license import set_param; set_param(env, 'gs_license.key', '$K'); env.cr.commit()" | $D shell $A --no-http >/dev/null 2>&1
         docker restart odoo >/dev/null
         exit $rc
-      if: always() && github.ref_name != 'ci/cashier' && github.ref_name != 'ci/docs'
+      if: always() && github.ref_name != 'ci/cashier' && !startsWith(github.ref_name, 'ci/docs')
     - name: Documentation - everything in the system, read from a test copy
-      if: always() && github.ref_name == 'ci/docs'
+      if: always() && startsWith(github.ref_name, 'ci/docs')
       run: |
         mkdir -p out/docs/img && chmod -R 777 out/docs
         D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo20-gs odoo"
         A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
-        $D shell $A --no-http < ci/docs/inventory.py 2>&1 | grep -E "DOCS|MODEL|Error|Traceback|line [0-9]+" | tail -40
+        $D shell $A --no-http < ci/docs/inventory.py > out/docs/inventory.log 2>&1 || true
+        grep -E "DOCS|MODEL|Error|Traceback|line [0-9]+" out/docs/inventory.log | tail -40 || true
         ls -la out/docs
     - name: Documentation - numbered pictures of every screen
       if: always() && github.ref_name == 'ci/docs'
@@ -177,7 +178,7 @@ jobs:
     - name: Publish screenshots to GitHub
       run: |
         docker logs odoo 2>&1 | grep -E "ERROR|Traceback" -A8 | tail -80 > out/odoo-errors.txt || true
-        if [ "${{ github.ref_name }}" = "ci/docs" ]; then ci/circle/report.sh out shots/docs; else ci/circle/report.sh out shots/waiter-e2e; fi
+        if [ "${{ github.ref_name }}" = "ci/docs" ]; then ci/circle/report.sh out shots/docs; elif [ "${{ github.ref_name }}" = "ci/docs-inv" ]; then ci/circle/report.sh out/docs shots/docs-inv; else ci/circle/report.sh out shots/waiter-e2e; fi
       if: always()
     defaults:
       run:
