@@ -1,0 +1,1 @@
+docs/system-documentation 8de2df8403fdda478c23b6f15f856f9c9cf38a6d https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/53037964180

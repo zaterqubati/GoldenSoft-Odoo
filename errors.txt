@@ -1,0 +1,200 @@
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 2048, in apply_except_missing
+    func(records)
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 2089, in compute_value
+    fields = records.pool.field_computed[self]
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 643, in field_computed
+    warnings.warn(
+
+2026-12-31 21:06:09,412 1 WARNING gs_test py.warnings: /usr/lib/python3/dist-packages/odoo/orm/registry.py:626: UserWarning: gs.hr.settlement: inconsistent 'compute_sudo' for computed fields total_due, total_deduction, net, net_words. Either set 'compute_sudo' to the same value on all those fields, or use distinct compute methods for sudoed and non-sudoed fields.
+  File "/usr/bin/odoo", line 6, in <module>
+    odoo.cli.main()
+  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 139, in main
+    command().run(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 125, in run
+    main(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 116, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1617, in start
+    rc = server.run(preload, stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 590, in run
+    rc = preload_registries(preload)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1528, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 67, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 239, in new
+    contextvars.Context().run(
+  File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 594, in load_modules
+    model._register_hook()
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/ir_module.py", line 121, in _register_hook
+    self.env.registry._delayed_account_translator(self.env)
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/ir_module.py", line 111, in load_account_translations
+    env['account.chart.template']._load_translations(langs=langs)
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/chart_template.py", line 1565, in _load_translations
+    available_template_codes = list(self._get_chart_template_mapping(get_all=True))
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/chart_template.py", line 139, in _get_chart_template_mapping
+    or modules.search([('state', '!=', 'uninstallable')]).mapped('account_templates')
+  File "/usr/lib/python3/dist-packages/odoo/orm/models.py", line 5651, in mapped
+    return [getter(record) for record in records]
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 1924, in __get__
+    self.compute_value(recs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 2089, in compute_value
+    fields = records.pool.field_computed[self]
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 626, in field_computed
+    warnings.warn(
+
+2026-12-31 21:06:09,413 1 WARNING gs_test py.warnings: /usr/lib/python3/dist-packages/odoo/orm/registry.py:643: UserWarning: gs.hr.settlement: inconsistent 'store' for computed fields, accessing net_words may recompute and update total_due, total_deduction, net. Use distinct compute methods for stored and non-stored fields.
+  File "/usr/bin/odoo", line 6, in <module>
+    odoo.cli.main()
+  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 139, in main
+    command().run(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 125, in run
+    main(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 116, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1617, in start
+    rc = server.run(preload, stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 590, in run
+    rc = preload_registries(preload)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1528, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 67, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 239, in new
+    contextvars.Context().run(
+  File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 594, in load_modules
+    model._register_hook()
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/ir_module.py", line 121, in _register_hook
+    self.env.registry._delayed_account_translator(self.env)
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/ir_module.py", line 111, in load_account_translations
+    env['account.chart.template']._load_translations(langs=langs)
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/chart_template.py", line 1565, in _load_translations
+    available_template_codes = list(self._get_chart_template_mapping(get_all=True))
+  File "/usr/lib/python3/dist-packages/odoo/addons/account/models/chart_template.py", line 139, in _get_chart_template_mapping
+    or modules.search([('state', '!=', 'uninstallable')]).mapped('account_templates')
+  File "/usr/lib/python3/dist-packages/odoo/orm/models.py", line 5651, in mapped
+    return [getter(record) for record in records]
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 1924, in __get__
+    self.compute_value(recs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 2089, in compute_value
+    fields = records.pool.field_computed[self]
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 643, in field_computed
+    warnings.warn(
+
+2026-12-31 21:06:09,455 1 WARNING gs_test py.warnings: /usr/lib/python3/dist-packages/passlib/handlers/argon2.py:715: DeprecationWarning: Accessing argon2.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for argon2-cffi's packaging metadata.
+  File "/usr/bin/odoo", line 6, in <module>
+    odoo.cli.main()
+  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 139, in main
+    command().run(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 125, in run
+    main(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 116, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1617, in start
+    rc = server.run(preload, stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 590, in run
+    rc = preload_registries(preload)
+  File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1528, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 67, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 239, in new
+    contextvars.Context().run(
+  File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 594, in load_modules
+    model._register_hook()
+  File "/mnt/extra-addons/gs_access/models/gs_security.py", line 61, in _register_hook
+    if not argon2_available():
+  File "/mnt/extra-addons/gs_access/models/gs_security.py", line 29, in argon2_available
+    return bool(argon2.has_backend())
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2109, in has_backend
+    cls.set_backend(name, dryrun=True)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2162, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2187, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2310, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/lib/python3/dist-packages/passlib/utils/handlers.py", line 2223, in _set_backend
+    ok = loader(**kwds)
+  File "/usr/lib/python3/dist-packages/passlib/handlers/argon2.py", line 715, in _load_backend_mixin
+    _argon2_cffi.__version__, max_version)
+
+2026-12-31 21:06:32,217 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: اعتماد».
+تمنحها الأدوار: مدير الشركة.
+اطلبها من مدير النظام. (الكود: account.move.approve)
+2026-12-31 21:06:32,402 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: إلغاء».
+تمنحها الأدوار: مدير الشركة.
+اطلبها من مدير النظام. (الكود: account.move.cancel)
+2026-12-31 21:06:32,426 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: إعادة فتح».
+تمنحها الأدوار: مدير الشركة.
+اطلبها من مدير النظام. (الكود: account.move.reopen)
+2026-12-31 21:06:32,795 1 WARNING gs_test odoo.http: ليست لديك صلاحية «دليل الحسابات: تصدير».
+تمنحها الأدوار: مدير الشركة، المحاسب، مراقب ومراجع.
+اطلبها من مدير النظام. (الكود: account.account.export)
+2026-12-31 21:06:33,207 1 WARNING gs_test odoo.addons.gs_access.models.gs_audit: GOLDEN ERP audit: could not log ['denied']
+2026-12-31 21:06:33,295 1 WARNING gs_test odoo.http: ليست لديك صلاحية «القيود والفواتير: طباعة».
+تمنحها الأدوار: مدير الشركة، المحاسب، مراقب ومراجع.
+اطلبها من مدير النظام. (الكود: account.move.print)
+2026-12-31 21:06:33,319 1 WARNING gs_test odoo.addons.gs_access.models.gs_audit: GOLDEN ERP audit: could not log ['print']
+2026-12-31 21:06:40,195 1 WARNING gs_test odoo.http: Uh-oh! Looks like you have stumbled upon some top-secret records.
+
+Sorry, موظف الفرع (id=16) doesn't have 'read' access to:
+- Employee (hr.employee)
+
+If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies.
+
+This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow.
+2026-12-31 21:06:40,224 1 WARNING gs_test odoo.http: Uh-oh! Looks like you have stumbled upon some top-secret records.
+
+Sorry, موظف الفرع (id=16) doesn't have 'write' access to:
+- Employee (hr.employee)
+
+If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies.
+
+This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow.
+2026-12-31 21:06:40,229 1 WARNING gs_test odoo.http: Access to unauthorized or invalid companies.
+2026-12-31 21:06:40,460 1 WARNING gs_test odoo.http: Private methods (such as 'res.users._gs_sync_roles') cannot be called remotely.
+2026-12-31 21:06:40,523 1 WARNING gs_test odoo.http: You are not allowed to access 'Point of Sale Session' (pos.session) records.
+
+This operation is allowed for the following groups:
+	- Point of Sale / User
+	- Point of Sale / Administrator
+	- Default access for new users
+	- GOLDEN ERP: أمين الصندوق
+	- GOLDEN ERP: الطباخ
+	- GOLDEN ERP: النادل
+	- GOLDEN ERP: مدير الشركة
+	- GOLDEN ERP: مدير الفرع
+	- GOLDEN ERP: مراقب ومراجع
+	- GOLDEN ERP: مشرف الصالة
+
+Contact your administrator to request access if necessary.
+2026-12-31 21:06:41,551 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد القيد اليدوي أعددته بنفسك (Draft Entry (قيد يدوي)).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-31 21:06:42,743 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد سند الصرف أعددته بنفسك (Draft Payment).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-31 21:06:42,773 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد سند الصرف أعددته بنفسك (Draft Payment).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-31 21:06:43,316 1 WARNING gs_test odoo.http: ليست لديك صلاحية «المخزون الحالي والجرد: اعتماد».
+تمنحها الأدوار: مدير الشركة، مدير الفرع.
+اطلبها من مدير النظام. (الكود: stock.quant.approve)
+2026-12-31 21:06:43,449 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد فرق الجرد أعددته بنفسك (WH/Stock).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-31 21:06:46,806 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد السلفة أعددته بنفسك (سلفة).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-31 21:06:46,980 1 WARNING gs_test odoo.http: ليست لديك صلاحية «كشوف الرواتب الشهرية: اعتماد».
+تمنحها الأدوار: مدير الشركة، مدير الموارد البشرية.
+اطلبها من مدير النظام. (الكود: gs.payslip.run.approve)
+2026-12-31 21:06:47,033 1 WARNING gs_test odoo.http: فصل الصلاحيات: سبق أن اعتمدت كشف الرواتب الشهري (رواتب الاختبار). يحتاج اعتماداً من شخص آخر.
+2026-12-31 21:06:47,138 1 WARNING gs_test odoo.http: فصل الصلاحيات: لا يمكنك اعتماد كشف الرواتب الشهري أعددته بنفسك (مسير المدير).
+يجب أن يعتمده مستخدم آخر لديه صلاحية الاعتماد.
+2026-12-31 21:06:58,506 1 WARNING gs_test odoo.addons.gs_pos_printer.models.pos_printer: GOLDEN ERP printer الفواتير (False:9100): طابعات ويندوز تعمل فقط عندما يكون الخادم على ويندوز.
+2026-12-31 21:06:58,643 1 WARNING gs_test odoo.addons.gs_pos_printer.models.pos_printer: GOLDEN ERP printer بار (127.0.0.1:54461): [Errno 111] Connection refused
+2026-12-31 21:06:58,649 1 WARNING gs_test odoo.addons.gs_pos_printer.models.pos_printer: GOLDEN ERP printer فواتير (False:9100): طابعات ويندوز تعمل فقط عندما يكون الخادم على ويندوز.
+2026-12-31 21:07:05,725 1 WARNING gs_test odoo.http: Private methods (such as 'pos.order._gs_api_cancel') cannot be called remotely.
