@@ -68,7 +68,7 @@ jobs:
   waiter-e2e:
     if: github.ref_name == 'ci/waiter-shot' || github.ref_name == 'ci/full-audit' || github.ref_name == 'ci/cashier' || github.ref_name == 'ci/docs'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: ${{ github.ref_name == 'ci/docs' && 300 || 90 }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-python@v5

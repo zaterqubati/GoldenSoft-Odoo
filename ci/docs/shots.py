@@ -134,6 +134,8 @@ with sync_playwright() as pw:
         result[key] = entry
         if "/odoo" not in page.url or page.locator("input[name=login]").count():
             login(page)
+        if i % 10 == 0:
+            json.dump(result, open("out/docs/shots.json", "w"), ensure_ascii=False, indent=0)
         print(f"DOCSHOT {i + 1}/{len(inv['menus'])} {m['path']} {len(entry['shots'])} pictures" + (f" ERROR {entry['error'][:80]}" if entry.get('error') else ""), flush=True)
     json.dump(result, open("out/docs/shots.json", "w"), ensure_ascii=False, indent=0)
     b.close()
