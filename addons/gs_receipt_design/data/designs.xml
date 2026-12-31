@@ -14,4 +14,37 @@
         <field name="show_queue" eval="True"/>
         <field name="show_zero" eval="False"/>
     </record>
+    <!-- the two models of the cashier's 80 mm receipt -->
+    <record id="design_full_80" model="gs.receipt.design">
+        <field name="name">نموذج كامل (Full) 80 مم</field>
+        <field name="sequence">3</field>
+        <field name="paper">80</field>
+        <field name="size">normal</field>
+        <field name="logo_size">50</field>
+        <field name="show_vat" eval="True"/>
+        <field name="show_guests" eval="True"/>
+        <field name="show_queue" eval="True"/>
+        <field name="show_zero" eval="False"/>
+    </record>
+    <record id="design_short_80" model="gs.receipt.design">
+        <field name="name">نموذج مختصر (Short) 80 مم</field>
+        <field name="sequence">4</field>
+        <field name="paper">80</field>
+        <field name="size">small</field>
+        <field name="logo_size">30</field>
+        <field name="top_text"></field>
+        <field name="show_phone" eval="False"/>
+        <field name="show_type" eval="False"/>
+        <field name="show_number_bottom" eval="False"/>
+        <field name="show_guests" eval="False"/>
+        <field name="show_note" eval="False"/>
+        <field name="show_unit" eval="False"/>
+        <field name="show_taxes" eval="False"/>
+        <field name="show_count" eval="False"/>
+        <field name="show_service" eval="False"/>
+        <field name="show_waiter" eval="False"/>
+        <field name="show_customer" eval="False"/>
+        <field name="show_zero" eval="False"/>
+        <field name="show_borders" eval="False"/>
+    </record>
 </odoo>

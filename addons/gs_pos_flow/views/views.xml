@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_preset_form_gs" model="ir.ui.view">
+        <field name="name">pos.preset.form.gs</field>
+        <field name="model">pos.preset</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_preset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='identification']" position="before">
+                <field name="gs_kind" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pos_preset_list_gs" model="ir.ui.view">
+        <field name="name">pos.preset.list.gs</field>
+        <field name="model">pos.preset</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_preset_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="gs_kind"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_employee_form_gs_pos_flow" model="ir.ui.view">
+        <field name="name">hr.employee.form.gs.pos.flow</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pin']" position="after">
+                <field name="gs_pos_preset_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
