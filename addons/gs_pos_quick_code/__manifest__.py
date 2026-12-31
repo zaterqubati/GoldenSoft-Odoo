@@ -2,7 +2,7 @@
     "name": "GOLDEN ERP - Item numbers at the register",
     "summary": "The cashier types an item's number (or 3*12 for three of item 12) and presses Enter "
                "instead of tapping it; items get numbers by category",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Sales/Point of Sale",
     "author": "GOLDEN ERP",
     "license": "OPL-1",
