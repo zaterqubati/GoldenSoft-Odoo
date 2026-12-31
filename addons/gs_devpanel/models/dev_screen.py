@@ -159,9 +159,8 @@ class GsDevScreen(models.Model):
             except (ValidationError, ValueError, UserError) as e:
                 raise UserError(f"لم يُطبّق التعديل لأن الشاشة لن تعمل به:\n{e}") from e
             s.state = "applied"
-        return {"type": "ir.actions.client", "tag": "display_notification",
-                "params": {"type": "success", "title": "طُبّق التعديل",
-                           "message": "افتح الشاشة من جديد لترى التعديل.", "next": {"type": "ir.actions.client", "tag": "soft_reload"}}}
+        return {"type": "ir.actions.client", "tag": "gs_dev_clear_reload",
+                "params": {"message": "طُبّق التعديل، وتظهر الشاشة به الآن."}}
 
     def action_reset(self):
         """Back to the original screen."""
@@ -169,7 +168,8 @@ class GsDevScreen(models.Model):
             if s.custom_view_id:
                 s.custom_view_id.sudo().unlink()
             s.state = "draft"
-        return True
+        return {"type": "ir.actions.client", "tag": "gs_dev_clear_reload",
+                "params": {"message": "عادت الشاشة إلى شكلها الأصلي."}}
 
     def unlink(self):
         self.action_reset()

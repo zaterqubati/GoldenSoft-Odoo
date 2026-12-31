@@ -13,5 +13,8 @@
         "views/dev_screen_views.xml",
         "views/dev_panel_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": ["gs_devpanel/static/src/**/*"],
+    },
     "installable": True,
 }
