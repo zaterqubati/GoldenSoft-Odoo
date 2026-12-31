@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GOLDEN ERP - «المرجع» in receipt and payment vouchers: Odoo's own payment_reference field
+     (already in the database, «Reference of the document used to issue this payment»), shown on the
+     voucher, its list, the search and the printed voucher. No new column. -->
+<odoo>
+    <record id="gs_view_account_payment_form_ref" model="ir.ui.view">
+        <field name="name">account.payment.form.gs.ref</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='memo']" position="before">
+                <field name="payment_reference" string="المرجع"
+                       placeholder="رقم الشيك أو الفاتورة أو التحويل"
+                       readonly="state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="gs_view_account_payment_list_ref" model="ir.ui.view">
+        <field name="name">account.payment.list.gs.ref</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="payment_reference" string="المرجع" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="gs_view_account_payment_search_ref" model="ir.ui.view">
+        <field name="name">account.payment.search.gs.ref</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="payment_reference" string="المرجع"/>
+            </xpath>
+        </field>
+    </record>
+
+    <template id="gs_report_payment_receipt_ref" inherit_id="account.report_payment_receipt_document">
+        <xpath expr="//div[@t-if='o.memo']" position="before">
+            <div t-if="o.payment_reference">
+                المرجع: <span t-field="o.payment_reference"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>
