@@ -98,6 +98,21 @@ with sync_playwright() as pw:
     # ---- order 1: table, dishes, kitchen, cash with change
     order_dishes(page, 4, ["نص مندي لحم", "عصير مانجو"])
     shot(page, "3_dishes")
+    # ---- function keys: F4 one more of the chosen item, F3 removes it, F9 pays
+    state = """() => { const o = window.posmodel.getOrder(); const l = o.getSelectedOrderline();
+        return {lines: o.lines.length, qty: l ? l.getQuantity() : null, name: l ? l.product_id.display_name : ''}; }"""
+    s0 = page.evaluate(state)
+    ok(page.locator(".gs-fkeys").count() > 0, "the key list (F2 ... F9) shows on the register")
+    page.keyboard.press("F4"); time.sleep(1)
+    s1 = page.evaluate(state)
+    ok(s1["qty"] == (s0["qty"] or 0) + 1, f"F4 adds one more {s0['name']}: {s0['qty']} -> {s1['qty']}")
+    page.keyboard.press("F3"); time.sleep(1)
+    page.keyboard.press("F3"); time.sleep(1)
+    s2 = page.evaluate(state)
+    print("KEYS:", s0, s1, s2, flush=True)
+    ok(s2["lines"] < s1["lines"], f"F3 removes the chosen item: {s1['lines']} -> {s2['lines']} lines")
+    shot(page, "3b_keys")
+    order_dishes(page, 4, ["عصير مانجو"]) if s2["lines"] < s1["lines"] else None
     k0 = len(printed(9100))
     send = page.locator(".submit-order")
     if send.count() and send.first.is_enabled():
@@ -112,8 +127,15 @@ with sync_playwright() as pw:
         tables = page.locator(".o_fp_table")
         if tables.count():
             tables.nth(4).click(); time.sleep(2)
-    page.locator(".pay-order-button").first.click()
-    page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
+    page.keyboard.press("F9")
+    try:
+        page.wait_for_selector(".payment-screen", timeout=15000)
+        ok(True, "F9 opens the payment screen")
+    except Exception:
+        ok(False, "F9 opens the payment screen")
+        page.locator(".pay-order-button").first.click()
+        page.wait_for_selector(".payment-screen", timeout=30000)
+    time.sleep(1.5)
     shot(page, "5_payment")
     vb = page.locator(".validation-button").first.inner_text()
     ok("دفع كامل المبلغ" in vb, f"the big button says it pays the whole amount: {' '.join(vb.split())}")
