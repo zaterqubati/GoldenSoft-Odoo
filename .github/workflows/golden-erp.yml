@@ -115,6 +115,9 @@ jobs:
         D="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v $PWD/addons:/mnt/extra-addons:ro -v odoo-data:/var/lib/odoo -v $PWD/out:/out odoo20-gs odoo"
         A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d shot"
         $D shell $A --no-http < ci/waiter/audit_server.py 2>&1 | grep -E "AUDIT|Error|Traceback|line [0-9]+" | tee out/audit.txt
+    - name: Tables (move, join, split the bill, pay twice), read back from the database
+      if: always()
+      run: python3 ci/waiter/check_tables.py 2>&1 | tee out/tables.txt
     - name: Every screen of the menu opens
       run: python3 ci/waiter/check_all_screens.py 2>&1 | tee out/screens.txt
       if: always() && github.ref_name != 'ci/cashier'

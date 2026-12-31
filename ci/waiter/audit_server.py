@@ -62,11 +62,12 @@ def send(lines, payments, uid=None, state="paid", **extra):
              "state": state, "date_order": fields.Datetime.to_string(fields.Datetime.now()),
              "company_id": env.company.id, "session_id": session.id, "config_id": cfg.id,
              "lines": [Command.create(l) for l in lines],
-             "payment_ids": [Command.create({"payment_method_id": pm.id, "amount": a}) for pm, a in payments],
+             "payment_ids": [Command.create({"payment_method_id": pm.id, "amount": a, "uuid": puid})
+                             for (pm, a), puid in zip(payments, extra.pop("pay_uuids", None) or [str(_uuid.uuid4()) for _ in payments])],
              **extra}
-    res = env["pos.order"].sync_from_ui([order])
+    env["pos.order"].sync_from_ui([order])
     env.cr.commit()
-    return env["pos.order"].browse(res["pos.order"][0]["id"]), order
+    return env["pos.order"].search([("uuid", "=", order["uuid"])], limit=1), order
 
 
 def qty(p):
@@ -126,8 +127,9 @@ try:
     uid = str(_uuid.uuid4())
     l4 = [line_vals(juice, 1)]
     t4 = l4[0]["price_subtotal_incl"]
-    o4, _ = send(l4, [(cash, t4)], uid=uid)
-    o4b, _ = send([line_vals(juice, 1)], [(cash, t4)], uid=uid)
+    puid = str(_uuid.uuid4())
+    o4, _ = send(l4, [(cash, t4)], uid=uid, pay_uuids=[puid])
+    o4b, _ = send([line_vals(juice, 1)], [(cash, t4)], uid=uid, pay_uuids=[puid])
     n = env["pos.order"].search_count([("uuid", "=", uid)])
     orders |= o4
     ok(n == 1 and o4 == o4b, f"4 the same order sent twice is recorded once ({n})")
@@ -169,7 +171,7 @@ bom = env["mrp.bom"]._bom_find(dish)[dish] if dish else False
 per = {}
 if bom:
     for bl in bom.bom_line_ids:
-        per[bl.product_id] = bl.product_uom_id._compute_quantity(bl.product_qty, bl.product_id.uom_id) / (bom.product_qty or 1)
+        per[bl.product_id] = bl.uom_id._compute_quantity(bl.product_qty, bl.product_id.uom_id) / (bom.product_qty or 1)
 print("AUDIT recipe", {p.name: v for p, v in per.items()}, flush=True)
 ok(bom and bom.type == "phantom", "6 the dish has a recipe that uses ingredients on sale")
 moves = orders.mapped("picking_ids.move_ids")
