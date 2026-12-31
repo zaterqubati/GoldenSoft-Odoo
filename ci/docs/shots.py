@@ -72,6 +72,9 @@ with sync_playwright() as pw:
     for i, m in enumerate(inv["menus"]):
         if i % SHARDS != SHARD:
             continue
+        flt = [w for w in open("ci/docs/filter.txt").read().split("\n") if w.strip()] if os.path.exists("ci/docs/filter.txt") else []
+        if flt and not any(w in m["path"] for w in flt):
+            continue
         key = f"m{m['id']}"
         aid = m["action_id"]
         entry = {"menu": m["path"], "shots": []}
