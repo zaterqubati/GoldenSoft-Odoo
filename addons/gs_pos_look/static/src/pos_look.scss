@@ -1,0 +1,118 @@
+// GOLDEN ERP - register look (navy and gold). Only colours and sizes: nothing is moved or renamed.
+$gs-navy: #0f1c33;
+$gs-navy-2: #16294a;
+$gs-navy-3: #1f3760;
+$gs-gold: #f5b82e;
+$gs-gold-dark: #d99a12;
+
+.pos {
+    // top bar
+    .pos-topheader {
+        background: $gs-navy !important;
+        border-bottom: 2px solid $gs-gold !important;
+        color: #fff;
+        .btn-outline-secondary, .btn-secondary, .btn-light {
+            color: #e8edf6;
+            background: $gs-navy-2;
+            border-color: $gs-navy-3;
+            &.active, &:hover { background: $gs-gold; color: $gs-navy; border-color: $gs-gold; }
+        }
+        input { background: #fff; border-radius: 2rem; }
+        .oi, .fa { color: inherit; }
+    }
+
+    .product-screen .rightpane {
+        background: $gs-navy !important;
+    }
+
+    // first row: the food groups, all in one row (slide sideways when there are many)
+    .product-screen .category-list {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none !important;
+        margin-bottom: 0;
+        padding: 0.5rem !important;
+        gap: 0.5rem !important;
+        scrollbar-width: thin;
+        .category-button {
+            flex: 0 0 auto;
+            min-width: 7.5rem;
+            height: 3rem !important;
+            padding: 0 1rem !important;
+            border-radius: 0.75rem !important;
+            border: 1px solid $gs-navy-3 !important;
+            background: $gs-navy-2 !important;
+            color: #e8edf6 !important;
+            font-weight: 700;
+            font-size: 1rem;
+            opacity: 1 !important;
+            &:hover { background: $gs-navy-3 !important; }
+            // the chosen group: gold
+            &:not(.opacity-75):not(.border-0) {
+                background: $gs-gold !important;
+                border-color: $gs-gold !important;
+                color: $gs-navy !important;
+            }
+            .category-img-thumb { border-radius: 0.5rem; }
+        }
+    }
+
+    // the item number box
+    .product-screen .gs-quick-code-input {
+        background: $gs-navy-2;
+        color: #fff;
+        border-color: $gs-navy-3;
+        &::placeholder { color: #9fb0cc; }
+    }
+    .product-screen .gs-quick-code-pad { background: $gs-navy-2 !important; color: #fff; border-color: $gs-navy-3 !important; }
+
+    // the items: smaller tiles, so more of them fit on the screen
+    .product-screen .product-list:not(.category-list) {
+        grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important;
+        gap: 0.45rem !important;
+        padding: 0.5rem !important;
+    }
+    .product-screen .product-list .product {
+        min-height: 4.6rem;
+        background: $gs-navy-2 !important;
+        border: 1px solid $gs-navy-3 !important;
+        border-bottom: 4px solid var(--border-color, #{$gs-gold}) !important;
+        border-radius: 0.7rem !important;
+        color: #fff !important;
+        overflow: hidden;
+        transition: transform 0.08s, border-color 0.1s;
+        &:hover { border-color: $gs-gold !important; }
+        &:active { transform: scale(0.97); }
+        .product-name {
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+        .product-img { border-radius: 0.6rem 0.6rem 0 0 !important; }
+        .product-img + .product-content .product-name { font-size: 0.85rem; }
+        .product-cart-qty { background: $gs-gold !important; color: $gs-navy !important; }
+        .gs-item-code { background: $gs-gold; color: $gs-navy; font-weight: 700; }
+    }
+
+    // the bill side
+    .product-screen .leftpane .pay-order-button {
+        background: $gs-gold !important;
+        border-color: $gs-gold !important;
+        color: $gs-navy !important;
+        font-weight: 800;
+        font-size: 1.25rem;
+        &:hover { background: $gs-gold-dark !important; }
+    }
+    .product-screen .leftpane .order-summary .total,
+    .product-screen .leftpane .order-summary .fw-bolder.fs-2 { color: $gs-gold-dark; }
+}
+
+// phones and small tablets: tiles a little smaller still
+@media (max-width: 768px) {
+    .pos .product-screen .product-list:not(.category-list) {
+        grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) !important;
+    }
+    .pos .product-screen .product-list .product { min-height: 4rem; }
+}
