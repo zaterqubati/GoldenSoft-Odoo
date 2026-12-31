@@ -58,8 +58,17 @@ patch(PosStore.prototype, {
                 if (!line) {
                     return;
                 }
-                this.numpadMode = "quantity";
-                document.querySelector(".product-screen .numpad-button[value='⌫']")?.click();
+                if (this.disallowLineQuantityChange?.()) {
+                    // not allowed to lower it here: Odoo's own question (manager) decides
+                    this.numpadMode = "quantity";
+                    document.querySelector(".product-screen .numpad-button[value='⌫']")?.click();
+                    return;
+                }
+                order.removeOrderline(line);
+                const last = order.getLastOrderline?.();
+                if (last) {
+                    this.selectOrderLine?.(order, last);
+                }
                 return;
             }
             case "F4": {
