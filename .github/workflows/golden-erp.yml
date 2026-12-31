@@ -172,7 +172,8 @@ jobs:
       if: always() && github.ref_name == 'ci/docs'
       run: |
         pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
-        python3 ci/docs/shots.py 2>&1 | tail -400
+        for k in 0 1 2 3; do SHARD=$k SHARDS=4 timeout 160m python3 ci/docs/shots.py > out/docs/shots_$k.log 2>&1 & done; wait
+        tail -3 out/docs/shots_*.log; grep -h "ERROR" out/docs/shots_*.log | head -40
     - name: Publish screenshots to GitHub
       run: |
         docker logs odoo 2>&1 | grep -E "ERROR|Traceback" -A8 | tail -80 > out/odoo-errors.txt || true

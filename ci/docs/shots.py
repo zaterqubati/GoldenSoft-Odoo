@@ -7,6 +7,8 @@ from playwright.sync_api import sync_playwright
 base = "http://localhost:8069"
 os.makedirs("out/docs/img", exist_ok=True)
 inv = json.load(open("out/docs/inventory.json"))
+SHARD, SHARDS = int(os.environ.get("SHARD", 0)), int(os.environ.get("SHARDS", 1))
+OUT = f"out/docs/shots_{SHARD}.json"
 
 MARK = r"""(kind) => {
   document.querySelectorAll('.gsdoc-badge').forEach(b => b.remove());
@@ -56,12 +58,8 @@ def login(page):
     page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
 
 
-def settle(page, t=1.8):
+def settle(page, t=1.6):
     time.sleep(t)
-    try:
-        page.wait_for_load_state("networkidle", timeout=8000)
-    except Exception:
-        pass
 
 
 result = {}
@@ -72,6 +70,8 @@ with sync_playwright() as pw:
     login(page)
     done_actions = set()
     for i, m in enumerate(inv["menus"]):
+        if i % SHARDS != SHARD:
+            continue
         key = f"m{m['id']}"
         aid = m["action_id"]
         entry = {"menu": m["path"], "shots": []}
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
                 entry["error"] = page.locator(".o_error_dialog").first.inner_text()[:300]
             kind = "list" if page.locator(".o_list_view, .o_kanban_view, .o_list_renderer, .o_kanban_renderer").count() else (
                 "form" if page.locator(".o_form_view").count() else "other")
-            if aid in done_actions:
+            if aid in done_actions or any(x["action_id"] == aid for x in inv["menus"][:i] if x["id"] != m["id"]):
                 entry["same_as"] = aid; result[key] = entry; continue
             done_actions.add(aid)
             marks = page.evaluate(MARK, kind)
@@ -134,9 +134,9 @@ with sync_playwright() as pw:
         result[key] = entry
         if "/odoo" not in page.url or page.locator("input[name=login]").count():
             login(page)
-        if i % 10 == 0:
-            json.dump(result, open("out/docs/shots.json", "w"), ensure_ascii=False, indent=0)
+        if len(result) % 5 == 0:
+            json.dump(result, open(OUT, "w"), ensure_ascii=False, indent=0)
         print(f"DOCSHOT {i + 1}/{len(inv['menus'])} {m['path']} {len(entry['shots'])} pictures" + (f" ERROR {entry['error'][:80]}" if entry.get('error') else ""), flush=True)
-    json.dump(result, open("out/docs/shots.json", "w"), ensure_ascii=False, indent=0)
+    json.dump(result, open(OUT, "w"), ensure_ascii=False, indent=0)
     b.close()
 print(f"DOCSHOTS {sum(len(v['shots']) for v in result.values())} pictures", flush=True)
