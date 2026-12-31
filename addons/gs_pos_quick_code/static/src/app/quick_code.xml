@@ -12,6 +12,16 @@
                     <i class="fa fa-keyboard-o"/>
                 </button>
             </div>
+            <div class="gs-fkeys d-flex flex-wrap gap-1 px-2 pt-1" title="اختصارات لوحة المفاتيح">
+                <span><kbd>F2</kbd> رقم الصنف</span>
+                <span><kbd>F3</kbd> حذف صنف</span>
+                <span><kbd>F4</kbd> زيادة صنف</span>
+                <span><kbd>F5</kbd> إلغاء الطلب</span>
+                <span><kbd>F6</kbd> إعادة طباعة</span>
+                <span><kbd>F7</kbd> طباعة الفاتورة</span>
+                <span t-if="this.pos.config.module_pos_restaurant"><kbd>F8</kbd> الطاولات</span>
+                <span><kbd>F9</kbd> الدفع</span>
+            </div>
         </xpath>
     </t>
 

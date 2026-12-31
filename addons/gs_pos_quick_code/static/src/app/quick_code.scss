@@ -8,3 +8,20 @@
     pointer-events: none;
     z-index: 1;
 }
+
+.gs-fkeys {
+    font-size: 0.78rem;
+    color: #9fb0cc;
+    span { white-space: nowrap; }
+    kbd { background: #f5b82e; color: #0f1c33; font-weight: 700; padding: 0 0.3rem; border-radius: 0.25rem; }
+}
+.pos .leftpane .pay-order-button::after,
+.pos .payment-screen .validation-button::after {
+    content: "F9";
+    margin-inline-start: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0 0.35rem;
+    border-radius: 0.25rem;
+    border: 1px solid currentColor;
+    opacity: 0.8;
+}
