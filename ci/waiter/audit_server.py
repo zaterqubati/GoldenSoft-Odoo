@@ -50,7 +50,7 @@ def line_vals(product, qty, discount=0.0, **extra):
     res = taxes.compute_all(price * (1 - discount / 100.0), session.currency_id, qty, product=product)
     return {"qty": qty, "product_id": product.id, "price_unit": price, "discount": discount,
             "price_subtotal": res["total_excluded"], "price_subtotal_incl": res["total_included"],
-            "tax_ids": [Command.set(taxes.ids)], **extra}
+            "tax_ids": [[6, 0, taxes.ids]], **extra}
 
 
 def send(lines, payments, uid=None, state="paid", **extra):
@@ -61,8 +61,8 @@ def send(lines, payments, uid=None, state="paid", **extra):
              "amount_paid": paid, "amount_return": total - paid if paid > total else 0.0,
              "state": state, "date_order": fields.Datetime.to_string(fields.Datetime.now()),
              "company_id": env.company.id, "session_id": session.id, "config_id": cfg.id,
-             "lines": [Command.create(l) for l in lines],
-             "payment_ids": [Command.create({"payment_method_id": pm.id, "amount": a, "uuid": puid})
+             "lines": [[0, 0, l] for l in lines],
+             "payment_ids": [[0, 0, {"payment_method_id": pm.id, "amount": a, "uuid": puid}]
                              for (pm, a), puid in zip(payments, extra.pop("pay_uuids", None) or [str(_uuid.uuid4()) for _ in payments])],
              **extra}
     env["pos.order"].sync_from_ui([order])
@@ -201,23 +201,24 @@ try:
     session.invalidate_recordset()
     ok(res.get("successful", res.get("status", True)) is not False, f"7 the shift closes ({res})"[:200])
     ok(session.state == "closed", f"7 the shift is closed ({session.state})")
-    move = session.move_id
-    ok(move and move.state == "posted", f"7 the shift's sales entry is posted ({move.name if move else None})")
-    if move:
-        d, c = sum(move.line_ids.mapped("debit")), sum(move.line_ids.mapped("credit"))
-        ok(money(d) == money(c), f"7 the entry balances (debit {d} = credit {c})")
-        income = sum(move.line_ids.filtered(lambda l: l.account_id.account_type in ("income", "income_other")).mapped("balance"))
-        sales_excl = sum(orders.mapped("lines").mapped("price_subtotal"))
-        ok(money(-income) == money(sales_excl), f"7 income in the entry = sales before tax ({-income} = {sales_excl})")
-        taxl = move.line_ids.filtered(lambda l: l.tax_line_id)
-        ok(money(-sum(taxl.mapped("balance"))) == money(sum(orders.mapped("amount_tax"))),
-           f"7 tax in the entry = tax of the orders ({-sum(taxl.mapped('balance'))} = {sum(orders.mapped('amount_tax'))})")
-    allm = env["account.move"].search([("pos_session_ids", "in", session.id)]) if "pos_session_ids" in env["account.move"]._fields else move
-    ok(len(env["account.move"].search([("ref", "=", session.name), ("move_type", "=", "entry"), ("journal_id", "=", cfg.journal_id.id)])) <= 1,
-       "7 one sales entry for the shift (no duplicate)")
+    sorders = session.order_ids
+    moves = session.sale_move_ids | session.refund_move_ids
+    ok(moves and all(m.state == "posted" for m in moves), f"7 the shift's sales and returns entries are posted ({moves.mapped('name')})")
+    for m in moves:
+        d, c = sum(m.line_ids.mapped("debit")), sum(m.line_ids.mapped("credit"))
+        ok(money(d) == money(c), f"7 {m.name} balances (debit {d} = credit {c})")
+    ml = moves.mapped("line_ids")
+    income = sum(ml.filtered(lambda l: l.account_id.account_type in ("income", "income_other")).mapped("balance"))
+    sales_excl = sum(sorders.filtered(lambda o: not o.account_move).mapped("lines").mapped("price_subtotal"))
+    ok(money(-income) == money(sales_excl), f"7 income in the entries = sales less returns before tax ({-income} = {sales_excl})")
+    taxl = ml.filtered(lambda l: l.tax_line_id)
+    ok(money(-sum(taxl.mapped("balance"))) == money(sum(sorders.filtered(lambda o: not o.account_move).mapped("amount_tax"))),
+       f"7 tax in the entries = tax of the orders ({-sum(taxl.mapped('balance'))})")
+    ok(len(session.sale_move_ids) <= 1 and len(session.refund_move_ids) <= 1, "7 one sales entry and one returns entry for the shift (no duplicate)")
+    orders = sorders
     ok(all(o.state == "done" for o in orders), f"7 every order of the shift is done ({set(orders.mapped('state'))})")
     st = session.bank_statement_id
-    cash_paid = sum(orders.mapped("payment_ids").filtered(lambda p: p.payment_method_id == cash).mapped("amount"))
+    cash_paid = sum(sorders.mapped("payment_ids").filtered(lambda p: p.payment_method_id == cash).mapped("amount"))
     ok(st and money(st.balance_end_real - st.balance_start) == money(cash_paid),
        f"7 the cash box: counted - opening = cash taken ({st.balance_end_real if st else None} - {st.balance_start if st else None} = {cash_paid})")
     ok(not session.cash_register_difference, f"7 no cash difference ({session.cash_register_difference})")
@@ -228,8 +229,10 @@ except Exception as e:
 bad_moves = env["account.move"].search([("state", "=", "posted")]).filtered(
     lambda m: money(sum(m.line_ids.mapped("debit"))) != money(sum(m.line_ids.mapped("credit"))))
 ok(not bad_moves, f"8 every posted entry balances ({bad_moves.mapped('name')})")
-inv = env["pos.order"].search([("account_move", "!=", False)])
-ok(len(inv.mapped("account_move")) == len(inv), "8 no invoice is shared by two orders")
+inv = env["pos.order"].search([("account_move.move_type", "in", ("out_invoice", "out_refund"))])
+ok(len(inv.mapped("account_move")) == len(inv), f"8 no customer invoice is shared by two orders ({len(inv)})")
+dup = env["account.move"].read_group([("pos_session_sales_id", "!=", False)], ["pos_session_sales_id"], ["pos_session_sales_id"])
+ok(all(g["pos_session_sales_id_count"] == 1 for g in dup), f"8 every closed shift has exactly one sales entry ({len(dup)} shifts)")
 
 # ---- 9: stock count (inventory) and its movement
 try:
@@ -260,8 +263,9 @@ try:
         m.action_post()
     except Exception:
         refused = True
+    mdate = m.date if not refused else None
     env.cr.rollback()
-    ok(refused or m.date > fields.Date.today(), f"10 an entry dated in a closed period is refused or moved after it ({m.date})")
+    ok(refused or mdate > fields.Date.today(), f"10 an entry dated in a closed period is refused or moved after it ({mdate})")
 except Exception as e:
     env.cr.rollback(); ok(False, f"10 lock date check failed: {e}")
 
