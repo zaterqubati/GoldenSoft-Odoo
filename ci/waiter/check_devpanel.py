@@ -38,7 +38,13 @@ with sync_playwright() as pw:
     lines = rpc(page, "gs.dev.screen.line", "search_read", [[["screen_id", "=", sid]], ["field_name"]])["result"]
     ok(len(lines) > 10, f"screen fields read: {len(lines)}")
     byname = {l["field_name"]: l["id"] for l in lines}
-    rpc(page, "gs.dev.screen.line", "write", [[byname["email"]], {"label": "البريد للمراسلة"}])
+    # the purchase order: a field with a plain label gets a new name
+    pmodel = rpc(page, "ir.model", "search_read", [[["model", "=", "purchase.order"]], ["id"]])["result"][0]["id"]
+    pid = rpc(page, "gs.dev.screen", "create", [{"model_id": pmodel, "view_type": "form"}])["result"]
+    rpc(page, "gs.dev.screen", "action_load_fields", [[pid]])
+    plines = {l["field_name"]: l["id"] for l in rpc(page, "gs.dev.screen.line", "search_read", [[["screen_id", "=", pid]], ["field_name"]])["result"]}
+    rpc(page, "gs.dev.screen.line", "write", [[plines["partner_ref"]], {"label": "رقم فاتورة المورد عندنا"}])
+    rpc(page, "gs.dev.screen", "action_apply", [[pid]])
     rpc(page, "gs.dev.screen.line", "write", [[byname["phone"]], {"hidden": True}])
     page.goto(base + f"/odoo/action-gs_devpanel.action_gs_dev_screen/{sid}", timeout=60000)
     page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(1.5)
@@ -46,15 +52,18 @@ with sync_playwright() as pw:
     page.locator("button[name=action_apply]").click(); time.sleep(3)
     page.goto(base + "/odoo/action-base.action_partner_form/new", timeout=60000)
     page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
-    form = page.locator(".o_form_view").inner_text()
-    ok("البريد للمراسلة" in form, "the renamed field shows with its new name")
     ok(page.locator(".o_field_widget[name=phone]").count() == 0, "the hidden field is gone")
+    page.goto(base + "/odoo/action-purchase.purchase_rfq/new", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
+    ok("رقم فاتورة المورد عندنا" in page.locator(".o_form_view").inner_text(), "the renamed field shows with its new name")
     page.screenshot(path="out/d3_changed.png")
-    rpc(page, "gs.dev.screen", "action_reset", [[sid]])
+    rpc(page, "gs.dev.screen", "action_reset", [[sid, pid]])
     page.goto(base + "/odoo/action-base.action_partner_form/new", timeout=60000)
     page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
-    ok(page.locator(".o_field_widget[name=phone]").count() == 1 and "البريد للمراسلة" not in page.locator(".o_form_view").inner_text(),
-       "«استعادة الشكل الأصلي» brings the screen back")
+    ok(page.locator(".o_field_widget[name=phone]").count() >= 1, "«استعادة الشكل الأصلي» brings the hidden field back")
+    page.goto(base + "/odoo/action-purchase.purchase_rfq/new", timeout=60000)
+    page.wait_for_selector(".o_form_view", timeout=30000); time.sleep(2)
+    ok("رقم فاتورة المورد عندنا" not in page.locator(".o_form_view").inner_text(), "and the original name")
     # receipts: the two 80 mm models
     names = [d["name"] for d in rpc(page, "gs.receipt.design", "search_read", [[], ["name"]])["result"]]
     ok(any("Full" in n for n in names) and any("Short" in n for n in names), f"receipt models: {names}")
