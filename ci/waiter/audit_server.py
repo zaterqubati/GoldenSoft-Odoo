@@ -202,7 +202,7 @@ try:
     session.invalidate_recordset()
     ok(res.get("successful", res.get("status", True)) is not False, f"7 the shift closes ({res})"[:200])
     ok(session.state == "closed", f"7 the shift is closed ({session.state})")
-    sorders = session.order_ids
+    sorders = session.order_ids.filtered(lambda o: o.state != "cancel")
     moves = session.sale_move_ids | session.refund_move_ids
     ok(moves and all(m.state == "posted" for m in moves), f"7 the shift's sales and returns entries are posted ({moves.mapped('name')})")
     for m in moves:
@@ -210,7 +210,7 @@ try:
         ok(money(d) == money(c), f"7 {m.name} balances (debit {d} = credit {c})")
     ml = moves.mapped("line_ids")
     income = sum(ml.filtered(lambda l: l.account_id.account_type in ("income", "income_other")).mapped("balance"))
-    notinv = sorders.filtered(lambda o: o.account_move.move_type not in ("out_invoice", "out_refund"))
+    notinv = sorders.filtered(lambda o: not o.account_move or o.account_move in moves)
     sales_excl = sum(notinv.mapped("lines").mapped("price_subtotal"))
     ok(money(-income) == money(sales_excl), f"7 income in the entries = sales less returns before tax ({-income} = {sales_excl})")
     taxl = ml.filtered(lambda l: l.tax_line_id)
@@ -231,7 +231,8 @@ except Exception as e:
 bad_moves = env["account.move"].search([("state", "=", "posted")]).filtered(
     lambda m: money(sum(m.line_ids.mapped("debit"))) != money(sum(m.line_ids.mapped("credit"))))
 ok(not bad_moves, f"8 every posted entry balances ({bad_moves.mapped('name')})")
-inv = env["pos.order"].search([("account_move.move_type", "in", ("out_invoice", "out_refund"))])
+inv = env["pos.order"].search([("account_move", "!=", False), ("account_move.pos_session_sales_id", "=", False),
+                               ("account_move.pos_session_refunds_id", "=", False)])
 ok(len(inv.mapped("account_move")) == len(inv), f"8 no customer invoice is shared by two orders ({len(inv)})")
 closed = env["pos.session"].search([("state", "=", "closed")])
 ok(all(len(x.sale_move_ids) <= 1 for x in closed), f"8 every closed shift has at most one sales entry ({[(x.name, len(x.sale_move_ids)) for x in closed]})")
