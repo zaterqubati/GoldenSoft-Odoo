@@ -13,6 +13,14 @@ E = env(user=admin.id, context={"lang": "ar_001"})
 EN = env(user=admin.id, context={"lang": "en_US"})
 
 
+def safe(fn, default=None):
+    try:
+        return fn()
+    except Exception as e:
+        print("SAFE", str(e)[:120])
+        return default
+
+
 def doc_of(model, name):
     try:
         fn = getattr(type(model), name, None)
@@ -49,6 +57,7 @@ def model_info(mname):
     MEN = EN[mname]
     fields = {}
     for fname, f in M._fields.items():
+      try:
         fe = MEN._fields[fname]
         info = {
             "type": f.type, "string": f.string, "string_en": fe._description_string(EN) if hasattr(fe, "_description_string") else fe.string,
@@ -70,15 +79,20 @@ def model_info(mname):
         if f.type == "many2one":
             info["ondelete"] = f.ondelete
         fields[fname] = info
+      except Exception as e:
+        print("FIELD", mname, fname, str(e)[:100])
     cons = []
     try:
         methods = list(M._constraint_methods)
     except Exception:
         methods = []
     for meth in methods:
+      try:
         cons.append({"name": meth.__name__, "fields": list(getattr(meth, "_constrains", []) or []) if not callable(getattr(meth, "_constrains", None)) else [],
                      "doc": (inspect.getdoc(meth) or "")[:500],
                      "file": re.sub(r".*/(odoo/addons|extra-addons)/", "", inspect.getsourcefile(meth) or "")})
+      except Exception as e:
+        print("CONS", mname, str(e)[:100])
     sql = []
     try:
         for n, obj in (getattr(type(M), "_table_objects", None) or {}).items():
@@ -98,6 +112,7 @@ def model_info(mname):
     acl, rules = [], []
     Acc = E["ir.access"].sudo() if "ir.access" in env else E["ir.model.access"].sudo()
     for x in Acc.search([("model_id.model", "=", mname)]):
+      try:
         g = x.group_id
         item = {"group": g.display_name or "الجميع", "group_xmlid": g.get_external_id().get(g.id, "") if g else "",
                 "read": bool(getattr(x, "for_read", getattr(x, "perm_read", False))),
@@ -108,14 +123,20 @@ def model_info(mname):
         if item["domain"] and item["domain"] not in ("[]", "[(1, '=', 1)]"):
             rules.append({"name": item["name"], "groups": [item["group"]], "domain": item["domain"], "kind": item["kind"]})
         acl.append(item)
-    autos = [{"name": a.name, "trigger": a.trigger} for a in E["base.automation"].sudo().search([("model_id.model", "=", mname)])] \
-        if "base.automation" in env else []
+      except Exception as e:
+        print("ACL", mname, str(e)[:100])
+    autos = safe(lambda: [{"name": a.name, "trigger": a.trigger} for a in E["base.automation"].sudo().search([("model_id.model", "=", mname)])]
+                 if "base.automation" in env else [], [])
     mrec = E["ir.model"].sudo().search([("model", "=", mname)], limit=1)
-    res = {"model": mname, "name": mrec.name, "name_en": EN["ir.model"].sudo().browse(mrec.id).name, "table": M._table,
-           "transient": M._transient, "abstract": M._abstract, "modules": mrec.modules, "order": M._order,
-           "rec_name": M._rec_name, "inherit": list(M._inherit) if isinstance(M._inherit, (list, tuple)) else [M._inherit] if M._inherit else [],
+    res = safe(lambda: {"model": mname, "name": mrec.name, "name_en": EN["ir.model"].sudo().browse(mrec.id).name, "table": getattr(M, "_table", ""),
+           "transient": getattr(M, "_transient", False), "abstract": getattr(M, "_abstract", False), "modules": mrec.modules, "order": getattr(M, "_order", ""),
+           "rec_name": getattr(M, "_rec_name", None), "inherit": safe(lambda: [c for c in getattr(type(M), "_inherit_module", None) or []] or [b._name for b in type(M).__bases__ if getattr(b, "_name", None) and b._name != mname][:8], []),
            "fields": fields, "constraints": cons, "sql_constraints": sql, "acl": acl, "rules": rules, "automations": autos,
-           "states": fields.get("state", {}).get("selection", [])}
+           "states": fields.get("state", {}).get("selection", [])})
+    if res is None:
+        res = {"model": mname, "name": mrec.name, "name_en": "", "table": "", "transient": False, "abstract": False,
+               "modules": mrec.modules, "order": "", "rec_name": "", "inherit": [], "fields": fields, "constraints": cons,
+               "sql_constraints": sql, "acl": acl, "rules": rules, "automations": autos, "states": fields.get("state", {}).get("selection", [])}
     FIELD_CACHE[mname] = res
     return res
 
