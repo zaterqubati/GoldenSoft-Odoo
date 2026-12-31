@@ -1,0 +1,1 @@
+feature/gs-devpanel f1145b59b37f807f369d942a9e736eaf707d44ee https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/52878854249
