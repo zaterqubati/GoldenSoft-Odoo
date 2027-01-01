@@ -2,6 +2,8 @@ from odoo import Command
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 
+from odoo.addons.gs_access.models.gs_permission import SKIP_PREFIXES
+
 
 @tagged("post_install", "-at_install")
 class TestGsAccessFullCatalog(TransactionCase):
@@ -26,7 +28,7 @@ class TestGsAccessFullCatalog(TransactionCase):
             if a and a._name == "ir.actions.act_window" and a.sudo().res_model:
                 m = a.sudo().res_model
                 if m in self.env and not self.env[m]._transient and not self.env[m]._abstract \
-                        and not m.startswith(("ir.", "base", "res.config", "bus.", "mail.", "web", "iap.", "digest.", "gs.dev.")):
+                        and not m.startswith(SKIP_PREFIXES):
                     screens.add(m)
         missing = sorted(m for m in screens if not Perm.search_count([("model", "=", m), ("operation", "=", "view")]))
         self.assertFalse(missing, missing[:20])
@@ -60,15 +62,14 @@ class TestGsAccessFullCatalog(TransactionCase):
         self.assertTrue(any(m.id in menus for m in dept_menus), "the departments menu opens for the role")
         # taking the view away closes the menus it opened
         role.with_user(self.manager).write({"permission_line_ids": [Command.clear()]})
-        self.env.registry.clear_cache()
         menus = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
         opened_only_by_role = [m for m in dept_menus if m.group_ids and not (m.group_ids & self.user.all_group_ids)]
         self.assertFalse(any(m.id in menus for m in opened_only_by_role))
 
     def test_export_follows_the_matrix_once_the_role_lists_the_screen(self):
         Perm = self.env["gs.permission"]
-        view = Perm.search([("model", "=", "res.partner"), ("operation", "=", "view")], limit=1)
-        export = Perm.search([("model", "=", "res.partner"), ("operation", "=", "export")], limit=1)
+        export = Perm.search([("generated", "=", True), ("operation", "=", "export")], limit=1)
+        view = Perm.search([("model", "=", export.model), ("operation", "=", "view")], limit=1)
         self.assertTrue(view and export)
         # no role lists the screen: Odoo's groups decide, as before
         other = self.env["gs.role"].with_user(self.manager).create({
