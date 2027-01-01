@@ -130,7 +130,14 @@ class GsRole(models.Model):
                 "operation": "".join(c for c in CRUD_ORDER if c in ops),
             } for model, ops in letters.items()])
             role.with_context(install_mode=True).access_ids = [Command.set(accesses.ids)]
-            role._gs_sync_menus({m.model for m, ops in letters.items() if "r" in ops})
+            role._gs_sync_menus(role._gs_menu_models())
+
+    def _gs_menu_models(self):
+        """The screens added from the menus that the role may view: their menus open for it. The
+        screens of the original catalog keep the menus of the Odoo groups the role carries."""
+        self.ensure_one()
+        return {l.permission_id.model for l in self.permission_line_ids
+                if l.permission_id.generated and l.permission_id.operation == "view"}
 
     def _gs_sync_menus(self, models_read):
         """The menus of the screens the role may view open for the role's group: a menu limited to
@@ -162,7 +169,7 @@ class GsRole(models.Model):
         """After an update (module data can reset a menu's groups): every role opens its menus again."""
         for role in self.sudo().with_context(active_test=False).search([]):
             if role.group_id:
-                role._gs_sync_menus({a.model_id.model for a in role.access_ids if "r" in (a.operation or "")})
+                role._gs_sync_menus(role._gs_menu_models())
         return True
 
     # ------------------------------------------------------------------ matrix screen

@@ -44,7 +44,7 @@ class TestGsAccessFullCatalog(TransactionCase):
         Perm = self.env["gs.permission"]
         # a screen that is in the catalog and whose menus are limited to some groups
         view = Perm.search([("model", "=", "hr.department"), ("operation", "=", "view")], limit=1)
-        self.assertTrue(view)
+        self.assertTrue(view and view.generated, "departments: a screen added from the menus")
         role = self.env["gs.role"].with_user(self.manager).create({
             "name": "أقسام فقط", "code": "test_departments",
             "implied_group_ids": [Command.set([self.env.ref("base.group_user").id])],
@@ -65,6 +65,10 @@ class TestGsAccessFullCatalog(TransactionCase):
         menus = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
         opened_only_by_role = [m for m in dept_menus if m.group_ids and not (m.group_ids & self.user.all_group_ids)]
         self.assertFalse(any(m.id in menus for m in opened_only_by_role))
+
+    def test_template_roles_open_no_new_menus(self):
+        for role in self.env["gs.role"].search([("is_template", "=", True)]):
+            self.assertFalse(role.gs_menu_ids, role.name)
 
     def test_export_follows_the_matrix_once_the_role_lists_the_screen(self):
         Perm = self.env["gs.permission"]
