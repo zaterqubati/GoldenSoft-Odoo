@@ -1,0 +1,676 @@
+{
+"m147": {
+"menu": "الفوترة / العملاء / فواتير العملاء",
+"shots": [
+{
+"file": "img/m147_1.jpg",
+"kind": "list",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "o_list_button_add",
+"text": "جديد"
+},
+{
+"n": 2,
+"kind": "button",
+"name": "o_button_upload_bill",
+"text": "رفع"
+},
+{
+"n": 3,
+"kind": "search",
+"name": "search",
+"text": "بحث"
+},
+{
+"n": 4,
+"kind": "search",
+"name": "filters",
+"text": "الفلاتر والتجميع"
+},
+{
+"n": 5,
+"kind": "column",
+"name": "name",
+"text": "الرقم"
+},
+{
+"n": 6,
+"kind": "column",
+"name": "partner_id",
+"text": "العميل"
+},
+{
+"n": 7,
+"kind": "column",
+"name": "invoice_date",
+"text": "تاريخ الفاتورة"
+},
+{
+"n": 8,
+"kind": "column",
+"name": "invoice_date_due",
+"text": "تاريخ الاستحقاق"
+},
+{
+"n": 9,
+"kind": "column",
+"name": "amount_untaxed_in_currency_signed",
+"text": "غير شامل الضريبة"
+},
+{
+"n": 10,
+"kind": "column",
+"name": "amount_total_in_currency_signed",
+"text": "الإجمالي"
+},
+{
+"n": 11,
+"kind": "column",
+"name": "amount_residual_signed",
+"text": "المتبقي للسداد"
+},
+{
+"n": 12,
+"kind": "column",
+"name": "status_in_payment",
+"text": "الحالة"
+}
+]
+},
+{
+"file": "img/m147_2.jpg",
+"kind": "form",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "action_invoice_sent",
+"text": "إرسال"
+},
+{
+"n": 2,
+"kind": "button",
+"name": "action_print_pdf",
+"text": "طباعة"
+},
+{
+"n": 3,
+"kind": "button",
+"name": "preview_invoice",
+"text": "معاينة"
+},
+{
+"n": 4,
+"kind": "button",
+"name": "action_reverse",
+"text": "إشعار دائن"
+},
+{
+"n": 5,
+"kind": "button",
+"name": "button_draft",
+"text": "إعادة التعيين كمسودة"
+},
+{
+"n": 6,
+"kind": "status",
+"name": "state",
+"text": "مُرحّل مسودة"
+},
+{
+"n": 7,
+"kind": "smart",
+"name": "open_payments",
+"text": "1 الدفعات"
+},
+{
+"n": 8,
+"kind": "smart",
+"name": "open_journal_items",
+"text": "حركات القيود"
+},
+{
+"n": 9,
+"kind": "smart",
+"name": "action_view_source_pos_orders",
+"text": "6 طلبات نقطة البيع"
+},
+{
+"n": 10,
+"kind": "tab",
+"name": "",
+"text": "بنود الفاتورة"
+},
+{
+"n": 11,
+"kind": "tab",
+"name": "",
+"text": "حركات القيود"
+},
+{
+"n": 12,
+"kind": "tab",
+"name": "",
+"text": "معلومات أخرى"
+},
+{
+"n": 13,
+"kind": "field",
+"name": "move_type",
+"text": ""
+},
+{
+"n": 14,
+"kind": "field",
+"name": "name",
+"text": ""
+},
+{
+"n": 15,
+"kind": "field",
+"name": "partner_id",
+"text": ""
+},
+{
+"n": 16,
+"kind": "field",
+"name": "invoice_date",
+"text": ""
+},
+{
+"n": 17,
+"kind": "field",
+"name": "invoice_date_due",
+"text": ""
+},
+{
+"n": 18,
+"kind": "field",
+"name": "invoice_payment_term_id",
+"text": ""
+},
+{
+"n": 19,
+"kind": "field",
+"name": "journal_id",
+"text": ""
+},
+{
+"n": 20,
+"kind": "field",
+"name": "currency_id",
+"text": ""
+},
+{
+"n": 21,
+"kind": "field",
+"name": "document_tax_mode",
+"text": ""
+},
+{
+"n": 22,
+"kind": "field",
+"name": "invoice_line_ids",
+"text": ""
+},
+{
+"n": 23,
+"kind": "field",
+"name": "tax_totals",
+"text": "المبلغ قبل الضريبة"
+},
+{
+"n": 24,
+"kind": "field",
+"name": "invoice_payments_widget",
+"text": ""
+},
+{
+"n": 25,
+"kind": "field",
+"name": "amount_residual",
+"text": "المتبقي للسداد"
+},
+{
+"n": 26,
+"kind": "field",
+"name": "gs_total_qty",
+"text": ""
+},
+{
+"n": 27,
+"kind": "field",
+"name": "gs_total_discount",
+"text": ""
+},
+{
+"n": 28,
+"kind": "field",
+"name": "amount_untaxed",
+"text": ""
+},
+{
+"n": 29,
+"kind": "field",
+"name": "amount_tax",
+"text": ""
+},
+{
+"n": 30,
+"kind": "field",
+"name": "amount_total",
+"text": ""
+},
+{
+"n": 31,
+"kind": "field",
+"name": "amount_residual",
+"text": ""
+}
+],
+"new": false
+},
+{
+"file": "img/m147_2_1.jpg",
+"kind": "form",
+"tab": "حركات القيود",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "action_invoice_sent",
+"text": "إرسال"
+},
+{
+"n": 2,
+"kind": "button",
+"name": "action_print_pdf",
+"text": "طباعة"
+},
+{
+"n": 3,
+"kind": "button",
+"name": "preview_invoice",
+"text": "معاينة"
+},
+{
+"n": 4,
+"kind": "button",
+"name": "action_reverse",
+"text": "إشعار دائن"
+},
+{
+"n": 5,
+"kind": "button",
+"name": "button_draft",
+"text": "إعادة التعيين كمسودة"
+},
+{
+"n": 6,
+"kind": "status",
+"name": "state",
+"text": "مُرحّل مسودة"
+},
+{
+"n": 7,
+"kind": "smart",
+"name": "open_payments",
+"text": "1 الدفعات"
+},
+{
+"n": 8,
+"kind": "smart",
+"name": "open_journal_items",
+"text": "حركات القيود"
+},
+{
+"n": 9,
+"kind": "smart",
+"name": "action_view_source_pos_orders",
+"text": "6 طلبات نقطة البيع"
+},
+{
+"n": 10,
+"kind": "tab",
+"name": "",
+"text": "بنود الفاتورة"
+},
+{
+"n": 11,
+"kind": "tab",
+"name": "",
+"text": "حركات القيود"
+},
+{
+"n": 12,
+"kind": "tab",
+"name": "",
+"text": "معلومات أخرى"
+},
+{
+"n": 13,
+"kind": "field",
+"name": "move_type",
+"text": ""
+},
+{
+"n": 14,
+"kind": "field",
+"name": "name",
+"text": ""
+},
+{
+"n": 15,
+"kind": "field",
+"name": "partner_id",
+"text": ""
+},
+{
+"n": 16,
+"kind": "field",
+"name": "invoice_date",
+"text": ""
+},
+{
+"n": 17,
+"kind": "field",
+"name": "invoice_date_due",
+"text": ""
+},
+{
+"n": 18,
+"kind": "field",
+"name": "invoice_payment_term_id",
+"text": ""
+},
+{
+"n": 19,
+"kind": "field",
+"name": "journal_id",
+"text": ""
+},
+{
+"n": 20,
+"kind": "field",
+"name": "currency_id",
+"text": ""
+},
+{
+"n": 21,
+"kind": "field",
+"name": "line_ids",
+"text": ""
+},
+{
+"n": 22,
+"kind": "field",
+"name": "gs_total_qty",
+"text": ""
+},
+{
+"n": 23,
+"kind": "field",
+"name": "gs_total_discount",
+"text": ""
+},
+{
+"n": 24,
+"kind": "field",
+"name": "amount_untaxed",
+"text": ""
+},
+{
+"n": 25,
+"kind": "field",
+"name": "amount_tax",
+"text": ""
+},
+{
+"n": 26,
+"kind": "field",
+"name": "amount_total",
+"text": ""
+},
+{
+"n": 27,
+"kind": "field",
+"name": "amount_residual",
+"text": ""
+},
+{
+"n": 28,
+"kind": "field",
+"name": "gs_amount_words",
+"text": ""
+}
+]
+},
+{
+"file": "img/m147_2_2.jpg",
+"kind": "form",
+"tab": "معلومات أخرى",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "action_invoice_sent",
+"text": "إرسال"
+},
+{
+"n": 2,
+"kind": "button",
+"name": "action_print_pdf",
+"text": "طباعة"
+},
+{
+"n": 3,
+"kind": "button",
+"name": "preview_invoice",
+"text": "معاينة"
+},
+{
+"n": 4,
+"kind": "button",
+"name": "action_reverse",
+"text": "إشعار دائن"
+},
+{
+"n": 5,
+"kind": "button",
+"name": "button_draft",
+"text": "إعادة التعيين كمسودة"
+},
+{
+"n": 6,
+"kind": "status",
+"name": "state",
+"text": "مُرحّل مسودة"
+},
+{
+"n": 7,
+"kind": "smart",
+"name": "open_payments",
+"text": "1 الدفعات"
+},
+{
+"n": 8,
+"kind": "smart",
+"name": "open_journal_items",
+"text": "حركات القيود"
+},
+{
+"n": 9,
+"kind": "smart",
+"name": "action_view_source_pos_orders",
+"text": "6 طلبات نقطة البيع"
+},
+{
+"n": 10,
+"kind": "tab",
+"name": "",
+"text": "بنود الفاتورة"
+},
+{
+"n": 11,
+"kind": "tab",
+"name": "",
+"text": "حركات القيود"
+},
+{
+"n": 12,
+"kind": "tab",
+"name": "",
+"text": "معلومات أخرى"
+},
+{
+"n": 13,
+"kind": "field",
+"name": "move_type",
+"text": ""
+},
+{
+"n": 14,
+"kind": "field",
+"name": "name",
+"text": ""
+},
+{
+"n": 15,
+"kind": "field",
+"name": "partner_id",
+"text": ""
+},
+{
+"n": 16,
+"kind": "field",
+"name": "invoice_date",
+"text": ""
+},
+{
+"n": 17,
+"kind": "field",
+"name": "invoice_date_due",
+"text": ""
+},
+{
+"n": 18,
+"kind": "field",
+"name": "invoice_payment_term_id",
+"text": ""
+},
+{
+"n": 19,
+"kind": "field",
+"name": "journal_id",
+"text": ""
+},
+{
+"n": 20,
+"kind": "field",
+"name": "currency_id",
+"text": ""
+},
+{
+"n": 21,
+"kind": "field",
+"name": "ref",
+"text": ""
+},
+{
+"n": 22,
+"kind": "field",
+"name": "invoice_user_id",
+"text": ""
+},
+{
+"n": 23,
+"kind": "field",
+"name": "partner_bank_id",
+"text": ""
+},
+{
+"n": 24,
+"kind": "field",
+"name": "payment_reference",
+"text": ""
+},
+{
+"n": 25,
+"kind": "field",
+"name": "delivery_date",
+"text": ""
+},
+{
+"n": 26,
+"kind": "field",
+"name": "invoice_incoterm_id",
+"text": ""
+},
+{
+"n": 27,
+"kind": "field",
+"name": "incoterm_location",
+"text": ""
+},
+{
+"n": 28,
+"kind": "field",
+"name": "fiscal_position_id",
+"text": ""
+},
+{
+"n": 29,
+"kind": "field",
+"name": "preferred_payment_method_line_id",
+"text": ""
+},
+{
+"n": 30,
+"kind": "field",
+"name": "auto_post",
+"text": ""
+},
+{
+"n": 31,
+"kind": "field",
+"name": "gs_total_qty",
+"text": ""
+},
+{
+"n": 32,
+"kind": "field",
+"name": "gs_total_discount",
+"text": ""
+},
+{
+"n": 33,
+"kind": "field",
+"name": "amount_untaxed",
+"text": ""
+},
+{
+"n": 34,
+"kind": "field",
+"name": "amount_tax",
+"text": ""
+},
+{
+"n": 35,
+"kind": "field",
+"name": "amount_total",
+"text": ""
+},
+{
+"n": 36,
+"kind": "field",
+"name": "amount_residual",
+"text": ""
+}
+]
+}
+]
+}
+}

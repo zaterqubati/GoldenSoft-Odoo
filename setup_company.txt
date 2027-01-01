@@ -1,0 +1,15 @@
+2027-01-01 03:15:58,835 1 INFO ? odoo: Odoo version 20.0-20261223
+2027-01-01 03:15:58,835 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf
+2027-01-01 03:15:58,835 1 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/20.0', '/mnt/extra-addons', '/usr/lib/python3/dist-packages/addons'])
+2027-01-01 03:15:58,835 1 INFO ? odoo: database: odoo@db:5432
+2027-01-01 03:15:59,125 1 INFO ? odoo.service.server.ThreadedServer: Initiating shutdown
+2027-01-01 03:15:59,125 1 INFO ? odoo.service.server.ThreadedServer: Hit CTRL-C again or send a second signal to force the shutdown.
+2027-01-01 03:15:59,140 1 INFO shot odoo.modules.loading: loading 1 modules...
+2027-01-01 03:15:59,143 1 INFO shot odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra)
+2027-01-01 03:15:59,146 1 INFO shot odoo.modules.loading: loading 16 modules...
+2027-01-01 03:15:59,242 1 WARNING shot odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered
+2027-01-01 03:15:59,250 1 INFO shot odoo.modules.loading: 16 modules loaded in 0.10s, 0 queries (+0 extra)
+2027-01-01 03:15:59,278 1 INFO shot odoo.modules.loading: Modules loaded.
+2027-01-01 03:15:59,290 1 INFO shot odoo.registry: Registry loaded in 0.163s
+2027-01-01 03:15:59,336 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'groups', 'stable', 'templates']
+SETUP1 ok YER

@@ -1,0 +1,211 @@
+{
+"m357": {
+"menu": "الصلاحيات / الأدوار",
+"shots": [
+{
+"file": "img/m357_1.jpg",
+"kind": "list",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "o_list_button_add",
+"text": "جديد"
+},
+{
+"n": 2,
+"kind": "search",
+"name": "search",
+"text": "بحث"
+},
+{
+"n": 3,
+"kind": "search",
+"name": "filters",
+"text": "الفلاتر والتجميع"
+},
+{
+"n": 4,
+"kind": "column",
+"name": "sequence",
+"text": ""
+},
+{
+"n": 5,
+"kind": "column",
+"name": "name",
+"text": "الدور"
+},
+{
+"n": 6,
+"kind": "column",
+"name": "code",
+"text": "الكود"
+},
+{
+"n": 7,
+"kind": "column",
+"name": "default_scope",
+"text": "نطاق البيانات الافتراضي"
+},
+{
+"n": 8,
+"kind": "column",
+"name": "is_template",
+"text": "قالب جاهز"
+},
+{
+"n": 9,
+"kind": "column",
+"name": "user_count",
+"text": "المستخدمون"
+}
+]
+}
+],
+"form_error": "Page.wait_for_selector: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\".o_form_view\") to be visible\n"
+},
+"m365": {
+"menu": "الصلاحيات / مصفوفة الصلاحيات",
+"shots": [
+{
+"file": "img/m365_1.jpg",
+"kind": "other",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "",
+"text": "نسخ الدور"
+}
+]
+}
+]
+},
+"m358": {
+"menu": "الصلاحيات / إسناد الأدوار",
+"shots": [
+{
+"file": "img/m358_1.jpg",
+"kind": "list",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "o_list_button_add",
+"text": "جديد"
+},
+{
+"n": 2,
+"kind": "search",
+"name": "search",
+"text": "بحث"
+},
+{
+"n": 3,
+"kind": "search",
+"name": "filters",
+"text": "الفلاتر والتجميع"
+},
+{
+"n": 4,
+"kind": "column",
+"name": "user_id",
+"text": "المستخدم"
+},
+{
+"n": 5,
+"kind": "column",
+"name": "role_id",
+"text": "الدور"
+},
+{
+"n": 6,
+"kind": "column",
+"name": "company_ids",
+"text": "الفروع"
+},
+{
+"n": 7,
+"kind": "column",
+"name": "valid_from",
+"text": "من تاريخ"
+},
+{
+"n": 8,
+"kind": "column",
+"name": "valid_until",
+"text": "حتى تاريخ"
+},
+{
+"n": 9,
+"kind": "column",
+"name": "is_effective",
+"text": "ساري الآن"
+},
+{
+"n": 10,
+"kind": "column",
+"name": "granted_by_id",
+"text": "أسنده"
+},
+{
+"n": 11,
+"kind": "column",
+"name": "granted_at",
+"text": "وقت الإسناد"
+},
+{
+"n": 12,
+"kind": "column",
+"name": "active",
+"text": "Active"
+}
+]
+}
+],
+"form_error": "Page.wait_for_selector: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\".o_form_view\") to be visible\n"
+},
+"m92": {
+"menu": "المحادثات / التهيئة / الأدوار",
+"shots": [
+{
+"file": "img/m92_1.jpg",
+"kind": "list",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "o_list_button_add",
+"text": "جديد"
+},
+{
+"n": 2,
+"kind": "search",
+"name": "search",
+"text": "بحث"
+},
+{
+"n": 3,
+"kind": "search",
+"name": "filters",
+"text": "الفلاتر والتجميع"
+},
+{
+"n": 4,
+"kind": "column",
+"name": "name",
+"text": "الدور"
+},
+{
+"n": 5,
+"kind": "column",
+"name": "user_ids",
+"text": "المستخدمون"
+}
+]
+}
+],
+"error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".o_data_row td.o_data_cell\").first\n    - locator resolved to <td name=\"name\" tabindex=\"-1\" data-column-id=\"column_0\" class=\""
+}
+}

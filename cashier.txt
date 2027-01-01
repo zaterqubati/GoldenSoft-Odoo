@@ -1,0 +1,51 @@
+ok  the cashier signs in with the PIN
+ok  the key list (F2 ... F9) shows on the register
+ok  F4 adds one more [503] عصير مانجو: 1 -> 2
+KEYS: {'lines': 2, 'qty': 1, 'name': '[503] عصير مانجو'} {'lines': 2, 'qty': 2, 'name': '[503] عصير مانجو'} {'lines': 1, 'qty': 1, 'name': '[104] نص مندي لحم'}
+ok  F3 removes the chosen item only: 2 -> 1 lines
+ok  the kitchen printer got the order (['03:18:26 172.18.0.3 41273 bytes raster=True cut=True'])
+AFTER SEND: الطاولات الكاشير الطلبات طلب جديد الصالة الرئيسية الجلسات الخارجية قسم العائلات احصل على رموز QR 1 2 3 4 5 6 7 8 9 10 11 12
+ERRORS SO FAR: []
+ok  the register still shows after sending to the kitchen
+ok  F9 opens the payment screen
+ok  the big button says it pays the whole amount: دفع كامل المبلغ نقدي
+PAY STATE 1: {"lines":[["نقدي",13700,null]],"selected":13700,"buffer":"13700","keys":"1 2 3 +10 4 5 6 +20 7 8 9 +50 +/- 0 . ⌫"}
+PAY STATE 2: {"lines":[["نقدي",0,null]],"selected":0,"buffer":"","keys":"1 2 3 +10 4 5 6 +20 7 8 9 +50 +/- 0 . ⌫"}
+PAY STATE 3: {"lines":[["نقدي",50000,null]],"selected":50000,"buffer":"50000","keys":"1 2 3 +10 4 5 6 +20 7 8 9 +50 +/- 0 . ⌫"}
+ON TOP OF VALIDATE: <span>اعتماد</span>
+PAYMENT LINES: نقدي YER 50,000.00﷼ الباقي 36,300.00﷼ | نقدي YER 50,000.00﷼ STATUS: 13,700.00﷼ 3,425.00﷼ / ضيف 4 | الباقي 36,300.00﷼ | الباقي 36,300.00﷼ | الباقي 36,300.00﷼
+ok  the amount given shows: نقدي YER 50,000.00﷼ الباقي 36,300.00﷼ | نقدي YER 50,000.00﷼
+ok  the change shows without a minus: 13,700.00﷼ 3,425.00﷼ / ضيف 4 | الباقي 36,300.00﷼ | الباقي 36,300.00﷼ | الباقي 36,300.00﷼
+PAID SCREEN: المبلغ المدفوع 13,700.00﷼ الباقي للعميل: 36,300.00 ﷼ طباعة إرسال الفاتورة استمرار
+ok  the paid screen shows the change to give back
+ok  after the payment the register goes back by itself to the sale screen
+ok  the receipt printer (80 mm) got the receipt (['03:18:46 172.18.0.3 52033 bytes raster=True cut=True'])
+ok  no printing error ([])
+ok  a tap on the paid screen keeps it (to print a copy)
+ok  pay in full with one press, the receipt prints
+ok  a second copy prints from the paid screen
+ok  the waiter's table is paid at the cashier
+ok  the orders list opens
+MENU: عرض العميل | تثبيت التطبيق | إيداع / سحب نقدي | إعادة تحميل البيانات:
+ok  the register menu opens (4 items)
+CASH IN/OUT: إيداع نقدي سحب نقدي ﷼ السبب تأكيد إلغاء التفاصيل
+ok  cash in / out opens
+ok  the manager signs in with his PIN
+ok  after the takeaway payment no «نوع الطلب» question opens (the new order already has its type)
+CASHIER STATE: {"cashier":"مدير المطعم","own":"سفري","use_presets":true,"def":"محلي","def_kind":"dine_in","patched":"function","gs":"سفري","order_preset":"سفري"}
+AFTER MANAGER PAYMENT: الطاولات الكاشير الطلبات البيع المباشر --:-- العميل الملاحظات سفري مرحلة التقديم F2 رقم الصنف F3 حذف صنف F4 زيادة صنف F5 إلغاء الطلب F6 إعادة طباعة F7 طباعة الفاتورة F8 الطاولات F9 الدفع مندي ومظبي مشويات أطباق يمنية مقبلات وسلطات مشروبات حلويات بطاقة الهدايا زيادة رصيد المحفظة الإلكترونية نص حبة من
+ok  after paying, the manager (takeaway) gets a new order, not the tables
+ok  the new order is a takeaway order
+MANAGER MENU: عرض العميل | تثبيت التطبيق | إيداع / سحب نقدي | إعادة تحميل البيانات: | أنشئ صنفا | طباعة التقرير | تبديل نافذة عرض الصالة | إغلاق الكاشير
+ok  the manager has the day's sales report
+ok  the day's sales report prints on the receipt printer
+ok  close register in the menu
+CLOSING: جاري إغلاق الكاشير 4 الطلبات: 17,100.00 ﷼ نقدي 17,100.00 ﷼ الافتتاح 0.00 ﷼ المدفوعات +17,100.00 ﷼ كاشير +15,900.00 ﷼ مدير المطعم +1,200.00 ﷼ إيداع / سحب نقدي +0.00 ﷼ معدود 17,100.00 ﷼ الفرق 0.00 ﷼ بطاقة / تحويل 0.00 ﷼ المدفوعات +0.00 ﷼ الفرق 0.00 ﷼ حساب العميل 0.00 ﷼ المدفوعات +0.00 ﷼ الفرق 0.00 ﷼ عدّ النقد حسب العملة العملة المتوقع المعدود الفرق بالعملة الأساسية YER 17,100.00 ﷼ 0.00 ﷼ 17,100.00 ﷼
+ok  the closing count opens
+AFTER CLOSE URL: http://localhost:8069/pos/ui/1/login
+SESSION: [{"id":1,"name":"كاشير المطعم/00001","state":"closed"}]
+ok  the cashier's shift is closed and posted (a new one waits for tomorrow)
+PRINTER 9100: ['03:18:26 172.18.0.3 41273 bytes raster=True cut=True', '03:18:55 172.18.0.3 37297 bytes raster=True cut=True', '03:19:12 172.18.0.3 37297 bytes raster=True cut=True', '03:19:41 172.18.0.3 37297 bytes raster=True cut=True']
+PRINTER 9101: ['03:18:46 172.18.0.3 52033 bytes raster=True cut=True', '03:18:56 172.18.0.3 49793 bytes raster=True cut=True', '03:19:02 172.18.0.3 49793 bytes raster=True cut=True', '03:19:12 172.18.0.3 49793 bytes raster=True cut=True', '03:19:41 172.18.0.3 49793 bytes raster=True cut=True', '03:19:50 172.18.0.3 53441 bytes raster=True cut=True', '03:20:02 172.18.0.3 53441 bytes raster=True cut=True']
+ok  no script errors 
+CASHIER ok

@@ -1,0 +1,8 @@
+    fields = records.pool.field_computed[self]
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 643, in field_computed
+    warnings.warn(
+
+2027-01-01 03:17:21,548 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+SETUPL valid

@@ -1,0 +1,290 @@
+{
+"m269": {
+"menu": "الحسابات / العمليات اليومية / فواتير العملاء",
+"shots": [],
+"same_as": 281
+},
+"m409": {
+"menu": "الرواتب / قسائم الرواتب",
+"shots": [
+{
+"file": "img/m409_1.jpg",
+"kind": "list",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "o_list_button_add",
+"text": "جديد"
+},
+{
+"n": 2,
+"kind": "search",
+"name": "search",
+"text": "بحث"
+},
+{
+"n": 3,
+"kind": "search",
+"name": "filters",
+"text": "الفلاتر والتجميع"
+},
+{
+"n": 4,
+"kind": "column",
+"name": "employee_id",
+"text": "الموظف"
+},
+{
+"n": 5,
+"kind": "column",
+"name": "date_from",
+"text": "من"
+},
+{
+"n": 6,
+"kind": "column",
+"name": "basic",
+"text": "الراتب الأساسي"
+},
+{
+"n": 7,
+"kind": "column",
+"name": "allowances",
+"text": "البدلات"
+},
+{
+"n": 8,
+"kind": "column",
+"name": "absence_days",
+"text": "أيام الغياب بدون أجر"
+},
+{
+"n": 9,
+"kind": "column",
+"name": "overtime_hours",
+"text": "ساعات إضافية"
+},
+{
+"n": 10,
+"kind": "column",
+"name": "gross",
+"text": "إجمالي الاستحقاق"
+},
+{
+"n": 11,
+"kind": "column",
+"name": "si_employee",
+"text": "تأمينات (الموظف)"
+},
+{
+"n": 12,
+"kind": "column",
+"name": "tax",
+"text": "ضريبة المرتبات"
+},
+{
+"n": 13,
+"kind": "column",
+"name": "advance_deduction",
+"text": "خصم السلف"
+},
+{
+"n": 14,
+"kind": "column",
+"name": "net",
+"text": "صافي الراتب"
+},
+{
+"n": 15,
+"kind": "column",
+"name": "state",
+"text": "الحالة"
+}
+]
+},
+{
+"file": "img/m409_2.jpg",
+"kind": "form",
+"marks": [
+{
+"n": 1,
+"kind": "button",
+"name": "o_form_button_save",
+"text": "الحفظ يدوياً"
+},
+{
+"n": 2,
+"kind": "button",
+"name": "o_form_button_cancel",
+"text": "إلغاء كافة التغييرات"
+},
+{
+"n": 3,
+"kind": "button",
+"name": "action_fetch_attendance",
+"text": "جلب الحضور"
+},
+{
+"n": 4,
+"kind": "button",
+"name": "action_confirm",
+"text": "اعتماد"
+},
+{
+"n": 5,
+"kind": "status",
+"name": "state",
+"text": "مرحّلة معتمدة مسودة"
+},
+{
+"n": 6,
+"kind": "field",
+"name": "name",
+"text": ""
+},
+{
+"n": 7,
+"kind": "field",
+"name": "employee_id",
+"text": "الموظف"
+},
+{
+"n": 8,
+"kind": "field",
+"name": "date_from",
+"text": "من"
+},
+{
+"n": 9,
+"kind": "field",
+"name": "date_to",
+"text": "إلى"
+},
+{
+"n": 10,
+"kind": "field",
+"name": "run_id",
+"text": ""
+},
+{
+"n": 11,
+"kind": "field",
+"name": "worked_days",
+"text": "أيام الحضور"
+},
+{
+"n": 12,
+"kind": "field",
+"name": "absence_days",
+"text": "أيام الغياب بدون أجر"
+},
+{
+"n": 13,
+"kind": "field",
+"name": "overtime_hours",
+"text": "ساعات إضافية"
+},
+{
+"n": 14,
+"kind": "field",
+"name": "basic",
+"text": "الراتب الأساسي"
+},
+{
+"n": 15,
+"kind": "field",
+"name": "allowances",
+"text": "البدلات"
+},
+{
+"n": 16,
+"kind": "field",
+"name": "overtime_amount",
+"text": ""
+},
+{
+"n": 17,
+"kind": "field",
+"name": "bonus",
+"text": "مكافأة"
+},
+{
+"n": 18,
+"kind": "field",
+"name": "absence_deduction",
+"text": ""
+},
+{
+"n": 19,
+"kind": "field",
+"name": "gross",
+"text": ""
+},
+{
+"n": 20,
+"kind": "field",
+"name": "si_base",
+"text": ""
+},
+{
+"n": 21,
+"kind": "field",
+"name": "si_employee",
+"text": ""
+},
+{
+"n": 22,
+"kind": "field",
+"name": "taxable",
+"text": ""
+},
+{
+"n": 23,
+"kind": "field",
+"name": "tax",
+"text": ""
+},
+{
+"n": 24,
+"kind": "field",
+"name": "advance_deduction",
+"text": ""
+},
+{
+"n": 25,
+"kind": "field",
+"name": "penalty",
+"text": "جزاءات"
+},
+{
+"n": 26,
+"kind": "field",
+"name": "total_deductions",
+"text": ""
+},
+{
+"n": 27,
+"kind": "field",
+"name": "net",
+"text": ""
+},
+{
+"n": 28,
+"kind": "field",
+"name": "si_employer",
+"text": ""
+},
+{
+"n": 29,
+"kind": "field",
+"name": "note",
+"text": "ملاحظات"
+}
+],
+"new": true
+}
+],
+"new_record": true
+}
+}

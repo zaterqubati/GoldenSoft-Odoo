@@ -1,0 +1,18 @@
+MODAL 2 فتح الصندوق / النقد الافتتاحي / ملاحظة الفتح / فتح الكاشير / إلغاء
+ok  the manager signs in
+TABLES [[2, 1], [3, 2], [4, 3], [5, 4], [6, 5], [7, 6], [8, 7], [9, 8]]
+ok  the order is on table A in the database ([7, 'الصالة الرئيسية, 6'], 3 lines)
+ok  moving the order to table B is saved ([8, 'الصالة الرئيسية, 7'])
+JOIN {'id': 5, 'state': 'draft', 'table_id': [8, 'الصالة الرئيسية, 7'], 'amount_total': 14100, 'lines': [6, 7, 8], 'payment_ids': []} {'id': 6, 'state': 'cancel', 'table_id': [9, 'الصالة الرئيسية, 8'], 'amount_total': 200, 'lines': [9], 'payment_ids': []} 4
+ok  joining table C into B puts all items on B (4 items)
+ok  table C is left empty (cancel)
+SPLIT PART {'u': 'b508db29-afcb-44b9-85b2-0a31918d223a', 'lines': ['[104] نص مندي لحم']}
+ok  the split part has only the mandi (['[104] نص مندي لحم'])
+AFTER PAY {'id': 7, 'state': 'paid', 'table_id': False, 'amount_total': 12500, 'lines': [10], 'payment_ids': [6]} {'id': 5, 'state': 'draft', 'table_id': [8, 'الصالة الرئيسية, 7'], 'amount_total': 1600, 'lines': [7, 8], 'payment_ids': []}
+ok  the split part is paid (paid)
+ok  pressing pay twice records one payment (1)
+ok  the rest stays open on table B (draft, 2 lines)
+ok  the split part is recorded once (1)
+ok  the rest of table B is paid (paid)
+ok  no script errors []
+TABLES ok
