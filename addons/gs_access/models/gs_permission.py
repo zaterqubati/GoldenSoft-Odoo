@@ -47,6 +47,24 @@ GENERATED_OPS = ("view", "create", "update", "delete", "print", "export")
 class GsPermissionCatalog(models.Model):
     _inherit = "gs.permission"
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        """A module that brings its own row for a screen (gs_purchase, say) takes over the row that
+        was added from the menus: same permission, the roles that hold it keep it."""
+        result = self.browse()
+        todo = []
+        for vals in vals_list:
+            same = vals.get("code") and not vals.get("generated") and self.sudo().search(
+                [("code", "=", vals["code"]), ("generated", "=", True)], limit=1)
+            if same:
+                same.sudo().write({**vals, "generated": False})
+                result |= same
+            else:
+                todo.append(vals)
+        if todo:
+            result |= super().create(todo)
+        return result
+
     @api.model
     def _gs_generate_catalog(self):
         """A row in the permission matrix for every work screen of the menus: view, create, update,
