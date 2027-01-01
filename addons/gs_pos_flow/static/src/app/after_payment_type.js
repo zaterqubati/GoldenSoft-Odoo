@@ -38,8 +38,11 @@ patch(PosStore.prototype, {
             this.navigate("FloorScreen", {});
             return;
         }
-        const next = this.getEmptyOrder ? this.getEmptyOrder() : this.addNewOrder();
-        next.setPreset(preset);
+        // the order is made with its type, so Odoo does not ask «نوع الطلب» after every payment
+        const next = this.getEmptyOrder({ preset_id: preset });
+        if (next.preset_id?.id !== preset.id) {
+            next.setPreset(preset);
+        }
         this.setOrder?.(next);
         this.navigate("ProductScreen", { orderUuid: next.uuid });
     },

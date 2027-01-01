@@ -35,6 +35,9 @@ class GsRole(models.Model):
     access_ids = fields.Many2many("ir.access", "gs_role_access_rel", "role_id", "access_id",
                                   string="سجلات الوصول المولّدة", readonly=True, copy=False)
     user_role_ids = fields.One2many("gs.user.role", "role_id", "الإسنادات")
+    gs_menu_ids = fields.Many2many("ir.ui.menu", "gs_role_menu_rel", "role_id", "menu_id",
+                                   string="القوائم التي يفتحها الدور", readonly=True, copy=False,
+                                   help="قوائم مقيدة بمجموعات أضاف إليها الدور مجموعته لأنه يمنح عرض شاشاتها.")
     # restaurant register (enforced by gs_access_pos)
     pos_max_discount = fields.Float("أقصى خصم في الكاشير %", default=0.0)
     pos_can_change_price = fields.Boolean("تعديل السعر في الكاشير")
@@ -127,6 +130,47 @@ class GsRole(models.Model):
                 "operation": "".join(c for c in CRUD_ORDER if c in ops),
             } for model, ops in letters.items()])
             role.with_context(install_mode=True).access_ids = [Command.set(accesses.ids)]
+            role._gs_sync_menus(role._gs_menu_models())
+
+    def _gs_menu_models(self):
+        """The screens added from the menus that the role may view: their menus open for it. The
+        screens of the original catalog keep the menus of the Odoo groups the role carries."""
+        self.ensure_one()
+        return {l.permission_id.model for l in self.permission_line_ids
+                if l.permission_id.generated and l.permission_id.operation == "view"}
+
+    def _gs_sync_menus(self, models_read):
+        """The menus of the screens the role may view open for the role's group: a menu limited to
+        some groups gets the role's group too (and its parents), and loses it when the view is taken
+        away. Menus open to everybody are left as they are."""
+        self.ensure_one()
+        Menu = self.env["ir.ui.menu"].sudo().with_context(active_test=False)
+        wanted = Menu
+        if models_read:
+            for menu in Menu.search([("action", "!=", False)]):
+                action = menu.action
+                if action and action._name == "ir.actions.act_window" and action.sudo().res_model in models_read:
+                    node = menu
+                    while node:
+                        wanted |= node
+                        node = node.parent_id
+            wanted = wanted.filtered("group_ids")
+        group = self.group_id
+        for menu in (self.gs_menu_ids - wanted):
+            if group in menu.group_ids:
+                menu.group_ids = [Command.unlink(group.id)]
+        for menu in wanted:
+            if group not in menu.group_ids:
+                menu.group_ids = [Command.link(group.id)]
+        self.with_context(install_mode=True).gs_menu_ids = [Command.set(wanted.ids)]
+
+    @api.model
+    def _gs_resync_all_menus(self):
+        """After an update (module data can reset a menu's groups): every role opens its menus again."""
+        for role in self.sudo().with_context(active_test=False).search([]):
+            if role.group_id:
+                role._gs_sync_menus(role._gs_menu_models())
+        return True
 
     # ------------------------------------------------------------------ matrix screen
     @api.model
@@ -149,6 +193,7 @@ class GsRole(models.Model):
                 unit["rows"].append(row)
             line = granted.get(perm.id)
             row["cells"][perm.operation] = {"id": perm.id, "on": bool(line), "sensitive": perm.is_sensitive}
+            row["generated"] = perm.generated
             if line and line.scope:
                 row["scope"] = line.scope
         for unit in units:
@@ -160,6 +205,14 @@ class GsRole(models.Model):
             "ops": OPERATIONS, "scopes": SCOPES, "units": units,
             "editable": not role.is_template and self.env.user.has_group("gs_access.group_access_admin"),
         }
+
+    @api.model
+    def gs_matrix_refresh(self, role_id=False):
+        """Add the screens of the menus that have no row yet (after installing a module, say)."""
+        if not self.env.user.has_group("gs_access.group_access_admin"):
+            raise UserError("تحديث قائمة الشاشات لمدير الصلاحيات فقط.")
+        self.env["gs.permission"]._gs_generate_catalog()
+        return self.gs_matrix_data(role_id)
 
     @api.model
     def gs_matrix_save(self, role_id, permission_ids, scopes):
