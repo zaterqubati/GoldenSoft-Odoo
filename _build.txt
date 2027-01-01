@@ -1,0 +1,1 @@
+build/setup 3d07e16dfbc5ceba0b257008dc3d966eca6dfd1d https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/53090218237
