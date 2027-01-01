@@ -1,0 +1,1 @@
+ci/cashier dc45c2652588b7b07d4b33c6fb36567ecdad6021 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/53080839806
