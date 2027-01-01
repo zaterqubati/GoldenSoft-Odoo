@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- every update adds the work screens of the menus to the permission matrix (view, create, update,
+     delete, print, export); screens already there keep their rows -->
+<odoo>
+    <function model="gs.permission" name="_gs_generate_catalog"/>
+    <record id="cron_gs_permission_catalog" model="ir.cron">
+        <field name="name">GOLDEN ERP: شاشات جديدة في مصفوفة الصلاحيات</field>
+        <field name="model_id" ref="model_gs_permission"/>
+        <field name="state">code</field>
+        <field name="code">model._gs_generate_catalog()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

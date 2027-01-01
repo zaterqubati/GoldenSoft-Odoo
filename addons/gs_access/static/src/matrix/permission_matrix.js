@@ -67,6 +67,32 @@ export class GsPermissionMatrix extends Component {
         this.state.dirty = true;
     }
 
+    toggleColumn(op) {
+        if (!this.state.data.editable) {
+            return;
+        }
+        const cells = this.visibleUnits.flatMap((u) => u.rows.map((r) => r.cells[op])).filter(Boolean);
+        const allOn = cells.length && cells.every((c) => c.on);
+        cells.forEach((c) => (c.on = !allOn));
+        this.state.dirty = true;
+    }
+
+    toggleUnit(unit) {
+        if (!this.state.data.editable) {
+            return;
+        }
+        const cells = unit.rows.flatMap((r) => Object.values(r.cells));
+        const allOn = cells.length && cells.every((c) => c.on);
+        cells.forEach((c) => (c.on = !allOn));
+        this.state.dirty = true;
+    }
+
+    async refreshScreens() {
+        this.state.data = await this.orm.call("gs.role", "gs_matrix_refresh", [this.state.data.role.id]);
+        this.state.dirty = false;
+        this.notification.add("أُضيفت شاشات النظام الجديدة إلى المصفوفة.", { type: "success" });
+    }
+
     onScope(row, ev) {
         row.scope = ev.target.value;
         this.state.dirty = true;
