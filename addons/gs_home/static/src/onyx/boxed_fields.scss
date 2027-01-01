@@ -1,0 +1,119 @@
+// GOLDEN ERP - entry screens with framed boxes, as in the desktop accounting systems (Onyx Pro):
+// every label in a shaded box and every value in a white framed box beside it, in all forms
+// (vouchers, invoices, restaurant, HR...). Only looks: no field is moved, renamed or hidden.
+$gs-box-border: #C5B27E;
+$gs-box-label: #EFE8D8;
+$gs-box-readonly: #F8F5EE;
+$gs-box-focus: #1E3357;
+$gs-box-h: 30px;
+
+.o_form_view .o_form_sheet .o_inner_group {
+    row-gap: 6px;
+
+    // the label: a shaded box
+    > .o_cell.o_wrap_label,
+    .o_wrap_field_inline > .o_cell.o_wrap_label {
+        display: flex;
+        align-items: center;
+        min-height: $gs-box-h;
+        margin: 0;
+        padding: 2px 10px !important;
+        background: $gs-box-label;
+        border: 1px solid $gs-box-border;
+        border-radius: 4px;
+        .o_form_label { margin: 0; font-weight: 600; color: #23272E; }
+    }
+
+    // the value: a white framed box
+    > .o_cell.o_wrap_input {
+        display: flex;
+        align-items: center;
+        min-height: $gs-box-h;
+        padding-inline-start: 6px !important;
+    }
+    // every field of the screen (not those inside a table of lines) fills its cell
+    .o_cell:not(.o_wrap_label) .o_field_widget:not(:is(.o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_html, .o_list_renderer, [name=tax_totals], [name=invoice_payments_widget], .oe_subtotal_footer) *) {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+    }
+    .o_cell:not(.o_wrap_label) .o_field_widget:not(:is(.o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_html, .o_list_renderer, [name=tax_totals], [name=invoice_payments_widget], .oe_subtotal_footer) *):not(:is(.o_field_boolean, .o_field_boolean_toggle, .o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_many2many_tags, .o_field_html, .o_field_radio, .o_field_image, .o_field_priority, .o_field_badge, .o_field_statusbar, .o_field_boolean_favorite, .o_field_widget_x2many, .o_field_account-tax-totals-field, .o_field_account_tax_totals_field, .o_field_payment, [name=tax_totals], [name=invoice_payments_widget], [name=invoice_outstanding_credits_debits_widget])) {
+        min-height: $gs-box-h;
+        display: flex;
+        align-items: center;
+        // a value that cannot be typed in (a locked record, a computed field): a light box
+        &:not(:has(input, textarea, select)) {
+            padding: 3px 8px;
+            background: $gs-box-readonly;
+            border: 1px solid $gs-box-border;
+            border-radius: 4px;
+        }
+        > .o_input_dropdown, .o_field_many2one_selection, .o_input_dropdown { flex: 1 1 auto; width: 100%; }
+        > div, > input, > select, > textarea { flex: 1 1 auto; }
+    }
+    .o_cell:not(.o_wrap_label) .o_input,
+    .o_cell:not(.o_wrap_label) .o_field_many2one input,
+    .o_cell:not(.o_wrap_label) select,
+    .o_cell:not(.o_wrap_label) textarea {
+        width: 100%;
+        min-height: $gs-box-h;
+        padding: 3px 8px;
+        background: #fff;
+        border: 1px solid $gs-box-border !important;
+        border-radius: 4px;
+        box-shadow: none;
+        &:focus, &:focus-within {
+            border-color: $gs-box-focus !important;
+            box-shadow: 0 0 0 2px rgba(30, 51, 87, 0.15);
+        }
+    }
+    // tags, the many-records field: framed as one box
+    .o_cell:not(.o_wrap_label) .o_field_many2many_tags {
+        width: 100%;
+        min-height: $gs-box-h;
+        padding: 2px 6px;
+        background: #fff;
+        border: 1px solid $gs-box-border;
+        border-radius: 4px;
+        .o_input { border: 0 !important; min-height: 24px; }
+    }
+    // the small buttons inside a box (open the record, the date picker...)
+    .o_field_many2one .o_external_button,
+    .o_field_many2one_selection .o_dropdown_button { border: 0; }
+    .o_cell:not(.o_wrap_label) .o_field_monetary .o_input { text-align: end; }
+    // the choose-a-record box (employee, customer...) as wide as the others
+    .o_cell:not(.o_wrap_label) .o_field_widget :is(.o_field_many2one_selection, .o_input_dropdown, .o-autocomplete, .o_many2one),
+    .o_cell:not(.o_wrap_label) .o_field_widget > .d-flex {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+}
+
+// the record's title (the number of the voucher or the name) in a box too
+.o_form_view .o_form_sheet .oe_title {
+    h1 .o_field_widget:not(:has(input)) { padding: 2px 10px; }
+    h1 input.o_input {
+        padding: 3px 10px;
+        border: 1px solid $gs-box-border !important;
+        border-radius: 4px;
+        background: #fff;
+    }
+}
+
+// group headings as a band, like the frames of the desktop screens
+.o_form_view .o_form_sheet .o_inner_group > div:first-child .o_horizontal_separator,
+.o_form_view .o_form_sheet .o_horizontal_separator {
+    padding: 3px 10px;
+    background: #1E3357;
+    color: #F0CD62;
+    border-radius: 4px;
+    border: 0;
+    font-size: 0.95rem;
+}
+
+// phones: the label above its box
+@media (max-width: 575.98px) {
+    .o_form_view .o_form_sheet .o_inner_group > .o_cell.o_wrap_label { min-height: 26px; }
+}
