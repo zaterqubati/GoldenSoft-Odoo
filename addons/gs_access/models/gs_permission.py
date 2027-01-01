@@ -88,7 +88,10 @@ class GsPermissionCatalog(models.Model):
             root = menu
             while root.parent_id:
                 root = root.parent_id
-            done[model] = (menu.name, root.name)
+            # «الإجازات / حسب الموظف» rather than «حسب الموظف»: report menus repeat the same words
+            parent = menu.parent_id
+            screen = menu.name if not parent or parent == root else f"{parent.name} / {menu.name}"
+            done[model] = (screen, root.name)
         IrModel = env["ir.model"]
         vals = []
         for model, (screen, unit) in done.items():
