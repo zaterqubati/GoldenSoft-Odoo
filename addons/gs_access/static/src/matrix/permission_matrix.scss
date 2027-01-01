@@ -9,6 +9,7 @@
     .gs-matrix-info { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; color: #555; }
     .gs-matrix-locked { color: #a06a00; font-weight: 600; }
     .gs-matrix-table { background: #fff; th { position: sticky; top: 0; background: #f3f0e6; white-space: nowrap; } }
+    .gs-matrix-col, .gs-matrix-unit { cursor: pointer; }
     .gs-matrix-unit td { background: #1a1a1e; color: #d4af37; font-weight: 700; }
     .gs-matrix-screen { cursor: pointer; white-space: nowrap; }
     .gs-matrix-count { display: inline-block; margin-inline-start: 6px; padding: 0 6px; border-radius: 8px;
