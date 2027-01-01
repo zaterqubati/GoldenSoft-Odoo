@@ -51,19 +51,19 @@ class GsPermissionCatalog(models.Model):
     def create(self, vals_list):
         """A module that brings its own row for a screen (gs_purchase, say) takes over the row that
         was added from the menus: same permission, the roles that hold it keep it."""
-        result = self.browse()
-        todo = []
+        slots, todo = [], []
         for vals in vals_list:
             same = vals.get("code") and not vals.get("generated") and self.sudo().search(
                 [("code", "=", vals["code"]), ("generated", "=", True)], limit=1)
             if same:
                 same.sudo().write({**vals, "generated": False})
-                result |= same
+                slots.append(same.id)
             else:
+                slots.append(None)
                 todo.append(vals)
-        if todo:
-            result |= super().create(todo)
-        return result
+        created = iter(super().create(todo).ids if todo else [])
+        # the same order as vals_list: the data loader pairs them with the records' xml ids
+        return self.browse([rid if rid else next(created) for rid in slots])
 
     @api.model
     def _gs_generate_catalog(self):
