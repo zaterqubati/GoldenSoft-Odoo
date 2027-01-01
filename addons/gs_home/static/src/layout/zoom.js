@@ -2,7 +2,7 @@
  * GOLDEN ERP - the user makes the whole system bigger or smaller (letters and boxes together),
  * from the buttons in the top bar. The choice is kept in this browser.
  */
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 
 const KEY = "gs_zoom";
@@ -27,7 +27,7 @@ export class GsZoom extends Component {
     static template = "gs_home.Zoom";
 
     setup() {
-        this.state = useState({ value: readZoom() });
+        this.state = proxy({ value: readZoom() });
     }
 
     set(v) {
