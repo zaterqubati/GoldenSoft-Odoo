@@ -1,0 +1,114 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20270101050425
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command & { try { & ([scriptblock]::Create([IO.File]::ReadAllText('C:\Program Files\GoldenSoft\gs-setup.ps1'))) -ParamsFile 'C:\Users\RUNNER~1\AppData\Local\Temp\is-CBA1LS7DSZ.tmp\gs-params.txt' -OdooInstaller 'C:\GoldenSoft\setup\odoo_20.exe' -OdooSha256 'eccd3d9c5d00e0b6552ed5d75205bdd999e82f68a0e512a5333c409f3460428b' -AppDir 'C:\Program Files\GoldenSoft' -NoServiceStart } catch { $d = 'C:\GoldenSoft\logs'; New-Item -ItemType Directory -Force -Path $d | Out-Null; ($_ | Out-String) | Out-File (Join-Path $d 'error.txt') -Encoding UTF8; exit 3 } }
+Process ID: 8176
+PSVersion: 5.1.20348.6016
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+BuildVersion: 10.0.20348.6016
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+==== 1/5 Odoo 20
+Already installed.
+Odoo: C:\Program Files\Odoo 20.0.20270101
+PS>TerminatingError(Start-Service): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Service 'PostgreSQL_For_Odoo - PostgreSQL Server 9.5 (PostgreSQL_For_Odoo)' cannot be started due to the following error: Cannot start service PostgreSQL_For_Odoo on computer '.'."
+(not started: : Service 'PostgreSQL_For_Odoo - PostgreSQL Server 9.5 (PostgreSQL_For_Odoo)' cannot be started due to the following error: Cannot start service PostgreSQL_For_Odoo on computer '.'.)
+
+==== 1b/5 Database server
+Database server on port 5433 answers.
+
+==== 2/5 GOLDEN ERP modules
+  gs_access
+  gs_access_payroll
+  gs_access_pos
+  gs_accounting
+  gs_arabic
+  gs_devpanel
+  gs_home
+  gs_hr
+  gs_license
+  gs_no_upgrade
+  gs_payroll
+  gs_pos_delivery_api
+  gs_pos_flow
+  gs_pos_kds
+  gs_pos_look
+  gs_pos_multicurrency
+  gs_pos_printer
+  gs_pos_quick_code
+  gs_pos_recipes
+  gs_pos_reservation
+  gs_promotions
+  gs_purchase
+  gs_receipt_design
+  gs_reports
+  gs_restaurant
+  gs_waiter
+
+
+
+Argon2 for passwords (Python 312): True
+
+==== 3/5 Database 'restaurant'
+  | **********************
+  | Windows PowerShell transcript start
+  | Start time: 20270101050427
+  | Username: WORKGROUP\SYSTEM
+  | RunAs User: WORKGROUP\SYSTEM
+  | Configuration Name:
+  | Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+  | Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JgAgACgAWwBzAGMAcgBpAHAAdABiAGwAbwBjAGsAXQA6ADoAQwByAGUAYQB0AGUAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABUAGUAeAB0ACgAJwBDADoAXABQAHIAbwBnAHIAYQBtACAARgBpAGwAZQBzAFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGcAcwAtAG8AZABvAG8ALQB0AGEAcwBrAC4AcABzADEAJwApACkAKQAgAC0AUgBvAG8AdAAgACcAQwA6AFwAUAByAG8AZwByAGEAbQAgAEYAaQBsAGUAcwBcAE8AZABvAG8AIAAyADAALgAwAC4AMgAwADIANwAwADEAMAAxACcAIAAtAEQAYQB0AGEAYgBhAHMAZQAgAHIAZQBzAHQAYQB1AHIAYQBuAHQAIAAtAFAAYQByAGEAbQBzAEYAaQBsAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHAAYQByAGEAbQBzAC4AagBzAG8AbgAnACAALQBMAG8AZwAgACcAQwA6AFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGwAbwBnAHMAXABkAGEAdABhAGIAYQBzAGUALQAyADAAMgA3ADAAMQAwADEALQAwADUAMAA0ADIANQAuAHQAeAB0ACcAIAAtAEQAbwBuAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHQAYQBzAGsALQBlAHgAaQB0AC4AdAB4AHQAJwA=
+  | Process ID: 5648
+  | PSVersion: 5.1.20348.6016
+  | PSEdition: Desktop
+  | PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+  | BuildVersion: 10.0.20348.6016
+  | CLRVersion: 4.0.30319.42000
+  | WSManStackVersion: 3.0
+  | PSRemotingProtocolVersion: 2.3
+  | SerializationVersion: 1.1.0.1
+  | **********************
+  | Odoo: C:\Program Files\Odoo 20.0.20270101 | database account: openpg @ localhost:5433
+  | Database 'restaurant': EXISTS
+  | odoo exit 0 in 33s
+  |   2027-01-01 05:04:36,447 2840 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  |   View error context:
+  |   View error context:
+  |   View error context:
+  |   View error context:
+  |   View error context:
+  | **********************
+  | Windows PowerShell transcript end
+  | End time: 20270101050501
+  | **********************
+
+==== 4/5 Server: network, firewall, service, daily backup
+  Odoo: C:\Program Files\Odoo 20.0.20270101
+  odoo.conf updated (network access, database 'restaurant'); readable by administrators only.
+  Firewall: port 8069 open on private networks.
+  PostgreSQL variables of another program found; the service uses odoo.conf instead.
+  Service settings for printing reports: ODOO_HTTP_SOCKET_TIMEOUT=20, ODOO_MAX_HTTP_THREADS=48
+  Service odoo-server-20.0: automatic start, restart after a crash.
+  Daily backup at 23:30 into D:\GoldenSoft-Backups (kept 30 days).
+
+================ Golden Soft server ready ================
+  Registers on the network open:  http://172.21.16.1:8069
+  Registers on the network open:  http://10.1.0.104:8069
+  Backups: D:\GoldenSoft-Backups
+  Give this PC a fixed IP address in the router so the registers always find it.
+==========================================================
+
+==== 5/5 Sign-in details
+**********************
+Windows PowerShell transcript end
+End time: 20270101050504
+**********************

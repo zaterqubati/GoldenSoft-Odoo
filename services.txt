@@ -1,0 +1,9 @@
+
+Name                  State   StartName
+----                  -----   ---------
+postgresql-x64-14     Stopped NT AUTHORITY\NetworkService
+PostgreSQL_For_Odoo   Stopped LocalSystem
+odoo-server-20.0      Stopped LocalSystem
+GoldenSoft-PostgreSQL Running NT AUTHORITY\NetworkService
+
+

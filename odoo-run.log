@@ -1,0 +1,217 @@
+2027-01-01 05:03:23,496 1252 INFO ? odoo: Odoo version 20.0-20270101
+2027-01-01 05:03:23,496 1252 INFO ? odoo: Using configuration file at c:\program files\odoo 20.0.20270101\server\odoo.conf
+2027-01-01 05:03:23,496 1252 INFO ? odoo: addons paths: _NamespacePath(['C:\\Program Files\\Odoo 20.0.20270101\\server\\odoo\\addons', 'C:\\Users\\runneradmin\\AppData\\Local\\OpenERP S.A.\\Odoo\\addons\\20.0', 'c:\\program files\\odoo 20.0.20270101\\server\\odoo\\addons', 'c:\\program files\\odoo 20.0.20270101\\server\\addons'])
+2027-01-01 05:03:23,496 1252 INFO ? odoo: database: openpg@localhost:5433
+2027-01-01 05:03:24,114 1252 INFO ? odoo.service.server: HTTP service running on 0.0.0.0:8069
+2027-01-01 05:03:24,154 1252 INFO restaurant odoo.modules.loading: loading 1 modules...
+2027-01-01 05:03:24,154 1252 INFO restaurant odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra)
+2027-01-01 05:03:24,201 1252 INFO restaurant odoo.modules.loading: loading 145 modules...
+2027-01-01 05:03:24,607 1252 WARNING restaurant odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered
+2027-01-01 05:03:25,468 1252 INFO restaurant odoo.modules.loading: 145 modules loaded in 1.27s, 0 queries (+1 extra)
+2027-01-01 05:03:25,781 1252 INFO restaurant odoo.modules.loading: Modules loaded.
+2027-01-01 05:03:25,796 1252 WARNING restaurant py.warnings: C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\handlers\argon2.py:716: DeprecationWarning: Accessing argon2.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for argon2-cffi's packaging metadata.
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\command.py", line 139, in main
+    command().run(args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\server.py", line 125, in run
+    main(args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\server.py", line 116, in main
+    rc = server.start(preload=config['db_name'], stop=stop)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\service\server.py", line 1617, in start
+    rc = server.run(preload, stop)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\service\server.py", line 590, in run
+    rc = preload_registries(preload)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\service\server.py", line 1528, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\tools\func.py", line 70, in locked
+    return func(inst, *args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 239, in new
+    contextvars.Context().run(
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\modules\loading.py", line 594, in load_modules
+    model._register_hook()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\gs_access\models\gs_security.py", line 61, in _register_hook
+    if not argon2_available():
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\gs_access\models\gs_security.py", line 29, in argon2_available
+    return bool(argon2.has_backend())
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2110, in has_backend
+    cls.set_backend(name, dryrun=True)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\handlers\argon2.py", line 716, in _load_backend_mixin
+    _argon2_cffi.__version__, max_version)
+
+2027-01-01 05:03:25,859 1252 INFO restaurant odoo.registry: Registry loaded in 1.744s
+2027-01-01 05:03:25,859 1252 INFO ? odoo.service.server.ThreadedServer.cron0: Alive
+2027-01-01 05:03:25,859 1252 INFO restaurant odoo.addons.base.models.ir_http: Generating routing map for key None
+2027-01-01 05:03:25,906 1252 WARNING restaurant py.warnings: C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py:626: UserWarning: gs.hr.settlement: inconsistent 'compute_sudo' for computed fields total_due, total_deduction, net, net_words. Either set 'compute_sudo' to the same value on all those fields, or use distinct compute methods for sudoed and non-sudoed fields.
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\threading.py", line 1030, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\concurrent\futures\thread.py", line 92, in _worker
+    work_item.run()
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\service\server.py", line 451, in http_client_thread
+    http_socket.process_request()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\server.py", line 259, in process_request
+    wsgi_response = root(wsgi_environ, self.start_response)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\router.py", line 281, in __call__
+    response = serve_db(request)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\router.py", line 456, in serve_db
+    return retrying(serve_func, env=request.env)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\retrying.py", line 56, in retrying
+    result = func()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\router.py", line 602, in serve_ir_http
+    request.registry['ir.http']._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\auth_signup\models\ir_http.py", line 13, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\html_editor\models\ir_http.py", line 21, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\http_routing\models\ir_http.py", line 498, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\gs_license\models\gs_gate.py", line 31, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\web\models\ir_http.py", line 64, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\ir_http.py", line 450, in _pre_dispatch
+    request.update_context(lang=get_lang(env).code)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\tools\misc.py", line 1287, in get_lang
+    langs = [code for code, _ in env['res.lang'].get_installed()]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\res_lang.py", line 359, in get_installed
+    for lang in self.sudo()._get_active_langs().sorted('name')
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\res_lang.py", line 320, in _get_active_langs
+    return self.get_all()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models_cached.py", line 108, in get_all
+    return self.browse(self._cached_data()['id'])
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 86, in lookup
+    return self.lookup(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 176, in lookup
+    value = self.method(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models_cached.py", line 65, in _cached_data
+    records = self.sudo().with_context({'active_test': False, 'prefetch_langs': True}).search_fetch(
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 1497, in search_fetch
+    fetched.mapped(field_name)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 5651, in mapped
+    return [getter(record) for record in records]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 1924, in __get__
+    self.compute_value(recs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 2089, in compute_value
+    fields = records.pool.field_computed[self]
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 626, in field_computed
+    warnings.warn(
+
+2027-01-01 05:03:25,906 1252 WARNING restaurant py.warnings: C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py:643: UserWarning: gs.hr.settlement: inconsistent 'store' for computed fields, accessing net_words may recompute and update total_due, total_deduction, net. Use distinct compute methods for stored and non-stored fields.
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\threading.py", line 1030, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\concurrent\futures\thread.py", line 92, in _worker
+    work_item.run()
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\service\server.py", line 451, in http_client_thread
+    http_socket.process_request()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\server.py", line 259, in process_request
+    wsgi_response = root(wsgi_environ, self.start_response)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\router.py", line 281, in __call__
+    response = serve_db(request)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\router.py", line 456, in serve_db
+    return retrying(serve_func, env=request.env)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\retrying.py", line 56, in retrying
+    result = func()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\http\router.py", line 602, in serve_ir_http
+    request.registry['ir.http']._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\auth_signup\models\ir_http.py", line 13, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\html_editor\models\ir_http.py", line 21, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\http_routing\models\ir_http.py", line 498, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\gs_license\models\gs_gate.py", line 31, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\web\models\ir_http.py", line 64, in _pre_dispatch
+    super()._pre_dispatch(rule, args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\ir_http.py", line 450, in _pre_dispatch
+    request.update_context(lang=get_lang(env).code)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\tools\misc.py", line 1287, in get_lang
+    langs = [code for code, _ in env['res.lang'].get_installed()]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\res_lang.py", line 359, in get_installed
+    for lang in self.sudo()._get_active_langs().sorted('name')
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\res_lang.py", line 320, in _get_active_langs
+    return self.get_all()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models_cached.py", line 108, in get_all
+    return self.browse(self._cached_data()['id'])
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 86, in lookup
+    return self.lookup(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 176, in lookup
+    value = self.method(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models_cached.py", line 65, in _cached_data
+    records = self.sudo().with_context({'active_test': False, 'prefetch_langs': True}).search_fetch(
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 1497, in search_fetch
+    fetched.mapped(field_name)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 5651, in mapped
+    return [getter(record) for record in records]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 1924, in __get__
+    self.compute_value(recs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 2089, in compute_value
+    fields = records.pool.field_computed[self]
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 643, in field_computed
+    warnings.warn(
+
+2027-01-01 05:03:26,296 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/AbbFsJQE - [01/Jan/2027 05:03:26] "GET /web/login HTTP/1.1" 200 6993 81 0.016 1.266 rw
+2027-01-01 05:03:30,979 1252 INFO restaurant odoo.addons.base.models.res_users: Login successful for login:admin from 127.0.0.1
+2027-01-01 05:03:30,979 1252 INFO restaurant odoo.addons.base.models.res_users: web.base.url set to http://localhost:8069
+2027-01-01 05:03:30,979 1252 INFO restaurant odoo.http: Session rotated: 99yJNRzv -> YOsH0ec2
+2027-01-01 05:03:31,042 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/99yJNRzv - [01/Jan/2027 05:03:31] "POST /web/session/authenticate HTTP/1.1" 200 4650 81 0.063 0.109 rw
+2027-01-01 05:03:33,130 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/cJIhpwsF - [01/Jan/2027 05:03:33] "GET /web/database/manager HTTP/1.1" 404 207 5 0.016 0.016 rw
+2027-01-01 05:03:35,227 1252 INFO restaurant odoo.addons.base.models.res_users: Login failed for login:admin from 127.0.0.1
+2027-01-01 05:03:35,274 1252 WARNING restaurant odoo.http: Access Denied
+2027-01-01 05:03:35,274 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/Be-1gjMN - [01/Jan/2027 05:03:35] "POST /web/session/authenticate HTTP/1.1" 200 292 16 0.016 0.078 rw
+2027-01-01 05:03:40,883 1252 INFO restaurant odoo.registry: Invalidating caches after database signaling: ['default', 'stable', 'templates.cached_values']
+2027-01-01 05:03:40,930 1252 INFO restaurant odoo.addons.base.models.res_users: Login successful for login:admin from 127.0.0.1
+2027-01-01 05:03:40,977 1252 INFO restaurant odoo.addons.base.models.res_users: web.base.url set to http://localhost:8069
+2027-01-01 05:03:40,977 1252 INFO restaurant odoo.http: Session rotated: XJpYhFPI -> 98MtyJ2k
+2027-01-01 05:03:41,024 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/XJpYhFPI - [01/Jan/2027 05:03:41] "POST /web/session/authenticate HTTP/1.1" 200 4650 94 0.016 0.141 rw
+2027-01-01 05:03:43,060 1252 INFO restaurant odoo.addons.base.models.res_device: User 2 inserts device log: 98MtyJ2kjHlKlBxBxN5DYQUvaBNgEM8GeE-ZidhdXW - 127.0.0.1 - Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.20348; en-US) PowerShell/7.6.11
+2027-01-01 05:03:43,060 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/98MtyJ2k - [01/Jan/2027 05:03:43] "POST /web/dataset/call_kw#ir.module.module.search HTTP/1.1" 200 46 6 0.0 0.0 rw
+2027-01-01 05:03:45,138 1252 INFO restaurant odoo.addons.base_report_wkhtmltox.models.ir_actions_report: Will use the Wkhtmltopdf binary at c:\program files\odoo 20.0.20270101\thirdparty\wkhtmltopdf.exe
+2027-01-01 05:03:45,174 1252 INFO restaurant odoo.addons.base_report_wkhtmltox.models.ir_actions_report: You need Wkhtmltoimage to generate images from html.
+2027-01-01 05:03:46,299 1252 INFO restaurant odoo.addons.base_report_wkhtmltox.models.ir_actions_report: Generating PDF on Windows platform require DPI >= 96. Using 96 instead.
+2027-01-01 05:03:48,545 1252 WARNING restaurant odoo.addons.base.models.assetsbundle: You need https://rtlcss.com/ to convert css file to right to left compatiblity. Use: npm install -g rtlcss
+2027-01-01 05:03:48,560 1252 INFO restaurant odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/2fcca74/web.report_assets_pdf.rtl.autoprefixed.min.css (id:228)
+2027-01-01 05:03:48,560 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:48] "GET /web/assets/2fcca74/web.report_assets_pdf.rtl.autoprefixed.min.css HTTP/1.1" 200 6345 13 0.0 0.125 rw
+2027-01-01 05:03:48,655 1252 INFO restaurant odoo.addons.base.models.ir_attachment: _file_read reading C:\Users\runneradmin\AppData\Local\OpenERP S.A.\Odoo\filestore\restaurant\cf/cf76933306731e2f7b4c703864925d1f8e33ca3c
+Traceback (most recent call last):
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\ir_attachment.py", line 166, in _file_read
+    return LocalBinaryFile(self)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\ir_attachment.py", line 1266, in __init__
+    self.__stat = os.stat(path)  # checks that the file exists
+                  ^^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\runneradmin\\AppData\\Local\\OpenERP S.A.\\Odoo\\filestore\\restaurant\\cf/cf76933306731e2f7b4c703864925d1f8e33ca3c'
+2027-01-01 05:03:51,750 1252 WARNING restaurant odoo.addons.base.models.assetsbundle: You need https://rtlcss.com/ to convert css file to right to left compatiblity. Use: npm install -g rtlcss
+2027-01-01 05:03:51,797 1252 INFO restaurant odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/7621517/web.report_assets_common.rtl.autoprefixed.min.css (id:229)
+2027-01-01 05:03:51,797 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:51] "GET /web/assets/7621517/web.report_assets_common.rtl.autoprefixed.min.css HTTP/1.1" 200 445301 25 0.015 3.33 rw
+2027-01-01 05:03:51,938 1252 INFO ? odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:51] "GET /web/static/fonts/lato/Lato-Reg-webfont.woff HTTP/1.1" 200 33924 0 0 3.471 -
+2027-01-01 05:03:54,033 1252 INFO ? odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:54] "GET /web/static/fonts/lato/Lato-Hai-webfont.woff HTTP/1.1" 200 33076 0 0 0.047 -
+2027-01-01 05:03:54,033 1252 INFO ? odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:54] "GET /web/static/fonts/lato/Lato-Bla-webfont.woff HTTP/1.1" 200 32964 0 0 0.016 -
+2027-01-01 05:03:54,033 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:54] "GET /web/static/fonts/lato/Lato-Lig-webfont.woff HTTP/1.1" 200 33600 0 0 0.062 -
+2027-01-01 05:03:54,033 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:54] "GET /web/static/fonts/lato/Lato-Bol-webfont.woff HTTP/1.1" 200 34404 0 0 0.031 -
+2027-01-01 05:04:01,868 1252 INFO restaurant odoo.addons.base.models.ir_actions_report: The PDF report has been generated for model: ir.module.module, records [34].
+2027-01-01 05:04:01,884 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/98MtyJ2k - [01/Jan/2027 05:04:01] "GET /report/pdf/base.report_irmodulereference/34 HTTP/1.1" 200 403894 545 0.399 16.363 rw

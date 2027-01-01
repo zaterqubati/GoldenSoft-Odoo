@@ -1,0 +1,98 @@
+2027-01-01 05:04:07,106 6908 WARNING restaurant odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered
+2027-01-01 05:04:08,295 6908 WARNING restaurant py.warnings: C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\handlers\argon2.py:716: DeprecationWarning: Accessing argon2.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for argon2-cffi's packaging metadata.
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\command.py", line 139, in main
+    command().run(args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\shell.py", line 161, in run
+    self.shell(dbnames[0])
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\shell.py", line 136, in shell
+    registry = Registry(dbname)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 111, in __new__
+    return cls.new(db_name)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\tools\func.py", line 70, in locked
+    return func(inst, *args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 239, in new
+    contextvars.Context().run(
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\modules\loading.py", line 594, in load_modules
+    model._register_hook()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\gs_access\models\gs_security.py", line 61, in _register_hook
+    if not argon2_available():
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\gs_access\models\gs_security.py", line 29, in argon2_available
+    return bool(argon2.has_backend())
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2110, in has_backend
+    cls.set_backend(name, dryrun=True)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\utils\handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\site-packages\passlib\handlers\argon2.py", line 716, in _load_backend_mixin
+    _argon2_cffi.__version__, max_version)
+
+2027-01-01 05:04:08,373 6908 WARNING restaurant py.warnings: C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py:626: UserWarning: gs.hr.settlement: inconsistent 'compute_sudo' for computed fields total_due, total_deduction, net, net_words. Either set 'compute_sudo' to the same value on all those fields, or use distinct compute methods for sudoed and non-sudoed fields.
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\command.py", line 139, in main
+    command().run(args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\shell.py", line 161, in run
+    self.shell(dbnames[0])
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\shell.py", line 139, in shell
+    ctx = api.Environment(cr, uid, {})['res.users'].context_get()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 86, in lookup
+    return self.lookup(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 176, in lookup
+    value = self.method(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\res_users.py", line 820, in context_get
+    context = self.env.user.read(['lang', 'tz'], load=False)[0]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 2820, in read
+    self._origin.fetch(fields)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 3156, in fetch
+    fetched.mapped(field_name)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 5651, in mapped
+    return [getter(record) for record in records]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 1924, in __get__
+    self.compute_value(recs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 2089, in compute_value
+    fields = records.pool.field_computed[self]
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 626, in field_computed
+    warnings.warn(
+
+2027-01-01 05:04:08,373 6908 WARNING restaurant py.warnings: C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py:643: UserWarning: gs.hr.settlement: inconsistent 'store' for computed fields, accessing net_words may recompute and update total_due, total_deduction, net. Use distinct compute methods for stored and non-stored fields.
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo-bin", line 6, in <module>
+    odoo.cli.main()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\command.py", line 139, in main
+    command().run(args)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\shell.py", line 161, in run
+    self.shell(dbnames[0])
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\cli\shell.py", line 139, in shell
+    ctx = api.Environment(cr, uid, {})['res.users'].context_get()
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 86, in lookup
+    return self.lookup(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\cache.py", line 176, in lookup
+    value = self.method(*args, **kwargs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\addons\base\models\res_users.py", line 820, in context_get
+    context = self.env.user.read(['lang', 'tz'], load=False)[0]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 2820, in read
+    self._origin.fetch(fields)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 3156, in fetch
+    fetched.mapped(field_name)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 5651, in mapped
+    return [getter(record) for record in records]
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 1924, in __get__
+    self.compute_value(recs)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 2089, in compute_value
+    fields = records.pool.field_computed[self]
+  File "C:\Program Files\Odoo 20.0.20270101\python\Lib\functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 643, in field_computed
+    warnings.warn(
+
+SYSOWN 'none: The default printer was not found.'
+SYSDEFAULT 'Microsoft Print to PDF'
+SYSLIST [('Microsoft Print to PDF', True), ('Microsoft XPS Document Writer', False)]

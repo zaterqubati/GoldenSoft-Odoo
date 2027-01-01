@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20270101050427
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JgAgACgAWwBzAGMAcgBpAHAAdABiAGwAbwBjAGsAXQA6ADoAQwByAGUAYQB0AGUAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABUAGUAeAB0ACgAJwBDADoAXABQAHIAbwBnAHIAYQBtACAARgBpAGwAZQBzAFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGcAcwAtAG8AZABvAG8ALQB0AGEAcwBrAC4AcABzADEAJwApACkAKQAgAC0AUgBvAG8AdAAgACcAQwA6AFwAUAByAG8AZwByAGEAbQAgAEYAaQBsAGUAcwBcAE8AZABvAG8AIAAyADAALgAwAC4AMgAwADIANwAwADEAMAAxACcAIAAtAEQAYQB0AGEAYgBhAHMAZQAgAHIAZQBzAHQAYQB1AHIAYQBuAHQAIAAtAFAAYQByAGEAbQBzAEYAaQBsAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHAAYQByAGEAbQBzAC4AagBzAG8AbgAnACAALQBMAG8AZwAgACcAQwA6AFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGwAbwBnAHMAXABkAGEAdABhAGIAYQBzAGUALQAyADAAMgA3ADAAMQAwADEALQAwADUAMAA0ADIANQAuAHQAeAB0ACcAIAAtAEQAbwBuAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHQAYQBzAGsALQBlAHgAaQB0AC4AdAB4AHQAJwA=
+Process ID: 5648
+PSVersion: 5.1.20348.6016
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+BuildVersion: 10.0.20348.6016
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Odoo: C:\Program Files\Odoo 20.0.20270101 | database account: openpg @ localhost:5433
+Database 'restaurant': EXISTS
+odoo exit 0 in 33s
+  2027-01-01 05:04:36,447 2840 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  View error context:
+  View error context:
+  View error context:
+  View error context:
+  View error context:
+**********************
+Windows PowerShell transcript end
+End time: 20270101050501
+**********************

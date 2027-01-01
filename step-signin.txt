@@ -1,0 +1,61 @@
+**********************
+PowerShell transcript start
+Start time: 20270101050322
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\0fe53a4e-259d-445d-8aa3-a8fd0c2c9b2a.ps1'
+Process ID: 2376
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.20348
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+WARNING: TCP connect to (::1 : 8069) failed
+LOGIN uid 2
+PS>TerminatingError(Invoke-WebRequest): "
+
+404 Not Found
+Not Found
+The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+"
+DATABASE MANAGER 404
+DEFAULT PASSWORD REFUSED
+ACL C:\Program Files\Odoo 20.0.20270101\server\odoo.conf :
+ACL C:\GoldenSoft\معلومات الدخول.txt :
+FILES AND DATABASE PASSWORD OK
+bin_path in odoo.conf: bin_path=C:\Program Files\Odoo 20.0.20270101\thirdparty
+license: SETUPL valid
+report: HTTP 200 application/pdf 403894 bytes
+2027-01-01 05:03:45,138 1252 INFO restaurant odoo.addons.base_report_wkhtmltox.models.ir_actions_report: Will use the Wkhtmltopdf binary at c:\program files\odoo 20.0.20270101\thirdparty\wkhtmltopdf.exe
+2027-01-01 05:03:45,174 1252 INFO restaurant odoo.addons.base_report_wkhtmltox.models.ir_actions_report: You need Wkhtmltoimage to generate images from html.
+2027-01-01 05:03:46,299 1252 INFO restaurant odoo.addons.base_report_wkhtmltox.models.ir_actions_report: Generating PDF on Windows platform require DPI >= 96. Using 96 instead.
+2027-01-01 05:03:48,560 1252 INFO restaurant odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/2fcca74/web.report_assets_pdf.rtl.autoprefixed.min.css (id:228)
+2027-01-01 05:03:48,560 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:48] "GET /web/assets/2fcca74/web.report_assets_pdf.rtl.autoprefixed.min.css HTTP/1.1" 200 6345 13 0.0 0.125 rw
+2027-01-01 05:03:51,797 1252 INFO restaurant odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/7621517/web.report_assets_common.rtl.autoprefixed.min.css (id:229)
+2027-01-01 05:03:51,797 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/X4SkCCtJ - [01/Jan/2027 05:03:51] "GET /web/assets/7621517/web.report_assets_common.rtl.autoprefixed.min.css HTTP/1.1" 200 445301 25 0.015 3.33 rw
+2027-01-01 05:04:01,868 1252 INFO restaurant odoo.addons.base.models.ir_actions_report: The PDF report has been generated for model: ir.module.module, records [34].
+2027-01-01 05:04:01,884 1252 INFO restaurant odoo.http.server: 127.0.0.1 S/98MtyJ2k - [01/Jan/2027 05:04:01] "GET /report/pdf/base.report_irmodulereference/34 HTTP/1.1" 200 403894 545 0.399 16.363 rw
+WINLIST [('Microsoft Print to PDF', True), ('Microsoft XPS Document Writer', False)]
+WINADDR '\u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a\u0629 \u0641\u064a \u0648\u064a\u0646\u062f\u0648\u0632 (Microsoft Print to PDF)'
+WINPROBE (True, '\u062c\u0627\u0647\u0632\u0629 (Microsoft Print to PDF)')
+Status:                               Running
+Last Result:                          267009
+SYSOWN 'none: The default printer was not found.'
+SYSDEFAULT 'Microsoft Print to PDF'
+SYSLIST [('Microsoft Print to PDF', True), ('Microsoft XPS Document Writer', False)]
+PRINT OK
+UPDATE OK
+UPDATE FILES OK
+PS>$global:?
+True
+**********************
+PowerShell transcript end
+End time: 20270101050504
+**********************

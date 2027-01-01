@@ -1,0 +1,45 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20270101050027
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JgAgACgAWwBzAGMAcgBpAHAAdABiAGwAbwBjAGsAXQA6ADoAQwByAGUAYQB0AGUAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABUAGUAeAB0ACgAJwBDADoAXABQAHIAbwBnAHIAYQBtACAARgBpAGwAZQBzAFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGcAcwAtAG8AZABvAG8ALQB0AGEAcwBrAC4AcABzADEAJwApACkAKQAgAC0AUgBvAG8AdAAgACcAQwA6AFwAUAByAG8AZwByAGEAbQAgAEYAaQBsAGUAcwBcAE8AZABvAG8AIAAyADAALgAwAC4AMgAwADIANwAwADEAMAAxACcAIAAtAEQAYQB0AGEAYgBhAHMAZQAgAHIAZQBzAHQAYQB1AHIAYQBuAHQAIAAtAFAAYQByAGEAbQBzAEYAaQBsAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHAAYQByAGEAbQBzAC4AagBzAG8AbgAnACAALQBMAG8AZwAgACcAQwA6AFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGwAbwBnAHMAXABkAGEAdABhAGIAYQBzAGUALQAyADAAMgA3ADAAMQAwADEALQAwADQANQA3ADEANgAuAHQAeAB0ACcAIAAtAEQAbwBuAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHQAYQBzAGsALQBlAHgAaQB0AC4AdAB4AHQAJwA=
+Process ID: 5612
+PSVersion: 5.1.20348.6016
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+BuildVersion: 10.0.20348.6016
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Odoo: C:\Program Files\Odoo 20.0.20270101 | database account: openpg @ localhost:5433
+Database 'restaurant': NEW
+odoo exit 0 in 143s
+  2027-01-01 05:01:06,850 7676 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  2027-01-01 05:01:17,075 7676 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  2027-01-01 05:01:50,310 7676 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  View error context:
+  View error context:
+      self._origin.fetch(fields)
+    File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 3156, in fetch
+      fetched.mapped(field_name)
+    File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 5651, in mapped
+      return [getter(record) for record in records]
+    File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 1924, in __get__
+      self.compute_value(recs)
+    File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 2089, in compute_value
+      fields = records.pool.field_computed[self]
+    File "C:\Program Files\Odoo 20.0.20270101\python\Lib\functools.py", line 995, in __get__
+      val = self.func(instance)
+    File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 643, in field_computed
+      warnings.warn(
+  System.Management.Automation.RemoteException
+  GSOK company set
+**********************
+Windows PowerShell transcript end
+End time: 20270101050259
+**********************

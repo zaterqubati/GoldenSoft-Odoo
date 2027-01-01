@@ -1,0 +1,5 @@
+DATABASE MANAGER 404
+DEFAULT PASSWORD REFUSED
+ACL C:\Program Files\Odoo 20.0.20270101\server\odoo.conf : 
+ACL C:\GoldenSoft\معلومات الدخول.txt : 
+FILES AND DATABASE PASSWORD OK

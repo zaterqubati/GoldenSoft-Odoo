@@ -1,0 +1,157 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20270101045716
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command & { try { & ([scriptblock]::Create([IO.File]::ReadAllText('C:\Program Files\GoldenSoft\gs-setup.ps1'))) -ParamsFile 'C:\Users\RUNNER~1\AppData\Local\Temp\is-1EVGAWEAK1.tmp\gs-params.txt' -OdooInstaller 'C:\GoldenSoft\setup\odoo_20.exe' -OdooSha256 'eccd3d9c5d00e0b6552ed5d75205bdd999e82f68a0e512a5333c409f3460428b' -AppDir 'C:\Program Files\GoldenSoft' -NoServiceStart } catch { $d = 'C:\GoldenSoft\logs'; New-Item -ItemType Directory -Force -Path $d | Out-Null; ($_ | Out-String) | Out-File (Join-Path $d 'error.txt') -Encoding UTF8; exit 3 } }
+Process ID: 1272
+PSVersion: 5.1.20348.6016
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+BuildVersion: 10.0.20348.6016
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+==== 1/5 Odoo 20
+Incomplete Odoo folder (an earlier install did not finish): C:\Program Files\Odoo 20.0.29991231 - missing: python\python.exe, server\odoo-bin, server\odoo.conf. Installing Odoo again.
+Free space on C: 77.5 GB
+Installing Odoo 20 (this takes several minutes) ...
+Odoo installer: C:\GoldenSoft\setup\odoo_20.exe
+Odoo installer exit: 0
+Odoo: C:\Program Files\Odoo 20.0.20270101
+PS>TerminatingError(Start-Service): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Service 'PostgreSQL_For_Odoo - PostgreSQL Server 9.5 (PostgreSQL_For_Odoo)' cannot be started due to the following error: Cannot start service PostgreSQL_For_Odoo on computer '.'."
+(not started: : Service 'PostgreSQL_For_Odoo - PostgreSQL Server 9.5 (PostgreSQL_For_Odoo)' cannot be started due to the following error: Cannot start service PostgreSQL_For_Odoo on computer '.'.)
+
+==== 1b/5 Database server
+  port 5432: System.Management.Automation.RemoteException
+No working database server on port 5432. Setting up Golden Soft's own on port 5433.
+  The files belonging to this database system will be owned by user "runneradmin".
+  This user must also own the server process.
+
+  The database cluster will be initialized with locale "C".
+  The default text search configuration will be set to "english".
+
+  Data page checksums are disabled.
+
+  fixing permissions on existing directory C:/GoldenSoft/pgdata ... ok
+  creating subdirectories ... ok
+  selecting dynamic shared memory implementation ... windows
+  selecting default "max_connections" ... 100
+  selecting default "shared_buffers" ... 128MB
+  selecting default time zone ... UTC
+  creating configuration files ... ok
+  running bootstrap script ... ok
+  performing post-bootstrap initialization ... ok
+  syncing data to disk ... ok
+
+  Success. You can now start the database server using:
+
+      ^"C^:^\Program^ Files^\GoldenSoft^\pgsql^\bin^\pg^_ctl^" -D ^"C^:^\GoldenSoft^\pgdata^" -l logfile start
+
+  pg_ctl register: 0
+Golden Soft database server answers on port 5433.
+
+==== 2/5 GOLDEN ERP modules
+Database server settings: shared_buffers 1024MB, cache 8190MB, jit off
+  gs_access
+  gs_access_payroll
+  gs_access_pos
+  gs_accounting
+  gs_arabic
+  gs_devpanel
+  gs_home
+  gs_hr
+  gs_license
+  gs_no_upgrade
+  gs_payroll
+  gs_pos_delivery_api
+  gs_pos_flow
+  gs_pos_kds
+  gs_pos_look
+  gs_pos_multicurrency
+  gs_pos_printer
+  gs_pos_quick_code
+  gs_pos_recipes
+  gs_pos_reservation
+  gs_promotions
+  gs_purchase
+  gs_receipt_design
+  gs_reports
+  gs_restaurant
+  gs_waiter
+
+
+
+Argon2 for passwords (Python 312): True
+
+==== 3/5 Database 'restaurant'
+  | Configuration Name:
+  | Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+  | Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JgAgACgAWwBzAGMAcgBpAHAAdABiAGwAbwBjAGsAXQA6ADoAQwByAGUAYQB0AGUAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABUAGUAeAB0ACgAJwBDADoAXABQAHIAbwBnAHIAYQBtACAARgBpAGwAZQBzAFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGcAcwAtAG8AZABvAG8ALQB0AGEAcwBrAC4AcABzADEAJwApACkAKQAgAC0AUgBvAG8AdAAgACcAQwA6AFwAUAByAG8AZwByAGEAbQAgAEYAaQBsAGUAcwBcAE8AZABvAG8AIAAyADAALgAwAC4AMgAwADIANwAwADEAMAAxACcAIAAtAEQAYQB0AGEAYgBhAHMAZQAgAHIAZQBzAHQAYQB1AHIAYQBuAHQAIAAtAFAAYQByAGEAbQBzAEYAaQBsAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHAAYQByAGEAbQBzAC4AagBzAG8AbgAnACAALQBMAG8AZwAgACcAQwA6AFwARwBvAGwAZABlAG4AUwBvAGYAdABcAGwAbwBnAHMAXABkAGEAdABhAGIAYQBzAGUALQAyADAAMgA3ADAAMQAwADEALQAwADQANQA3ADEANgAuAHQAeAB0ACcAIAAtAEQAbwBuAGUAIAAnAEMAOgBcAEcAbwBsAGQAZQBuAFMAbwBmAHQAXAB0AG0AcABcAHQAYQBzAGsALQBlAHgAaQB0AC4AdAB4AHQAJwA=
+  | Process ID: 5612
+  | PSVersion: 5.1.20348.6016
+  | PSEdition: Desktop
+  | PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+  | BuildVersion: 10.0.20348.6016
+  | CLRVersion: 4.0.30319.42000
+  | WSManStackVersion: 3.0
+  | PSRemotingProtocolVersion: 2.3
+  | SerializationVersion: 1.1.0.1
+  | **********************
+  | Odoo: C:\Program Files\Odoo 20.0.20270101 | database account: openpg @ localhost:5433
+  | Database 'restaurant': NEW
+  | odoo exit 0 in 143s
+  |   2027-01-01 05:01:06,850 7676 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  |   2027-01-01 05:01:17,075 7676 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  |   2027-01-01 05:01:50,310 7676 INFO restaurant odoo.schema: Keep unexpected index payment_data__errored_index on table payment_data
+  |   View error context:
+  |   View error context:
+  |       self._origin.fetch(fields)
+  |     File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 3156, in fetch
+  |       fetched.mapped(field_name)
+  |     File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\models.py", line 5651, in mapped
+  |       return [getter(record) for record in records]
+  |     File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 1924, in __get__
+  |       self.compute_value(recs)
+  |     File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\fields.py", line 2089, in compute_value
+  |       fields = records.pool.field_computed[self]
+  |     File "C:\Program Files\Odoo 20.0.20270101\python\Lib\functools.py", line 995, in __get__
+  |       val = self.func(instance)
+  |     File "C:\Program Files\Odoo 20.0.20270101\server\odoo\orm\registry.py", line 643, in field_computed
+  |       warnings.warn(
+  |   System.Management.Automation.RemoteException
+  |   GSOK company set
+  | **********************
+  | Windows PowerShell transcript end
+  | End time: 20270101050259
+  | **********************
+
+==== 4/5 Server: network, firewall, service, daily backup
+  Odoo: C:\Program Files\Odoo 20.0.20270101
+  odoo.conf updated (network access, database 'restaurant'); readable by administrators only.
+  Firewall: port 8069 open on private networks.
+  PostgreSQL variables of another program found; the service uses odoo.conf instead.
+  Service settings for printing reports: ODOO_HTTP_SOCKET_TIMEOUT=20, ODOO_MAX_HTTP_THREADS=48
+  Service odoo-server-20.0: automatic start, restart after a crash.
+  Daily backup at 23:30 into D:\GoldenSoft-Backups (kept 30 days).
+
+================ Golden Soft server ready ================
+  Registers on the network open:  http://172.21.16.1:8069
+  Registers on the network open:  http://10.1.0.104:8069
+
+  NEW MASTER PASSWORD (database manager / restore): dW4K9Pz2JwkDh7IXFQpo
+  Write it down and keep it safe. It is also in: C:\Program Files\Odoo 20.0.20270101\server\odoo.conf
+  Backups: D:\GoldenSoft-Backups
+  Give this PC a fixed IP address in the router so the registers always find it.
+==========================================================
+
+==== 5/5 Sign-in details
+**********************
+Windows PowerShell transcript end
+End time: 20270101050305
+**********************
