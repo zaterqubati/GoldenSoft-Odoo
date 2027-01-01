@@ -1,7 +1,7 @@
 """The cashier's day in the restaurant register, as a cashier works it.
 
 Sign in with the PIN, a table, dishes, send to the kitchen (the kitchen printer gets a ticket),
-pay cash with an amount given and change, the paid screen stays, the receipt printer (80 mm)
+pay cash with an amount given and change, the paid screen shows the change then goes back by itself, the receipt printer (80 mm)
 gets the receipt; then a second order paid in full with one press; the orders list; cash in/out;
 close the register.
 """
@@ -22,6 +22,15 @@ def ok(cond, what):
 def printed(port):
     path = f"out/printer_{port}.log"
     return open(path).read().strip().splitlines() if os.path.exists(path) else []
+
+
+def leave_paid(page):
+    """The paid screen goes back by itself; press «استمرار» only if it is still there."""
+    if page.locator(".feedback-screen .validation").count():
+        try:
+            page.locator(".feedback-screen .validation").first.click(timeout=3000)
+        except Exception:
+            pass
 
 
 def shot(page, name, wait=1.0):
@@ -182,12 +191,14 @@ with sync_playwright() as pw:
     r0 = len(printed(9101))
     page.locator(".validation-button").first.click(force=True)
     page.wait_for_selector(".feedback-screen", timeout=60000)
-    time.sleep(5)
-    ok(page.locator(".feedback-screen").count() == 1, "the paid screen stays after 5 seconds (change can be read)")
+    time.sleep(0.8)
     paid = " ".join(page.locator(".feedback-screen").inner_text().split())
     print("PAID SCREEN:", paid[:300], flush=True)
     ok("الباقي للعميل" in paid and "36,300" in paid, "the paid screen shows the change to give back")
-    shot(page, "7_paid")
+    shot(page, "7_paid", 0.2)
+    time.sleep(4)
+    ok(page.locator(".feedback-screen").count() == 0 and page.locator(".o_fp_table, .product-screen").count() > 0,
+       "after the payment the register goes back by itself to the sale screen")
     for _ in range(10):
         if len(printed(9101)) > r0:
             break
@@ -195,8 +206,6 @@ with sync_playwright() as pw:
     ok(len(printed(9101)) > r0, f"the receipt printer (80 mm) got the receipt ({printed(9101)[-1:] or 'nothing'})")
     errs = page.locator(".modal-dialog").all_inner_texts()
     ok(not any("فشل" in e or "failed" in e.lower() for e in errs), f"no printing error ({errs[:1]})")
-    page.locator(".feedback-screen .validation").first.click(); time.sleep(2.5)
-    ok(page.locator(".o_fp_table, .product-screen").count() > 0, "«طلب جديد» goes back to the tables")
     shot(page, "8_next")
 
     # ---- order 2: one press pays in full, the receipt again
@@ -205,7 +214,10 @@ with sync_playwright() as pw:
     page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.5)
     r1 = len(printed(9101))
     page.locator(".validation-button").first.click(force=True)
-    page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(4)
+    page.wait_for_selector(".feedback-screen", timeout=60000)
+    page.locator(".feedback-screen").first.click(position={"x": 30, "y": 30})  # a tap keeps the paid screen
+    time.sleep(4)
+    ok(page.locator(".feedback-screen").count() == 1, "a tap on the paid screen keeps it (to print a copy)")
     for _ in range(10):
         if len(printed(9101)) > r1:
             break
@@ -222,7 +234,7 @@ with sync_playwright() as pw:
             choice.first.click(); time.sleep(4)
     ok(len(printed(9101)) > r2, "a second copy prints from the paid screen")
     page.locator(".modal-dialog .btn-close, .modal-dialog .o_dialog_close").first.click() if page.locator(".modal-dialog .btn-close").count() else None
-    page.locator(".feedback-screen .validation").first.click() if page.locator(".feedback-screen").count() else None
+    leave_paid(page)
     time.sleep(2)
 
     # ---- the waiter's table (first table): the cashier collects it, so the shift can close
@@ -237,7 +249,7 @@ with sync_playwright() as pw:
         page.locator(".validation-button").first.click(force=True)
         page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(3)
         ok(True, "the waiter's table is paid at the cashier")
-        page.locator(".feedback-screen .validation").first.click(); time.sleep(2.5)
+        leave_paid(page); time.sleep(2.5)
     # ---- the orders list, cash in/out, close
     for label, what in (("الطلبات", "orders list"),):
         btn = page.locator(".pos-topheader button, .navbar button", has_text=label)
@@ -276,7 +288,7 @@ with sync_playwright() as pw:
         page.wait_for_selector(".payment-screen", timeout=30000); time.sleep(1.2)
         page.locator(".validation-button").first.click(force=True)
         page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(2)
-        page.locator(".feedback-screen .validation").first.click(); time.sleep(3)
+        leave_paid(page); time.sleep(3)
         shot(page, "11c_after_takeaway")
         print("CASHIER STATE:", page.evaluate("""() => { const pos = window.posmodel;
             const c = pos.accessRight.loggedCashier; const o = pos.getOrder();
