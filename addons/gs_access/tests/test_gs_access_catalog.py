@@ -76,10 +76,10 @@ class TestGsAccessFullCatalog(TransactionCase):
             "name": "بلا جهات", "code": "test_no_partner",
             "implied_group_ids": [Command.set([self.env.ref("base.group_user").id])]})
         self.env["gs.user.role"].with_user(self.manager).create({"user_id": self.user.id, "role_id": other.id})
-        self.env["res.users"].with_user(self.user)._gs_require("res.partner", "export")
+        self.env["res.users"].with_user(self.user)._gs_require(export.model, "export")
         # the role lists the screen with view only: export is refused
         other.with_user(self.manager).write({"permission_line_ids": [Command.create({"permission_id": view.id})]})
         with self.assertRaises(AccessError):
-            self.env["res.users"].with_user(self.user)._gs_require("res.partner", "export")
+            self.env["res.users"].with_user(self.user)._gs_require(export.model, "export")
         other.with_user(self.manager).write({"permission_line_ids": [Command.create({"permission_id": export.id})]})
-        self.env["res.users"].with_user(self.user)._gs_require("res.partner", "export")
+        self.env["res.users"].with_user(self.user)._gs_require(export.model, "export")
