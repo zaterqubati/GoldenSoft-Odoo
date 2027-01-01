@@ -25,7 +25,6 @@ applyZoom(readZoom());
 
 export class GsZoom extends Component {
     static template = "gs_home.Zoom";
-    static props = {};
 
     setup() {
         this.state = useState({ value: readZoom() });
