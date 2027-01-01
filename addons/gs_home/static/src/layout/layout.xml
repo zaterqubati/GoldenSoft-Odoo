@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gs_home.Zoom">
+        <div class="gs-zoom o-dropdown" title="حجم الخط والمربعات">
+            <button type="button" class="gs-zoom-smaller" t-on-click="() => this.smaller()" title="تصغير">أ−</button>
+            <button type="button" class="gs-zoom-value" t-on-click="() => this.reset()" title="الحجم العادي">
+                <t t-out="this.state.value"/>%
+            </button>
+            <button type="button" class="gs-zoom-bigger" t-on-click="() => this.bigger()" title="تكبير">أ+</button>
+        </div>
+    </t>
+
+    <!-- every dialog: a button beside × that opens it to the full screen and back -->
+    <t t-inherit="web.Dialog.header" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('btn-close')]" position="before">
+            <button type="button" class="gs-dialog-max-btn" title="ملء الشاشة" aria-label="ملء الشاشة" tabindex="-1"
+                    t-on-click="(ev) => ev.currentTarget.closest('.modal-dialog').classList.toggle('gs-dialog-max')">⛶</button>
+        </xpath>
+    </t>
+</templates>
