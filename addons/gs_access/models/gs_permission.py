@@ -51,9 +51,11 @@ class GsPermissionCatalog(models.Model):
     def _gs_generate_catalog(self):
         """A row in the permission matrix for every work screen of the menus: view, create, update,
         delete, print, export. Screens already in the catalog keep their rows. Safe to run again."""
-        env = self.sudo().with_context(lang="ar_001", active_test=False).env
+        lang = "ar_001" if self.env["res.lang"].sudo().search_count([("code", "=", "ar_001")]) else None
+        env = self.sudo().with_context(active_test=False, **({"lang": lang} if lang else {})).env
         labels = dict(OPERATIONS)
-        existing = set(env["gs.permission"].search([]).mapped("model"))
+        existing = set(env["gs.permission"].search([("generated", "=", False)]).mapped("model"))
+        generated = {p.code: p for p in env["gs.permission"].search([("generated", "=", True)])}
         done = {}
         for menu in env["ir.ui.menu"].search([], order="sequence, id"):
             action = menu.action
@@ -76,6 +78,14 @@ class GsPermissionCatalog(models.Model):
             if not model_rec:
                 continue
             for seq, op in enumerate(GENERATED_OPS, start=1):
+                code = f"{model}.{op}"
+                name = f"{screen}: {labels[op]}"
+                if code in generated:
+                    # already there: the names follow the menus (Arabic once the language is installed)
+                    perm = generated[code]
+                    if perm.name != name or perm.unit != unit:
+                        perm.write({"name": name, "unit": unit})
+                    continue
                 vals.append({"code": f"{model}.{op}", "name": f"{screen}: {labels[op]}", "unit": unit,
                              "model_id": model_rec.id, "operation": op, "sequence": 100 + seq * 10,
                              "generated": True, "is_sensitive": op in ("delete", "export")})
