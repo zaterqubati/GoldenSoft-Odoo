@@ -32,12 +32,12 @@ $gs-box-h: 30px;
         padding-inline-start: 6px !important;
     }
     // every field of the screen (not those inside a table of lines) fills its cell
-    .o_cell:not(.o_wrap_label) .o_field_widget:not(:is(.o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_html, .o_list_renderer) *) {
+    .o_cell:not(.o_wrap_label) .o_field_widget:not(:is(.o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_html, .o_list_renderer, [name=tax_totals], [name=invoice_payments_widget], .oe_subtotal_footer) *) {
         flex: 1 1 auto;
         width: 100%;
         min-width: 0;
     }
-    .o_cell:not(.o_wrap_label) .o_field_widget:not(:is(.o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_html, .o_list_renderer) *):not(:is(.o_field_boolean, .o_field_boolean_toggle, .o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_many2many_tags, .o_field_html, .o_field_radio, .o_field_image, .o_field_priority, .o_field_badge, .o_field_statusbar, .o_field_boolean_favorite, .o_field_widget_x2many, .o_field_account-tax-totals-field, .o_field_account_tax_totals_field, .o_field_payment, [name=tax_totals], [name=invoice_payments_widget], [name=invoice_outstanding_credits_debits_widget])) {
+    .o_cell:not(.o_wrap_label) .o_field_widget:not(:is(.o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_html, .o_list_renderer, [name=tax_totals], [name=invoice_payments_widget], .oe_subtotal_footer) *):not(:is(.o_field_boolean, .o_field_boolean_toggle, .o_field_x2many, .o_field_one2many, .o_field_many2many, .o_field_many2many_tags, .o_field_html, .o_field_radio, .o_field_image, .o_field_priority, .o_field_badge, .o_field_statusbar, .o_field_boolean_favorite, .o_field_widget_x2many, .o_field_account-tax-totals-field, .o_field_account_tax_totals_field, .o_field_payment, [name=tax_totals], [name=invoice_payments_widget], [name=invoice_outstanding_credits_debits_widget])) {
         min-height: $gs-box-h;
         display: flex;
         align-items: center;
