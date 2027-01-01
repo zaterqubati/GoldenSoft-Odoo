@@ -1,0 +1,1 @@
+backup/before-pr23-25 6d46f99eb4b8afdc51e263db7d8e95b3f692ecb8 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/53154838245
