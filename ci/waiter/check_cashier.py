@@ -290,6 +290,8 @@ with sync_playwright() as pw:
         page.wait_for_selector(".feedback-screen", timeout=60000); time.sleep(2)
         leave_paid(page); time.sleep(3)
         shot(page, "11c_after_takeaway")
+        ok(page.locator(".modal-dialog").count() == 0,
+           "after the takeaway payment no «نوع الطلب» question opens (the new order already has its type)")
         print("CASHIER STATE:", page.evaluate("""() => { const pos = window.posmodel;
             const c = pos.accessRight.loggedCashier; const o = pos.getOrder();
             return JSON.stringify({cashier: c && c.name, own: c ? String(c.gs_pos_preset_id?.name ?? c.gs_pos_preset_id) : 'none',
