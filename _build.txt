@@ -1,0 +1,1 @@
+ci/upgrade df6dbb67b306bbae40a76e4055a9c542fe79f4f7 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/53230055581
