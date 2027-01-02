@@ -42,29 +42,35 @@ class TestGsAccessFullCatalog(TransactionCase):
 
     def test_role_from_nothing_opens_its_screens_and_menus(self):
         Perm = self.env["gs.permission"]
-        # a screen that is in the catalog and whose menus are limited to some groups
-        view = Perm.search([("model", "=", "hr.department"), ("operation", "=", "view")], limit=1)
-        self.assertTrue(view and view.generated, "departments: a screen added from the menus")
+        Menu = self.env["ir.ui.menu"].sudo()
+        visible_before = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
+        # a screen added from the menus that this user can neither see nor read today
+        view = menus = None
+        for p in Perm.search([("generated", "=", True), ("operation", "=", "view")]):
+            if self.env[p.model].with_user(self.user).has_access("read"):
+                continue
+            ms = Menu.search([]).filtered(lambda m: m.action and m.action._name == "ir.actions.act_window"
+                                          and m.action.sudo().res_model == p.model and m.id not in visible_before)
+            if ms:
+                view, menus = p, ms
+                break
+        self.assertTrue(view, "a screen added from the menus, closed to the user")
         role = self.env["gs.role"].with_user(self.manager).create({
-            "name": "أقسام فقط", "code": "test_departments",
+            "name": "شاشة واحدة", "code": "test_one_screen",
             "implied_group_ids": [Command.set([self.env.ref("base.group_user").id])],
             "permission_line_ids": [Command.create({"permission_id": view.id})]})
         self.env["gs.user.role"].with_user(self.manager).create({"user_id": self.user.id, "role_id": role.id})
-        Dept = self.env["hr.department"].with_user(self.user)
-        self.assertTrue(Dept.check_access("read") is None or True)
-        Dept.search([], limit=1)
-        with self.assertRaises(AccessError):
-            Dept.create({"name": "قسم جديد"})
-        menus = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
-        dept_menus = self.env["ir.ui.menu"].sudo().search([]).filtered(
-            lambda m: m.action and m.action._name == "ir.actions.act_window" and m.action.sudo().res_model == "hr.department")
-        self.assertTrue(dept_menus)
-        self.assertTrue(any(m.id in menus for m in dept_menus), "the departments menu opens for the role")
+        Model = self.env[view.model].with_user(self.user)
+        self.assertTrue(Model.has_access("read"), view.model)
+        self.assertFalse(Model.has_access("create"), view.model)
+        visible = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
+        self.assertTrue(any(m.id in visible for m in menus), f"the menu of {view.model} opens for the role")
+        self.assertTrue(role.gs_menu_ids)
         # taking the view away closes the menus it opened
         role.with_user(self.manager).write({"permission_line_ids": [Command.clear()]})
-        menus = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
-        opened_only_by_role = [m for m in dept_menus if m.group_ids and not (m.group_ids & self.user.all_group_ids)]
-        self.assertFalse(any(m.id in menus for m in opened_only_by_role))
+        self.assertFalse(role.gs_menu_ids)
+        visible = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
+        self.assertFalse(any(m.id in visible for m in menus))
 
     def test_template_roles_open_no_new_menus(self):
         for role in self.env["gs.role"].search([("is_template", "=", True)]):

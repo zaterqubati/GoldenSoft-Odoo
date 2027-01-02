@@ -1,4 +1,5 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 # currency names in Arabic when Odoo's are left in English (Rial, Dollar...)
@@ -44,3 +45,15 @@ class AccountMove(models.Model):
             move.gs_total_qty = sum(lines.mapped("quantity"))
             move.gs_total_discount = sum(l.price_unit * l.quantity * (l.discount or 0) / 100 for l in lines)
             move.gs_amount_words = amount_in_words(move.currency_id, move.amount_total, lang) if move.is_invoice(True) else ""
+
+    def _post(self, soft=True):
+        """Refuse to post in a suspended branch, or on a heading account that takes no entries."""
+        for move in self:
+            if move.company_id.gs_state == "suspended":
+                raise UserError(_("الفرع «%s» موقوف، فلا تُرحَّل فيه قيود ولا فواتير. أعد تفعيله من شاشة الفروع.",
+                                  move.company_id.name))
+            heading = move.line_ids.account_id.filtered(lambda a: not a.gs_allow_posting)
+            if heading:
+                raise UserError(_("لا يمكن الترحيل على الحساب الرئيسي «%s» لأنه لا يقبل الحركة. اختر أحد حساباته الفرعية.",
+                                  heading[0].display_name))
+        return super()._post(soft=soft)
