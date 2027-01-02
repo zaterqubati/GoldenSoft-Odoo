@@ -1,0 +1,30 @@
+  File "/usr/lib/python3/dist-packages/odoo/orm/models.py", line 6328, in modified
+    todo = [self._modified([self._fields[fname] for fname in fnames], create)]
+  File "/usr/lib/python3/dist-packages/odoo/orm/models.py", line 6380, in _modified
+    tree = self.pool.get_trigger_tree(fields, select=select)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 660, in get_trigger_tree
+    if field in self._field_triggers
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 754, in _field_triggers
+    dependencies = list(field.resolve_depends(self))
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 956, in resolve_depends
+    warnings.warn(f"Field {self} should be declared with recursive=True", stacklevel=1)
+
+ok  gs_sales installed by the update (installed)
+ok  gs_fiscal installed by the update (installed)
+ok  debit notes installed
+ok  same number of entries
+ok  same number of entry lines
+ok  same posted totals
+ok  entries still balance to the same sum
+ok  same accounts
+ok  same companies
+ok  same partners
+ok  stock unchanged (50.0)
+ok  old invoice untouched, no stock moved for it
+ok  every company has its own code ['C002', 'C001']
+ok  existing accounts still take entries
+ok  every account has a nature
+ok  a new invoice takes stock out (47.0)
+UPG_RESULT OK

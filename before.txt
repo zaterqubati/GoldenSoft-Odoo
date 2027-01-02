@@ -1,0 +1,5 @@
+2027-01-02 01:35:04,141 1 INFO up odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 1 who belonged to [52, 30, 60, 36, 23, 86, 82, 57, 37, 10, 9, 39, 19, 5, 16] with changes [(<Command.LINK: 4>, 6, 0)]
+2027-01-02 01:35:04,245 1 INFO up odoo.addons.partner_autocomplete.models.res_company: Starting enrich of company UPG branch (2)
+2027-01-02 01:35:04,336 1 INFO up odoo.addons.base.models.res_users: Group change: user 1 with IP n/a changed groups of user 2 who belonged to [52, 30, 60, 23, 36, 86, 82, 57, 37, 39, 67, 66, 5, 29] with changes [(<Command.LINK: 4>, 6, 0)]
+2027-01-02 01:35:04,845 1 INFO up odoo.registry: Caches invalidated, signaling through the database: ['assets', 'default', 'stable']
+UPG_BEFORE {"moves": 1, "posted_total": 230.0, "accounts": 56, "companies": 2, "partners": 7, "qty": 50.0, "product": 61, "invoice": 1, "inv_state": "posted", "lines": 3, "balance": 0.0}
