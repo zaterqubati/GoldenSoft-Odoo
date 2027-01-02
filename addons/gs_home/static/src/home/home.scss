@@ -1,6 +1,6 @@
 // GOLDEN ERP main screen: tree of systems | brand and search | favourites
-$gs-purple: #8A7446;   // GOLDEN ERP matte gold (name kept for the rules below)
-$gs-gold: #CDBB8A;
+$gs-purple: #A8821F;   // GOLDEN ERP matte gold (name kept for the rules below)
+$gs-gold: #E2C15A;
 
 .o_action.gs-home {
     display: grid !important;
@@ -45,9 +45,9 @@ $gs-gold: #CDBB8A;
     gap: 1.5rem; padding: 2rem; overflow-y: auto;
 }
 .gs-home-brand { text-align: center; }
-.gs-home-logo { font-size: 3rem; font-weight: 700; color: #1E3357; letter-spacing: 1px; display: flex; align-items: center; gap: 0.75rem; justify-content: center;
+.gs-home-logo { font-size: 3rem; font-weight: 700; color: #24272D; letter-spacing: 1px; display: flex; align-items: center; gap: 0.75rem; justify-content: center;
     img { width: 4rem; height: 4.4rem; }
-    span { color: #1E3357; }
+    span { color: #24272D; }
 }
 .gs-home-sub { color: #777; font-size: 1.1rem; }
 .gs-home-company { margin-top: 0.75rem; font-size: 1.4rem; color: #333; font-weight: 600; }

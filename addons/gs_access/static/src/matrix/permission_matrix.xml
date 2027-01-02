@@ -13,6 +13,8 @@
                     </select>
                     <input class="form-control gs-matrix-filter" placeholder="بحث عن شاشة" t-on-input="this.onFilter"/>
                     <div class="flex-grow-1"/>
+                    <button t-if="this.state.data.editable" class="btn btn-secondary" t-on-click="this.refreshScreens"
+                            title="يضيف شاشات الوحدات المثبتة حديثاً">تحديث الشاشات</button>
                     <button class="btn btn-secondary" t-on-click="this.copyRole">نسخ الدور</button>
                     <button t-if="this.state.data.editable" class="btn btn-primary"
                             t-att-disabled="!this.state.dirty or this.state.saving" t-on-click="this.save">حفظ</button>
@@ -29,13 +31,14 @@
                         <thead>
                             <tr>
                                 <th class="gs-matrix-screen">الشاشة</th>
-                                <th t-foreach="this.state.data.ops" t-as="op" t-key="op[0]" class="text-center" t-out="op[1]"/>
+                                <th t-foreach="this.state.data.ops" t-as="op" t-key="op[0]" class="text-center gs-matrix-col"
+                                    t-on-click="() => this.toggleColumn(op[0])" title="اضغط لتحديد العمود كله أو إلغائه" t-out="op[1]"/>
                                 <th>النطاق</th>
                             </tr>
                         </thead>
                         <tbody>
                             <t t-foreach="this.visibleUnits" t-as="unit" t-key="unit.unit">
-                                <tr class="gs-matrix-unit">
+                                <tr class="gs-matrix-unit" t-on-click="() => this.toggleUnit(unit)" title="اضغط لتحديد النظام كله أو إلغائه">
                                     <td t-att-colspan="this.state.data.ops.length + 2" t-out="unit.unit"/>
                                 </tr>
                                 <tr t-foreach="unit.rows" t-as="row" t-key="row.model">
@@ -69,6 +72,7 @@
                     <span class="gs-matrix-cell off"/> غير ممنوحة
                     <span class="gs-matrix-cell on sensitive">✓</span> عملية حساسة
                     <span class="gs-matrix-na">·</span> لا تنطبق على هذه الشاشة
+                    <span class="text-muted">· اضغط اسم الشاشة لتحديد سطرها، ورأس العمود لتحديد العمود، واسم النظام لتحديده كله</span>
                 </div>
             </t>
         </div>

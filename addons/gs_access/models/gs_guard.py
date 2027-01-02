@@ -74,6 +74,8 @@ class ResUsersGuard(models.Model):
         roles = user._gs_effective_assignments().role_id
         if roles.permission_line_ids.filtered(lambda l: l.permission_id == perm):
             return
+        if perm.generated and not roles.permission_line_ids.filtered(lambda l: l.permission_id.model == perm.model):
+            return          # a screen added from the menus that none of the user's roles lists yet
         granting = env["gs.role"].sudo().search([("permission_line_ids.permission_id", "=", perm.id)], limit=4)
         _logger.info("GOLDEN ERP: %s (id=%s) refused %s", user.login, user.id, perm.code)
         env["gs.audit.log"].gs_log_kept({"action": "denied", "model": model, "is_sensitive": True,

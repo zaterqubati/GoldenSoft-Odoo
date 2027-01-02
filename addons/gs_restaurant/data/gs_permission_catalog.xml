@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the restaurant system installs last: every screen of every module is in the permission matrix,
+     and every role opens again the menus of the screens it may view (module data can reset them) -->
+<odoo>
+    <function model="gs.permission" name="_gs_generate_catalog"/>
+    <function model="gs.role" name="_gs_resync_all_menus"/>
+</odoo>

@@ -2,7 +2,7 @@
     "name": "GOLDEN ERP - Register sale types",
     "summary": "Each register and each cashier has a default sale type (dine in, takeaway, delivery); after a payment "
                "the register goes back to it: the tables for dine in, a new takeaway or delivery order otherwise",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Sales/Point of Sale",
     "author": "GOLDEN ERP",
     "license": "OPL-1",
