@@ -60,7 +60,7 @@ def model_info(mname):
       try:
         fe = MEN._fields[fname]
         info = {
-            "type": f.type, "string": f.string, "string_en": fe._description_string(EN) if hasattr(fe, "_description_string") else fe.string,
+            "type": f.type, "string": safe(lambda: f._description_string(E), f.string) or f.string, "string_en": fe._description_string(EN) if hasattr(fe, "_description_string") else fe.string,
             "help": (f._description_help(E) if hasattr(f, "_description_help") else f.help) or "",
             "required": bool(f.required), "readonly": bool(f.readonly), "store": bool(f.store),
             "relation": getattr(f, "comodel_name", None) or None,
@@ -151,7 +151,7 @@ def parse_arch(arch, M):
             inner = anc.count("list") + anc.count("kanban") + anc.count("form") - (1 if root.tag in ("form", "list", "kanban") else 0)
             name = el.get("name")
             f = M._fields.get(name)
-            items.append({"name": name, "label": el.get("string") or (f.string if f else name), "widget": el.get("widget"),
+            items.append({"name": name, "label": el.get("string") or (safe(lambda: f._description_string(E), f.string) if f else name), "widget": el.get("widget"),
                           "invisible": el.get("invisible") or el.get("column_invisible"), "required": el.get("required"),
                           "readonly": el.get("readonly"), "groups": el.get("groups"), "nested": inner > 0,
                           "page": next((a.get("string") for a in el.iterancestors() if a.tag == "page"), None),
