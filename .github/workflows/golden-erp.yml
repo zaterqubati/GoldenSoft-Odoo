@@ -65,6 +65,38 @@ jobs:
     defaults:
       run:
         shell: bash -eo pipefail {0}
+  upgrade-check:
+    if: github.ref_name == 'ci/upgrade'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Old version with data, then update to this version
+      run: |
+        PW=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
+        docker network create gs
+        docker run -d --name db --network gs -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PW" -e POSTGRES_DB=postgres postgres:17
+        for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+        printf 'FROM odoo:20\nUSER root\nRUN pip3 install --no-cache-dir --break-system-packages argon2-cffi\nUSER odoo\n' | docker build -q -t odoo20-gs -
+        mkdir -p old out report && chmod 777 out && git archive origin/backup/before-phase2-3 addons | tar -x -C old
+        R="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v odoo-data:/var/lib/odoo -v $PWD/out:/out"
+        OLD="$R -v $PWD/old/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d up"
+        NEW="$R -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d up"
+        $OLD -i gs_restaurant --without-demo=all --load-language=ar_001 --stop-after-init > report/install_old.log 2>&1; tail -3 report/install_old.log
+        $OLD shell --no-http < ci/upgrade/before.py 2>&1 | tail -5 | tee report/before.txt
+        MODS=$(ls addons | grep '^gs_' | paste -sd, -)
+        $NEW -u "$MODS" --stop-after-init > report/update.log 2>&1 || echo "update exit $?"
+        grep -E " (ERROR|CRITICAL) " -A12 report/update.log | head -60 || true
+        $NEW shell --no-http < ci/upgrade/after.py 2>&1 | tail -30 | tee report/after.txt
+        grep -q "UPG_RESULT OK" report/after.txt
+    - name: Publish the result
+      if: always()
+      run: ci/circle/report.sh report ci-logs/upgrade
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
   waiter-e2e:
     if: github.ref_name == 'ci/waiter-shot' || github.ref_name == 'ci/full-audit' || github.ref_name == 'ci/cashier' || github.ref_name == 'ci/docs'
     runs-on: ubuntu-24.04
