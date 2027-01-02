@@ -38,8 +38,13 @@ class ResCompany(models.Model):
     @api.constrains("gs_code")
     def _check_gs_code(self):
         for company in self:
-            if company.gs_code and not re.fullmatch(r"[A-Za-z0-9_-]{1,12}", company.gs_code):
+            if not company.gs_code:
+                continue
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,12}", company.gs_code):
                 raise ValidationError(_("رمز الشركة أو الفرع: حروف إنجليزية وأرقام فقط، حتى 12 خانة."))
+            if self.sudo().with_context(active_test=False).search_count(
+                    [("gs_code", "=", company.gs_code), ("id", "!=", company.id)]):
+                raise ValidationError(_("الرمز «%s» مستخدم لشركة أو فرع آخر.", company.gs_code))
 
     @api.model
     def _gs_fill_codes(self):

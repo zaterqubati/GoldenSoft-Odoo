@@ -107,7 +107,7 @@ class AccountMove(models.Model):
             }) for line in lines],
         })
         picking.action_confirm()          # a dish (kit) becomes the moves of its ingredients here
-        if picking.move_ids.filtered(lambda m: m.product_id.tracking != "none"):
+        if picking.move_ids.filtered(lambda m: m.product_id.tracking in ("lot", "serial")):
             self.message_post(body=_("حركة المخزون %s تنتظر أرقام الدفعات أو الأرقام التسلسلية من أمين المخزون.",
                                      picking.name))
             return picking

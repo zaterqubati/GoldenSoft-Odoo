@@ -23,7 +23,7 @@ class TestGsInvoiceStock(TransactionCase):
 
     def _invoice(self, move_type="out_invoice", product=None, qty=3, post=True):
         move = self.env["account.move"].create({
-            "move_type": move_type, "partner_id": self.partner.id,
+            "move_type": move_type, "partner_id": self.partner.id, "invoice_date": "2027-01-02",
             "invoice_line_ids": [(0, 0, {"product_id": (product or self.item).id, "quantity": qty, "price_unit": 500})],
         })
         if post:

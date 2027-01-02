@@ -10,9 +10,8 @@ class TestGsFoundation(TransactionCase):
         branch = self.env["res.company"].create({"name": "فرع الرموز", "parent_id": self.env.company.id})
         self.assertRegex(branch.gs_code, r"^C\d{3}$")
         self.assertTrue(branch.gs_is_branch)
-        with self.assertRaises(Exception):
-            with self.env.cr.savepoint():
-                self.env["res.company"].create({"name": "مكرر", "gs_code": branch.gs_code})
+        with self.assertRaises(ValidationError):
+            self.env["res.company"].create({"name": "مكرر", "gs_code": branch.gs_code})
         with self.assertRaises(ValidationError):
             branch.gs_code = "رمز عربي"
 
