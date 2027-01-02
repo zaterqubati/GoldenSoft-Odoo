@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_gs_fiscal_year_read,gs.fiscal.year read,gs.fiscal.year,account.group_account_readonly,r,
+access_gs_fiscal_year_manager,gs.fiscal.year manager,gs.fiscal.year,account.group_account_manager,crud,
+access_gs_fiscal_period_read,gs.fiscal.period read,gs.fiscal.period,account.group_account_readonly,r,
+access_gs_fiscal_period_manager,gs.fiscal.period manager,gs.fiscal.period,account.group_account_manager,crud,

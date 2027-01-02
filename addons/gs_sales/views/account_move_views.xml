@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GOLDEN ERP - the warehouse of a customer invoice and the stock transfers it made -->
+<odoo>
+    <record id="gs_view_move_form_stock" model="ir.ui.view">
+        <field name="name">account.move.form.gs.stock</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_gs_open_pickings" type="object" class="oe_stat_button" icon="fa-truck"
+                        invisible="gs_picking_count == 0" groups="stock.group_stock_user">
+                    <field name="gs_picking_count" widget="statinfo" string="حركة المخزون"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="gs_warehouse_id" options="{'no_create': True}"
+                       invisible="move_type not in ('out_invoice', 'out_refund')"
+                       readonly="state != 'draft'" groups="stock.group_stock_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
