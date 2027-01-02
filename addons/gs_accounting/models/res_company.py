@@ -28,8 +28,22 @@ class ResCompany(models.Model):
         top = max([int(m.group(1)) for c in used if (m := re.fullmatch(r"C(\d+)", c or ""))] or [0])
         return f"C{top + 1:03d}"
 
+    def _gs_refuse_used_code(self, code):
+        """Say so in plain words before the database refuses a code another company has."""
+        if code and self.sudo().with_context(active_test=False).search_count(
+                [("gs_code", "=", code), ("id", "not in", self.ids)]):
+            raise ValidationError(_("الرمز «%s» مستخدم لشركة أو فرع آخر.", code))
+
+    def write(self, vals):
+        if vals.get("gs_code"):
+            self._gs_refuse_used_code(vals["gs_code"])
+        return super().write(vals)
+
     @api.model_create_multi
     def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("gs_code"):
+                self.browse()._gs_refuse_used_code(vals["gs_code"])
         companies = super().create(vals_list)
         for company in companies.filtered(lambda c: not c.gs_code):
             company.gs_code = self._gs_next_code()
@@ -42,9 +56,7 @@ class ResCompany(models.Model):
                 continue
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,12}", company.gs_code):
                 raise ValidationError(_("رمز الشركة أو الفرع: حروف إنجليزية وأرقام فقط، حتى 12 خانة."))
-            if self.sudo().with_context(active_test=False).search_count(
-                    [("gs_code", "=", company.gs_code), ("id", "!=", company.id)]):
-                raise ValidationError(_("الرمز «%s» مستخدم لشركة أو فرع آخر.", company.gs_code))
+
 
     @api.model
     def _gs_fill_codes(self):

@@ -74,7 +74,7 @@ class TestGsInvoiceStock(TransactionCase):
         self.assertEqual(inv._gs_stock_balance(), 1)
         inv.button_cancel()
         self.assertEqual(self._qty(), 20)
-        self.assertEqual(len(inv.gs_picking_ids), 3)
+        self.assertEqual(len(inv.gs_picking_ids), 4, "out, back, out, back")
 
     def test_sale_without_stock_goes_negative_not_blocked(self):
         inv = self._invoice(qty=25)
