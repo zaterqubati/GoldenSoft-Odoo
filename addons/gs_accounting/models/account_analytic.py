@@ -11,7 +11,7 @@ class AccountAnalyticAccount(models.Model):
     gs_branch_id = fields.Many2one("res.company", "الفرع")
     gs_cc_type = fields.Selection([("revenue", "إيرادي (صالة، توصيل، فرع)"), ("production", "إنتاجي (مطبخ، تحضير)"),
                                    ("service", "خدمي (صيانة، نظافة)"), ("admin", "إداري")], "نوع المركز")
-    gs_level = fields.Integer("المستوى", compute="_compute_gs_level")
+    gs_level = fields.Integer("المستوى", compute="_compute_gs_level", recursive=True)
 
     @api.depends("gs_parent_id", "gs_parent_id.gs_level")
     def _compute_gs_level(self):
