@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GOLDEN ERP - company and branch, chart of accounts as a tree, cost centres, document numbering -->
+<odoo>
+    <!-- company: code, English name, state -->
+    <record id="gs_view_company_form_code" model="ir.ui.view">
+        <field name="name">res.company.form.gs.code</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <div class="d-flex gap-3 mt-1">
+                    <field name="gs_code" placeholder="رمز الشركة (C001)" required="1"/>
+                    <field name="gs_name_en" placeholder="الاسم بالإنجليزية"/>
+                    <field name="gs_state" widget="badge" decoration-success="gs_state == 'active'" decoration-danger="gs_state == 'suspended'"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- the branches screen -->
+    <record id="gs_view_branch_list" model="ir.ui.view">
+        <field name="name">res.company.list.gs.branch</field>
+        <field name="model">res.company</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="الفروع">
+                <field name="gs_code"/>
+                <field name="name" string="اسم الفرع"/>
+                <field name="gs_name_en" optional="show"/>
+                <field name="parent_id" string="الشركة"/>
+                <field name="gs_branch_manager_id" optional="show"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="gs_state" widget="badge" decoration-success="gs_state == 'active'" decoration-danger="gs_state == 'suspended'"/>
+            </list>
+        </field>
+    </record>
+    <record id="gs_view_branch_form" model="ir.ui.view">
+        <field name="name">res.company.form.gs.branch</field>
+        <field name="model">res.company</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="الفرع">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="اسم الفرع"/>
+                        <h1><field name="name" placeholder="فرع المعلا"/></h1>
+                    </div>
+                    <group>
+                        <group string="البيانات">
+                            <field name="gs_code" required="1"/>
+                            <field name="gs_name_en"/>
+                            <field name="parent_id" string="الشركة" required="1" options="{'no_create': True}"/>
+                            <field name="gs_state"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                        <group string="الإعدادات الافتراضية" name="gs_branch_defaults">
+                            <field name="gs_branch_manager_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="العنوان والتواصل">
+                            <field name="street"/>
+                            <field name="city"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="vat" string="الرقم الضريبي"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="gs_view_branch_search" model="ir.ui.view">
+        <field name="name">res.company.search.gs.branch</field>
+        <field name="model">res.company</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="الفرع"/>
+                <field name="gs_code"/>
+                <field name="parent_id" string="الشركة"/>
+                <filter name="gs_active" string="النشطة" domain="[('gs_state', '=', 'active')]"/>
+                <filter name="gs_suspended" string="الموقوفة" domain="[('gs_state', '=', 'suspended')]"/>
+                <group>
+                    <filter name="gs_by_parent" string="الشركة" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_gs_branches" model="ir.actions.act_window">
+        <field name="name">الفروع</field>
+        <field name="res_model">res.company</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('parent_id', '!=', False)]</field>
+        <field name="search_view_id" ref="gs_view_branch_search"/>
+        <field name="view_ids" eval="[Command.clear(), Command.create({'view_mode': 'list', 'view_id': ref('gs_view_branch_list')}), Command.create({'view_mode': 'form', 'view_id': ref('gs_view_branch_form')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">أضف فرعاً</p>
+            <p>كل فرع يتبع شركة، وله رمزه ومديره ومستودعه. الفرع الموقوف لا تُرحَّل فيه قيود جديدة.</p></field>
+    </record>
+
+    <!-- chart of accounts: level, nature, takes entries, tree -->
+    <record id="gs_view_account_form_tree" model="ir.ui.view">
+        <field name="name">account.account.form.gs.tree</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_type']" position="after">
+                <field name="gs_nature"/>
+                <field name="gs_allow_posting" widget="boolean_toggle"/>
+                <field name="gs_level" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="gs_view_account_list_tree" model="ir.ui.view">
+        <field name="name">account.account.list.gs.tree</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_type']" position="after">
+                <field name="parent_id" string="الحساب الرئيسي" optional="show"/>
+                <field name="gs_level" optional="show"/>
+                <field name="gs_nature" optional="show"/>
+                <field name="gs_allow_posting" widget="boolean_toggle" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="gs_view_account_hierarchy" model="ir.ui.view">
+        <field name="name">account.account.hierarchy.gs</field>
+        <field name="model">account.account</field>
+        <field name="arch" type="xml">
+            <hierarchy child_field="gs_child_ids" draggable="1">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="current_balance"/>
+                <field name="gs_allow_posting"/>
+                <templates>
+                    <t t-name="hierarchy-box">
+                        <div class="o_hierarchy_node_header d-flex justify-content-center align-items-center">
+                            <field name="code" class="me-1"/> <field name="name"/>
+                        </div>
+                        <div class="o_hierarchy_node_body d-flex flex-column text-center">
+                            <field name="current_balance"/>
+                            <span invisible="gs_allow_posting" class="text-muted small">حساب رئيسي</span>
+                        </div>
+                    </t>
+                </templates>
+            </hierarchy>
+        </field>
+    </record>
+    <record id="action_gs_account_tree" model="ir.actions.act_window">
+        <field name="name">شجرة الحسابات</field>
+        <field name="res_model">account.account</field>
+        <field name="view_mode">hierarchy,list,form</field>
+        <field name="view_id" ref="gs_view_account_hierarchy"/>
+        <field name="help" type="html"><p>اجعل الحساب فرعاً من حساب رئيسي بحقل «الحساب الرئيسي» أو بسحبه في الشجرة.</p></field>
+    </record>
+
+    <!-- cost centres -->
+    <record id="gs_cost_center_plan" model="account.analytic.plan">
+        <field name="name">مراكز التكلفة</field>
+    </record>
+    <record id="gs_view_cost_center_list" model="ir.ui.view">
+        <field name="name">account.analytic.account.list.gs</field>
+        <field name="model">account.analytic.account</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="مراكز التكلفة">
+                <field name="code" string="الرمز"/>
+                <field name="name" string="المركز"/>
+                <field name="gs_parent_id"/>
+                <field name="gs_level" optional="show"/>
+                <field name="gs_cc_type"/>
+                <field name="gs_branch_id" optional="show"/>
+                <field name="plan_id" optional="hide"/>
+                <field name="balance" string="الرصيد" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="gs_view_cost_center_form" model="ir.ui.view">
+        <field name="name">account.analytic.account.form.gs</field>
+        <field name="model">account.analytic.account</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="مركز التكلفة">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="اسم المركز"/>
+                        <h1><field name="name" placeholder="المطبخ الرئيسي"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" string="الرمز"/>
+                            <field name="gs_parent_id" options="{'no_create': True}"/>
+                            <field name="gs_level" readonly="1"/>
+                            <field name="gs_cc_type"/>
+                        </group>
+                        <group>
+                            <field name="plan_id" string="الخطة" options="{'no_create': True}"/>
+                            <field name="gs_branch_id" options="{'no_create': True}"/>
+                            <field name="company_id" string="الشركة" groups="base.group_multi_company"/>
+                            <field name="active" widget="boolean_toggle" string="نشط"/>
+                        </group>
+                    </group>
+                    <field name="gs_child_ids" readonly="1">
+                        <list><field name="code"/><field name="name"/><field name="gs_cc_type"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_gs_cost_centers" model="ir.actions.act_window">
+        <field name="name">مراكز التكلفة</field>
+        <field name="res_model">account.analytic.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain" eval="[('plan_id', '=', ref('gs_cost_center_plan'))]"/>
+        <field name="context" eval="{'default_plan_id': ref('gs_cost_center_plan')}"/>
+        <field name="view_ids" eval="[Command.clear(), Command.create({'view_mode': 'list', 'view_id': ref('gs_view_cost_center_list')}), Command.create({'view_mode': 'form', 'view_id': ref('gs_view_cost_center_form')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">أضف مركز تكلفة</p>
+            <p>الصالة والمطبخ والتوصيل والإدارة… يوزَّع عليها سطر القيد أو الفاتورة لمعرفة تكلفة وربح كل مركز.</p></field>
+    </record>
+
+    <!-- document numbering -->
+    <record id="gs_view_sequence_list" model="ir.ui.view">
+        <field name="name">ir.sequence.list.gs</field>
+        <field name="model">ir.sequence</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="ترقيم المستندات" editable="bottom" create="0" delete="0">
+                <field name="name" string="المستند" readonly="1"/>
+                <field name="prefix" string="البادئة"/>
+                <field name="padding" string="عدد الخانات"/>
+                <field name="number_next_actual" string="الرقم التالي"/>
+                <field name="number_increment" string="الزيادة" optional="hide"/>
+                <field name="use_date_range" string="يبدأ من جديد كل سنة" optional="show"/>
+                <field name="company_id" string="الشركة / الفرع" readonly="1" optional="show"/>
+                <field name="code" string="الكود التقني" readonly="1" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_gs_numbering" model="ir.actions.act_window">
+        <field name="name">ترقيم المستندات</field>
+        <field name="res_model">ir.sequence</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="gs_view_sequence_list"/>
+        <field name="domain">[('code', '!=', False)]</field>
+        <field name="help" type="html"><p>بادئة كل مستند وعدد خاناته والرقم التالي، لكل شركة وفرع.
+            القيود والفواتير والسندات تُرقَّم برمز دفتر اليومية (من «دفاتر اليومية»).</p></field>
+    </record>
+</odoo>

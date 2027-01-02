@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="gs_view_fiscal_year_list" model="ir.ui.view">
+        <field name="name">gs.fiscal.year.list</field>
+        <field name="model">gs.fiscal.year</field>
+        <field name="arch" type="xml">
+            <list string="السنوات المالية">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="period_count"/>
+                <field name="closed_count"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'open'" decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="gs_view_fiscal_year_form" model="ir.ui.view">
+        <field name="name">gs.fiscal.year.form</field>
+        <field name="model">gs.fiscal.year</field>
+        <field name="arch" type="xml">
+            <form string="السنة المالية">
+                <header>
+                    <button name="action_generate_periods" type="object" string="إنشاء الفترات الشهرية"
+                            invisible="period_count or state == 'closed'" groups="account.group_account_manager"/>
+                    <button name="action_open" type="object" string="فتح السنة" class="btn-primary"
+                            invisible="state != 'draft'" groups="account.group_account_manager"/>
+                    <button name="action_close" type="object" string="إغلاق السنة"
+                            invisible="state != 'open'" groups="account.group_account_manager"
+                            confirm="تُغلق السنة بعد إغلاق كل فتراتها، ولا يُرحَّل فيها شيء بعدها. متابعة؟"/>
+                    <button name="action_reopen" type="object" string="إعادة فتح السنة"
+                            invisible="state != 'closed'" groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="2027" readonly="state == 'closed'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="period_count"/>
+                            <field name="closed_count"/>
+                        </group>
+                    </group>
+                    <field name="period_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="state" widget="badge" decoration-success="state == 'open'" decoration-muted="state == 'closed'"/>
+                            <field name="closed_by_id" optional="show"/>
+                            <field name="closed_on" optional="hide"/>
+                            <button name="action_close" type="object" string="إغلاق" icon="fa-lock"
+                                    invisible="state != 'open' or parent.state != 'open'" groups="account.group_account_manager"/>
+                            <button name="action_reopen" type="object" string="إعادة فتح" icon="fa-unlock"
+                                    invisible="state != 'closed' or parent.state != 'open'" groups="account.group_account_manager"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="ملاحظات"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="gs_view_fiscal_year_search" model="ir.ui.view">
+        <field name="name">gs.fiscal.year.search</field>
+        <field name="model">gs.fiscal.year</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_id"/>
+                <filter name="open" string="المفتوحة" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="المغلقة" domain="[('state', '=', 'closed')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_gs_fiscal_years" model="ir.actions.act_window">
+        <field name="name">السنوات المالية</field>
+        <field name="res_model">gs.fiscal.year</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">أنشئ السنة المالية</p>
+            <p>حدد بداية السنة ونهايتها، ثم «إنشاء الفترات الشهرية» و«فتح السنة». الفترة المغلقة لا يُرحَّل فيها قيد ولا يُعدَّل.</p></field>
+    </record>
+
+    <record id="gs_view_fiscal_period_list" model="ir.ui.view">
+        <field name="name">gs.fiscal.period.list</field>
+        <field name="model">gs.fiscal.period</field>
+        <field name="arch" type="xml">
+            <list string="الفترات المالية" create="0">
+                <field name="year_id"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-muted="state == 'closed'"/>
+                <field name="closed_by_id" optional="show"/>
+                <button name="action_close" type="object" string="إغلاق" icon="fa-lock"
+                        invisible="state != 'open'" groups="account.group_account_manager"/>
+                <button name="action_reopen" type="object" string="إعادة فتح" icon="fa-unlock"
+                        invisible="state != 'closed'" groups="account.group_account_manager"/>
+            </list>
+        </field>
+    </record>
+    <record id="gs_view_fiscal_period_form" model="ir.ui.view">
+        <field name="name">gs.fiscal.period.form</field>
+        <field name="model">gs.fiscal.period</field>
+        <field name="arch" type="xml">
+            <form string="الفترة المالية" create="0">
+                <header>
+                    <button name="action_close" type="object" string="إغلاق الفترة" class="btn-primary"
+                            invisible="state != 'open'" groups="account.group_account_manager"/>
+                    <button name="action_reopen" type="object" string="إعادة فتح الفترة"
+                            invisible="state != 'closed'" groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="year_id" readonly="1"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="closed_by_id"/>
+                            <field name="closed_on"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="gs_view_fiscal_period_search" model="ir.ui.view">
+        <field name="name">gs.fiscal.period.search</field>
+        <field name="model">gs.fiscal.period</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="year_id"/>
+                <field name="company_id"/>
+                <filter name="open" string="المفتوحة" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="المغلقة" domain="[('state', '=', 'closed')]"/>
+                <group>
+                    <filter name="by_year" string="السنة المالية" context="{'group_by': 'year_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_gs_fiscal_periods" model="ir.actions.act_window">
+        <field name="name">الفترات المالية</field>
+        <field name="res_model">gs.fiscal.period</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_by_year': 1}</field>
+        <field name="help" type="html"><p>الفترات تُنشأ من شاشة السنة المالية.</p></field>
+    </record>
+
+    <menuitem id="menu_gs_fiscal" name="السنوات والفترات المالية" parent="gs_accounting.menu_gs_acc_config"
+              sequence="5" groups="account.group_account_readonly"/>
+    <menuitem id="menu_gs_fiscal_years" name="السنوات المالية" parent="menu_gs_fiscal"
+              action="action_gs_fiscal_years" sequence="10"/>
+    <menuitem id="menu_gs_fiscal_periods" name="الفترات المالية" parent="menu_gs_fiscal"
+              action="action_gs_fiscal_periods" sequence="20"/>
+</odoo>
