@@ -1,0 +1,1 @@
+ci/docs-inv 52c1787d8242f7af5143f35bdb0d438bf5d53975 https://github.com/zaterqubati/GoldenSoft-Odoo/actions/runs/53224114432
