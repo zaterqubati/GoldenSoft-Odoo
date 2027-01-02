@@ -82,14 +82,15 @@ jobs:
         printf 'FROM odoo:20\nUSER root\nRUN pip3 install --no-cache-dir --break-system-packages argon2-cffi\nUSER odoo\n' | docker build -q -t odoo20-gs -
         mkdir -p old out report && chmod 777 out && git archive origin/backup/before-phase2-3 addons | tar -x -C old
         R="docker run --rm -i --network gs -e HOST=db -e USER=odoo -e PASSWORD=$PW -v odoo-data:/var/lib/odoo -v $PWD/out:/out"
-        OLD="$R -v $PWD/old/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d up"
-        NEW="$R -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d up"
-        $OLD -i gs_restaurant --without-demo=all --load-language=ar_001 --stop-after-init > report/install_old.log 2>&1; tail -3 report/install_old.log
-        $OLD shell --no-http < ci/upgrade/before.py 2>&1 | tail -5 | tee report/before.txt
+        A="--addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons -d up"
+        OLD="$R -v $PWD/old/addons:/mnt/extra-addons:ro odoo20-gs odoo"
+        NEW="$R -v $PWD/addons:/mnt/extra-addons:ro odoo20-gs odoo"
+        $OLD $A -i gs_restaurant --without-demo=all --load-language=ar_001 --stop-after-init > report/install_old.log 2>&1; tail -3 report/install_old.log
+        $OLD shell $A --no-http < ci/upgrade/before.py 2>&1 | tail -5 | tee report/before.txt
         MODS=$(ls addons | grep '^gs_' | paste -sd, -)
-        $NEW -u "$MODS" --stop-after-init > report/update.log 2>&1 || echo "update exit $?"
+        $NEW $A -u "$MODS" --stop-after-init > report/update.log 2>&1 || echo "update exit $?"
         grep -E " (ERROR|CRITICAL) " -A12 report/update.log | head -60 || true
-        $NEW shell --no-http < ci/upgrade/after.py 2>&1 | tail -30 | tee report/after.txt
+        $NEW shell $A --no-http < ci/upgrade/after.py 2>&1 | tail -30 | tee report/after.txt
         grep -q "UPG_RESULT OK" report/after.txt
     - name: Publish the result
       if: always()
