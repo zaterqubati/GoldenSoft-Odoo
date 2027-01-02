@@ -1,0 +1,40 @@
+2027-01-02 01:24:08,955 1 INFO shot odoo.registry: module auth_passkey: creating or updating database tables
+2027-01-02 01:24:08,987 1 INFO shot odoo.modules.loading: loading auth_passkey/views/auth_passkey_key_views.xml
+2027-01-02 01:24:09,001 1 INFO shot odoo.modules.loading: loading auth_passkey/views/auth_passkey_login_templates.xml
+2027-01-02 01:24:09,009 1 INFO shot odoo.modules.loading: loading auth_passkey/views/res_users_identitycheck_views.xml
+2027-01-02 01:24:09,015 1 INFO shot odoo.modules.loading: loading auth_passkey/views/res_users_views.xml
+2027-01-02 01:24:09,026 1 INFO shot odoo.modules.loading: loading auth_passkey/security/ir.access.csv
+2027-01-02 01:24:09,045 1 INFO shot odoo.addons.base.models.ir_module: module auth_passkey: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_passkey/i18n/ar.po for language ar_001
+2027-01-02 01:24:09,055 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2027-01-02 01:24:09,056 1 INFO shot odoo.modules.loading: Module auth_passkey loaded in 0.12s, 224 queries (+224 other)
+2027-01-02 01:24:09,056 1 INFO shot odoo.modules.loading: Loading module html_editor (14/16)
+2027-01-02 01:24:09,099 1 WARNING shot odoo.addons.mail.controllers.attachment: markdown2 is not installed, markdown will not be rendered
+2027-01-02 01:24:09,125 1 INFO shot odoo.registry: module html_editor: creating or updating database tables
+2027-01-02 01:24:09,342 1 INFO shot odoo.modules.loading: loading html_editor/security/ir.access.csv
+2027-01-02 01:24:09,377 1 INFO shot odoo.addons.base.models.ir_module: module html_editor: loading translation file /usr/lib/python3/dist-packages/odoo/addons/html_editor/i18n/ar.po for language ar_001
+2027-01-02 01:24:09,391 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2027-01-02 01:24:09,392 1 INFO shot odoo.modules.loading: Module html_editor loaded in 0.34s, 1225 queries (+1225 other)
+2027-01-02 01:24:09,392 1 INFO shot odoo.modules.loading: Loading module iap (15/16)
+2027-01-02 01:24:09,395 1 INFO shot odoo.registry: module iap: creating or updating database tables
+2027-01-02 01:24:09,440 1 INFO shot odoo.modules.loading: loading iap/data/services.xml
+2027-01-02 01:24:09,443 1 INFO shot odoo.modules.loading: loading iap/views/iap_views.xml
+2027-01-02 01:24:09,464 1 INFO shot odoo.modules.loading: loading iap/views/res_config_settings.xml
+2027-01-02 01:24:09,471 1 INFO shot odoo.modules.loading: loading iap/views/res_users_views.xml
+2027-01-02 01:24:09,475 1 INFO shot odoo.modules.loading: loading iap/security/ir.access.csv
+2027-01-02 01:24:09,490 1 INFO shot odoo.addons.base.models.ir_module: module iap: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/ar.po for language ar_001
+2027-01-02 01:24:09,502 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2027-01-02 01:24:09,503 1 INFO shot odoo.modules.loading: Module iap loaded in 0.11s, 256 queries (+256 other)
+2027-01-02 01:24:09,503 1 INFO shot odoo.modules.loading: Loading module web_unsplash (16/16)
+2027-01-02 01:24:09,508 1 INFO shot odoo.registry: module web_unsplash: creating or updating database tables
+2027-01-02 01:24:09,528 1 INFO shot odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml
+2027-01-02 01:24:09,545 1 INFO shot odoo.addons.base.models.ir_module: module web_unsplash: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/ar.po for language ar_001
+2027-01-02 01:24:09,550 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2027-01-02 01:24:09,551 1 INFO shot odoo.modules.loading: Module web_unsplash loaded in 0.05s, 104 queries (+104 other)
+2027-01-02 01:24:09,551 1 INFO shot odoo.modules.loading: 16 modules loaded in 2.04s, 5438 queries (+5438 extra)
+2027-01-02 01:24:09,614 1 INFO shot odoo.registry: Registry changed, signaling through the database
+2027-01-02 01:24:09,694 1 INFO shot odoo.modules.loading: Modules loaded.
+2027-01-02 01:24:09,697 1 INFO shot odoo.registry: Registry loaded in 8.242s
+2027-01-02 01:24:09,697 1 INFO shot odoo.service.server.ThreadedServer: Initiating shutdown
+2027-01-02 01:24:09,697 1 INFO shot odoo.service.server.ThreadedServer: Hit CTRL-C again or send a second signal to force the shutdown.
+2027-01-02 01:24:09,697 1 INFO shot odoo.addons.bus.websocket: Disconnecting 0 websockets
+2027-01-02 01:24:09,798 1 INFO shot odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections 

@@ -1,0 +1,21 @@
+ok  employee tab البيانات الوظيفية
+ok  employee tab المؤهلات والخبرات
+ok  employee tab الوثائق
+ok  employee tab العهد والمخالفات
+ok  four-part name fields
+ok  screen الأذونات
+ok  screen العهد
+ok  screen المخالفات والجزاءات
+ok  screen وثائق الموظفين
+ok  violation form with its approval steps
+ok  screen نهاية الخدمة والمخالصة
+ok  screen الدورات التدريبية
+ok  screen تقييم الأداء
+ok  settlement shows مكافأة نهاية الخدمة
+ok  settlement shows بدل الإجازة غير المستخدمة
+ok  settlement shows السلف المتبقية
+ok  settlement shows الصافي المستحق
+ok  settlement shows المادة 120
+ok  appraisal opens with the ready criteria
+ok  no script errors 
+HR ok

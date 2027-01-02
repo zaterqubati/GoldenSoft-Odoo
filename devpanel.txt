@@ -1,0 +1,9 @@
+ok  panel tabs ['الشاشات', 'الفواتير والتقارير', 'وضع المطور الكامل']
+ok  screen fields read: 99
+ok  the hidden field is gone
+ok  the renamed field shows with its new name
+ok  «استعادة الشكل الأصلي» brings the hidden field back
+ok  and the original name
+ok  receipt models: ['فاتورة المطعم', 'فاتورة مختصرة 58 مم', 'نموذج كامل (Full) 80 مم', 'نموذج مختصر (Short) 80 مم']
+ok  no script errors 
+DEVPANEL ok

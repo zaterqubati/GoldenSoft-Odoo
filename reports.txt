@@ -1,0 +1,16 @@
+ok  ledger: 2 rows; columns: التاريخ | رقم القيد | البيان | الجهة | مدين | دائن | الرصيد
+ok  aging: 1 rows; columns: العميل / المورد | حتى 30 يوماً | 31 - 60 | 61 - 90 | أكثر من 90 | الإجمالي
+ok  stock_balance: 29 rows; columns: رقم الصنف | اسم الصنف | المجموعة | الوحدة | الكمية | متوسط التكلفة | القيمة
+ok  product_card: 2 rows; columns: التاريخ | المستند | الحركة | وارد | صادر | الرصيد
+ok  sales_product: 5 rows; columns: رقم الصنف | اسم الصنف | المجموعة | الكمية | المبيعات بدون ضريبة | المبيعات مع الضريبة | التكلفة | الربح | نسبة الربح %
+ok  sales_daily: 2 rows; columns: اليوم | عدد الطلبات | بدون ضريبة | الضريبة | الإجمالي | متوسط الطلب
+ok  sales_cashier: 4 rows; columns: الكاشير | نقطة البيع | عدد الطلبات | الإجمالي | متوسط الطلب
+ok  sales_payment: 3 rows; columns: طريقة الدفع | عدد العمليات | المبلغ
+ok  purchase_product: 1 rows; columns: رقم الصنف | اسم الصنف | الكمية المطلوبة | الكمية المستلمة | متوسط السعر | القيمة بدون ضريبة
+ok  purchase_supplier: 1 rows; columns: المورد | عدد الأوامر | بدون ضريبة | الإجمالي
+ok  payroll: 1 rows; columns: الرقم | الموظف | القسم | الأساسي | البدلات والإضافي والمكافآت | إجمالي الاستحقاق | الاستقطاعات | الصافي
+ok  hr_summary: 1 rows; columns: الرقم | الموظف | القسم | أيام الإجازات | ساعات الأذونات | المخالفات | الجزاءات | العهد لديه
+ok  report prints a PDF from the filters (31015 bytes)
+ok  report prints a PDF from the list (31015 bytes)
+ok  no script errors 
+REPORTS ok

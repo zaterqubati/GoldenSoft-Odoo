@@ -1,0 +1,13 @@
+login: True
+langs: ['ar_001']
+MENU|iap.iap_root_menu|الوكيل المدرك للهوية (IAP)|الإعدادات/تقني/الوكيل المدرك للهوية (IAP)
+MENU|mail.discuss_channel_rtc_session_menu|جلسات RTC|الإعدادات/تقني/المحادثات/جلسات RTC
+MENU|mail.ice_servers_menu|خوادم ICE|الإعدادات/تقني/المحادثات/خوادم ICE
+MENU|mail.discuss_gif_favorite_menu|GIF المفضلة|الإعدادات/تقني/المحادثات/GIF المفضلة
+MENU|gs_license.menu_gs_license|ترخيص GOLDEN ERP|الإعدادات/ترخيص GOLDEN ERP
+ACTION|mail.discuss_gif_favorite_action|GIF المفضلة|discuss.gif.favorite
+ACTION|gs_license.action_gs_license|ترخيص GOLDEN ERP|gs.license.wizard
+ACTION|mail.discuss_channel_rtc_session_action|جلسات RTC|discuss.channel.rtc.session
+ACTION|mail.action_ice_servers|خوادم ICE|mail.ice.server
+ACTION|base.action_menu_ir_profile|ملف Ir التعريفي|ir.profile
+ENGLISH 10

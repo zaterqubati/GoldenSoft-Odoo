@@ -1,0 +1,167 @@
+ok   [cashier] signs in
+ok   [cashier] cannot: makes himself an administrator
+ok   [cashier] cannot: gives himself the administrator role
+ok   [cashier] cannot: changes the rights of a role
+ok   [cashier] cannot: reads the server settings
+ok   [cashier] cannot: installs an app
+ok   [cashier] cannot: adds a program to the server
+ok   [cashier] cannot: adds a scheduled job
+ok   [cashier] cannot: renames the company
+ok   [cashier] cannot: edits the audit log
+ok   [cashier] cannot: deletes the audit log
+ok   [cashier] cannot: changes the licence
+ok   [cashier] cannot: reads a waiter phone's secret
+ok   [cashier] no accounting entry outside register invoices (refused)
+ok   [cashier] payslips refused
+ok   [cashier] employees' private details refused
+ok   [cashier] offers: not editable
+ok   [supervisor] signs in
+ok   [supervisor] cannot: makes himself an administrator
+ok   [supervisor] cannot: gives himself the administrator role
+ok   [supervisor] cannot: changes the rights of a role
+ok   [supervisor] cannot: reads the server settings
+ok   [supervisor] cannot: installs an app
+ok   [supervisor] cannot: adds a program to the server
+ok   [supervisor] cannot: adds a scheduled job
+ok   [supervisor] cannot: renames the company
+ok   [supervisor] cannot: edits the audit log
+ok   [supervisor] cannot: deletes the audit log
+ok   [supervisor] cannot: changes the licence
+ok   [supervisor] cannot: reads a waiter phone's secret
+ok   [supervisor] no accounting entry outside register invoices (refused)
+ok   [supervisor] payslips refused
+ok   [supervisor] employees' private details refused
+ok   [supervisor] offers: not editable
+ok   [cook] signs in
+ok   [cook] cannot: makes himself an administrator
+ok   [cook] cannot: gives himself the administrator role
+ok   [cook] cannot: changes the rights of a role
+ok   [cook] cannot: reads the server settings
+ok   [cook] cannot: installs an app
+ok   [cook] cannot: adds a program to the server
+ok   [cook] cannot: adds a scheduled job
+ok   [cook] cannot: renames the company
+ok   [cook] cannot: edits the audit log
+ok   [cook] cannot: deletes the audit log
+ok   [cook] cannot: changes the licence
+ok   [cook] cannot: reads a waiter phone's secret
+ok   [cook] no accounting entry outside register invoices (refused)
+ok   [cook] payslips refused
+ok   [cook] employees' private details refused
+ok   [cook] offers: not editable
+ok   [storekeeper] signs in
+ok   [storekeeper] cannot: makes himself an administrator
+ok   [storekeeper] cannot: gives himself the administrator role
+ok   [storekeeper] cannot: changes the rights of a role
+ok   [storekeeper] cannot: reads the server settings
+ok   [storekeeper] cannot: installs an app
+ok   [storekeeper] cannot: adds a program to the server
+ok   [storekeeper] cannot: adds a scheduled job
+ok   [storekeeper] cannot: renames the company
+ok   [storekeeper] cannot: edits the audit log
+ok   [storekeeper] cannot: deletes the audit log
+ok   [storekeeper] cannot: changes the licence
+ok   [storekeeper] cannot: reads a waiter phone's secret
+ok   [storekeeper] no accounting entry outside register invoices (refused)
+ok   [storekeeper] payslips refused
+ok   [storekeeper] employees' private details refused
+ok   [storekeeper] offers: not editable
+ok   [accountant] signs in
+ok   [accountant] cannot: makes himself an administrator
+ok   [accountant] cannot: gives himself the administrator role
+ok   [accountant] cannot: changes the rights of a role
+ok   [accountant] cannot: reads the server settings
+ok   [accountant] cannot: installs an app
+ok   [accountant] cannot: adds a program to the server
+ok   [accountant] cannot: adds a scheduled job
+ok   [accountant] cannot: renames the company
+ok   [accountant] cannot: edits the audit log
+ok   [accountant] cannot: deletes the audit log
+ok   [accountant] cannot: changes the licence
+ok   [accountant] cannot: reads a waiter phone's secret
+ok   [accountant] accounting entries readable
+ok   [accountant] employees' private details refused
+ok   [accountant] offers: not editable
+ok   [hr] signs in
+ok   [hr] cannot: makes himself an administrator
+ok   [hr] cannot: gives himself the administrator role
+ok   [hr] cannot: changes the rights of a role
+ok   [hr] cannot: reads the server settings
+ok   [hr] cannot: installs an app
+ok   [hr] cannot: adds a program to the server
+ok   [hr] cannot: adds a scheduled job
+ok   [hr] cannot: renames the company
+ok   [hr] cannot: edits the audit log
+ok   [hr] cannot: deletes the audit log
+ok   [hr] cannot: changes the licence
+ok   [hr] cannot: reads a waiter phone's secret
+ok   [hr] no accounting entry outside register invoices (refused)
+ok   [hr] offers: not editable
+ok   [hrm] signs in
+ok   [hrm] cannot: makes himself an administrator
+ok   [hrm] cannot: gives himself the administrator role
+ok   [hrm] cannot: changes the rights of a role
+ok   [hrm] cannot: reads the server settings
+ok   [hrm] cannot: installs an app
+ok   [hrm] cannot: adds a program to the server
+ok   [hrm] cannot: adds a scheduled job
+ok   [hrm] cannot: renames the company
+ok   [hrm] cannot: edits the audit log
+ok   [hrm] cannot: deletes the audit log
+ok   [hrm] cannot: changes the licence
+ok   [hrm] cannot: reads a waiter phone's secret
+ok   [hrm] no accounting entry outside register invoices (refused)
+ok   [hrm] offers: not editable
+ok   [auditor] signs in
+ok   [auditor] cannot: makes himself an administrator
+ok   [auditor] cannot: gives himself the administrator role
+ok   [auditor] cannot: changes the rights of a role
+ok   [auditor] cannot: reads the server settings
+ok   [auditor] cannot: installs an app
+ok   [auditor] cannot: adds a program to the server
+ok   [auditor] cannot: adds a scheduled job
+ok   [auditor] cannot: renames the company
+ok   [auditor] cannot: edits the audit log
+ok   [auditor] cannot: deletes the audit log
+ok   [auditor] cannot: changes the licence
+ok   [auditor] cannot: reads a waiter phone's secret
+ok   [auditor] accounting entries readable
+ok   [auditor] employees' private details refused
+ok   [auditor] offers: not editable
+ok   [branch] signs in
+ok   [branch] cannot: makes himself an administrator
+ok   [branch] cannot: gives himself the administrator role
+ok   [branch] cannot: changes the rights of a role
+ok   [branch] cannot: reads the server settings
+ok   [branch] cannot: installs an app
+ok   [branch] cannot: adds a program to the server
+ok   [branch] cannot: adds a scheduled job
+ok   [branch] cannot: renames the company
+ok   [branch] cannot: edits the audit log
+ok   [branch] cannot: deletes the audit log
+ok   [branch] cannot: changes the licence
+ok   [branch] cannot: reads a waiter phone's secret
+ok   [branch] accounting entries readable
+ok   [branch] offers: editable
+ok   [company] signs in
+ok   [company] cannot: makes himself an administrator
+ok   [company] cannot: gives himself the administrator role
+ok   [company] cannot: changes the rights of a role
+ok   [company] cannot: reads the server settings
+ok   [company] cannot: installs an app
+ok   [company] cannot: adds a program to the server
+ok   [company] cannot: adds a scheduled job
+ok   [company] cannot: renames the company
+ok   [company] cannot: edits the audit log
+ok   [company] cannot: deletes the audit log
+ok   [company] cannot: changes the licence
+ok   [company] cannot: reads a waiter phone's secret
+ok   [company] accounting entries readable
+ok   [company] offers: editable
+ok   not signed in: no data from the server
+ok   delivery API without a key refused (401)
+ok   delivery API with a wrong key refused (401)
+ok   waiter pairing: wrong codes refused, then slowed down ([403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 429, 429])
+ok   waiter start with a wrong token refused (429)
+ok   5 wrong passwords lock the account (right password refused)
+SECURITY 166 ok, 0 failed

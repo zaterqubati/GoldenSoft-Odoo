@@ -1,0 +1,21 @@
+ok  toolbar in Arabic: الأول السابق التالي الأخير إضافة F2 تعديل F4 حفظ F10 تراجع بحث F8 طباعة القائمة عرض
+ok  screen title strip: العملاء
+×
+ok  status line: سجل جديد الوضع: إضافة المستخدم: Administrator F2 إضافة · F4 تعديل · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي
+ok  Enter goes to the next field ( -> parent_id_0)
+ok  F10 saved: السجل 1 من 1 الوضع: عرض المستخدم: Administrator F2 إضافة · F4 تعديل · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي
+ok  locked after saving (mode عرض)
+ok  no field can be typed in while locked (0)
+ok  F4 opens the record for editing: السجل 1 من 1 الوضع: تعديل المستخدم: Administrator F2 إضافة · F4 تعديل · F10 حفظ · F8 بحث · Ctrl+Delete حذف · Enter الحقل التالي
+ok  fields can be typed in after تعديل (14)
+ok  تراجع locks it again
+ok  records list beside the form
+ok  the open record is highlighted in the list
+ok  search in the list: 1 found
+ok  F2 opened a new record
+ok  F8 went back to the list
+ok  ribbon tabs: 8
+ok  opened screen in the row: القيود اليومية
+ok  old top-bar menus hidden
+ok  no script errors 
+FORMS ok

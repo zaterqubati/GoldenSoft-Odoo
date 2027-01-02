@@ -1,0 +1,9 @@
+server status: {"jsonrpc": "2.0", "id": null, "result": {"ok": false, "message": "النظام غير مفعّل. أدخل مفتاح الترخيص.", "request_code": "GSREQ1.eyJ1IjoiZ29sZGVuLWVycC1jaS0wYjZlNGMxYSIsImMiOiLZhdi32LnZhSDYp9mE2LHZitmBINin2YTZitmF2YbZiiJ9", "contact": "GOLDEN ERP", "is_admin": true, "db_uuid": "golden-erp-ci-0b6e4
+ok  license screen with the request code
+ok  the administrator can paste a key
+ok  no menus
+ok  a screen's address still shows the license screen
+ok  the register is refused (http://localhost:8069/odoo)
+ok  the server refuses changes
+ok  a disguised address does not get past it
+LICENSE ok

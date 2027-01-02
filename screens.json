@@ -1,0 +1,46 @@
+{
+ "admin": {
+  "screens": 220,
+  "bad": []
+ },
+ "cashier": {
+  "screens": 25,
+  "bad": []
+ },
+ "supervisor": {
+  "screens": 25,
+  "bad": []
+ },
+ "cook": {
+  "screens": 25,
+  "bad": []
+ },
+ "storekeeper": {
+  "screens": 27,
+  "bad": []
+ },
+ "accountant": {
+  "screens": 57,
+  "bad": []
+ },
+ "hr": {
+  "screens": 40,
+  "bad": []
+ },
+ "hrm": {
+  "screens": 58,
+  "bad": []
+ },
+ "auditor": {
+  "screens": 58,
+  "bad": []
+ },
+ "branch": {
+  "screens": 122,
+  "bad": []
+ },
+ "company": {
+  "screens": 172,
+  "bad": []
+ }
+}

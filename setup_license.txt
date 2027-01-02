@@ -1,0 +1,8 @@
+    val = self.func(instance)
+  File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 754, in _field_triggers
+    dependencies = list(field.resolve_depends(self))
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 956, in resolve_depends
+    warnings.warn(f"Field {self} should be declared with recursive=True", stacklevel=1)
+
+2027-01-02 01:25:11,468 1 INFO shot odoo.registry: Caches invalidated, signaling through the database: ['default', 'stable']
+SETUPL valid

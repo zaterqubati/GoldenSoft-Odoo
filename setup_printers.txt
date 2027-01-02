@@ -1,0 +1,5 @@
+  File "/usr/lib/python3/dist-packages/odoo/orm/fields.py", line 956, in resolve_depends
+    warnings.warn(f"Field {self} should be declared with recursive=True", stacklevel=1)
+
+SETUPP kitchen=1 receipt=2 order_printer=True auto_print=True receipt_printers=[2] prep=[1] config=1
+SETUPT dine=محلي take=سفري presets=True
